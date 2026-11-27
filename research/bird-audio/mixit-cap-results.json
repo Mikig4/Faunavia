@@ -1,0 +1,698 @@
+{
+  "methods": {
+    "raw": [
+      1,
+      0.25
+    ],
+    "selected": [
+      1.5,
+      0.26328456401824957
+    ],
+    "capped": [
+      1.5,
+      0.26328456401824957
+    ],
+    "uncapped": [
+      null,
+      0.3774900436401368
+    ],
+    "uncapped_at_base": [
+      null,
+      0.25
+    ]
+  },
+  "panels": {
+    "cal": {
+      "raw": {
+        "windows": 240,
+        "pairs": 20,
+        "second": 10,
+        "both": 8,
+        "gained": 0,
+        "lost": 0,
+        "tp": 281,
+        "fp": 150,
+        "fp_absent_minute": 94,
+        "fp_added": 0,
+        "fp_dropped": 0
+      },
+      "selected": {
+        "windows": 240,
+        "pairs": 20,
+        "second": 11,
+        "both": 10,
+        "gained": 1,
+        "lost": 0,
+        "tp": 289,
+        "fp": 150,
+        "fp_absent_minute": 96,
+        "fp_added": 5,
+        "fp_dropped": 5
+      },
+      "capped": {
+        "windows": 240,
+        "pairs": 20,
+        "second": 11,
+        "both": 10,
+        "gained": 1,
+        "lost": 0,
+        "tp": 289,
+        "fp": 150,
+        "fp_absent_minute": 96,
+        "fp_added": 5,
+        "fp_dropped": 5
+      },
+      "uncapped": {
+        "windows": 240,
+        "pairs": 20,
+        "second": 10,
+        "both": 8,
+        "gained": 0,
+        "lost": 0,
+        "tp": 270,
+        "fp": 150,
+        "fp_absent_minute": 103,
+        "fp_added": 34,
+        "fp_dropped": 34
+      },
+      "uncapped_at_base": {
+        "windows": 240,
+        "pairs": 20,
+        "second": 11,
+        "both": 10,
+        "gained": 1,
+        "lost": 0,
+        "tp": 298,
+        "fp": 224,
+        "fp_absent_minute": 166,
+        "fp_added": 74,
+        "fp_dropped": 0
+      }
+    },
+    "test": {
+      "raw": {
+        "windows": 576,
+        "pairs": 48,
+        "second": 32,
+        "both": 24,
+        "gained": 0,
+        "lost": 0,
+        "tp": 833,
+        "fp": 263,
+        "fp_absent_minute": 168,
+        "fp_added": 0,
+        "fp_dropped": 0
+      },
+      "selected": {
+        "windows": 576,
+        "pairs": 48,
+        "second": 33,
+        "both": 24,
+        "gained": 2,
+        "lost": 1,
+        "tp": 840,
+        "fp": 273,
+        "fp_absent_minute": 173,
+        "fp_added": 15,
+        "fp_dropped": 5
+      },
+      "capped": {
+        "windows": 576,
+        "pairs": 48,
+        "second": 33,
+        "both": 24,
+        "gained": 2,
+        "lost": 1,
+        "tp": 840,
+        "fp": 273,
+        "fp_absent_minute": 173,
+        "fp_added": 15,
+        "fp_dropped": 5
+      },
+      "uncapped": {
+        "windows": 576,
+        "pairs": 48,
+        "second": 28,
+        "both": 21,
+        "gained": 1,
+        "lost": 5,
+        "tp": 790,
+        "fp": 308,
+        "fp_absent_minute": 226,
+        "fp_added": 96,
+        "fp_dropped": 51
+      },
+      "uncapped_at_base": {
+        "windows": 576,
+        "pairs": 48,
+        "second": 35,
+        "both": 26,
+        "gained": 3,
+        "lost": 0,
+        "tp": 857,
+        "fp": 489,
+        "fp_absent_minute": 382,
+        "fp_added": 226,
+        "fp_dropped": 0
+      }
+    },
+    "extra_unseen": {
+      "raw": {
+        "windows": 168,
+        "pairs": 14,
+        "second": 8,
+        "both": 5,
+        "gained": 0,
+        "lost": 0,
+        "tp": 226,
+        "fp": 55,
+        "fp_absent_minute": 32,
+        "fp_added": 0,
+        "fp_dropped": 0
+      },
+      "selected": {
+        "windows": 168,
+        "pairs": 14,
+        "second": 8,
+        "both": 5,
+        "gained": 0,
+        "lost": 0,
+        "tp": 229,
+        "fp": 59,
+        "fp_absent_minute": 36,
+        "fp_added": 5,
+        "fp_dropped": 1
+      },
+      "capped": {
+        "windows": 168,
+        "pairs": 14,
+        "second": 8,
+        "both": 5,
+        "gained": 0,
+        "lost": 0,
+        "tp": 229,
+        "fp": 59,
+        "fp_absent_minute": 36,
+        "fp_added": 5,
+        "fp_dropped": 1
+      },
+      "uncapped": {
+        "windows": 168,
+        "pairs": 14,
+        "second": 8,
+        "both": 5,
+        "gained": 0,
+        "lost": 0,
+        "tp": 216,
+        "fp": 68,
+        "fp_absent_minute": 48,
+        "fp_added": 29,
+        "fp_dropped": 16
+      },
+      "uncapped_at_base": {
+        "windows": 168,
+        "pairs": 14,
+        "second": 8,
+        "both": 6,
+        "gained": 0,
+        "lost": 0,
+        "tp": 234,
+        "fp": 121,
+        "fp_absent_minute": 96,
+        "fp_added": 66,
+        "fp_dropped": 0
+      }
+    },
+    "extra_seen": {
+      "raw": {
+        "windows": 324,
+        "pairs": 27,
+        "second": 14,
+        "both": 12,
+        "gained": 0,
+        "lost": 0,
+        "tp": 465,
+        "fp": 180,
+        "fp_absent_minute": 99,
+        "fp_added": 0,
+        "fp_dropped": 0
+      },
+      "selected": {
+        "windows": 324,
+        "pairs": 27,
+        "second": 15,
+        "both": 12,
+        "gained": 2,
+        "lost": 1,
+        "tp": 463,
+        "fp": 185,
+        "fp_absent_minute": 100,
+        "fp_added": 11,
+        "fp_dropped": 6
+      },
+      "capped": {
+        "windows": 324,
+        "pairs": 27,
+        "second": 15,
+        "both": 12,
+        "gained": 2,
+        "lost": 1,
+        "tp": 463,
+        "fp": 185,
+        "fp_absent_minute": 100,
+        "fp_added": 11,
+        "fp_dropped": 6
+      },
+      "uncapped": {
+        "windows": 324,
+        "pairs": 27,
+        "second": 16,
+        "both": 14,
+        "gained": 3,
+        "lost": 1,
+        "tp": 451,
+        "fp": 212,
+        "fp_absent_minute": 135,
+        "fp_added": 75,
+        "fp_dropped": 43
+      },
+      "uncapped_at_base": {
+        "windows": 324,
+        "pairs": 27,
+        "second": 17,
+        "both": 15,
+        "gained": 3,
+        "lost": 0,
+        "tp": 498,
+        "fp": 330,
+        "fp_absent_minute": 235,
+        "fp_added": 150,
+        "fp_dropped": 0
+      }
+    }
+  },
+  "test_by_device": {
+    "s2llg002": {
+      "raw": {
+        "windows": 72,
+        "pairs": 6,
+        "second": 2,
+        "both": 2,
+        "gained": 0,
+        "lost": 0,
+        "tp": 108,
+        "fp": 38,
+        "fp_absent_minute": 13,
+        "fp_added": 0,
+        "fp_dropped": 0
+      },
+      "selected": {
+        "windows": 72,
+        "pairs": 6,
+        "second": 3,
+        "both": 3,
+        "gained": 1,
+        "lost": 0,
+        "tp": 111,
+        "fp": 40,
+        "fp_absent_minute": 14,
+        "fp_added": 2,
+        "fp_dropped": 0
+      },
+      "capped": {
+        "windows": 72,
+        "pairs": 6,
+        "second": 3,
+        "both": 3,
+        "gained": 1,
+        "lost": 0,
+        "tp": 111,
+        "fp": 40,
+        "fp_absent_minute": 14,
+        "fp_added": 2,
+        "fp_dropped": 0
+      },
+      "uncapped": {
+        "windows": 72,
+        "pairs": 6,
+        "second": 3,
+        "both": 3,
+        "gained": 1,
+        "lost": 0,
+        "tp": 105,
+        "fp": 47,
+        "fp_absent_minute": 25,
+        "fp_added": 14,
+        "fp_dropped": 5
+      },
+      "uncapped_at_base": {
+        "windows": 72,
+        "pairs": 6,
+        "second": 3,
+        "both": 3,
+        "gained": 1,
+        "lost": 0,
+        "tp": 112,
+        "fp": 69,
+        "fp_absent_minute": 43,
+        "fp_added": 31,
+        "fp_dropped": 0
+      }
+    },
+    "s2llg003": {
+      "raw": {
+        "windows": 84,
+        "pairs": 7,
+        "second": 6,
+        "both": 6,
+        "gained": 0,
+        "lost": 0,
+        "tp": 153,
+        "fp": 18,
+        "fp_absent_minute": 9,
+        "fp_added": 0,
+        "fp_dropped": 0
+      },
+      "selected": {
+        "windows": 84,
+        "pairs": 7,
+        "second": 6,
+        "both": 6,
+        "gained": 0,
+        "lost": 0,
+        "tp": 154,
+        "fp": 21,
+        "fp_absent_minute": 11,
+        "fp_added": 4,
+        "fp_dropped": 1
+      },
+      "capped": {
+        "windows": 84,
+        "pairs": 7,
+        "second": 6,
+        "both": 6,
+        "gained": 0,
+        "lost": 0,
+        "tp": 154,
+        "fp": 21,
+        "fp_absent_minute": 11,
+        "fp_added": 4,
+        "fp_dropped": 1
+      },
+      "uncapped": {
+        "windows": 84,
+        "pairs": 7,
+        "second": 5,
+        "both": 5,
+        "gained": 0,
+        "lost": 1,
+        "tp": 143,
+        "fp": 25,
+        "fp_absent_minute": 15,
+        "fp_added": 10,
+        "fp_dropped": 3
+      },
+      "uncapped_at_base": {
+        "windows": 84,
+        "pairs": 7,
+        "second": 6,
+        "both": 6,
+        "gained": 0,
+        "lost": 0,
+        "tp": 156,
+        "fp": 52,
+        "fp_absent_minute": 39,
+        "fp_added": 34,
+        "fp_dropped": 0
+      }
+    },
+    "s2llg005": {
+      "raw": {
+        "windows": 72,
+        "pairs": 6,
+        "second": 4,
+        "both": 3,
+        "gained": 0,
+        "lost": 0,
+        "tp": 103,
+        "fp": 40,
+        "fp_absent_minute": 32,
+        "fp_added": 0,
+        "fp_dropped": 0
+      },
+      "selected": {
+        "windows": 72,
+        "pairs": 6,
+        "second": 4,
+        "both": 3,
+        "gained": 0,
+        "lost": 0,
+        "tp": 103,
+        "fp": 42,
+        "fp_absent_minute": 33,
+        "fp_added": 2,
+        "fp_dropped": 0
+      },
+      "capped": {
+        "windows": 72,
+        "pairs": 6,
+        "second": 4,
+        "both": 3,
+        "gained": 0,
+        "lost": 0,
+        "tp": 103,
+        "fp": 42,
+        "fp_absent_minute": 33,
+        "fp_added": 2,
+        "fp_dropped": 0
+      },
+      "uncapped": {
+        "windows": 72,
+        "pairs": 6,
+        "second": 2,
+        "both": 1,
+        "gained": 0,
+        "lost": 2,
+        "tp": 93,
+        "fp": 47,
+        "fp_absent_minute": 41,
+        "fp_added": 15,
+        "fp_dropped": 8
+      },
+      "uncapped_at_base": {
+        "windows": 72,
+        "pairs": 6,
+        "second": 4,
+        "both": 3,
+        "gained": 0,
+        "lost": 0,
+        "tp": 106,
+        "fp": 78,
+        "fp_absent_minute": 69,
+        "fp_added": 38,
+        "fp_dropped": 0
+      }
+    },
+    "s2llg008": {
+      "raw": {
+        "windows": 96,
+        "pairs": 8,
+        "second": 7,
+        "both": 4,
+        "gained": 0,
+        "lost": 0,
+        "tp": 114,
+        "fp": 41,
+        "fp_absent_minute": 33,
+        "fp_added": 0,
+        "fp_dropped": 0
+      },
+      "selected": {
+        "windows": 96,
+        "pairs": 8,
+        "second": 7,
+        "both": 4,
+        "gained": 0,
+        "lost": 0,
+        "tp": 114,
+        "fp": 43,
+        "fp_absent_minute": 35,
+        "fp_added": 2,
+        "fp_dropped": 0
+      },
+      "capped": {
+        "windows": 96,
+        "pairs": 8,
+        "second": 7,
+        "both": 4,
+        "gained": 0,
+        "lost": 0,
+        "tp": 114,
+        "fp": 43,
+        "fp_absent_minute": 35,
+        "fp_added": 2,
+        "fp_dropped": 0
+      },
+      "uncapped": {
+        "windows": 96,
+        "pairs": 8,
+        "second": 6,
+        "both": 4,
+        "gained": 0,
+        "lost": 1,
+        "tp": 108,
+        "fp": 56,
+        "fp_absent_minute": 49,
+        "fp_added": 20,
+        "fp_dropped": 5
+      },
+      "uncapped_at_base": {
+        "windows": 96,
+        "pairs": 8,
+        "second": 7,
+        "both": 4,
+        "gained": 0,
+        "lost": 0,
+        "tp": 116,
+        "fp": 75,
+        "fp_absent_minute": 67,
+        "fp_added": 34,
+        "fp_dropped": 0
+      }
+    },
+    "s2llg009": {
+      "raw": {
+        "windows": 156,
+        "pairs": 13,
+        "second": 8,
+        "both": 6,
+        "gained": 0,
+        "lost": 0,
+        "tp": 211,
+        "fp": 80,
+        "fp_absent_minute": 50,
+        "fp_added": 0,
+        "fp_dropped": 0
+      },
+      "selected": {
+        "windows": 156,
+        "pairs": 13,
+        "second": 8,
+        "both": 5,
+        "gained": 1,
+        "lost": 1,
+        "tp": 211,
+        "fp": 81,
+        "fp_absent_minute": 51,
+        "fp_added": 2,
+        "fp_dropped": 1
+      },
+      "capped": {
+        "windows": 156,
+        "pairs": 13,
+        "second": 8,
+        "both": 5,
+        "gained": 1,
+        "lost": 1,
+        "tp": 211,
+        "fp": 81,
+        "fp_absent_minute": 51,
+        "fp_added": 2,
+        "fp_dropped": 1
+      },
+      "uncapped": {
+        "windows": 156,
+        "pairs": 13,
+        "second": 7,
+        "both": 5,
+        "gained": 0,
+        "lost": 1,
+        "tp": 201,
+        "fp": 87,
+        "fp_absent_minute": 64,
+        "fp_added": 24,
+        "fp_dropped": 17
+      },
+      "uncapped_at_base": {
+        "windows": 156,
+        "pairs": 13,
+        "second": 10,
+        "both": 7,
+        "gained": 2,
+        "lost": 0,
+        "tp": 218,
+        "fp": 138,
+        "fp_absent_minute": 107,
+        "fp_added": 58,
+        "fp_dropped": 0
+      }
+    },
+    "s2llg010": {
+      "raw": {
+        "windows": 96,
+        "pairs": 8,
+        "second": 5,
+        "both": 3,
+        "gained": 0,
+        "lost": 0,
+        "tp": 144,
+        "fp": 46,
+        "fp_absent_minute": 31,
+        "fp_added": 0,
+        "fp_dropped": 0
+      },
+      "selected": {
+        "windows": 96,
+        "pairs": 8,
+        "second": 5,
+        "both": 3,
+        "gained": 0,
+        "lost": 0,
+        "tp": 147,
+        "fp": 46,
+        "fp_absent_minute": 29,
+        "fp_added": 3,
+        "fp_dropped": 3
+      },
+      "capped": {
+        "windows": 96,
+        "pairs": 8,
+        "second": 5,
+        "both": 3,
+        "gained": 0,
+        "lost": 0,
+        "tp": 147,
+        "fp": 46,
+        "fp_absent_minute": 29,
+        "fp_added": 3,
+        "fp_dropped": 3
+      },
+      "uncapped": {
+        "windows": 96,
+        "pairs": 8,
+        "second": 5,
+        "both": 3,
+        "gained": 0,
+        "lost": 0,
+        "tp": 140,
+        "fp": 46,
+        "fp_absent_minute": 32,
+        "fp_added": 13,
+        "fp_dropped": 13
+      },
+      "uncapped_at_base": {
+        "windows": 96,
+        "pairs": 8,
+        "second": 5,
+        "both": 3,
+        "gained": 0,
+        "lost": 0,
+        "tp": 149,
+        "fp": 77,
+        "fp_absent_minute": 57,
+        "fp_added": 31,
+        "fp_dropped": 0
+      }
+    }
+  }
+}
