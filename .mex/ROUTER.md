@@ -36,7 +36,7 @@ edges:
     condition: when changing saved trips, outings, result snapshots, diary links or unidentified drafts
   - target: patterns/discover-naturalist-outings.md
     condition: when changing F17 outing discovery, public catalogue or saved proposal details
-last_updated: 2026-11-18
+last_updated: 2026-11-27
 ---
 
 # Session Bootstrap
@@ -51,6 +51,7 @@ The offline [species recognition experiment](../research/bird-audio/README.md) c
 
 **Working:**
 
+- The [separation audit](../research/bird-audio/AUDIT-SEPARAZIONE.md) finds that an ideal Wiener mask improves recovery in controlled mixtures. On 39 overlapping phone recordings, Bird-MixIT plus the original recovers 34 secondary species versus 30 at threshold 0.25, with 20 versus 11 unannotated bird suggestions. The original remains the recognition baseline.
 - The [BirdNET+ 12K native-head fine-tuning study](../research/bird-audio/FINE-TUNING.md) uses 859 distinct post-release recordings. On 41 additional LG recordings from previously unused deployments, both models recovered 22 secondary species and unmatched suggestions increased from 235 to 237.
 - The [trained temporal extractor](../research/bird-audio/ESTRATTORE-TEMPORALE.md) was calibrated on four LG phones and evaluated on six others. Across 48 held-out minutes it detected 31 secondary species versus BirdNET's 32, with 267 versus 263 unmatched species suggestions.
 - The offline [species-guided extraction experiment](../research/bird-audio/ESTRAZIONE.md) tests a 54-species reference bank on overlapping phone calls, controlled mixtures and CEB/WABAD field recordings. The report includes the extraction CLI and the original-audio comparison.

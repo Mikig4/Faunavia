@@ -22,6 +22,8 @@ Per il confronto dei falsi allarmi, ogni finestra del campione uniforme può pro
 
 ## Riproduzione
 
+L’[audit della separazione](AUDIT-SEPARAZIONE.md) verifica le maschere NMF, l’estrattore temporale e Bird-MixIT, e confronta metodi per recuperare la seconda specie su registrazioni da telefono.
+
 La [prova sui telefoni](TELEFONI.md) confronta BirdNET con e senza attenuazione del fondo su vocalizzazioni naturalmente sovrapposte, con risultati per la seconda specie e il dettaglio dei casi italiani.
 
 L'[esperimento di estrazione per specie](ESTRAZIONE.md) ricostruisce una traccia mono per ogni candidata e misura sia la fedeltà del suono su miscele controllate, sia il riconoscimento su telefoni e registrazioni ambientali.
