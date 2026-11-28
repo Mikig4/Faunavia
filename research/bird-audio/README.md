@@ -26,6 +26,8 @@ L’[audit della separazione](AUDIT-SEPARAZIONE.md) verifica le maschere NMF, l�
 
 La [prova di Bird-MixIT con limite ai punteggi](MIXIT-TELEFONI.md) calibra la soglia su quattro telefoni e misura sugli altri sei quante seconde specie riconosce e quanti falsi suggerimenti produce.
 
+La [ricerca sui metodi di altri ambiti](METODI-TRASVERSALI.md) confronta ripetizioni nello stesso minuto, riconoscimento guidato da esempi e rilevamento di eventi simultanei. Include un controllo sui 16 casi mancati da BirdNET nel test LG.
+
 La [prova sui telefoni](TELEFONI.md) confronta BirdNET con e senza attenuazione del fondo su vocalizzazioni naturalmente sovrapposte, con risultati per la seconda specie e il dettaglio dei casi italiani.
 
 L'[esperimento di estrazione per specie](ESTRAZIONE.md) ricostruisce una traccia mono per ogni candidata e misura sia la fedeltà del suono su miscele controllate, sia il riconoscimento su telefoni e registrazioni ambientali.
