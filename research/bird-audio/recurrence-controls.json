@@ -1,0 +1,988 @@
+{
+  "guided": [
+    {
+      "file": "s2llg002_170527_2017-05-28_09-20.wav",
+      "secondary": "Pipilo maculatus",
+      "target_s": 15,
+      "donor_onset_s": 39,
+      "positive": 0.5486184358596802,
+      "unannotated_windows": [
+        0.38527125120162964,
+        0.6458320617675781
+      ]
+    },
+    {
+      "file": "s2llg010_170408_2017-04-11_07-00.wav",
+      "secondary": "Branta canadensis",
+      "target_s": 45,
+      "donor_onset_s": 26,
+      "positive": 0.5893393158912659,
+      "unannotated_windows": [
+        0.6086856126785278,
+        0.605202317237854,
+        0.6116700768470764,
+        0.5604956150054932
+      ]
+    },
+    {
+      "file": "s2llg009_170415_2017-04-17_06-10.wav",
+      "secondary": "Leiothlypis celata",
+      "target_s": 50,
+      "donor_onset_s": 16,
+      "positive": 0.5835986137390137,
+      "unannotated_windows": []
+    },
+    {
+      "file": "s2llg002_170620_2017-06-20_14-00.wav",
+      "secondary": "Geothlypis trichas",
+      "target_s": 45,
+      "donor_onset_s": 26,
+      "positive": 0.6424359679222107,
+      "unannotated_windows": [
+        0.5068058967590332,
+        0.3611033260822296,
+        0.35513925552368164,
+        0.6152405142784119
+      ]
+    },
+    {
+      "file": "s2llg002_170506_2017-05-09_06-10.wav",
+      "secondary": "Empidonax difficilis",
+      "target_s": 25,
+      "donor_onset_s": 59,
+      "positive": 0.8840330839157104,
+      "unannotated_windows": [
+        0.8974363803863525,
+        0.7386245727539062,
+        0.7195831537246704,
+        0.8376230001449585
+      ]
+    },
+    {
+      "file": "s2llg009_190530_2019-06-02_08-20.wav",
+      "secondary": "Corvus brachyrhynchos",
+      "target_s": 35,
+      "donor_onset_s": 12,
+      "positive": 0.6193251013755798,
+      "unannotated_windows": [
+        0.5612562894821167,
+        0.5489741563796997,
+        0.5401997566223145
+      ]
+    }
+  ],
+  "removal": [
+    {
+      "first": "Turdus iliacus",
+      "second": "Alauda arvensis",
+      "present": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.2480766475200653,
+        "target_p": 0.008254081010818481,
+        "evidence": {
+          "p": 0
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.2480766475200653,
+        "target_p": 0.0024648308753967285,
+        "evidence": {
+          "p": 0
+        }
+      }
+    },
+    {
+      "first": "Scolopax rusticola",
+      "second": "Muscicapa striata",
+      "present": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.3714178800582886,
+        "target_p": 0.004233717918395996,
+        "evidence": {
+          "p": 0.004233717918395996,
+          "seed": 0.4511305093765259,
+          "pos": 0.7123976349830627,
+          "neg": 0.0,
+          "donor_cs": 230,
+          "query_cs": 1270
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.3714178800582886,
+        "target_p": 0.00046643614768981934,
+        "evidence": {
+          "p": 0.00046643614768981934,
+          "seed": 0.4511305093765259,
+          "pos": 0.7123976349830627,
+          "neg": 0.0,
+          "donor_cs": 230,
+          "query_cs": 1270
+        }
+      }
+    },
+    {
+      "first": "Certhia familiaris",
+      "second": "Sturnus vulgaris",
+      "present": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.17560362815856934,
+        "target_p": 0.0030546486377716064,
+        "evidence": {
+          "p": 0
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.17560362815856934,
+        "target_p": 0.0008422136306762695,
+        "evidence": {
+          "p": 0
+        }
+      }
+    },
+    {
+      "first": "Nannus troglodytes",
+      "second": "Periparus ater",
+      "present": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.025919944047927856,
+        "target_p": 0.020474880933761597,
+        "evidence": {
+          "p": 0
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.025919944047927856,
+        "target_p": 0.01006937026977539,
+        "evidence": {
+          "p": 0
+        }
+      }
+    },
+    {
+      "first": "Carduelis carduelis",
+      "second": "Parus major",
+      "present": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.3188360929489136,
+        "target_p": 0.002531588077545166,
+        "evidence": {
+          "p": 0.002531588077545166,
+          "seed": 0.24850335717201233,
+          "pos": 0.9251657128334045,
+          "neg": 0.0,
+          "donor_cs": 230,
+          "query_cs": 1230
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.3188360929489136,
+        "target_p": 0.0019843578338623047,
+        "evidence": {
+          "p": 0.0019843578338623047,
+          "seed": 0.24850335717201233,
+          "pos": 0.9156824350357056,
+          "neg": 0.0,
+          "donor_cs": 230,
+          "query_cs": 1235
+        }
+      }
+    },
+    {
+      "first": "Turdus philomelos",
+      "second": "Poecile palustris",
+      "present": {
+        "raw": false,
+        "seed": true,
+        "match": true,
+        "contrast": false,
+        "donor_p": 0.7984530329704285,
+        "target_p": 0.14284199476242065,
+        "evidence": {
+          "p": 0.14284199476242065,
+          "seed": 0.823606550693512,
+          "pos": 0.9279765486717224,
+          "neg": 0.0,
+          "donor_cs": 230,
+          "query_cs": 1230
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": true,
+        "contrast": false,
+        "donor_p": 0.7984530329704285,
+        "target_p": 0.0009122192859649658,
+        "evidence": {
+          "p": 0.0009122192859649658,
+          "seed": 0.823606550693512,
+          "pos": 0.780663251876831,
+          "neg": 0.0,
+          "donor_cs": 230,
+          "query_cs": 1250
+        }
+      }
+    },
+    {
+      "first": "Garrulus glandarius",
+      "second": "Regulus regulus",
+      "present": {
+        "raw": true,
+        "seed": true,
+        "match": true,
+        "contrast": true,
+        "donor_p": 0.8107038140296936,
+        "target_p": 0.6226374506950378,
+        "evidence": {
+          "p": 0.6226374506950378,
+          "seed": 0.8709871768951416,
+          "pos": 0.7231662273406982,
+          "neg": 0.0,
+          "donor_cs": 290,
+          "query_cs": 1295
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.8107038140296936,
+        "target_p": 0.0004870593547821045,
+        "evidence": {
+          "p": 0.0004870593547821045,
+          "seed": 0.8709871768951416,
+          "pos": 0.36695396900177,
+          "neg": 0.0,
+          "donor_cs": 290,
+          "query_cs": 1220
+        }
+      }
+    },
+    {
+      "first": "Turdus pilaris",
+      "second": "Regulus ignicapilla",
+      "present": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.4377850592136383,
+        "target_p": 0.15243342518806458,
+        "evidence": {
+          "p": 0.15243342518806458,
+          "seed": 0.4646446108818054,
+          "pos": 0.6730569005012512,
+          "neg": 0.0,
+          "donor_cs": 230,
+          "query_cs": 1225
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.4377850592136383,
+        "target_p": 0.0006495118141174316,
+        "evidence": {
+          "p": 0.0006495118141174316,
+          "seed": 0.4646446108818054,
+          "pos": 0.45856910943984985,
+          "neg": 0.0,
+          "donor_cs": 230,
+          "query_cs": 1445
+        }
+      }
+    },
+    {
+      "first": "Emberiza citrinella",
+      "second": "Picus viridis",
+      "present": {
+        "raw": true,
+        "seed": true,
+        "match": true,
+        "contrast": true,
+        "donor_p": 0.8975549936294556,
+        "target_p": 0.7606533765792847,
+        "evidence": {
+          "p": 0.7606533765792847,
+          "seed": 0.9205141067504883,
+          "pos": 0.7929103970527649,
+          "neg": 0.0,
+          "donor_cs": 300,
+          "query_cs": 1155
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.8975549936294556,
+        "target_p": 0.0002980232238769531,
+        "evidence": {
+          "p": 0.0002980232238769531,
+          "seed": 0.9205141067504883,
+          "pos": 0.6575320959091187,
+          "neg": 0.0,
+          "donor_cs": 300,
+          "query_cs": 1155
+        }
+      }
+    },
+    {
+      "first": "Prunella modularis",
+      "second": "Sylvia atricapilla",
+      "present": {
+        "raw": true,
+        "seed": true,
+        "match": true,
+        "contrast": true,
+        "donor_p": 0.5243446230888367,
+        "target_p": 0.326619029045105,
+        "evidence": {
+          "p": 0.326619029045105,
+          "seed": 0.5143953561782837,
+          "pos": 0.946677565574646,
+          "neg": 0.0,
+          "donor_cs": 210,
+          "query_cs": 1210
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.5243446230888367,
+        "target_p": 0.0038903653621673584,
+        "evidence": {
+          "p": 0.0038903653621673584,
+          "seed": 0.5143953561782837,
+          "pos": 0.8136779069900513,
+          "neg": 0.0,
+          "donor_cs": 210,
+          "query_cs": 1275
+        }
+      }
+    },
+    {
+      "first": "Sitta europaea",
+      "second": "Picus canus",
+      "present": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.005357831716537476,
+        "target_p": 0.04712823033332825,
+        "evidence": {
+          "p": 0
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.005357831716537476,
+        "target_p": 0.00021028518676757812,
+        "evidence": {
+          "p": 0
+        }
+      }
+    },
+    {
+      "first": "Spinus spinus",
+      "second": "Cinclus cinclus",
+      "present": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.009498298168182373,
+        "target_p": 0.0001621544361114502,
+        "evidence": {
+          "p": 0
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.009498298168182373,
+        "target_p": 3.382563591003418e-05,
+        "evidence": {
+          "p": 0
+        }
+      }
+    },
+    {
+      "first": "Columba palumbus",
+      "second": "Turdus merula",
+      "present": {
+        "raw": false,
+        "seed": false,
+        "match": true,
+        "contrast": false,
+        "donor_p": 0.5798507928848267,
+        "target_p": 0.1555854082107544,
+        "evidence": {
+          "p": 0.1555854082107544,
+          "seed": 0.6305784583091736,
+          "pos": 0.9442433714866638,
+          "neg": 0.0,
+          "donor_cs": 240,
+          "query_cs": 1240
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.5798507928848267,
+        "target_p": 0.02248045802116394,
+        "evidence": {
+          "p": 0.02248045802116394,
+          "seed": 0.6305784583091736,
+          "pos": 0.769370436668396,
+          "neg": 0.0,
+          "donor_cs": 240,
+          "query_cs": 1150
+        }
+      }
+    },
+    {
+      "first": "Anthus trivialis",
+      "second": "Phylloscopus collybita",
+      "present": {
+        "raw": false,
+        "seed": true,
+        "match": true,
+        "contrast": false,
+        "donor_p": 0.8427389860153198,
+        "target_p": 0.10509136319160461,
+        "evidence": {
+          "p": 0.10509136319160461,
+          "seed": 0.8800556063652039,
+          "pos": 0.8379451632499695,
+          "neg": 0.0,
+          "donor_cs": 190,
+          "query_cs": 1190
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": true,
+        "contrast": false,
+        "donor_p": 0.8427389860153198,
+        "target_p": 0.006658494472503662,
+        "evidence": {
+          "p": 0.006658494472503662,
+          "seed": 0.8800556063652039,
+          "pos": 0.7393171191215515,
+          "neg": 0.0,
+          "donor_cs": 190,
+          "query_cs": 1145
+        }
+      }
+    },
+    {
+      "first": "Lophophanes cristatus",
+      "second": "Dendrocoptes medius",
+      "present": {
+        "raw": true,
+        "seed": true,
+        "match": true,
+        "contrast": true,
+        "donor_p": 0.898505687713623,
+        "target_p": 0.9272584915161133,
+        "evidence": {
+          "p": 0.9272584915161133,
+          "seed": 0.9222328066825867,
+          "pos": 0.9845077991485596,
+          "neg": 0.0,
+          "donor_cs": 150,
+          "query_cs": 1145
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": true,
+        "contrast": false,
+        "donor_p": 0.898505687713623,
+        "target_p": 0.00047913193702697754,
+        "evidence": {
+          "p": 0.00047913193702697754,
+          "seed": 0.9222328066825867,
+          "pos": 0.7639282941818237,
+          "neg": 0.0,
+          "donor_cs": 150,
+          "query_cs": 1195
+        }
+      }
+    },
+    {
+      "first": "Ficedula hypoleuca",
+      "second": "Dendrocopos major",
+      "present": {
+        "raw": true,
+        "seed": true,
+        "match": true,
+        "contrast": true,
+        "donor_p": 0.7847154140472412,
+        "target_p": 0.4694945812225342,
+        "evidence": {
+          "p": 0.4694945812225342,
+          "seed": 0.8648020625114441,
+          "pos": 0.8816526532173157,
+          "neg": 0.0,
+          "donor_cs": 210,
+          "query_cs": 1250
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": true,
+        "contrast": false,
+        "donor_p": 0.7847154140472412,
+        "target_p": 0.00587695837020874,
+        "evidence": {
+          "p": 0.00587695837020874,
+          "seed": 0.8648020625114441,
+          "pos": 0.8446244597434998,
+          "neg": 0.0,
+          "donor_cs": 210,
+          "query_cs": 1250
+        }
+      }
+    },
+    {
+      "first": "Streptopelia turtur",
+      "second": "Turdus viscivorus",
+      "present": {
+        "raw": true,
+        "seed": true,
+        "match": true,
+        "contrast": true,
+        "donor_p": 0.6781302094459534,
+        "target_p": 0.2978246212005615,
+        "evidence": {
+          "p": 0.2978246212005615,
+          "seed": 0.6632000803947449,
+          "pos": 0.9530848264694214,
+          "neg": 0.0,
+          "donor_cs": 230,
+          "query_cs": 1230
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.6781302094459534,
+        "target_p": 0.00021916627883911133,
+        "evidence": {
+          "p": 0.00021916627883911133,
+          "seed": 0.6632000803947449,
+          "pos": 0.6237672567367554,
+          "neg": 0.0,
+          "donor_cs": 230,
+          "query_cs": 1260
+        }
+      }
+    },
+    {
+      "first": "Pyrrhula pyrrhula",
+      "second": "Corvus corone",
+      "present": {
+        "raw": true,
+        "seed": true,
+        "match": true,
+        "contrast": true,
+        "donor_p": 0.5692075490951538,
+        "target_p": 0.6396004557609558,
+        "evidence": {
+          "p": 0.6396004557609558,
+          "seed": 0.6600369811058044,
+          "pos": 0.8369036316871643,
+          "neg": 0.0,
+          "donor_cs": 220,
+          "query_cs": 1220
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.5692075490951538,
+        "target_p": 0.0011433064937591553,
+        "evidence": {
+          "p": 0.0011433064937591553,
+          "seed": 0.6600369811058044,
+          "pos": 0.500974178314209,
+          "neg": 0.0,
+          "donor_cs": 220,
+          "query_cs": 1235
+        }
+      }
+    },
+    {
+      "first": "Sylvia borin",
+      "second": "Chloris chloris",
+      "present": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.5686728358268738,
+        "target_p": 0.03524705767631531,
+        "evidence": {
+          "p": 0.03524705767631531,
+          "seed": 0.6620143055915833,
+          "pos": 0.7343599796295166,
+          "neg": 0.0,
+          "donor_cs": 230,
+          "query_cs": 1320
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.5686728358268738,
+        "target_p": 0.0028763413429260254,
+        "evidence": {
+          "p": 0.0028763413429260254,
+          "seed": 0.6620143055915833,
+          "pos": 0.7343608140945435,
+          "neg": 0.0,
+          "donor_cs": 230,
+          "query_cs": 1320
+        }
+      }
+    },
+    {
+      "first": "Fringilla coelebs",
+      "second": "Poecile montanus",
+      "present": {
+        "raw": false,
+        "seed": false,
+        "match": true,
+        "contrast": false,
+        "donor_p": 0.8123446702957153,
+        "target_p": 0.002521902322769165,
+        "evidence": {
+          "p": 0.002521902322769165,
+          "seed": 0.8576812148094177,
+          "pos": 0.785696804523468,
+          "neg": 0.0,
+          "donor_cs": 250,
+          "query_cs": 1225
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": true,
+        "contrast": false,
+        "donor_p": 0.8123446702957153,
+        "target_p": 0.0018346607685089111,
+        "evidence": {
+          "p": 0.0018346607685089111,
+          "seed": 0.8576812148094177,
+          "pos": 0.7864543795585632,
+          "neg": 0.0,
+          "donor_cs": 250,
+          "query_cs": 1225
+        }
+      }
+    },
+    {
+      "first": "Curruca communis",
+      "second": "Certhia brachydactyla",
+      "present": {
+        "raw": true,
+        "seed": true,
+        "match": true,
+        "contrast": true,
+        "donor_p": 0.8526373505592346,
+        "target_p": 0.6687671542167664,
+        "evidence": {
+          "p": 0.6687671542167664,
+          "seed": 0.902026355266571,
+          "pos": 0.9713633060455322,
+          "neg": 0.0,
+          "donor_cs": 210,
+          "query_cs": 1210
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": true,
+        "contrast": false,
+        "donor_p": 0.8526373505592346,
+        "target_p": 0.0005108416080474854,
+        "evidence": {
+          "p": 0.0005108416080474854,
+          "seed": 0.902026355266571,
+          "pos": 0.8140577077865601,
+          "neg": 0.0,
+          "donor_cs": 210,
+          "query_cs": 1250
+        }
+      }
+    },
+    {
+      "first": "Corvus monedula",
+      "second": "Fringilla montifringilla",
+      "present": {
+        "raw": false,
+        "seed": true,
+        "match": true,
+        "contrast": false,
+        "donor_p": 0.8669430613517761,
+        "target_p": 0.07119324803352356,
+        "evidence": {
+          "p": 0.07119324803352356,
+          "seed": 0.8881194591522217,
+          "pos": 0.9361580610275269,
+          "neg": 0.0,
+          "donor_cs": 230,
+          "query_cs": 1230
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": true,
+        "contrast": false,
+        "donor_p": 0.8669430613517761,
+        "target_p": 0.0006232559680938721,
+        "evidence": {
+          "p": 0.0006232559680938721,
+          "seed": 0.8881194591522217,
+          "pos": 0.8462561368942261,
+          "neg": 0.0,
+          "donor_cs": 230,
+          "query_cs": 1320
+        }
+      }
+    },
+    {
+      "first": "Cyanistes caeruleus",
+      "second": "Erithacus rubecula",
+      "present": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.7236684560775757,
+        "target_p": 0.06896194815635681,
+        "evidence": {
+          "p": 0.06896194815635681,
+          "seed": 0.6964333653450012,
+          "pos": 0.744535505771637,
+          "neg": 0.0,
+          "donor_cs": 200,
+          "query_cs": 1195
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.7236684560775757,
+        "target_p": 0.020843178033828735,
+        "evidence": {
+          "p": 0.020843178033828735,
+          "seed": 0.6964333653450012,
+          "pos": 0.7145094275474548,
+          "neg": 0.0,
+          "donor_cs": 200,
+          "query_cs": 1265
+        }
+      }
+    },
+    {
+      "first": "Luscinia megarhynchos",
+      "second": "Coccothraustes coccothraustes",
+      "present": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.12595146894454956,
+        "target_p": 0.0031653642654418945,
+        "evidence": {
+          "p": 0
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.12595146894454956,
+        "target_p": 0.00013333559036254883,
+        "evidence": {
+          "p": 0
+        }
+      }
+    },
+    {
+      "first": "Phylloscopus trochilus",
+      "second": "Dryocopus martius",
+      "present": {
+        "raw": true,
+        "seed": true,
+        "match": true,
+        "contrast": true,
+        "donor_p": 0.9207992553710938,
+        "target_p": 0.9080754518508911,
+        "evidence": {
+          "p": 0.9080754518508911,
+          "seed": 0.943436861038208,
+          "pos": 0.8629909753799438,
+          "neg": 0.0,
+          "donor_cs": 300,
+          "query_cs": 1310
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": true,
+        "contrast": false,
+        "donor_p": 0.9207992553710938,
+        "target_p": 0.0008868277072906494,
+        "evidence": {
+          "p": 0.0008868277072906494,
+          "seed": 0.943436861038208,
+          "pos": 0.7548060417175293,
+          "neg": 0.0,
+          "donor_cs": 300,
+          "query_cs": 1300
+        }
+      }
+    },
+    {
+      "first": "Corvus corax",
+      "second": "Phylloscopus sibilatrix",
+      "present": {
+        "raw": true,
+        "seed": true,
+        "match": true,
+        "contrast": true,
+        "donor_p": 0.8554047346115112,
+        "target_p": 0.7932726740837097,
+        "evidence": {
+          "p": 0.7932726740837097,
+          "seed": 0.8924010992050171,
+          "pos": 0.7432776689529419,
+          "neg": 0.0,
+          "donor_cs": 260,
+          "query_cs": 1260
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.8554047346115112,
+        "target_p": 0.00019684433937072754,
+        "evidence": {
+          "p": 0.00019684433937072754,
+          "seed": 0.8924010992050171,
+          "pos": 0.5537301301956177,
+          "neg": 0.0,
+          "donor_cs": 260,
+          "query_cs": 1225
+        }
+      }
+    },
+    {
+      "first": "Loxia curvirostra",
+      "second": "Strix aluco",
+      "present": {
+        "raw": true,
+        "seed": true,
+        "match": true,
+        "contrast": true,
+        "donor_p": 0.728538990020752,
+        "target_p": 0.2943452000617981,
+        "evidence": {
+          "p": 0.2943452000617981,
+          "seed": 0.5667024850845337,
+          "pos": 0.9725472927093506,
+          "neg": 0.0,
+          "donor_cs": 170,
+          "query_cs": 1165
+        }
+      },
+      "removed": {
+        "raw": false,
+        "seed": false,
+        "match": false,
+        "contrast": false,
+        "donor_p": 0.728538990020752,
+        "target_p": 0.0010058581829071045,
+        "evidence": {
+          "p": 0.0010058581829071045,
+          "seed": 0.5667024850845337,
+          "pos": 0.6633869409561157,
+          "neg": 0.0,
+          "donor_cs": 170,
+          "query_cs": 1235
+        }
+      }
+    }
+  ]
+}

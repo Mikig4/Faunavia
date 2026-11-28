@@ -1,0 +1,1274 @@
+{
+  "cal": {
+    "raw": {
+      "windows": 240,
+      "pairs": 20,
+      "second": 10,
+      "both": 8,
+      "tp": 281,
+      "fp": 150,
+      "absent_minute": 94,
+      "gained": 0,
+      "lost": 0,
+      "added_fp": 0,
+      "dropped_fp": 0,
+      "same_second_pairs": 20,
+      "same_second_hits": 10,
+      "repeated_pairs": 20,
+      "repeated_hits": 10,
+      "changes": []
+    },
+    "union": {
+      "windows": 240,
+      "pairs": 20,
+      "second": 13,
+      "both": 13,
+      "tp": 373,
+      "fp": 887,
+      "absent_minute": 420,
+      "gained": 3,
+      "lost": 0,
+      "added_fp": 737,
+      "dropped_fp": 0,
+      "same_second_pairs": 20,
+      "same_second_hits": 13,
+      "repeated_pairs": 20,
+      "repeated_hits": 13,
+      "changes": [
+        {
+          "file": "s2llg006_180414_2018-04-15_08-10.wav",
+          "start": 15,
+          "species": "Thryomanes bewickii",
+          "recovered": true,
+          "evidence": {
+            "p": 0.16468209028244019,
+            "seed": 0.4912734627723694,
+            "pos": 0.5121565461158752,
+            "neg": 0.6767479777336121,
+            "donor_cs": 4640,
+            "query_cs": 1935
+          }
+        },
+        {
+          "file": "s2llg006_190530_2019-05-31_09-20.wav",
+          "start": 15,
+          "species": "Sitta carolinensis",
+          "recovered": true,
+          "evidence": {
+            "p": 0.08676603436470032,
+            "seed": 0.8556820750236511,
+            "pos": 0.69794762134552,
+            "neg": 0.616199254989624,
+            "donor_cs": 4640,
+            "query_cs": 1695
+          }
+        },
+        {
+          "file": "s2llg007_170430_2017-05-01_09-30.wav",
+          "start": 35,
+          "species": "Melanerpes formicivorus",
+          "recovered": true,
+          "evidence": {
+            "p": 0.018402665853500366,
+            "seed": 0.7405649423599243,
+            "pos": 0.6250426769256592,
+            "neg": 0.4383399784564972,
+            "donor_cs": 800,
+            "query_cs": 3845
+          }
+        }
+      ]
+    },
+    "seed": {
+      "windows": 240,
+      "pairs": 20,
+      "second": 11,
+      "both": 10,
+      "tp": 297,
+      "fp": 150,
+      "absent_minute": 82,
+      "gained": 1,
+      "lost": 0,
+      "added_fp": 17,
+      "dropped_fp": 17,
+      "same_second_pairs": 20,
+      "same_second_hits": 11,
+      "repeated_pairs": 20,
+      "repeated_hits": 11,
+      "changes": [
+        {
+          "file": "s2llg006_190530_2019-05-31_09-20.wav",
+          "start": 15,
+          "species": "Sitta carolinensis",
+          "recovered": true,
+          "evidence": {
+            "p": 0.08676603436470032,
+            "seed": 0.8556820750236511,
+            "pos": 0.69794762134552,
+            "neg": 0.616199254989624,
+            "donor_cs": 4640,
+            "query_cs": 1695
+          }
+        }
+      ]
+    },
+    "match": {
+      "windows": 240,
+      "pairs": 20,
+      "second": 11,
+      "both": 8,
+      "tp": 282,
+      "fp": 150,
+      "absent_minute": 78,
+      "gained": 1,
+      "lost": 0,
+      "added_fp": 24,
+      "dropped_fp": 24,
+      "same_second_pairs": 20,
+      "same_second_hits": 11,
+      "repeated_pairs": 20,
+      "repeated_hits": 11,
+      "changes": [
+        {
+          "file": "s2llg006_190530_2019-05-31_09-20.wav",
+          "start": 15,
+          "species": "Sitta carolinensis",
+          "recovered": true,
+          "evidence": {
+            "p": 0.08676603436470032,
+            "seed": 0.8556820750236511,
+            "pos": 0.69794762134552,
+            "neg": 0.616199254989624,
+            "donor_cs": 4640,
+            "query_cs": 1695
+          }
+        }
+      ]
+    },
+    "contrast": {
+      "windows": 240,
+      "pairs": 20,
+      "second": 10,
+      "both": 8,
+      "tp": 282,
+      "fp": 150,
+      "absent_minute": 94,
+      "gained": 0,
+      "lost": 0,
+      "added_fp": 0,
+      "dropped_fp": 0,
+      "same_second_pairs": 20,
+      "same_second_hits": 10,
+      "repeated_pairs": 20,
+      "repeated_hits": 10,
+      "changes": []
+    }
+  },
+  "test": {
+    "raw": {
+      "windows": 576,
+      "pairs": 48,
+      "second": 32,
+      "both": 24,
+      "tp": 833,
+      "fp": 263,
+      "absent_minute": 168,
+      "gained": 0,
+      "lost": 0,
+      "added_fp": 0,
+      "dropped_fp": 0,
+      "same_second_pairs": 48,
+      "same_second_hits": 32,
+      "repeated_pairs": 46,
+      "repeated_hits": 31,
+      "isolated_pairs": 2,
+      "isolated_hits": 1,
+      "changes": []
+    },
+    "union": {
+      "windows": 576,
+      "pairs": 48,
+      "second": 40,
+      "both": 31,
+      "tp": 1024,
+      "fp": 1376,
+      "absent_minute": 684,
+      "gained": 8,
+      "lost": 0,
+      "added_fp": 1113,
+      "dropped_fp": 0,
+      "same_second_pairs": 48,
+      "same_second_hits": 40,
+      "repeated_pairs": 46,
+      "repeated_hits": 39,
+      "isolated_pairs": 2,
+      "isolated_hits": 1,
+      "changes": [
+        {
+          "file": "s2llg002_170527_2017-05-28_09-20.wav",
+          "start": 15,
+          "species": "Pipilo maculatus",
+          "recovered": true,
+          "evidence": {
+            "p": 0.053119659423828125,
+            "seed": 0.7377091646194458,
+            "pos": 0.5395805239677429,
+            "neg": 0.6477899551391602,
+            "donor_cs": 3940,
+            "query_cs": 1680
+          }
+        },
+        {
+          "file": "s2llg010_170408_2017-04-11_07-00.wav",
+          "start": 45,
+          "species": "Branta canadensis",
+          "recovered": true,
+          "evidence": {
+            "p": 0.010266244411468506,
+            "seed": 0.48637664318084717,
+            "pos": 0.5893392562866211,
+            "neg": 0.4968178868293762,
+            "donor_cs": 2620,
+            "query_cs": 4945
+          }
+        },
+        {
+          "file": "s2llg009_170415_2017-04-17_06-10.wav",
+          "start": 50,
+          "species": "Leiothlypis celata",
+          "recovered": true,
+          "evidence": {
+            "p": 0.08204540610313416,
+            "seed": 0.8454660177230835,
+            "pos": 0.6874446868896484,
+            "neg": 0.49798572063446045,
+            "donor_cs": 1810,
+            "query_cs": 5000
+          }
+        },
+        {
+          "file": "s2llg009_170520_2017-05-21_09-20.wav",
+          "start": 25,
+          "species": "Pheucticus melanocephalus",
+          "recovered": true,
+          "evidence": {
+            "p": 0.014236599206924438,
+            "seed": 0.7573179006576538,
+            "pos": 0.55665123462677,
+            "neg": 0.3557053804397583,
+            "donor_cs": 5640,
+            "query_cs": 2950
+          }
+        },
+        {
+          "file": "s2llg002_170620_2017-06-20_14-00.wav",
+          "start": 45,
+          "species": "Geothlypis trichas",
+          "recovered": true,
+          "evidence": {
+            "p": 0.23683053255081177,
+            "seed": 0.7961030006408691,
+            "pos": 0.6685899496078491,
+            "neg": 0.4118838608264923,
+            "donor_cs": 2740,
+            "query_cs": 4605
+          }
+        },
+        {
+          "file": "s2llg002_170506_2017-05-09_06-10.wav",
+          "start": 25,
+          "species": "Empidonax difficilis",
+          "recovered": true,
+          "evidence": {
+            "p": 0.011785745620727539,
+            "seed": 0.7644053101539612,
+            "pos": 0.8153904676437378,
+            "neg": 0.5840474963188171,
+            "donor_cs": 5850,
+            "query_cs": 2750
+          }
+        },
+        {
+          "file": "s2llg009_190530_2019-06-02_08-20.wav",
+          "start": 35,
+          "species": "Corvus brachyrhynchos",
+          "recovered": true,
+          "evidence": {
+            "p": 0.20520427823066711,
+            "seed": 0.7296776175498962,
+            "pos": 0.6193251609802246,
+            "neg": 0.39831435680389404,
+            "donor_cs": 1290,
+            "query_cs": 3795
+          }
+        },
+        {
+          "file": "s2llg009_180502_2018-05-05_08-50.wav",
+          "start": 0,
+          "species": "Leiothlypis celata",
+          "recovered": true,
+          "evidence": {
+            "p": 0.16235950589179993,
+            "seed": 0.2108791023492813,
+            "pos": 0.6891367435455322,
+            "neg": 0.0,
+            "donor_cs": 1520,
+            "query_cs": 10
+          }
+        }
+      ]
+    },
+    "seed": {
+      "windows": 576,
+      "pairs": 48,
+      "second": 35,
+      "both": 26,
+      "tp": 874,
+      "fp": 291,
+      "absent_minute": 165,
+      "gained": 3,
+      "lost": 0,
+      "added_fp": 50,
+      "dropped_fp": 22,
+      "same_second_pairs": 48,
+      "same_second_hits": 35,
+      "repeated_pairs": 46,
+      "repeated_hits": 34,
+      "isolated_pairs": 2,
+      "isolated_hits": 1,
+      "changes": [
+        {
+          "file": "s2llg009_170415_2017-04-17_06-10.wav",
+          "start": 50,
+          "species": "Leiothlypis celata",
+          "recovered": true,
+          "evidence": {
+            "p": 0.08204540610313416,
+            "seed": 0.8454660177230835,
+            "pos": 0.6874446868896484,
+            "neg": 0.49798572063446045,
+            "donor_cs": 1810,
+            "query_cs": 5000
+          }
+        },
+        {
+          "file": "s2llg002_170620_2017-06-20_14-00.wav",
+          "start": 45,
+          "species": "Geothlypis trichas",
+          "recovered": true,
+          "evidence": {
+            "p": 0.23683053255081177,
+            "seed": 0.7961030006408691,
+            "pos": 0.6685899496078491,
+            "neg": 0.4118838608264923,
+            "donor_cs": 2740,
+            "query_cs": 4605
+          }
+        },
+        {
+          "file": "s2llg009_190530_2019-06-02_08-20.wav",
+          "start": 35,
+          "species": "Corvus brachyrhynchos",
+          "recovered": true,
+          "evidence": {
+            "p": 0.20520427823066711,
+            "seed": 0.7296776175498962,
+            "pos": 0.6193251609802246,
+            "neg": 0.39831435680389404,
+            "donor_cs": 1290,
+            "query_cs": 3795
+          }
+        }
+      ]
+    },
+    "match": {
+      "windows": 576,
+      "pairs": 48,
+      "second": 32,
+      "both": 24,
+      "tp": 835,
+      "fp": 271,
+      "absent_minute": 153,
+      "gained": 2,
+      "lost": 2,
+      "added_fp": 43,
+      "dropped_fp": 35,
+      "same_second_pairs": 48,
+      "same_second_hits": 32,
+      "repeated_pairs": 46,
+      "repeated_hits": 31,
+      "isolated_pairs": 2,
+      "isolated_hits": 1,
+      "changes": [
+        {
+          "file": "s2llg005_180522_2018-05-23_08-00.wav",
+          "start": 35,
+          "species": "Zenaida macroura",
+          "recovered": false,
+          "evidence": {
+            "p": 0.2919905483722687,
+            "seed": 0.3397026062011719,
+            "pos": 0.5999581813812256,
+            "neg": 0.47743672132492065,
+            "donor_cs": 2130,
+            "query_cs": 3960
+          }
+        },
+        {
+          "file": "s2llg002_170620_2017-06-20_14-00.wav",
+          "start": 45,
+          "species": "Geothlypis trichas",
+          "recovered": true,
+          "evidence": {
+            "p": 0.23683053255081177,
+            "seed": 0.7961030006408691,
+            "pos": 0.6685899496078491,
+            "neg": 0.4118838608264923,
+            "donor_cs": 2740,
+            "query_cs": 4605
+          }
+        },
+        {
+          "file": "s2llg002_170506_2017-05-09_06-10.wav",
+          "start": 25,
+          "species": "Empidonax difficilis",
+          "recovered": true,
+          "evidence": {
+            "p": 0.011785745620727539,
+            "seed": 0.7644053101539612,
+            "pos": 0.8153904676437378,
+            "neg": 0.5840474963188171,
+            "donor_cs": 5850,
+            "query_cs": 2750
+          }
+        },
+        {
+          "file": "s2llg003_170408_2017-04-09_09-20.wav",
+          "start": 35,
+          "species": "Cardellina pusilla",
+          "recovered": false,
+          "evidence": {
+            "p": 0.28568124771118164,
+            "seed": 0.7189419865608215,
+            "pos": 0.4748222231864929,
+            "neg": 0.4255906641483307,
+            "donor_cs": 5100,
+            "query_cs": 3930
+          }
+        }
+      ]
+    },
+    "contrast": {
+      "windows": 576,
+      "pairs": 48,
+      "second": 33,
+      "both": 25,
+      "tp": 838,
+      "fp": 265,
+      "absent_minute": 169,
+      "gained": 1,
+      "lost": 0,
+      "added_fp": 2,
+      "dropped_fp": 0,
+      "same_second_pairs": 48,
+      "same_second_hits": 33,
+      "repeated_pairs": 46,
+      "repeated_hits": 32,
+      "isolated_pairs": 2,
+      "isolated_hits": 1,
+      "changes": [
+        {
+          "file": "s2llg002_170620_2017-06-20_14-00.wav",
+          "start": 45,
+          "species": "Geothlypis trichas",
+          "recovered": true,
+          "evidence": {
+            "p": 0.23683053255081177,
+            "seed": 0.7961030006408691,
+            "pos": 0.6685899496078491,
+            "neg": 0.4118838608264923,
+            "donor_cs": 2740,
+            "query_cs": 4605
+          }
+        }
+      ]
+    },
+    "uncertainty": {
+      "devices": 6,
+      "draws": 5000,
+      "draws_with_pairs": 5000,
+      "delta_recall_points_95": [
+        0.0,
+        7.5
+      ],
+      "delta_unmatched_per_minute_95": [
+        0.0,
+        0.10256410256410256
+      ]
+    }
+  },
+  "extra_unseen": {
+    "raw": {
+      "windows": 168,
+      "pairs": 14,
+      "second": 8,
+      "both": 5,
+      "tp": 226,
+      "fp": 55,
+      "absent_minute": 32,
+      "gained": 0,
+      "lost": 0,
+      "added_fp": 0,
+      "dropped_fp": 0,
+      "same_second_pairs": 14,
+      "same_second_hits": 8,
+      "repeated_pairs": 13,
+      "repeated_hits": 7,
+      "isolated_pairs": 1,
+      "isolated_hits": 1,
+      "changes": []
+    },
+    "union": {
+      "windows": 168,
+      "pairs": 14,
+      "second": 13,
+      "both": 12,
+      "tp": 288,
+      "fp": 360,
+      "absent_minute": 156,
+      "gained": 5,
+      "lost": 0,
+      "added_fp": 305,
+      "dropped_fp": 0,
+      "same_second_pairs": 14,
+      "same_second_hits": 13,
+      "repeated_pairs": 13,
+      "repeated_hits": 12,
+      "isolated_pairs": 1,
+      "isolated_hits": 1,
+      "changes": [
+        {
+          "file": "s2llg005_170627_2017-06-28_12-50.wav",
+          "start": 0,
+          "species": "Aphelocoma californica",
+          "recovered": true,
+          "evidence": {
+            "p": 0.010523319244384766,
+            "seed": 0.4928544759750366,
+            "pos": 0.6114134192466736,
+            "neg": 0.4939618706703186,
+            "donor_cs": 1620,
+            "query_cs": 20
+          }
+        },
+        {
+          "file": "s2llg005_180624_2018-06-28_07-20.wav",
+          "start": 5,
+          "species": "Leuconotopicus villosus",
+          "recovered": true,
+          "evidence": {
+            "p": 0.05537879467010498,
+            "seed": 0.8823570609092712,
+            "pos": 0.44904038310050964,
+            "neg": 0.6112499237060547,
+            "donor_cs": 2260,
+            "query_cs": 605
+          }
+        },
+        {
+          "file": "s2llg005_190530_2019-06-01_08-30.wav",
+          "start": 50,
+          "species": "Colaptes auratus",
+          "recovered": true,
+          "evidence": {
+            "p": 0.04424238204956055,
+            "seed": 0.7259557247161865,
+            "pos": 0.8682432174682617,
+            "neg": 0.7994887232780457,
+            "donor_cs": 1000,
+            "query_cs": 5400
+          }
+        },
+        {
+          "file": "s2llg008_170520_2017-05-21_07-40.wav",
+          "start": 25,
+          "species": "Vireo gilvus",
+          "recovered": true,
+          "evidence": {
+            "p": 0.02925974130630493,
+            "seed": 0.3542046546936035,
+            "pos": 0.7574406862258911,
+            "neg": 0.7574406862258911,
+            "donor_cs": 5610,
+            "query_cs": 2845
+          }
+        },
+        {
+          "file": "s2llg010_180422_2018-04-23_06-20.wav",
+          "start": 0,
+          "species": "Corvus brachyrhynchos",
+          "recovered": true,
+          "evidence": {
+            "p": 0.048915326595306396,
+            "seed": 0.2303127944469452,
+            "pos": 0.8292881846427917,
+            "neg": 0.9100291728973389,
+            "donor_cs": 5830,
+            "query_cs": 440
+          }
+        }
+      ]
+    },
+    "seed": {
+      "windows": 168,
+      "pairs": 14,
+      "second": 9,
+      "both": 7,
+      "tp": 239,
+      "fp": 59,
+      "absent_minute": 30,
+      "gained": 1,
+      "lost": 0,
+      "added_fp": 9,
+      "dropped_fp": 5,
+      "same_second_pairs": 14,
+      "same_second_hits": 9,
+      "repeated_pairs": 13,
+      "repeated_hits": 8,
+      "isolated_pairs": 1,
+      "isolated_hits": 1,
+      "changes": [
+        {
+          "file": "s2llg005_180624_2018-06-28_07-20.wav",
+          "start": 5,
+          "species": "Leuconotopicus villosus",
+          "recovered": true,
+          "evidence": {
+            "p": 0.05537879467010498,
+            "seed": 0.8823570609092712,
+            "pos": 0.44904038310050964,
+            "neg": 0.6112499237060547,
+            "donor_cs": 2260,
+            "query_cs": 605
+          }
+        }
+      ]
+    },
+    "match": {
+      "windows": 168,
+      "pairs": 14,
+      "second": 9,
+      "both": 5,
+      "tp": 234,
+      "fp": 77,
+      "absent_minute": 29,
+      "gained": 1,
+      "lost": 0,
+      "added_fp": 32,
+      "dropped_fp": 10,
+      "same_second_pairs": 14,
+      "same_second_hits": 9,
+      "repeated_pairs": 13,
+      "repeated_hits": 8,
+      "isolated_pairs": 1,
+      "isolated_hits": 1,
+      "changes": [
+        {
+          "file": "s2llg005_190530_2019-06-01_08-30.wav",
+          "start": 50,
+          "species": "Colaptes auratus",
+          "recovered": true,
+          "evidence": {
+            "p": 0.04424238204956055,
+            "seed": 0.7259557247161865,
+            "pos": 0.8682432174682617,
+            "neg": 0.7994887232780457,
+            "donor_cs": 1000,
+            "query_cs": 5400
+          }
+        }
+      ]
+    },
+    "contrast": {
+      "windows": 168,
+      "pairs": 14,
+      "second": 8,
+      "both": 5,
+      "tp": 226,
+      "fp": 55,
+      "absent_minute": 32,
+      "gained": 0,
+      "lost": 0,
+      "added_fp": 0,
+      "dropped_fp": 0,
+      "same_second_pairs": 14,
+      "same_second_hits": 8,
+      "repeated_pairs": 13,
+      "repeated_hits": 7,
+      "isolated_pairs": 1,
+      "isolated_hits": 1,
+      "changes": []
+    },
+    "uncertainty": {
+      "devices": 6,
+      "draws": 5000,
+      "draws_with_pairs": 5000,
+      "delta_recall_points_95": [
+        0.0,
+        0.0
+      ],
+      "delta_unmatched_per_minute_95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "extra_seen": {
+    "raw": {
+      "windows": 324,
+      "pairs": 27,
+      "second": 14,
+      "both": 12,
+      "tp": 465,
+      "fp": 180,
+      "absent_minute": 99,
+      "gained": 0,
+      "lost": 0,
+      "added_fp": 0,
+      "dropped_fp": 0,
+      "same_second_pairs": 27,
+      "same_second_hits": 14,
+      "repeated_pairs": 25,
+      "repeated_hits": 14,
+      "isolated_pairs": 2,
+      "isolated_hits": 0,
+      "changes": []
+    },
+    "union": {
+      "windows": 324,
+      "pairs": 27,
+      "second": 21,
+      "both": 21,
+      "tp": 601,
+      "fp": 1091,
+      "absent_minute": 504,
+      "gained": 7,
+      "lost": 0,
+      "added_fp": 911,
+      "dropped_fp": 0,
+      "same_second_pairs": 27,
+      "same_second_hits": 21,
+      "repeated_pairs": 25,
+      "repeated_hits": 21,
+      "isolated_pairs": 2,
+      "isolated_hits": 0,
+      "changes": [
+        {
+          "file": "s2llg004_170414_2017-04-16_08-20.wav",
+          "start": 25,
+          "species": "Piranga ludoviciana",
+          "recovered": true,
+          "evidence": {
+            "p": 0.18989071249961853,
+            "seed": 0.38311967253685,
+            "pos": 0.6824667453765869,
+            "neg": 0.45966836810112,
+            "donor_cs": 3950,
+            "query_cs": 2790
+          }
+        },
+        {
+          "file": "s2llg004_190530_2019-06-03_07-40.wav",
+          "start": 50,
+          "species": "Empidonax difficilis",
+          "recovered": true,
+          "evidence": {
+            "p": 0.17005780339241028,
+            "seed": 0.8211225271224976,
+            "pos": 0.7196704149246216,
+            "neg": 0.3918563425540924,
+            "donor_cs": 2270,
+            "query_cs": 5190
+          }
+        },
+        {
+          "file": "s2llg006_170415_2017-04-18_06-30.wav",
+          "start": 15,
+          "species": "Poecile rufescens",
+          "recovered": true,
+          "evidence": {
+            "p": 0.19395601749420166,
+            "seed": 0.6069751977920532,
+            "pos": 0.6742533445358276,
+            "neg": 0.6283337473869324,
+            "donor_cs": 3590,
+            "query_cs": 1920
+          }
+        },
+        {
+          "file": "s2llg006_170430_2017-05-02_11-20.wav",
+          "start": 15,
+          "species": "Vireo gilvus",
+          "recovered": true,
+          "evidence": {
+            "p": 0.050683170557022095,
+            "seed": 0.23284220695495605,
+            "pos": 0.6478410959243774,
+            "neg": 0.650521993637085,
+            "donor_cs": 5070,
+            "query_cs": 1730
+          }
+        },
+        {
+          "file": "s2llg006_190521_2019-05-23_08-20.wav",
+          "start": 10,
+          "species": "Sturnella neglecta",
+          "recovered": true,
+          "evidence": {
+            "p": 0.16495302319526672,
+            "seed": 0.6523264050483704,
+            "pos": 0.7212040424346924,
+            "neg": 0.5954509377479553,
+            "donor_cs": 2670,
+            "query_cs": 1055
+          }
+        },
+        {
+          "file": "s2llg007_170613_2017-06-14_08-30.wav",
+          "start": 30,
+          "species": "Melanerpes formicivorus",
+          "recovered": true,
+          "evidence": {
+            "p": 0.02538883686065674,
+            "seed": 0.7263396382331848,
+            "pos": 0.780924916267395,
+            "neg": 0.7986450791358948,
+            "donor_cs": 150,
+            "query_cs": 3405
+          }
+        },
+        {
+          "file": "s2llg007_180414_2018-04-15_08-40.wav",
+          "start": 25,
+          "species": "Leiothlypis celata",
+          "recovered": true,
+          "evidence": {
+            "p": 0.24163439869880676,
+            "seed": 0.706138551235199,
+            "pos": 0.8504202961921692,
+            "neg": 0.5412091016769409,
+            "donor_cs": 4570,
+            "query_cs": 2940
+          }
+        }
+      ]
+    },
+    "seed": {
+      "windows": 324,
+      "pairs": 27,
+      "second": 16,
+      "both": 12,
+      "tp": 478,
+      "fp": 190,
+      "absent_minute": 80,
+      "gained": 3,
+      "lost": 1,
+      "added_fp": 33,
+      "dropped_fp": 23,
+      "same_second_pairs": 27,
+      "same_second_hits": 16,
+      "repeated_pairs": 25,
+      "repeated_hits": 16,
+      "isolated_pairs": 2,
+      "isolated_hits": 0,
+      "changes": [
+        {
+          "file": "s2llg004_190530_2019-06-03_07-40.wav",
+          "start": 50,
+          "species": "Empidonax difficilis",
+          "recovered": true,
+          "evidence": {
+            "p": 0.17005780339241028,
+            "seed": 0.8211225271224976,
+            "pos": 0.7196704149246216,
+            "neg": 0.3918563425540924,
+            "donor_cs": 2270,
+            "query_cs": 5190
+          }
+        },
+        {
+          "file": "s2llg006_170415_2017-04-18_06-30.wav",
+          "start": 15,
+          "species": "Poecile rufescens",
+          "recovered": true,
+          "evidence": {
+            "p": 0.19395601749420166,
+            "seed": 0.6069751977920532,
+            "pos": 0.6742533445358276,
+            "neg": 0.6283337473869324,
+            "donor_cs": 3590,
+            "query_cs": 1920
+          }
+        },
+        {
+          "file": "s2llg006_180502_2018-05-06_09-20.wav",
+          "start": 10,
+          "species": "Baeolophus inornatus",
+          "recovered": false,
+          "evidence": {
+            "p": 0.25929883122444153
+          }
+        },
+        {
+          "file": "s2llg007_180414_2018-04-15_08-40.wav",
+          "start": 25,
+          "species": "Leiothlypis celata",
+          "recovered": true,
+          "evidence": {
+            "p": 0.24163439869880676,
+            "seed": 0.706138551235199,
+            "pos": 0.8504202961921692,
+            "neg": 0.5412091016769409,
+            "donor_cs": 4570,
+            "query_cs": 2940
+          }
+        }
+      ]
+    },
+    "match": {
+      "windows": 324,
+      "pairs": 27,
+      "second": 16,
+      "both": 12,
+      "tp": 463,
+      "fp": 188,
+      "absent_minute": 83,
+      "gained": 3,
+      "lost": 1,
+      "added_fp": 45,
+      "dropped_fp": 37,
+      "same_second_pairs": 27,
+      "same_second_hits": 16,
+      "repeated_pairs": 25,
+      "repeated_hits": 16,
+      "isolated_pairs": 2,
+      "isolated_hits": 0,
+      "changes": [
+        {
+          "file": "s2llg004_190530_2019-06-03_07-40.wav",
+          "start": 50,
+          "species": "Empidonax difficilis",
+          "recovered": true,
+          "evidence": {
+            "p": 0.17005780339241028,
+            "seed": 0.8211225271224976,
+            "pos": 0.7196704149246216,
+            "neg": 0.3918563425540924,
+            "donor_cs": 2270,
+            "query_cs": 5190
+          }
+        },
+        {
+          "file": "s2llg006_180502_2018-05-06_09-20.wav",
+          "start": 10,
+          "species": "Baeolophus inornatus",
+          "recovered": false,
+          "evidence": {
+            "p": 0.25929883122444153
+          }
+        },
+        {
+          "file": "s2llg006_190521_2019-05-23_08-20.wav",
+          "start": 10,
+          "species": "Sturnella neglecta",
+          "recovered": true,
+          "evidence": {
+            "p": 0.16495302319526672,
+            "seed": 0.6523264050483704,
+            "pos": 0.7212040424346924,
+            "neg": 0.5954509377479553,
+            "donor_cs": 2670,
+            "query_cs": 1055
+          }
+        },
+        {
+          "file": "s2llg007_180414_2018-04-15_08-40.wav",
+          "start": 25,
+          "species": "Leiothlypis celata",
+          "recovered": true,
+          "evidence": {
+            "p": 0.24163439869880676,
+            "seed": 0.706138551235199,
+            "pos": 0.8504202961921692,
+            "neg": 0.5412091016769409,
+            "donor_cs": 4570,
+            "query_cs": 2940
+          }
+        }
+      ]
+    },
+    "contrast": {
+      "windows": 324,
+      "pairs": 27,
+      "second": 15,
+      "both": 13,
+      "tp": 468,
+      "fp": 181,
+      "absent_minute": 99,
+      "gained": 1,
+      "lost": 0,
+      "added_fp": 1,
+      "dropped_fp": 0,
+      "same_second_pairs": 27,
+      "same_second_hits": 15,
+      "repeated_pairs": 25,
+      "repeated_hits": 15,
+      "isolated_pairs": 2,
+      "isolated_hits": 0,
+      "changes": [
+        {
+          "file": "s2llg007_180414_2018-04-15_08-40.wav",
+          "start": 25,
+          "species": "Leiothlypis celata",
+          "recovered": true,
+          "evidence": {
+            "p": 0.24163439869880676,
+            "seed": 0.706138551235199,
+            "pos": 0.8504202961921692,
+            "neg": 0.5412091016769409,
+            "donor_cs": 4570,
+            "query_cs": 2940
+          }
+        }
+      ]
+    }
+  },
+  "new_sessions": {
+    "raw": {
+      "windows": 408,
+      "pairs": 10,
+      "second": 5,
+      "both": 3,
+      "tp": 183,
+      "fp": 101,
+      "absent_minute": 63,
+      "gained": 0,
+      "lost": 0,
+      "added_fp": 0,
+      "dropped_fp": 0,
+      "same_window_pairs": 8,
+      "same_window_hits": 3,
+      "isolated_pairs": 3,
+      "isolated_hits": 1,
+      "repeated_pairs": 7,
+      "repeated_hits": 4,
+      "same_second_pairs": 2,
+      "same_second_hits": 2,
+      "changes": []
+    },
+    "union": {
+      "windows": 408,
+      "pairs": 10,
+      "second": 7,
+      "both": 6,
+      "tp": 228,
+      "fp": 684,
+      "absent_minute": 384,
+      "gained": 2,
+      "lost": 0,
+      "added_fp": 583,
+      "dropped_fp": 0,
+      "same_window_pairs": 8,
+      "same_window_hits": 5,
+      "isolated_pairs": 3,
+      "isolated_hits": 1,
+      "repeated_pairs": 7,
+      "repeated_hits": 6,
+      "same_second_pairs": 2,
+      "same_second_hits": 2,
+      "changes": [
+        {
+          "file": "s2llg003_180502_2018-05-08_11-30.wav",
+          "start": 25,
+          "species": "Junco hyemalis",
+          "recovered": true,
+          "evidence": {
+            "p": 0.22394216060638428,
+            "seed": 0.7180359363555908,
+            "pos": 0.7864541411399841,
+            "neg": 0.6012385487556458,
+            "donor_cs": 920,
+            "query_cs": 2740
+          }
+        },
+        {
+          "file": "s2llg010_170527_2017-05-28_09-40.wav",
+          "start": 5,
+          "species": "Vireo gilvus",
+          "recovered": true,
+          "evidence": {
+            "p": 0.03187552094459534,
+            "seed": 0.49424004554748535,
+            "pos": 0.5119929313659668,
+            "neg": 0.5119929313659668,
+            "donor_cs": 2210,
+            "query_cs": 860
+          }
+        }
+      ]
+    },
+    "seed": {
+      "windows": 408,
+      "pairs": 10,
+      "second": 5,
+      "both": 3,
+      "tp": 189,
+      "fp": 102,
+      "absent_minute": 45,
+      "gained": 1,
+      "lost": 1,
+      "added_fp": 21,
+      "dropped_fp": 20,
+      "same_window_pairs": 8,
+      "same_window_hits": 3,
+      "isolated_pairs": 3,
+      "isolated_hits": 1,
+      "repeated_pairs": 7,
+      "repeated_hits": 4,
+      "same_second_pairs": 2,
+      "same_second_hits": 2,
+      "changes": [
+        {
+          "file": "s2llg003_180502_2018-05-08_11-30.wav",
+          "start": 25,
+          "species": "Junco hyemalis",
+          "recovered": true,
+          "evidence": {
+            "p": 0.22394216060638428,
+            "seed": 0.7180359363555908,
+            "pos": 0.7864541411399841,
+            "neg": 0.6012385487556458,
+            "donor_cs": 920,
+            "query_cs": 2740
+          }
+        },
+        {
+          "file": "s2llg009_190414_2019-04-16_08-30.wav",
+          "start": 20,
+          "species": "Setophaga nigrescens",
+          "recovered": false,
+          "evidence": {
+            "p": 0.30566924810409546
+          }
+        }
+      ]
+    },
+    "match": {
+      "windows": 408,
+      "pairs": 10,
+      "second": 5,
+      "both": 3,
+      "tp": 186,
+      "fp": 100,
+      "absent_minute": 53,
+      "gained": 1,
+      "lost": 1,
+      "added_fp": 28,
+      "dropped_fp": 29,
+      "same_window_pairs": 8,
+      "same_window_hits": 3,
+      "isolated_pairs": 3,
+      "isolated_hits": 1,
+      "repeated_pairs": 7,
+      "repeated_hits": 4,
+      "same_second_pairs": 2,
+      "same_second_hits": 2,
+      "changes": [
+        {
+          "file": "s2llg003_180502_2018-05-08_11-30.wav",
+          "start": 25,
+          "species": "Junco hyemalis",
+          "recovered": true,
+          "evidence": {
+            "p": 0.22394216060638428,
+            "seed": 0.7180359363555908,
+            "pos": 0.7864541411399841,
+            "neg": 0.6012385487556458,
+            "donor_cs": 920,
+            "query_cs": 2740
+          }
+        },
+        {
+          "file": "s2llg009_190414_2019-04-16_08-30.wav",
+          "start": 20,
+          "species": "Setophaga nigrescens",
+          "recovered": false,
+          "evidence": {
+            "p": 0.30566924810409546
+          }
+        }
+      ]
+    },
+    "contrast": {
+      "windows": 408,
+      "pairs": 10,
+      "second": 5,
+      "both": 3,
+      "tp": 183,
+      "fp": 101,
+      "absent_minute": 63,
+      "gained": 0,
+      "lost": 0,
+      "added_fp": 0,
+      "dropped_fp": 0,
+      "same_window_pairs": 8,
+      "same_window_hits": 3,
+      "isolated_pairs": 3,
+      "isolated_hits": 1,
+      "repeated_pairs": 7,
+      "repeated_hits": 4,
+      "same_second_pairs": 2,
+      "same_second_hits": 2,
+      "changes": []
+    },
+    "uncertainty": {
+      "devices": 6,
+      "draws": 5000,
+      "draws_with_pairs": 5000,
+      "delta_recall_points_95": [
+        0.0,
+        0.0
+      ],
+      "delta_unmatched_per_minute_95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "italy": {
+    "raw": {
+      "files": 15,
+      "second": 6,
+      "both": 5,
+      "background_window_suggestions": 21
+    },
+    "seed": {
+      "files": 15,
+      "second": 5,
+      "both": 4,
+      "background_window_suggestions": 20
+    },
+    "match": {
+      "files": 15,
+      "second": 5,
+      "both": 4,
+      "background_window_suggestions": 21
+    },
+    "contrast": {
+      "files": 15,
+      "second": 6,
+      "both": 5,
+      "background_window_suggestions": 21
+    }
+  }
+}

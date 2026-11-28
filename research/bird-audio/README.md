@@ -28,6 +28,8 @@ La [prova di Bird-MixIT con limite ai punteggi](MIXIT-TELEFONI.md) calibra la so
 
 La [ricerca sui metodi di altri ambiti](METODI-TRASVERSALI.md) confronta ripetizioni nello stesso minuto, riconoscimento guidato da esempi e rilevamento di eventi simultanei. Include un controllo sui 16 casi mancati da BirdNET nel test LG.
 
+Il [test dei richiami ripetuti](RICHIAMI-RIPETUTI.md) verifica il confronto locale su 158 registrazioni, incluse 34 nuove sessioni LG e 15 file italiani, e misura cosa succede togliendo il secondo uccello da una miscela controllata.
+
 La [prova sui telefoni](TELEFONI.md) confronta BirdNET con e senza attenuazione del fondo su vocalizzazioni naturalmente sovrapposte, con risultati per la seconda specie e il dettaglio dei casi italiani.
 
 L'[esperimento di estrazione per specie](ESTRAZIONE.md) ricostruisce una traccia mono per ogni candidata e misura sia la fedeltà del suono su miscele controllate, sia il riconoscimento su telefoni e registrazioni ambientali.

@@ -1,0 +1,1471 @@
+[
+  {
+    "file": "s2llg002_170415_2017-04-17_18-10.wav",
+    "device": "s2llg002",
+    "deployment": "s2llg002_170415",
+    "panel": "new_sessions",
+    "windows": [
+      [],
+      [],
+      [
+        "Poecile rufescens"
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "pair_type": null,
+    "sha256": "8afd7c0d1827eea824e40ad5b52792cba6cf942e3c53feda56db4ea5e71ae522"
+  },
+  {
+    "file": "s2llg002_170506_2017-05-07_14-00.wav",
+    "device": "s2llg002",
+    "deployment": "s2llg002_170506",
+    "panel": "new_sessions",
+    "windows": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        "Corvus corax"
+      ],
+      [],
+      [],
+      [],
+      [],
+      [
+        "Corvus corax"
+      ],
+      []
+    ],
+    "pair_type": null,
+    "sha256": "57068e94af40b71933bab084c07850de099dcae5a8c25748e4943c6df505226e"
+  },
+  {
+    "file": "s2llg002_170516_2017-05-20_09-40.wav",
+    "device": "s2llg002",
+    "deployment": "s2llg002_170516",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Junco hyemalis",
+        "Turdus migratorius"
+      ],
+      [
+        "Cyanocitta stelleri",
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis",
+        "Turdus migratorius"
+      ],
+      [
+        "Turdus migratorius"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis",
+        "Turdus migratorius"
+      ],
+      [
+        "Junco hyemalis",
+        "Turdus migratorius"
+      ],
+      [
+        "Turdus migratorius"
+      ],
+      [
+        "Junco hyemalis",
+        "Turdus migratorius"
+      ],
+      [
+        "Junco hyemalis",
+        "Turdus migratorius"
+      ],
+      [
+        "Turdus migratorius"
+      ],
+      [
+        "Junco hyemalis",
+        "Turdus migratorius"
+      ]
+    ],
+    "pair_type": "same_window",
+    "target_window": 1,
+    "secondary": "Cyanocitta stelleri",
+    "companion": "Junco hyemalis",
+    "sha256": "290b11294230f940617d1c2f5b22dc5b5cb8e4a4cb019e3ac0f850945e424a07"
+  },
+  {
+    "file": "s2llg002_170606_2017-06-08_07-40.wav",
+    "device": "s2llg002",
+    "deployment": "s2llg002_170606",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Empidonax difficilis"
+      ],
+      [
+        "Empidonax difficilis"
+      ],
+      [],
+      [],
+      [
+        "Empidonax difficilis"
+      ],
+      [],
+      [
+        "Empidonax difficilis"
+      ],
+      [
+        "Empidonax difficilis"
+      ],
+      [],
+      [
+        "Empidonax difficilis"
+      ],
+      [
+        "Empidonax difficilis"
+      ],
+      [
+        "Empidonax difficilis"
+      ]
+    ],
+    "pair_type": null,
+    "sha256": "fa3c8ff8801134ee8113386b917d31a23d61dfecabc7a4362114c2d665cec719"
+  },
+  {
+    "file": "s2llg003_170627_2017-07-01_06-10.wav",
+    "device": "s2llg003",
+    "deployment": "s2llg003_170627",
+    "panel": "new_sessions",
+    "windows": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        "Empidonax difficilis"
+      ],
+      [
+        "Empidonax difficilis"
+      ],
+      [
+        "Empidonax difficilis"
+      ],
+      [
+        "Empidonax difficilis"
+      ]
+    ],
+    "pair_type": null,
+    "sha256": "225ca55d33d4abaf7f716b327ff2211af884a2de0eaedbcb0df6cc415e26fc12"
+  },
+  {
+    "file": "s2llg003_170705_2017-07-06_06-50.wav",
+    "device": "s2llg003",
+    "deployment": "s2llg003_170705",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Chamaea fasciata",
+        "Thryomanes bewickii"
+      ],
+      [],
+      [],
+      [
+        "Thryomanes bewickii"
+      ],
+      [],
+      [
+        "Thryomanes bewickii"
+      ],
+      [
+        "Thryomanes bewickii"
+      ],
+      [
+        "Thryomanes bewickii"
+      ],
+      [],
+      [
+        "Thryomanes bewickii"
+      ],
+      [
+        "Thryomanes bewickii"
+      ],
+      [
+        "Thryomanes bewickii"
+      ]
+    ],
+    "pair_type": "same_window",
+    "target_window": 0,
+    "secondary": "Chamaea fasciata",
+    "companion": "Thryomanes bewickii",
+    "sha256": "33fdefe3c0d841f8e8ace6ddb22fa8c05ec76ac0f204c25bc891db5bf58ea08d"
+  },
+  {
+    "file": "s2llg003_170711_2017-07-12_16-40.wav",
+    "device": "s2llg003",
+    "deployment": "s2llg003_170711",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Haemorhous mexicanus"
+      ],
+      [
+        "Haemorhous mexicanus"
+      ],
+      [
+        "Haemorhous mexicanus"
+      ],
+      [
+        "Haemorhous mexicanus"
+      ],
+      [
+        "Haemorhous mexicanus"
+      ],
+      [
+        "Haemorhous mexicanus"
+      ],
+      [],
+      [],
+      [],
+      [],
+      [
+        "Melozone crissalis"
+      ],
+      [
+        "Melozone crissalis"
+      ]
+    ],
+    "pair_type": null,
+    "sha256": "426136cdbad7d19c122a1c7cec6b79fc99cda648dd8ce866033631c93e6668e1"
+  },
+  {
+    "file": "s2llg003_180502_2018-05-08_11-30.wav",
+    "device": "s2llg003",
+    "deployment": "s2llg003_180502",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Junco hyemalis",
+        "Leiothlypis celata"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis",
+        "Leiothlypis celata"
+      ],
+      [
+        "Empidonax difficilis"
+      ],
+      [
+        "Leiothlypis celata"
+      ],
+      [
+        "Junco hyemalis",
+        "Leiothlypis celata"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Leiothlypis celata"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Leiothlypis celata"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Leiothlypis celata"
+      ]
+    ],
+    "pair_type": "same_window",
+    "target_window": 5,
+    "secondary": "Junco hyemalis",
+    "companion": "Leiothlypis celata",
+    "sha256": "6a4866388e7c904eecc1569f1a1ab35a9cf62ee9c6cea759de3262ebefff3ffd"
+  },
+  {
+    "file": "s2llg003_190530_2019-06-03_07-10.wav",
+    "device": "s2llg003",
+    "deployment": "s2llg003_190530",
+    "panel": "new_sessions",
+    "windows": [
+      [],
+      [
+        "Thryomanes bewickii"
+      ],
+      [
+        "Thryomanes bewickii"
+      ],
+      [
+        "Thryomanes bewickii"
+      ],
+      [
+        "Thryomanes bewickii"
+      ],
+      [
+        "Thryomanes bewickii"
+      ],
+      [
+        "Thryomanes bewickii"
+      ],
+      [
+        "Thryomanes bewickii"
+      ],
+      [],
+      [
+        "Thryomanes bewickii"
+      ],
+      [],
+      [
+        "Thryomanes bewickii"
+      ]
+    ],
+    "pair_type": null,
+    "sha256": "73f1933fcc6783cbf709f4750f0b6bb5140aadd5d3ebb83b2864771616b2b3f8"
+  },
+  {
+    "file": "s2llg005_170422_2017-04-23_09-50.wav",
+    "device": "s2llg005",
+    "deployment": "s2llg005_170422",
+    "panel": "new_sessions",
+    "windows": [
+      [],
+      [
+        "Baeolophus inornatus"
+      ],
+      [],
+      [
+        "Baeolophus inornatus"
+      ],
+      [],
+      [
+        "Baeolophus inornatus"
+      ],
+      [
+        "Baeolophus inornatus"
+      ],
+      [
+        "Baeolophus inornatus"
+      ],
+      [],
+      [
+        "Baeolophus inornatus"
+      ],
+      [
+        "Baeolophus inornatus",
+        "Turdus migratorius"
+      ],
+      [
+        "Baeolophus inornatus"
+      ]
+    ],
+    "pair_type": "same_window",
+    "target_window": 10,
+    "secondary": "Turdus migratorius",
+    "companion": "Baeolophus inornatus",
+    "sha256": "d9efcd0910a75067fcda524d0c34e16529326a72ca307c619b0f9213933034c2"
+  },
+  {
+    "file": "s2llg005_170705_2017-07-07_06-50.wav",
+    "device": "s2llg005",
+    "deployment": "s2llg005_170705",
+    "panel": "new_sessions",
+    "windows": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        "Baeolophus inornatus"
+      ],
+      [],
+      [],
+      [
+        "Chamaea fasciata"
+      ],
+      []
+    ],
+    "pair_type": null,
+    "sha256": "6ef2c78e91004da95876336794ac66d47a126d36995ace384cc7fb10e2585ce4"
+  },
+  {
+    "file": "s2llg005_180502_2018-05-02_17-10.wav",
+    "device": "s2llg005",
+    "deployment": "s2llg005_180502",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [],
+      [
+        "Junco hyemalis"
+      ]
+    ],
+    "pair_type": null,
+    "sha256": "3e74ce382cbd463dd1a0e5558ae6db4979f47433a61daef155cc722b92f68175"
+  },
+  {
+    "file": "s2llg005_180522_2018-05-25_09-10.wav",
+    "device": "s2llg005",
+    "deployment": "s2llg005_180522",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Vireo gilvus"
+      ],
+      [
+        "Vireo gilvus"
+      ],
+      [],
+      [
+        "Vireo gilvus"
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "pair_type": null,
+    "sha256": "41aa8b5f631842d078e4d41dc0395f6428112e066bc97dc8a67e8eb6ad1e256a"
+  },
+  {
+    "file": "s2llg008_170506_2017-05-08_09-10.wav",
+    "device": "s2llg008",
+    "deployment": "s2llg008_170506",
+    "panel": "new_sessions",
+    "windows": [
+      [],
+      [],
+      [
+        "Dryocopus pileatus"
+      ],
+      [
+        "Dryocopus pileatus"
+      ],
+      [],
+      [
+        "Vireo gilvus"
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "pair_type": null,
+    "sha256": "7f71abf49841e3265c8e61741872f245bd5af72cf0bf372590309c1b1d35cd21"
+  },
+  {
+    "file": "s2llg008_170527_2017-05-29_09-20.wav",
+    "device": "s2llg008",
+    "deployment": "s2llg008_170527",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ]
+    ],
+    "pair_type": null,
+    "sha256": "b73823b3b76de74aac600b6927822d740c525a9a63890d25f4c815e74c343a49"
+  },
+  {
+    "file": "s2llg008_170527_2017-05-30_12-20.wav",
+    "device": "s2llg008",
+    "deployment": "s2llg008_170527",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Baeolophus inornatus"
+      ],
+      [],
+      [
+        "Baeolophus inornatus"
+      ],
+      [
+        "Baeolophus inornatus"
+      ],
+      [
+        "Baeolophus inornatus"
+      ],
+      [
+        "Baeolophus inornatus"
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "pair_type": null,
+    "sha256": "ae189ceedc87ea5ff92adbae53ca8f62c513064999f1638a8a55f1f23b236b87"
+  },
+  {
+    "file": "s2llg008_170606_2017-06-07_19-00.wav",
+    "device": "s2llg008",
+    "deployment": "s2llg008_170606",
+    "panel": "new_sessions",
+    "windows": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        "Zenaida macroura"
+      ],
+      [],
+      [],
+      [],
+      [
+        "Zenaida macroura"
+      ]
+    ],
+    "pair_type": null,
+    "sha256": "8c244baf1f396566feb6635f3c3d171ae5d288ef364ab57a0fd4250c34801307"
+  },
+  {
+    "file": "s2llg008_170606_2017-06-08_07-00.wav",
+    "device": "s2llg008",
+    "deployment": "s2llg008_170606",
+    "panel": "new_sessions",
+    "windows": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        "Chamaea fasciata"
+      ],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "pair_type": null,
+    "sha256": "ade3f713fc18ce6d2c6fcfb27c4f681290012b42ca5ccab3eba7dcbeff065c28"
+  },
+  {
+    "file": "s2llg008_190414_2019-04-15_09-10.wav",
+    "device": "s2llg008",
+    "deployment": "s2llg008_190414",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Sturnella neglecta"
+      ],
+      [
+        "Sturnella neglecta"
+      ],
+      [],
+      [
+        "Sturnella neglecta"
+      ],
+      [],
+      [
+        "Sialia mexicana"
+      ],
+      [
+        "Sialia mexicana"
+      ],
+      [
+        "Sialia mexicana"
+      ],
+      [
+        "Sturnella neglecta"
+      ],
+      [],
+      [],
+      []
+    ],
+    "pair_type": null,
+    "sha256": "c367edac77216ac04101dbc62778f43316c602f53cb5c47bf29ca095e6af0d79"
+  },
+  {
+    "file": "s2llg008_190414_2019-04-17_17-00.wav",
+    "device": "s2llg008",
+    "deployment": "s2llg008_190414",
+    "panel": "new_sessions",
+    "windows": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        "Corvus corax"
+      ],
+      [
+        "Corvus corax"
+      ],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "pair_type": null,
+    "sha256": "0db538df765a79bcce79fbee58e4b93c8050aeffab60a8b4f2b2bf68485be9b8"
+  },
+  {
+    "file": "s2llg008_190503_2019-05-06_08-30.wav",
+    "device": "s2llg008",
+    "deployment": "s2llg008_190503",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Passerina amoena"
+      ],
+      [],
+      [
+        "Passerina amoena"
+      ],
+      [
+        "Passerina amoena"
+      ],
+      [
+        "Passerina amoena"
+      ],
+      [
+        "Passerina amoena"
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "pair_type": null,
+    "sha256": "2abf04c6bd5a4c39be6a441927d290ff975e62068272944574f1d82c003db3d7"
+  },
+  {
+    "file": "s2llg008_190521_2019-05-24_06-00.wav",
+    "device": "s2llg008",
+    "deployment": "s2llg008_190521",
+    "panel": "new_sessions",
+    "windows": [
+      [],
+      [],
+      [],
+      [
+        "Sturnella neglecta"
+      ],
+      [],
+      [],
+      [
+        "Sturnella neglecta"
+      ],
+      [],
+      [],
+      [
+        "Sturnella neglecta"
+      ],
+      [],
+      []
+    ],
+    "pair_type": null,
+    "sha256": "0b31563964d8c920282d4cf4f640d90062a5fa17b01491355e1c2d4023f4b337"
+  },
+  {
+    "file": "s2llg009_170430_2017-05-04_08-00.wav",
+    "device": "s2llg009",
+    "deployment": "s2llg009_170430",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Junco hyemalis"
+      ],
+      [],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [],
+      [],
+      []
+    ],
+    "pair_type": null,
+    "sha256": "f296c4608932b280477e2f9f95f4b2750ba8345f8979e929a913b9f672a87ab5"
+  },
+  {
+    "file": "s2llg009_170509_2017-05-13_09-40.wav",
+    "device": "s2llg009",
+    "deployment": "s2llg009_170509",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Leiothlypis celata"
+      ],
+      [],
+      [],
+      [
+        "Certhia americana"
+      ],
+      [
+        "Certhia americana",
+        "Leiothlypis celata"
+      ],
+      [
+        "Leiothlypis celata"
+      ],
+      [],
+      [
+        "Leiothlypis celata"
+      ],
+      [
+        "Certhia americana"
+      ],
+      [
+        "Certhia americana"
+      ],
+      [
+        "Leiothlypis celata"
+      ],
+      [
+        "Melozone crissalis"
+      ]
+    ],
+    "pair_type": "same_window",
+    "target_window": 4,
+    "secondary": "Leiothlypis celata",
+    "companion": "Certhia americana",
+    "sha256": "81287e974a6557e0c42221e3541619ea6400243a1238c7783857e1815cd1a002"
+  },
+  {
+    "file": "s2llg009_170520_2017-05-22_08-30.wav",
+    "device": "s2llg009",
+    "deployment": "s2llg009_170520",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Pheucticus melanocephalus",
+        "Vireo cassinii",
+        "Vireo gilvus"
+      ],
+      [
+        "Vireo cassinii",
+        "Vireo gilvus"
+      ],
+      [
+        "Certhia americana",
+        "Pheucticus melanocephalus",
+        "Vireo cassinii",
+        "Vireo gilvus"
+      ],
+      [
+        "Vireo cassinii",
+        "Vireo gilvus"
+      ],
+      [
+        "Certhia americana",
+        "Vireo cassinii",
+        "Vireo gilvus"
+      ],
+      [
+        "Vireo cassinii",
+        "Vireo gilvus"
+      ],
+      [
+        "Certhia americana",
+        "Vireo cassinii"
+      ],
+      [
+        "Vireo cassinii",
+        "Vireo gilvus"
+      ],
+      [
+        "Vireo cassinii",
+        "Vireo gilvus"
+      ],
+      [
+        "Vireo cassinii"
+      ],
+      [
+        "Vireo cassinii"
+      ],
+      [
+        "Vireo cassinii"
+      ]
+    ],
+    "pair_type": "same_second",
+    "target_window": 4,
+    "secondary": "Certhia americana",
+    "companion": "Vireo cassinii",
+    "sha256": "b707bfbfb1d9558ce5c4e876469c94e27ca0d3efba0b8544203752d94bdd5e84"
+  },
+  {
+    "file": "s2llg009_170718_2017-07-19_08-00.wav",
+    "device": "s2llg009",
+    "deployment": "s2llg009_170718",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Baeolophus inornatus",
+        "Haemorhous mexicanus"
+      ],
+      [
+        "Haemorhous mexicanus"
+      ],
+      [
+        "Baeolophus inornatus",
+        "Haemorhous mexicanus"
+      ],
+      [
+        "Baeolophus inornatus",
+        "Haemorhous mexicanus"
+      ],
+      [
+        "Haemorhous mexicanus",
+        "Poecile rufescens"
+      ],
+      [
+        "Haemorhous mexicanus"
+      ],
+      [
+        "Aphelocoma californica",
+        "Baeolophus inornatus",
+        "Haemorhous mexicanus",
+        "Poecile rufescens"
+      ],
+      [
+        "Haemorhous mexicanus"
+      ],
+      [
+        "Baeolophus inornatus",
+        "Haemorhous mexicanus"
+      ],
+      [
+        "Haemorhous mexicanus",
+        "Poecile rufescens"
+      ],
+      [
+        "Haemorhous mexicanus",
+        "Poecile rufescens"
+      ],
+      [
+        "Haemorhous mexicanus",
+        "Poecile rufescens"
+      ]
+    ],
+    "pair_type": "same_second",
+    "target_window": 11,
+    "secondary": "Poecile rufescens",
+    "companion": "Haemorhous mexicanus",
+    "sha256": "6eec471c8c9b6f52fa8db15ba9871a5fa0e2941ca9c545f263cbef3ec8ada49c"
+  },
+  {
+    "file": "s2llg009_180502_2018-05-03_09-00.wav",
+    "device": "s2llg009",
+    "deployment": "s2llg009_180502",
+    "panel": "new_sessions",
+    "windows": [
+      [],
+      [
+        "Pipilo maculatus"
+      ],
+      [
+        "Cyanocitta stelleri"
+      ],
+      [
+        "Pipilo maculatus"
+      ],
+      [
+        "Pipilo maculatus"
+      ],
+      [
+        "Leiothlypis celata"
+      ],
+      [],
+      [
+        "Leiothlypis celata",
+        "Pipilo maculatus"
+      ],
+      [],
+      [],
+      [
+        "Leiothlypis celata"
+      ],
+      []
+    ],
+    "pair_type": "same_window",
+    "target_window": 7,
+    "secondary": "Leiothlypis celata",
+    "companion": "Pipilo maculatus",
+    "sha256": "69cefc44966e8d44b4fae2b63659e3c80633c05e08910c4e5140b26e0656c599"
+  },
+  {
+    "file": "s2llg009_190414_2019-04-16_08-30.wav",
+    "device": "s2llg009",
+    "deployment": "s2llg009_190414",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Empidonax difficilis"
+      ],
+      [
+        "Leiothlypis celata",
+        "Setophaga nigrescens"
+      ],
+      [],
+      [],
+      [
+        "Empidonax difficilis",
+        "Setophaga nigrescens"
+      ],
+      [
+        "Leiothlypis celata"
+      ],
+      [],
+      [
+        "Empidonax difficilis",
+        "Leiothlypis celata"
+      ],
+      [
+        "Leiothlypis celata"
+      ],
+      [],
+      [],
+      []
+    ],
+    "pair_type": "same_window",
+    "target_window": 4,
+    "secondary": "Setophaga nigrescens",
+    "companion": "Empidonax difficilis",
+    "sha256": "7a2f0e4bf4eb8a7553922ec09be63dcfebd07bfe4100d8bcebfbff74455849db"
+  },
+  {
+    "file": "s2llg010_170506_2017-05-08_09-40.wav",
+    "device": "s2llg010",
+    "deployment": "s2llg010_170506",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Vireo cassinii"
+      ],
+      [
+        "Vireo cassinii"
+      ],
+      [
+        "Vireo cassinii"
+      ],
+      [
+        "Vireo cassinii"
+      ],
+      [
+        "Vireo cassinii"
+      ],
+      [
+        "Vireo cassinii"
+      ],
+      [
+        "Vireo cassinii"
+      ],
+      [
+        "Vireo cassinii"
+      ],
+      [
+        "Vireo cassinii"
+      ],
+      [
+        "Vireo cassinii"
+      ],
+      [
+        "Vireo cassinii"
+      ],
+      [
+        "Vireo cassinii"
+      ]
+    ],
+    "pair_type": null,
+    "sha256": "5653d41ccf6a372cf0952bf2f5023bb203d64741a52b210258fabfd99f8b549e"
+  },
+  {
+    "file": "s2llg010_170527_2017-05-28_09-40.wav",
+    "device": "s2llg010",
+    "deployment": "s2llg010_170527",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Polioptila caerulea",
+        "Vireo gilvus"
+      ],
+      [
+        "Polioptila caerulea",
+        "Vireo gilvus"
+      ],
+      [
+        "Vireo gilvus"
+      ],
+      [
+        "Polioptila caerulea"
+      ],
+      [
+        "Vireo gilvus"
+      ],
+      [
+        "Polioptila caerulea"
+      ],
+      [
+        "Polioptila caerulea"
+      ],
+      [],
+      [
+        "Polioptila caerulea"
+      ],
+      [
+        "Polioptila caerulea"
+      ],
+      [
+        "Junco hyemalis"
+      ],
+      [
+        "Polioptila caerulea"
+      ]
+    ],
+    "pair_type": "same_window",
+    "target_window": 1,
+    "secondary": "Vireo gilvus",
+    "companion": "Polioptila caerulea",
+    "sha256": "3d3cf0b770572e867bb867db3d2954739b4f6dfde6d4b3cf47de36ea8fcd94cf"
+  },
+  {
+    "file": "s2llg010_170527_2017-05-30_06-40.wav",
+    "device": "s2llg010",
+    "deployment": "s2llg010_170527",
+    "panel": "new_sessions",
+    "windows": [
+      [],
+      [],
+      [
+        "Polioptila caerulea"
+      ],
+      [],
+      [
+        "Polioptila caerulea"
+      ],
+      [],
+      [],
+      [
+        "Polioptila caerulea"
+      ],
+      [
+        "Polioptila caerulea"
+      ],
+      [],
+      [],
+      []
+    ],
+    "pair_type": null,
+    "sha256": "b968e5a93021a8c554ac52369d11706f1705ac2685937541ad6cb2e7654ac093"
+  },
+  {
+    "file": "s2llg010_170705_2017-07-07_19-50.wav",
+    "device": "s2llg010",
+    "deployment": "s2llg010_170705",
+    "panel": "new_sessions",
+    "windows": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        "Poecile rufescens"
+      ],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "pair_type": null,
+    "sha256": "5816f974751628ba9d2d3d701be93b1472e30cfc86dc3700c1b4bd10ef13a1ce"
+  },
+  {
+    "file": "s2llg010_180624_2018-06-26_06-20.wav",
+    "device": "s2llg010",
+    "deployment": "s2llg010_180624",
+    "panel": "new_sessions",
+    "windows": [
+      [],
+      [
+        "Pipilo maculatus"
+      ],
+      [],
+      [
+        "Pipilo maculatus"
+      ],
+      [
+        "Pipilo maculatus"
+      ],
+      [
+        "Pipilo maculatus"
+      ],
+      [
+        "Pipilo maculatus"
+      ],
+      [
+        "Pipilo maculatus"
+      ],
+      [
+        "Pipilo maculatus"
+      ],
+      [],
+      [],
+      []
+    ],
+    "pair_type": null,
+    "sha256": "f8e476b716b495fc8a23501809188bb76d145a2fa8531fe814076cb3d2093288"
+  },
+  {
+    "file": "s2llg010_190619_2019-06-21_09-40.wav",
+    "device": "s2llg010",
+    "deployment": "s2llg010_190619",
+    "panel": "new_sessions",
+    "windows": [
+      [
+        "Thryomanes bewickii"
+      ],
+      [],
+      [
+        "Thryomanes bewickii"
+      ],
+      [],
+      [
+        "Thryomanes bewickii"
+      ],
+      [
+        "Thryomanes bewickii"
+      ],
+      [
+        "Thryomanes bewickii"
+      ],
+      [
+        "Thryomanes bewickii"
+      ],
+      [
+        "Thryomanes bewickii"
+      ],
+      [],
+      [
+        "Thryomanes bewickii"
+      ],
+      [
+        "Thryomanes bewickii"
+      ]
+    ],
+    "pair_type": null,
+    "sha256": "46520d5799619436b8587dbc21f8e2041d93dac431ef1e0ce6cf49daeefa9b1e"
+  },
+  {
+    "file": "XC972979",
+    "device": "smartphone Huawei P30",
+    "panel": "italy",
+    "secondary": "Larus michahellis",
+    "companion": "Chroicocephalus ridibundus",
+    "author": "Marcin Przymencki",
+    "date": "2025-02-09",
+    "license": "CC BY-NC-SA 4.0",
+    "url": "https://xeno-canto.org/sounds/uploaded/JIZCUJNIGM/XC972979-20250209_141242.mp3",
+    "page": "https://xeno-canto.org/972979",
+    "sha256": "7b9344d299c41623928ef3399d39962fe8f354cec7067d35af23d3a91fc8895f"
+  },
+  {
+    "file": "XC906280",
+    "device": "Xiaomi c",
+    "panel": "italy",
+    "secondary": "Passer italiae",
+    "companion": "Hirundo rustica",
+    "author": "Gianluca Congi",
+    "date": "2024-05-13",
+    "license": "CC BY-NC-SA 4.0",
+    "url": "https://xeno-canto.org/sounds/uploaded/TMIGGICBBW/XC906280-rondine-germano-13-mag%2C-11.00_.mp3",
+    "page": "https://xeno-canto.org/906280",
+    "sha256": "7e6ff0a41f32cfc0f9142a1f48d94bdbbb3d86f05a3bef0b32fd15aecd7673bb"
+  },
+  {
+    "file": "XC790623",
+    "device": "Mobile phone",
+    "panel": "italy",
+    "secondary": "Passer italiae",
+    "companion": "Carduelis carduelis",
+    "author": "Luca Forneris",
+    "date": "2023-04-03",
+    "license": "CC BY-NC-SA 4.0",
+    "url": "https://xeno-canto.org/sounds/uploaded/JRCQMEKVKT/XC790623-card_2023-04-02-12.14.01.wav",
+    "page": "https://xeno-canto.org/790623",
+    "sha256": "d70dd175a37eb6d6f114a2a7529ec7e7c69d7ce5a7a8078181a944d610efbbcf"
+  },
+  {
+    "file": "XC782755",
+    "device": "Android Smartphone via RecForge2 (free version)",
+    "panel": "italy",
+    "secondary": "Turdus merula",
+    "companion": "Carduelis carduelis",
+    "author": "Simone Bocca",
+    "date": "2023-02-25",
+    "license": "CC BY-NC-SA 4.0",
+    "url": "https://xeno-canto.org/sounds/uploaded/RARNEHKOFQ/XC782755-20230225_163509_carduelis.mp3",
+    "page": "https://xeno-canto.org/782755",
+    "sha256": "6f2b1424d158db784587c160703fb3413b76058bee404e1ecaf777ab388e44a5"
+  },
+  {
+    "file": "XC993501",
+    "device": "Redmi Note 9S",
+    "panel": "italy",
+    "secondary": "Fringilla coelebs",
+    "companion": "Parus major",
+    "author": "Gobi",
+    "date": "2025-04-29",
+    "license": "CC0",
+    "url": "https://xeno-canto.org/sounds/uploaded/GFFPYTKNKZ/XC993501-29-apr%2C-7.45-PM_-cip-cip.wav",
+    "page": "https://xeno-canto.org/993501",
+    "sha256": "23b874f4179eaae57e84d6b5036bd44a3d4e9f6808d4da12f0a05b94155e78fa"
+  },
+  {
+    "file": "XC854562",
+    "device": "Samsung S23Ultra",
+    "panel": "italy",
+    "secondary": "Erithacus rubecula",
+    "companion": "Passer hispaniolensis",
+    "author": "Wim Jacobs",
+    "date": "2023-10-09",
+    "license": "CC BY-NC-SA 4.0",
+    "url": "https://xeno-canto.org/sounds/uploaded/SVWDAKEAQI/XC854562-2023-10-09_14h42_SpanischSparrow_SettiballasSardinia_NHPF.mp3",
+    "page": "https://xeno-canto.org/854562",
+    "sha256": "d2d59bf2989a4563ec493c9768ec638259d273a44590d1066a6a8a0bc43954b7"
+  },
+  {
+    "file": "XC1141678",
+    "device": "smartphone",
+    "panel": "italy",
+    "secondary": "Passer italiae",
+    "companion": "Muscicapa tyrrhenica",
+    "author": "Giuseppe Speranza",
+    "date": "2025-06-23",
+    "license": "CC BY-NC-SA 4.0",
+    "url": "https://xeno-canto.org/sounds/uploaded/URREFGVMYF/XC1141678-Track-82-20260606-122502---23-giugno-2025-Salina.wav",
+    "page": "https://xeno-canto.org/1141678",
+    "sha256": "456b279f680b4f54be835364c94a3de2200b80b07d1ff8ff850c671d46f5b9fc"
+  },
+  {
+    "file": "XC1052641",
+    "device": "phone",
+    "panel": "italy",
+    "secondary": "Fringilla coelebs",
+    "companion": "Erithacus rubecula",
+    "author": "Giovanni Boano",
+    "date": "2025-11-04",
+    "license": "CC BY-NC-SA 4.0",
+    "url": "https://xeno-canto.org/sounds/uploaded/YSSHZCSQHE/XC1052641-2025-11-04-10_43_erirub.mp3",
+    "page": "https://xeno-canto.org/1052641",
+    "sha256": "c7a77d903acf35be25beb7b5167f021c41616b082e2fdb56d080d1d0aade2018"
+  },
+  {
+    "file": "XC1136234",
+    "device": "Android phone, .wav recording app",
+    "panel": "italy",
+    "secondary": "Passer italiae",
+    "companion": "Passer montanus",
+    "author": "Paul Archer",
+    "date": "2026-05-11",
+    "license": "CC BY-NC-ND 4.0",
+    "url": "https://xeno-canto.org/sounds/uploaded/DLLHLUJNVQ/XC1136234-Tree-Sparrow-w-House-Italian%2C-Gallipoli%2C-IT-C25-11May26.wav",
+    "page": "https://xeno-canto.org/1136234",
+    "sha256": "fede0004c22d9a2b7d07b290a3fe830bed8eaa172a56b717f96c01915d566bdf"
+  },
+  {
+    "file": "XC778105",
+    "device": "Phone",
+    "panel": "italy",
+    "secondary": "Chloris chloris",
+    "companion": "Sylvia atricapilla",
+    "author": "Jessica Peruzzo",
+    "date": "2023-02-01",
+    "license": "CC BY-NC-SA 4.0",
+    "url": "https://xeno-canto.org/sounds/uploaded/VMQQRCTSHV/XC778105-20230201_075154-capi.mp3",
+    "page": "https://xeno-canto.org/778105",
+    "sha256": "3735efb729e147abe3a1d61638e8644d0d16506234c6ba7239ba717f1c367723"
+  },
+  {
+    "file": "XC921731",
+    "device": "Xiaomi c",
+    "panel": "italy",
+    "secondary": "Parus major",
+    "companion": "Periparus ater",
+    "author": "Gianluca Congi",
+    "date": "2024-07-18",
+    "license": "CC BY-NC-SA 4.0",
+    "url": "https://xeno-canto.org/sounds/uploaded/TMIGGICBBW/XC921731-cincia-mora-re-sol-18-lug%2C-16.52_.mp3",
+    "page": "https://xeno-canto.org/921731",
+    "sha256": "52fccc01baa279c5917ed635a0dc7977541119fba5a72087b5ffa931fd1460ce"
+  },
+  {
+    "file": "XC1008321",
+    "device": "Mobile phone",
+    "panel": "italy",
+    "secondary": "Corvus corax",
+    "companion": "Emberiza cirlus",
+    "author": "Luca Forneris",
+    "date": "2025-06-15",
+    "license": "CC BY-NC-SA 4.0",
+    "url": "https://xeno-canto.org/sounds/uploaded/JRCQMEKVKT/XC1008321-zigolo_nero.wav",
+    "page": "https://xeno-canto.org/1008321",
+    "sha256": "81e3f17727a365373cdd3aa8f83decc7a095abe2b5379ad8014e0a6b53f64d8f"
+  },
+  {
+    "file": "XC795403",
+    "device": "Android Smartphone via RecForge2 (free version)",
+    "panel": "italy",
+    "secondary": "Fringilla coelebs",
+    "companion": "Parus major",
+    "author": "Simone Bocca",
+    "date": "2023-04-24",
+    "license": "CC BY-NC-SA 4.0",
+    "url": "https://xeno-canto.org/sounds/uploaded/RARNEHKOFQ/XC795403-20230424_124335-parusm.mp3",
+    "page": "https://xeno-canto.org/795403",
+    "sha256": "760e3d18cfb83f4bd83b350d20d7580643e0f405401e85a5dc92179da12304bb"
+  },
+  {
+    "file": "XC1154323",
+    "device": "smartphone",
+    "panel": "italy",
+    "secondary": "Sylvia atricapilla",
+    "companion": "Muscicapa striata",
+    "author": "Giuseppe Speranza",
+    "date": "2026-07-06",
+    "license": "CC BY-NC-SA 4.0",
+    "url": "https://xeno-canto.org/sounds/uploaded/URREFGVMYF/XC1154323-Track-392-20260706-Sopramonte-0750-ampl.wav",
+    "page": "https://xeno-canto.org/1154323",
+    "sha256": "1c7dd12845cc0b0d37d336146366ce8d26e17c147c44fe1cef312a8e65e8adb2"
+  },
+  {
+    "file": "XC972878",
+    "device": "smartphone Huawei P30",
+    "panel": "italy",
+    "secondary": "Columba palumbus",
+    "companion": "Parus major",
+    "author": "Marcin Przymencki",
+    "date": "2025-02-03",
+    "license": "CC BY-NC-SA 4.0",
+    "url": "https://xeno-canto.org/sounds/uploaded/JIZCUJNIGM/XC972878-bogatka_klasztor_sciacca.mp3",
+    "page": "https://xeno-canto.org/972878",
+    "sha256": "ffb68cbd1188250f968d2ec07a9620bc35c1962afb18b5cbaaddd6305923ecb2"
+  }
+]

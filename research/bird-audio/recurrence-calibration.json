@@ -1,0 +1,145 @@
+{
+  "raw_threshold": 0.25,
+  "budget": 150,
+  "primary": "contrast",
+  "methods": {
+    "seed": {
+      "best": {
+        "gain": 0.4,
+        "threshold": 0.3872467975775394,
+        "second": 11,
+        "both": 10,
+        "fp": 150
+      },
+      "grid": [
+        {
+          "gain": 0.05,
+          "threshold": 0.2551469538509569,
+          "second": 10,
+          "both": 8,
+          "fp": 150
+        },
+        {
+          "gain": 0.1,
+          "threshold": 0.26657910564570675,
+          "second": 10,
+          "both": 8,
+          "fp": 150
+        },
+        {
+          "gain": 0.2,
+          "threshold": 0.29738658666610723,
+          "second": 10,
+          "both": 9,
+          "fp": 150
+        },
+        {
+          "gain": 0.4,
+          "threshold": 0.3872467975775394,
+          "second": 11,
+          "both": 10,
+          "fp": 150
+        },
+        {
+          "gain": 0.8,
+          "threshold": 0.713817324948994,
+          "second": 8,
+          "both": 7,
+          "fp": 150
+        }
+      ]
+    },
+    "match": {
+      "best": {
+        "gain": 0.8,
+        "threshold": 0.3908760122769206,
+        "second": 11,
+        "both": 8,
+        "fp": 150
+      },
+      "grid": [
+        {
+          "gain": 0.05,
+          "threshold": 0.25,
+          "second": 10,
+          "both": 8,
+          "fp": 150
+        },
+        {
+          "gain": 0.1,
+          "threshold": 0.25295854965575715,
+          "second": 10,
+          "both": 8,
+          "fp": 150
+        },
+        {
+          "gain": 0.2,
+          "threshold": 0.25897606810874546,
+          "second": 10,
+          "both": 8,
+          "fp": 150
+        },
+        {
+          "gain": 0.4,
+          "threshold": 0.2805946390022198,
+          "second": 10,
+          "both": 8,
+          "fp": 150
+        },
+        {
+          "gain": 0.8,
+          "threshold": 0.3908760122769206,
+          "second": 11,
+          "both": 8,
+          "fp": 150
+        }
+      ]
+    },
+    "contrast": {
+      "best": {
+        "gain": 0.05,
+        "threshold": 0.25,
+        "second": 10,
+        "both": 8,
+        "fp": 150
+      },
+      "grid": [
+        {
+          "gain": 0.05,
+          "threshold": 0.25,
+          "second": 10,
+          "both": 8,
+          "fp": 150
+        },
+        {
+          "gain": 0.1,
+          "threshold": 0.2509466409683228,
+          "second": 10,
+          "both": 8,
+          "fp": 150
+        },
+        {
+          "gain": 0.2,
+          "threshold": 0.25195528683677654,
+          "second": 10,
+          "both": 8,
+          "fp": 150
+        },
+        {
+          "gain": 0.4,
+          "threshold": 0.265837214269011,
+          "second": 10,
+          "both": 9,
+          "fp": 150
+        },
+        {
+          "gain": 0.8,
+          "threshold": 0.32593086361885076,
+          "second": 10,
+          "both": 9,
+          "fp": 150
+        }
+      ]
+    }
+  }
+}
