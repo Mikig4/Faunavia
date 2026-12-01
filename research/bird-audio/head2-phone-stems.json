@@ -1,0 +1,1092 @@
+{
+  "role": "synthetic control sources",
+  "sources": [
+    {
+      "id": "XC1183986",
+      "group": "xc/albert dees",
+      "audio": "holdout/xc_stems/XC1183986.wav",
+      "country": "Netherlands",
+      "panel": "xc_stems",
+      "author": "Albert Dees",
+      "author_page": "https://xeno-canto.org/contributor/ZUVRBBDTAP",
+      "device": "Iphone SE",
+      "microphone": "not specified",
+      "date": "2026-07-09",
+      "time": "12:50",
+      "site": "Nationaal Park Zuid-Kennemerland (near  Bloemendaal), Bloemendaal, North Holland",
+      "source": "https://xeno-canto.org/1183986",
+      "url": "https://xeno-canto.org/sounds/uploaded/ZUVRBBDTAP/XC1183986-20260709_12h52_NP-Z-Kennemerl_gierzwaluwen-drinkend.mp3",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source_quality": "C",
+      "uploaded": "2026-10-06",
+      "known_duration_s": 112.6,
+      "metadata_sha256": "0def2082a7705f6205efc0672397cf9503c969adafeec16e1adae24cecc7a620",
+      "annotation_sets": [
+        {
+          "set_name": "Annotation set for 1183986",
+          "set_creator": "AJ Dees",
+          "set_owner": "AJ Dees",
+          "set_license": "CC-BY-4.0",
+          "set_uri": "https://xeno-canto.org/annotation/set/506",
+          "set_creation_date": "2026-10-06 20:43:20",
+          "set_remarks": null,
+          "sha256": "fd04d2711545834574df63159262fb17ae5a71b7419b25d2bfc619b948179a2a"
+        }
+      ],
+      "events": [
+        {
+          "species": "Apus apus",
+          "start_s": 1.7389,
+          "end_s": 1.9096,
+          "annotator": "AJ Dees",
+          "annotation_id": 76435,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 2.155,
+          "end_s": 2.8004,
+          "annotator": "AJ Dees",
+          "annotation_id": 76457,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 3.3818,
+          "end_s": 3.5685,
+          "annotator": "AJ Dees",
+          "annotation_id": 76436,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 3.8299,
+          "end_s": 4.4433,
+          "annotator": "AJ Dees",
+          "annotation_id": 76458,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 5.5368,
+          "end_s": 5.6702,
+          "annotator": "AJ Dees",
+          "annotation_id": 76459,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 5.7075,
+          "end_s": 5.8035,
+          "annotator": "AJ Dees",
+          "annotation_id": 76460,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 6.705,
+          "end_s": 6.8757,
+          "annotator": "AJ Dees",
+          "annotation_id": 76437,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 7.8518,
+          "end_s": 8.0599,
+          "annotator": "AJ Dees",
+          "annotation_id": 76438,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 11.447,
+          "end_s": 11.7884,
+          "annotator": "AJ Dees",
+          "annotation_id": 76461,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 16.8558,
+          "end_s": 16.9465,
+          "annotator": "AJ Dees",
+          "annotation_id": 76462,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 17.0745,
+          "end_s": 17.1599,
+          "annotator": "AJ Dees",
+          "annotation_id": 76463,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 17.5013,
+          "end_s": 17.6133,
+          "annotator": "AJ Dees",
+          "annotation_id": 76464,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 17.9067,
+          "end_s": 18.0293,
+          "annotator": "AJ Dees",
+          "annotation_id": 76465,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 19.8376,
+          "end_s": 20.3123,
+          "annotator": "AJ Dees",
+          "annotation_id": 76466,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 20.4457,
+          "end_s": 20.5951,
+          "annotator": "AJ Dees",
+          "annotation_id": 76491,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 20.9151,
+          "end_s": 21.0325,
+          "annotator": "AJ Dees",
+          "annotation_id": 76492,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 21.2458,
+          "end_s": 21.3258,
+          "annotator": "AJ Dees",
+          "annotation_id": 76493,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 22.302,
+          "end_s": 22.4353,
+          "annotator": "AJ Dees",
+          "annotation_id": 76494,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 23.2461,
+          "end_s": 23.3581,
+          "annotator": "AJ Dees",
+          "annotation_id": 76495,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 27.0493,
+          "end_s": 27.6468,
+          "annotator": "AJ Dees",
+          "annotation_id": 76467,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 32.0581,
+          "end_s": 32.9382,
+          "annotator": "AJ Dees",
+          "annotation_id": 76468,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 33.8237,
+          "end_s": 34.2291,
+          "annotator": "AJ Dees",
+          "annotation_id": 76469,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 34.4211,
+          "end_s": 34.6451,
+          "annotator": "AJ Dees",
+          "annotation_id": 76470,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 34.9012,
+          "end_s": 35.3279,
+          "annotator": "AJ Dees",
+          "annotation_id": 76471,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 38.8378,
+          "end_s": 39.3605,
+          "annotator": "AJ Dees",
+          "annotation_id": 76472,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 39.9366,
+          "end_s": 40.3153,
+          "annotator": "AJ Dees",
+          "annotation_id": 76473,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 43.6491,
+          "end_s": 44.3106,
+          "annotator": "AJ Dees",
+          "annotation_id": 76474,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 45.036,
+          "end_s": 45.1587,
+          "annotator": "AJ Dees",
+          "annotation_id": 76475,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 49.7887,
+          "end_s": 50.2368,
+          "annotator": "AJ Dees",
+          "annotation_id": 76476,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 53.5013,
+          "end_s": 53.912,
+          "annotator": "AJ Dees",
+          "annotation_id": 76477,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 58.0726,
+          "end_s": 58.3607,
+          "annotator": "AJ Dees",
+          "annotation_id": 76478,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 59.0274,
+          "end_s": 59.4222,
+          "annotator": "AJ Dees",
+          "annotation_id": 76479,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 60.7664,
+          "end_s": 61.1611,
+          "annotator": "AJ Dees",
+          "annotation_id": 76480,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 61.4811,
+          "end_s": 62.0945,
+          "annotator": "AJ Dees",
+          "annotation_id": 76481,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 63.8441,
+          "end_s": 64.3349,
+          "annotator": "AJ Dees",
+          "annotation_id": 76482,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 72.1387,
+          "end_s": 72.4641,
+          "annotator": "AJ Dees",
+          "annotation_id": 76483,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 73.0188,
+          "end_s": 73.3816,
+          "annotator": "AJ Dees",
+          "annotation_id": 76484,
+          "set_id": "506"
+        },
+        {
+          "species": "Anthus pratensis",
+          "start_s": 73.6216,
+          "end_s": 73.7496,
+          "annotator": "AJ Dees",
+          "annotation_id": 76439,
+          "set_id": "506"
+        },
+        {
+          "species": "Anthus pratensis",
+          "start_s": 74.3257,
+          "end_s": 74.5071,
+          "annotator": "AJ Dees",
+          "annotation_id": 76440,
+          "set_id": "506"
+        },
+        {
+          "species": "Anthus pratensis",
+          "start_s": 75.4085,
+          "end_s": 75.5472,
+          "annotator": "AJ Dees",
+          "annotation_id": 76441,
+          "set_id": "506"
+        },
+        {
+          "species": "Corvus corone",
+          "start_s": 77.6115,
+          "end_s": 77.8569,
+          "annotator": "AJ Dees",
+          "annotation_id": 76445,
+          "set_id": "506"
+        },
+        {
+          "species": "Corvus corone",
+          "start_s": 78.1503,
+          "end_s": 78.3636,
+          "annotator": "AJ Dees",
+          "annotation_id": 76446,
+          "set_id": "506"
+        },
+        {
+          "species": "Anthus pratensis",
+          "start_s": 80.1826,
+          "end_s": 80.3213,
+          "annotator": "AJ Dees",
+          "annotation_id": 76442,
+          "set_id": "506"
+        },
+        {
+          "species": "Anthus pratensis",
+          "start_s": 81.3187,
+          "end_s": 81.4574,
+          "annotator": "AJ Dees",
+          "annotation_id": 76443,
+          "set_id": "506"
+        },
+        {
+          "species": "Anthus pratensis",
+          "start_s": 81.5001,
+          "end_s": 81.6548,
+          "annotator": "AJ Dees",
+          "annotation_id": 76444,
+          "set_id": "506"
+        },
+        {
+          "species": "Anthus pratensis",
+          "start_s": 84.8286,
+          "end_s": 85.154,
+          "annotator": "AJ Dees",
+          "annotation_id": 76447,
+          "set_id": "506"
+        },
+        {
+          "species": "Anthus pratensis",
+          "start_s": 86.5515,
+          "end_s": 86.6742,
+          "annotator": "AJ Dees",
+          "annotation_id": 76448,
+          "set_id": "506"
+        },
+        {
+          "species": "Anthus pratensis",
+          "start_s": 88.9305,
+          "end_s": 89.0746,
+          "annotator": "AJ Dees",
+          "annotation_id": 76449,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 89.5226,
+          "end_s": 89.9067,
+          "annotator": "AJ Dees",
+          "annotation_id": 76485,
+          "set_id": "506"
+        },
+        {
+          "species": "Anthus pratensis",
+          "start_s": 90.0187,
+          "end_s": 90.1894,
+          "annotator": "AJ Dees",
+          "annotation_id": 76450,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 90.2107,
+          "end_s": 90.5414,
+          "annotator": "AJ Dees",
+          "annotation_id": 76486,
+          "set_id": "506"
+        },
+        {
+          "species": "Anthus pratensis",
+          "start_s": 91.5496,
+          "end_s": 91.7523,
+          "annotator": "AJ Dees",
+          "annotation_id": 76451,
+          "set_id": "506"
+        },
+        {
+          "species": "Anthus pratensis",
+          "start_s": 91.795,
+          "end_s": 91.9656,
+          "annotator": "AJ Dees",
+          "annotation_id": 76452,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 93.2832,
+          "end_s": 93.4165,
+          "annotator": "AJ Dees",
+          "annotation_id": 76487,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 99.4868,
+          "end_s": 99.6201,
+          "annotator": "AJ Dees",
+          "annotation_id": 76488,
+          "set_id": "506"
+        },
+        {
+          "species": "Anthus pratensis",
+          "start_s": 100.154,
+          "end_s": 100.292,
+          "annotator": "AJ Dees",
+          "annotation_id": 76453,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 100.826,
+          "end_s": 100.948,
+          "annotator": "AJ Dees",
+          "annotation_id": 76489,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 104.661,
+          "end_s": 104.768,
+          "annotator": "AJ Dees",
+          "annotation_id": 76490,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 106.677,
+          "end_s": 106.864,
+          "annotator": "AJ Dees",
+          "annotation_id": 76455,
+          "set_id": "506"
+        },
+        {
+          "species": "Apus apus",
+          "start_s": 107.509,
+          "end_s": 107.979,
+          "annotator": "AJ Dees",
+          "annotation_id": 76456,
+          "set_id": "506"
+        },
+        {
+          "species": "Anthus pratensis",
+          "start_s": 109.046,
+          "end_s": 109.168,
+          "annotator": "AJ Dees",
+          "annotation_id": 76454,
+          "set_id": "506"
+        }
+      ],
+      "original_sha256": "890d1abf76c5db6b86f0b56270a2434e30f3f0c6f25a4e39026acd54762a8d31",
+      "sha256": "31009a063c9dc2b6e9616906ac375934ecf50444f785ee209add3569dfdfdc4f",
+      "pcm_sha256": "5651f018663ecba975842b1432f7f2d2a17a7b82a8d87beb3da9d496022e23f7",
+      "frames": 5403426,
+      "channels": 1,
+      "sample_rate": 48000,
+      "duration_s": 112.571375,
+      "event": {
+        "species": "Apus apus",
+        "start_s": 19.8376,
+        "end_s": 20.3123,
+        "annotator": "AJ Dees",
+        "annotation_id": 76466,
+        "set_id": "506"
+      },
+      "shares_recordist_with_natural_panel": false
+    },
+    {
+      "id": "XC1172882",
+      "group": "xc/noah seex svalin",
+      "audio": "holdout/xc_stems/XC1172882.wav",
+      "country": "Sweden",
+      "panel": "xc_stems",
+      "author": "Noah Seex Svalin",
+      "author_page": "https://xeno-canto.org/contributor/HDVURKMSXW",
+      "device": "iphone 13 mini",
+      "microphone": "not specified",
+      "date": "2026-08-22",
+      "time": "04:01",
+      "site": "Norrtälje Municipality, Stockholms län",
+      "source": "https://xeno-canto.org/1172882",
+      "url": "https://xeno-canto.org/sounds/uploaded/HDVURKMSXW/XC1172882-kattuggla_gräsövägen20260822.mp3",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source_quality": "B",
+      "uploaded": "2026-08-22",
+      "known_duration_s": 76.6,
+      "metadata_sha256": "375e5aa6f99105f08792f799142f97aa91bbc20a10ffd595fec23d750cb1f15d",
+      "annotation_sets": [
+        {
+          "set_name": "Annotation set for 1172882",
+          "set_creator": null,
+          "set_owner": null,
+          "set_license": "CC-BY-NC-4.0",
+          "set_uri": "https://xeno-canto.org/annotation/set/436",
+          "set_creation_date": "2026-08-22 21:29:52",
+          "set_remarks": null,
+          "sha256": "642e40a49d022fcac1cf7ce19082e23d17e3c535590e7f60fd163b530d5796b6"
+        }
+      ],
+      "events": [
+        {
+          "species": "Strix aluco",
+          "start_s": 7.3299,
+          "end_s": 7.8583,
+          "annotator": "Noah Seex Svalin",
+          "annotation_id": 74584,
+          "set_id": "436"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 10.3397,
+          "end_s": 11.3849,
+          "annotator": "Noah Seex Svalin",
+          "annotation_id": 74585,
+          "set_id": "436"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 15.4476,
+          "end_s": 16.5818,
+          "annotator": "Noah Seex Svalin",
+          "annotation_id": 74586,
+          "set_id": "436"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 19.8916,
+          "end_s": 20.7084,
+          "annotator": "Noah Seex Svalin",
+          "annotation_id": 74587,
+          "set_id": "436"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 23.1666,
+          "end_s": 24.1537,
+          "annotator": "Noah Seex Svalin",
+          "annotation_id": 74588,
+          "set_id": "436"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 25.5202,
+          "end_s": 26.3602,
+          "annotator": "Noah Seex Svalin",
+          "annotation_id": 74589,
+          "set_id": "436"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 28.1738,
+          "end_s": 29.1919,
+          "annotator": "Noah Seex Svalin",
+          "annotation_id": 74590,
+          "set_id": "436"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 30.4771,
+          "end_s": 31.6307,
+          "annotator": "Noah Seex Svalin",
+          "annotation_id": 74591,
+          "set_id": "436"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 32.9043,
+          "end_s": 34.4682,
+          "annotator": "Noah Seex Svalin",
+          "annotation_id": 74592,
+          "set_id": "436"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 35.4999,
+          "end_s": 36.7541,
+          "annotator": "Noah Seex Svalin",
+          "annotation_id": 74593,
+          "set_id": "436"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 38.2251,
+          "end_s": 39.2974,
+          "annotator": "Noah Seex Svalin",
+          "annotation_id": 74594,
+          "set_id": "436"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 40.9194,
+          "end_s": 41.891,
+          "annotator": "Noah Seex Svalin",
+          "annotation_id": 74595,
+          "set_id": "436"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 43.6021,
+          "end_s": 44.864,
+          "annotator": "Noah Seex Svalin",
+          "annotation_id": 74596,
+          "set_id": "436"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 46.6544,
+          "end_s": 47.8274,
+          "annotator": "Noah Seex Svalin",
+          "annotation_id": 74597,
+          "set_id": "436"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 62.1446,
+          "end_s": 62.9033,
+          "annotator": "Noah Seex Svalin",
+          "annotation_id": 74598,
+          "set_id": "436"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 65.5763,
+          "end_s": 66.5131,
+          "annotator": "Noah Seex Svalin",
+          "annotation_id": 74599,
+          "set_id": "436"
+        }
+      ],
+      "original_sha256": "c524a58fdeb3a7fe2a8a6e40236192396ef4d2c1f8660f424fc5345ee502fbe8",
+      "sha256": "af070da1ec3fe1846145e9d4dbd648a435732509eb245cece034bb9e28448048",
+      "pcm_sha256": "e75c326a2e6aea58e5d1f5b9d1c5fba1fe7521ee6db2d918687434ee005279ee",
+      "frames": 3377088,
+      "channels": 1,
+      "sample_rate": 44100,
+      "duration_s": 76.57795918367347,
+      "event": {
+        "species": "Strix aluco",
+        "start_s": 43.6021,
+        "end_s": 44.864,
+        "annotator": "Noah Seex Svalin",
+        "annotation_id": 74596,
+        "set_id": "436"
+      },
+      "shares_recordist_with_natural_panel": false
+    },
+    {
+      "id": "XC1151800",
+      "group": "xc/andrew mccafferty",
+      "audio": "holdout/xc_stems/XC1151800.wav",
+      "country": "Canada",
+      "panel": "xc_stems",
+      "author": "Andrew McCafferty",
+      "author_page": "https://xeno-canto.org/contributor/HMSTLGFWNA",
+      "device": "Pixel 8 (mobile phone)",
+      "microphone": "Internal mic",
+      "date": "2026-05-21",
+      "time": "12:00",
+      "site": "Rose Valley Provincial Park, Central Okanagan, British Columbia",
+      "source": "https://xeno-canto.org/1151800",
+      "url": "https://xeno-canto.org/sounds/uploaded/HMSTLGFWNA/XC1151800-2026-05-21-12_00-veery-rose-valley.mp3",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source_quality": "D",
+      "uploaded": "2026-06-30",
+      "known_duration_s": 31.3,
+      "metadata_sha256": "3baaa58b97ac1aaaf5ef664329562fa61265139b3822842fcac54b6f59db3a32",
+      "annotation_sets": [
+        {
+          "set_name": "Annotation set for 1151800",
+          "set_creator": null,
+          "set_owner": null,
+          "set_license": "CC-BY-NC-4.0",
+          "set_uri": "https://xeno-canto.org/annotation/set/289",
+          "set_creation_date": "2026-07-01 15:02:51",
+          "set_remarks": null,
+          "sha256": "31cc7d80ebbe92e23091f79014749a45cd28ec68fdf46db4631fe169ed39c2c3"
+        }
+      ],
+      "events": [
+        {
+          "species": "Catharus fuscescens",
+          "start_s": 0.4054,
+          "end_s": 1.87,
+          "annotator": "Andrew McCafferty",
+          "annotation_id": 72119,
+          "set_id": "289"
+        },
+        {
+          "species": "Catharus fuscescens",
+          "start_s": 7.8196,
+          "end_s": 9.3053,
+          "annotator": "Andrew McCafferty",
+          "annotation_id": 72120,
+          "set_id": "289"
+        },
+        {
+          "species": "Catharus fuscescens",
+          "start_s": 13.4349,
+          "end_s": 15.0012,
+          "annotator": "Andrew McCafferty",
+          "annotation_id": 72121,
+          "set_id": "289"
+        },
+        {
+          "species": "Catharus fuscescens",
+          "start_s": 18.8925,
+          "end_s": 20.6295,
+          "annotator": "Andrew McCafferty",
+          "annotation_id": 72122,
+          "set_id": "289"
+        },
+        {
+          "species": "Catharus fuscescens",
+          "start_s": 22.7739,
+          "end_s": 24.4902,
+          "annotator": "Andrew McCafferty",
+          "annotation_id": 72123,
+          "set_id": "289"
+        },
+        {
+          "species": "Catharus fuscescens",
+          "start_s": 28.8628,
+          "end_s": 30.7048,
+          "annotator": "Andrew McCafferty",
+          "annotation_id": 72124,
+          "set_id": "289"
+        }
+      ],
+      "original_sha256": "c07e1387dd8a2576e59cd6712d4a12ee3d4e5428c98e84ce49fdcc0e567f875a",
+      "sha256": "02ddd0aaf7fc85464e2c6b783240bb08f9510fe5b6f545ec9dcabb2e1bcfb451",
+      "pcm_sha256": "4900f7dd59616b530dec3f2c5a83a9bacb44fa1cc39471681e1c7e02cafbf961",
+      "frames": 1381580,
+      "channels": 1,
+      "sample_rate": 44100,
+      "duration_s": 31.328344671201815,
+      "event": {
+        "species": "Catharus fuscescens",
+        "start_s": 22.7739,
+        "end_s": 24.4902,
+        "annotator": "Andrew McCafferty",
+        "annotation_id": 72123,
+        "set_id": "289"
+      },
+      "shares_recordist_with_natural_panel": false
+    },
+    {
+      "id": "XC761957",
+      "group": "xc/vladimir nemcek",
+      "audio": "holdout/xc_stems/XC761957.wav",
+      "country": "Slovakia",
+      "panel": "xc_stems",
+      "author": "Vladimír Nemček",
+      "author_page": "https://xeno-canto.org/contributor/BDXEJXAEVH",
+      "device": "Xiaomi Redmi 8",
+      "microphone": "not specified",
+      "date": "2020-04-21",
+      "time": "?",
+      "site": "Lesopark (near  Bratislava), Bratislava III, Bratislava Region",
+      "source": "https://xeno-canto.org/761957",
+      "url": "https://xeno-canto.org/sounds/uploaded/BDXEJXAEVH/XC761957-sovy_20200421_tabor_zeleznastudnicka.mp3",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source_quality": "B",
+      "uploaded": "2022-11-19",
+      "known_duration_s": 75.0,
+      "metadata_sha256": "e0092453c6b1f30bb27e944b6856184a799687ff18cc10945614e0d818d6c709",
+      "annotation_sets": [
+        {
+          "set_name": "Annotation set for 761957",
+          "set_creator": "Vladimír Nemček",
+          "set_owner": "Vladimír Nemček",
+          "set_license": "CC-BY-NC-4.0",
+          "set_uri": "https://xeno-canto.org/annotation/set/295",
+          "set_creation_date": "2026-07-01 15:40:38",
+          "set_remarks": null,
+          "sha256": "5109a4eb1c8076ed1e9461e11aa41204d93ceab6372836b50d0820c7620dcb4c"
+        }
+      ],
+      "events": [
+        {
+          "species": "Strix aluco",
+          "start_s": 2.5391,
+          "end_s": 3.6486,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72187,
+          "set_id": "295"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 4.278,
+          "end_s": 5.1528,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72188,
+          "set_id": "295"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 5.5369,
+          "end_s": 6.0703,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72189,
+          "set_id": "295"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 8.4387,
+          "end_s": 9.1961,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72190,
+          "set_id": "295"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 13.0125,
+          "end_s": 14.0822,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72191,
+          "set_id": "295"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 14.5168,
+          "end_s": 15.7358,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72192,
+          "set_id": "295"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 18.6165,
+          "end_s": 19.7365,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72193,
+          "set_id": "295"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 20.9635,
+          "end_s": 23.8651,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72194,
+          "set_id": "295"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 26.0736,
+          "end_s": 27.247,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72195,
+          "set_id": "295"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 34.0927,
+          "end_s": 35.5469,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72201,
+          "set_id": "295"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 50.8582,
+          "end_s": 52.0936,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72202,
+          "set_id": "295"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 53.2799,
+          "end_s": 55.0167,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72203,
+          "set_id": "295"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 55.1733,
+          "end_s": 56.0622,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72196,
+          "set_id": "295"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 56.0481,
+          "end_s": 57.0864,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72197,
+          "set_id": "295"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 66.1011,
+          "end_s": 67.0399,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72198,
+          "set_id": "295"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 67.5733,
+          "end_s": 68.8109,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72199,
+          "set_id": "295"
+        },
+        {
+          "species": "Strix aluco",
+          "start_s": 69.2269,
+          "end_s": 70.2511,
+          "annotator": "Vladimír Nemček",
+          "annotation_id": 72200,
+          "set_id": "295"
+        }
+      ],
+      "original_sha256": "cdc03bb9e4ad082ea00705ffac0c1649cc2ce6112478ee3814788a2bdd8ed408",
+      "sha256": "151f5d6472d64e3b687f749df8bd62ae6a4d344f311c97d00277a45a817c040d",
+      "pcm_sha256": "6ef89bc974e48ee2528f3166e3fec11e0956e7b7700a4ab137605f0f83452490",
+      "frames": 3601465,
+      "channels": 1,
+      "sample_rate": 48000,
+      "duration_s": 75.03052083333333,
+      "event": {
+        "species": "Strix aluco",
+        "start_s": 26.0736,
+        "end_s": 27.247,
+        "annotator": "Vladimír Nemček",
+        "annotation_id": 72195,
+        "set_id": "295"
+      },
+      "shares_recordist_with_natural_panel": false
+    },
+    {
+      "id": "XC1082243",
+      "group": "xc/kalvin chan",
+      "audio": "holdout/xc_stems/XC1082243.wav",
+      "country": "Indonesia",
+      "panel": "xc_stems",
+      "author": "Kalvin Chan",
+      "author_page": "https://xeno-canto.org/contributor/ZNKQBOEQKP",
+      "device": "Google Pixel 10",
+      "microphone": "RØDE VideoMic GO II",
+      "date": "2026-01-18",
+      "time": "19:30",
+      "site": "Mount Kerinci, West Sumatra, Sumatra",
+      "source": "https://xeno-canto.org/1082243",
+      "url": "https://xeno-canto.org/sounds/uploaded/ZNKQBOEQKP/XC1082243-2026-01-18-19_31-SUMF.mp3",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source_quality": "A",
+      "uploaded": "2026-02-20",
+      "known_duration_s": 7.9,
+      "metadata_sha256": "1eeb9964fb7471c772c59188c2f0c3f695dc30a710ef449d364a224070b18342",
+      "annotation_sets": [
+        {
+          "set_name": "Annotation set for 1082243",
+          "set_creator": null,
+          "set_owner": null,
+          "set_license": "CC-BY-NC-4.0",
+          "set_uri": "https://xeno-canto.org/annotation/set/274",
+          "set_creation_date": "2026-06-29 18:23:09",
+          "set_remarks": null,
+          "sha256": "7f36cc7270f3b1420cceadefe1e4cb89abdd644d905f47198237b01eb794c1aa"
+        }
+      ],
+      "events": [
+        {
+          "species": "Batrachostomus poliolophus",
+          "start_s": 0.1648,
+          "end_s": 1.3406,
+          "annotator": "Kalvin Chan",
+          "annotation_id": 71768,
+          "set_id": "274"
+        },
+        {
+          "species": "Batrachostomus poliolophus",
+          "start_s": 2.0707,
+          "end_s": 3.2692,
+          "annotator": "Kalvin Chan",
+          "annotation_id": 71769,
+          "set_id": "274"
+        },
+        {
+          "species": "Batrachostomus poliolophus",
+          "start_s": 3.8281,
+          "end_s": 5.1073,
+          "annotator": "Kalvin Chan",
+          "annotation_id": 71770,
+          "set_id": "274"
+        },
+        {
+          "species": "Batrachostomus poliolophus",
+          "start_s": 5.6953,
+          "end_s": 6.9713,
+          "annotator": "Kalvin Chan",
+          "annotation_id": 71771,
+          "set_id": "274"
+        }
+      ],
+      "original_sha256": "9ec6691ba95b4dd6bfb5b0b76b2c544ddbaee4d68ee193d55cea22c18a5ad5b4",
+      "sha256": "19eb86920e437845e646b557fd82b932e9e8e01654825437e103f3cf71f54a7c",
+      "pcm_sha256": "44b5b50b0893917bdcf73e636193164364d68bd3405f3d0f0335990e38f0f14c",
+      "frames": 348108,
+      "channels": 1,
+      "sample_rate": 44100,
+      "duration_s": 7.893605442176871,
+      "event": {
+        "species": "Batrachostomus poliolophus",
+        "start_s": 3.8281,
+        "end_s": 5.1073,
+        "annotator": "Kalvin Chan",
+        "annotation_id": 71770,
+        "set_id": "274"
+      },
+      "shares_recordist_with_natural_panel": true
+    }
+  ]
+}
