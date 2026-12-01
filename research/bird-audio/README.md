@@ -32,6 +32,8 @@ Il [test dei richiami ripetuti](RICHIAMI-RIPETUTI.md) verifica il confronto loca
 
 La [ricerca sui filtri in frequenza e sulla testa BirdNET](FILTRI-E-TESTA.md) confronta i metodi per seguire un richiamo debole, conta le coppie guadagnate e perse con il passa-alto e descrive come allenare un classificatore su registrazioni da telefono.
 
+Il [protocollo di addestramento della testa](PROTOCOLLO-TESTA.md) specifica feature, controlli con e senza la seconda voce, ruolo dei modelli di Markov e criteri per la verifica su nuovi telefoni italiani.
+
 La [prova sui telefoni](TELEFONI.md) confronta BirdNET con e senza attenuazione del fondo su vocalizzazioni naturalmente sovrapposte, con risultati per la seconda specie e il dettaglio dei casi italiani.
 
 L'[esperimento di estrazione per specie](ESTRAZIONE.md) ricostruisce una traccia mono per ogni candidata e misura sia la fedeltà del suono su miscele controllate, sia il riconoscimento su telefoni e registrazioni ambientali.
