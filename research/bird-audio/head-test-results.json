@@ -1,0 +1,3557 @@
+{
+  "finished": "2026-12-01T11:52:59.236711+00:00",
+  "lock_sha256": "c09540fb8fc1eed5bd85cdd2b56648830ac9ff836a7b5bb7f3319830176a4642",
+  "predictions_sha256": "8a564475ec4c9f720a81bbb2af56eb3adb56a17aada8d1098b9ef27e84a14d52",
+  "selected": "birdnet",
+  "panels": {
+    "Warblr-negative": {
+      "records": 360,
+      "audio_files": 360,
+      "groups": 360,
+      "countries": [
+        "United Kingdom"
+      ],
+      "variants": {
+        "birdnet": {
+          "focal_n": 0,
+          "focal": 0,
+          "focal_top1": 0,
+          "focal_top3": 0,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 81,
+          "seconds": 3603.2736961451224,
+          "unmatched_windows": 93
+        },
+        "offset": {
+          "focal_n": 0,
+          "focal": 0,
+          "focal_top1": 0,
+          "focal_top3": 0,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 81,
+          "seconds": 3603.2736961451224,
+          "unmatched_windows": 93
+        },
+        "embedding": {
+          "focal_n": 0,
+          "focal": 0,
+          "focal_top1": 0,
+          "focal_top3": 0,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 100,
+          "seconds": 3603.2736961451224,
+          "unmatched_windows": 115
+        },
+        "temporal": {
+          "focal_n": 0,
+          "focal": 0,
+          "focal_top1": 0,
+          "focal_top3": 0,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 184,
+          "seconds": 3603.2736961451224,
+          "unmatched_windows": 215
+        },
+        "spectral": {
+          "focal_n": 0,
+          "focal": 0,
+          "focal_top1": 0,
+          "focal_top3": 0,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 193,
+          "seconds": 3603.2736961451224,
+          "unmatched_windows": 228
+        },
+        "acoustic": {
+          "focal_n": 0,
+          "focal": 0,
+          "focal_top1": 0,
+          "focal_top3": 0,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 161,
+          "seconds": 3603.2736961451224,
+          "unmatched_windows": 191
+        },
+        "paired": {
+          "focal_n": 0,
+          "focal": 0,
+          "focal_top1": 0,
+          "focal_top3": 0,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 172,
+          "seconds": 3603.2736961451224,
+          "unmatched_windows": 198
+        }
+      },
+      "discordance": {
+        "offset": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "embedding": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "temporal": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "spectral": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "paired": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "paired_delta": {
+        "offset": {
+          "fp": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "embedding": {
+          "fp": {
+            "delta": 0.3163789642789559,
+            "ci95": [
+              0.18258597146640204,
+              0.48205291452637905
+            ]
+          }
+        },
+        "temporal": {
+          "fp": {
+            "delta": 1.7151070168806557,
+            "ci95": [
+              1.3359836524500304,
+              2.1163717915594957
+            ]
+          }
+        },
+        "spectral": {
+          "fp": {
+            "delta": 1.8649707368022665,
+            "ci95": [
+              1.4612043925735148,
+              2.320121614106954
+            ]
+          }
+        },
+        "acoustic": {
+          "fp": {
+            "delta": 1.3321219548587617,
+            "ci95": [
+              1.0154660558859627,
+              1.6803869832473406
+            ]
+          }
+        },
+        "paired": {
+          "fp": {
+            "delta": 1.5152887236518415,
+            "ci95": [
+              1.1633900965479715,
+              1.900905824310712
+            ]
+          }
+        }
+      }
+    },
+    "acadia_aru": {
+      "records": 216,
+      "audio_files": 18,
+      "groups": 18,
+      "countries": [
+        "United States"
+      ],
+      "variants": {
+        "birdnet": {
+          "focal_n": 25,
+          "focal": 21,
+          "focal_top1": 13,
+          "focal_top3": 23,
+          "second_n": 25,
+          "second": 16,
+          "second_top1": 7,
+          "second_top3": 19,
+          "pair_n": 25,
+          "pair": 13,
+          "fp": 15,
+          "seconds": 1075.0,
+          "unmatched_windows": 21
+        },
+        "offset": {
+          "focal_n": 25,
+          "focal": 21,
+          "focal_top1": 13,
+          "focal_top3": 23,
+          "second_n": 25,
+          "second": 16,
+          "second_top1": 7,
+          "second_top3": 19,
+          "pair_n": 25,
+          "pair": 13,
+          "fp": 15,
+          "seconds": 1075.0,
+          "unmatched_windows": 21
+        },
+        "embedding": {
+          "focal_n": 25,
+          "focal": 21,
+          "focal_top1": 13,
+          "focal_top3": 23,
+          "second_n": 25,
+          "second": 16,
+          "second_top1": 7,
+          "second_top3": 19,
+          "pair_n": 25,
+          "pair": 13,
+          "fp": 15,
+          "seconds": 1075.0,
+          "unmatched_windows": 21
+        },
+        "temporal": {
+          "focal_n": 25,
+          "focal": 21,
+          "focal_top1": 13,
+          "focal_top3": 23,
+          "second_n": 25,
+          "second": 16,
+          "second_top1": 7,
+          "second_top3": 19,
+          "pair_n": 25,
+          "pair": 13,
+          "fp": 15,
+          "seconds": 1075.0,
+          "unmatched_windows": 21
+        },
+        "spectral": {
+          "focal_n": 25,
+          "focal": 21,
+          "focal_top1": 13,
+          "focal_top3": 23,
+          "second_n": 25,
+          "second": 16,
+          "second_top1": 7,
+          "second_top3": 19,
+          "pair_n": 25,
+          "pair": 13,
+          "fp": 17,
+          "seconds": 1075.0,
+          "unmatched_windows": 23
+        },
+        "acoustic": {
+          "focal_n": 25,
+          "focal": 21,
+          "focal_top1": 13,
+          "focal_top3": 23,
+          "second_n": 25,
+          "second": 16,
+          "second_top1": 7,
+          "second_top3": 19,
+          "pair_n": 25,
+          "pair": 13,
+          "fp": 17,
+          "seconds": 1075.0,
+          "unmatched_windows": 23
+        },
+        "paired": {
+          "focal_n": 25,
+          "focal": 21,
+          "focal_top1": 13,
+          "focal_top3": 23,
+          "second_n": 25,
+          "second": 16,
+          "second_top1": 7,
+          "second_top3": 19,
+          "pair_n": 25,
+          "pair": 13,
+          "fp": 17,
+          "seconds": 1075.0,
+          "unmatched_windows": 23
+        }
+      },
+      "discordance": {
+        "offset": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "embedding": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "temporal": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "spectral": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "paired": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "paired_delta": {
+        "offset": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "fp": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "embedding": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "fp": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "temporal": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "fp": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "spectral": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "fp": {
+            "delta": 0.11162790697674418,
+            "ci95": [
+              0.0,
+              0.27906976744186046
+            ]
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "fp": {
+            "delta": 0.11162790697674418,
+            "ci95": [
+              0.0,
+              0.27906976744186046
+            ]
+          }
+        },
+        "paired": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "fp": {
+            "delta": 0.11162790697674418,
+            "ci95": [
+              0.0,
+              0.27906976744186046
+            ]
+          }
+        }
+      }
+    },
+    "ceb_phones": {
+      "records": 1,
+      "audio_files": 1,
+      "groups": 1,
+      "countries": [
+        "United Kingdom"
+      ],
+      "variants": {
+        "birdnet": {
+          "focal_n": 1,
+          "focal": 1,
+          "focal_top1": 1,
+          "focal_top3": 1,
+          "second_n": 1,
+          "second": 1,
+          "second_top1": 0,
+          "second_top3": 1,
+          "pair_n": 1,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "offset": {
+          "focal_n": 1,
+          "focal": 1,
+          "focal_top1": 1,
+          "focal_top3": 1,
+          "second_n": 1,
+          "second": 1,
+          "second_top1": 0,
+          "second_top3": 1,
+          "pair_n": 1,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "embedding": {
+          "focal_n": 1,
+          "focal": 1,
+          "focal_top1": 0,
+          "focal_top3": 1,
+          "second_n": 1,
+          "second": 1,
+          "second_top1": 1,
+          "second_top3": 1,
+          "pair_n": 1,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "temporal": {
+          "focal_n": 1,
+          "focal": 1,
+          "focal_top1": 0,
+          "focal_top3": 1,
+          "second_n": 1,
+          "second": 1,
+          "second_top1": 1,
+          "second_top3": 1,
+          "pair_n": 1,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "spectral": {
+          "focal_n": 1,
+          "focal": 1,
+          "focal_top1": 0,
+          "focal_top3": 1,
+          "second_n": 1,
+          "second": 1,
+          "second_top1": 1,
+          "second_top3": 1,
+          "pair_n": 1,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "acoustic": {
+          "focal_n": 1,
+          "focal": 1,
+          "focal_top1": 0,
+          "focal_top3": 1,
+          "second_n": 1,
+          "second": 1,
+          "second_top1": 1,
+          "second_top3": 1,
+          "pair_n": 1,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "paired": {
+          "focal_n": 1,
+          "focal": 1,
+          "focal_top1": 0,
+          "focal_top3": 1,
+          "second_n": 1,
+          "second": 1,
+          "second_top1": 1,
+          "second_top3": 1,
+          "pair_n": 1,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        }
+      },
+      "discordance": {
+        "offset": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "embedding": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "temporal": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "spectral": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "paired": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "paired_delta": {
+        "offset": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "embedding": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "temporal": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "spectral": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "phone_confirmed_overlap": {
+      "records": 4,
+      "audio_files": 4,
+      "groups": 3,
+      "countries": [
+        "India",
+        "Russian Federation",
+        "United Kingdom"
+      ],
+      "variants": {
+        "birdnet": {
+          "focal_n": 4,
+          "focal": 2,
+          "focal_top1": 2,
+          "focal_top3": 3,
+          "second_n": 4,
+          "second": 2,
+          "second_top1": 1,
+          "second_top3": 3,
+          "pair_n": 4,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "offset": {
+          "focal_n": 4,
+          "focal": 2,
+          "focal_top1": 2,
+          "focal_top3": 3,
+          "second_n": 4,
+          "second": 2,
+          "second_top1": 1,
+          "second_top3": 3,
+          "pair_n": 4,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "embedding": {
+          "focal_n": 4,
+          "focal": 2,
+          "focal_top1": 1,
+          "focal_top3": 3,
+          "second_n": 4,
+          "second": 2,
+          "second_top1": 2,
+          "second_top3": 3,
+          "pair_n": 4,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "temporal": {
+          "focal_n": 4,
+          "focal": 2,
+          "focal_top1": 1,
+          "focal_top3": 3,
+          "second_n": 4,
+          "second": 2,
+          "second_top1": 2,
+          "second_top3": 3,
+          "pair_n": 4,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "spectral": {
+          "focal_n": 4,
+          "focal": 2,
+          "focal_top1": 1,
+          "focal_top3": 3,
+          "second_n": 4,
+          "second": 2,
+          "second_top1": 2,
+          "second_top3": 3,
+          "pair_n": 4,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "acoustic": {
+          "focal_n": 4,
+          "focal": 2,
+          "focal_top1": 1,
+          "focal_top3": 3,
+          "second_n": 4,
+          "second": 2,
+          "second_top1": 2,
+          "second_top3": 3,
+          "pair_n": 4,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "paired": {
+          "focal_n": 4,
+          "focal": 2,
+          "focal_top1": 1,
+          "focal_top3": 3,
+          "second_n": 4,
+          "second": 2,
+          "second_top1": 2,
+          "second_top3": 3,
+          "pair_n": 4,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        }
+      },
+      "discordance": {
+        "offset": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "embedding": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "temporal": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "spectral": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "paired": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "paired_delta": {
+        "offset": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "embedding": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "temporal": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "spectral": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "sonoma_minutes": {
+      "records": 96,
+      "audio_files": 8,
+      "groups": 8,
+      "countries": [
+        "United States"
+      ],
+      "variants": {
+        "birdnet": {
+          "focal_n": 0,
+          "focal": 0,
+          "focal_top1": 0,
+          "focal_top3": 0,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "offset": {
+          "focal_n": 0,
+          "focal": 0,
+          "focal_top1": 0,
+          "focal_top3": 0,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "embedding": {
+          "focal_n": 0,
+          "focal": 0,
+          "focal_top1": 0,
+          "focal_top3": 0,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "temporal": {
+          "focal_n": 0,
+          "focal": 0,
+          "focal_top1": 0,
+          "focal_top3": 0,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "spectral": {
+          "focal_n": 0,
+          "focal": 0,
+          "focal_top1": 0,
+          "focal_top3": 0,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "acoustic": {
+          "focal_n": 0,
+          "focal": 0,
+          "focal_top1": 0,
+          "focal_top3": 0,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "paired": {
+          "focal_n": 0,
+          "focal": 0,
+          "focal_top1": 0,
+          "focal_top3": 0,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        }
+      },
+      "discordance": {
+        "offset": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "embedding": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "temporal": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "spectral": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "paired": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "paired_delta": {
+        "offset": {},
+        "embedding": {},
+        "temporal": {},
+        "spectral": {},
+        "acoustic": {},
+        "paired": {}
+      }
+    },
+    "xc_annotations": {
+      "records": 3,
+      "audio_files": 3,
+      "groups": 2,
+      "countries": [
+        "India",
+        "Russian Federation"
+      ],
+      "variants": {
+        "birdnet": {
+          "focal_n": 3,
+          "focal": 1,
+          "focal_top1": 1,
+          "focal_top3": 2,
+          "second_n": 3,
+          "second": 1,
+          "second_top1": 1,
+          "second_top3": 2,
+          "pair_n": 3,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "offset": {
+          "focal_n": 3,
+          "focal": 1,
+          "focal_top1": 1,
+          "focal_top3": 2,
+          "second_n": 3,
+          "second": 1,
+          "second_top1": 1,
+          "second_top3": 2,
+          "pair_n": 3,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "embedding": {
+          "focal_n": 3,
+          "focal": 1,
+          "focal_top1": 1,
+          "focal_top3": 2,
+          "second_n": 3,
+          "second": 1,
+          "second_top1": 1,
+          "second_top3": 2,
+          "pair_n": 3,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "temporal": {
+          "focal_n": 3,
+          "focal": 1,
+          "focal_top1": 1,
+          "focal_top3": 2,
+          "second_n": 3,
+          "second": 1,
+          "second_top1": 1,
+          "second_top3": 2,
+          "pair_n": 3,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "spectral": {
+          "focal_n": 3,
+          "focal": 1,
+          "focal_top1": 1,
+          "focal_top3": 2,
+          "second_n": 3,
+          "second": 1,
+          "second_top1": 1,
+          "second_top3": 2,
+          "pair_n": 3,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "acoustic": {
+          "focal_n": 3,
+          "focal": 1,
+          "focal_top1": 1,
+          "focal_top3": 2,
+          "second_n": 3,
+          "second": 1,
+          "second_top1": 1,
+          "second_top3": 2,
+          "pair_n": 3,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "paired": {
+          "focal_n": 3,
+          "focal": 1,
+          "focal_top1": 1,
+          "focal_top3": 2,
+          "second_n": 3,
+          "second": 1,
+          "second_top1": 1,
+          "second_top3": 2,
+          "pair_n": 3,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        }
+      },
+      "discordance": {
+        "offset": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "embedding": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "temporal": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "spectral": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "paired": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "paired_delta": {
+        "offset": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "embedding": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "temporal": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "spectral": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "xc_intl": {
+      "records": 32,
+      "audio_files": 32,
+      "groups": 22,
+      "countries": [
+        "Argentina",
+        "Australia",
+        "Brazil",
+        "Burkina Faso",
+        "Canada",
+        "Chile",
+        "Colombia",
+        "Czech Republic",
+        "Estonia",
+        "Georgia",
+        "Guatemala",
+        "Mexico",
+        "Panama",
+        "Philippines",
+        "Spain",
+        "Sweden",
+        "United Kingdom",
+        "United States"
+      ],
+      "variants": {
+        "birdnet": {
+          "focal_n": 32,
+          "focal": 24,
+          "focal_top1": 19,
+          "focal_top3": 25,
+          "second_n": 32,
+          "second": 22,
+          "second_top1": 4,
+          "second_top3": 22,
+          "pair_n": 32,
+          "pair": 16,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "offset": {
+          "focal_n": 32,
+          "focal": 24,
+          "focal_top1": 19,
+          "focal_top3": 25,
+          "second_n": 32,
+          "second": 22,
+          "second_top1": 4,
+          "second_top3": 22,
+          "pair_n": 32,
+          "pair": 16,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "embedding": {
+          "focal_n": 32,
+          "focal": 24,
+          "focal_top1": 19,
+          "focal_top3": 25,
+          "second_n": 32,
+          "second": 22,
+          "second_top1": 4,
+          "second_top3": 22,
+          "pair_n": 32,
+          "pair": 16,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "temporal": {
+          "focal_n": 32,
+          "focal": 24,
+          "focal_top1": 18,
+          "focal_top3": 25,
+          "second_n": 32,
+          "second": 22,
+          "second_top1": 4,
+          "second_top3": 21,
+          "pair_n": 32,
+          "pair": 16,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "spectral": {
+          "focal_n": 32,
+          "focal": 24,
+          "focal_top1": 18,
+          "focal_top3": 25,
+          "second_n": 32,
+          "second": 22,
+          "second_top1": 4,
+          "second_top3": 21,
+          "pair_n": 32,
+          "pair": 16,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "acoustic": {
+          "focal_n": 32,
+          "focal": 24,
+          "focal_top1": 18,
+          "focal_top3": 25,
+          "second_n": 32,
+          "second": 22,
+          "second_top1": 4,
+          "second_top3": 21,
+          "pair_n": 32,
+          "pair": 16,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "paired": {
+          "focal_n": 32,
+          "focal": 24,
+          "focal_top1": 18,
+          "focal_top3": 25,
+          "second_n": 32,
+          "second": 22,
+          "second_top1": 4,
+          "second_top3": 21,
+          "pair_n": 32,
+          "pair": 16,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        }
+      },
+      "discordance": {
+        "offset": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "embedding": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "temporal": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "spectral": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "paired": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "paired_delta": {
+        "offset": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "embedding": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "temporal": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "spectral": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "phone_file_pair": {
+      "records": 44,
+      "audio_files": 44,
+      "groups": 32,
+      "countries": [
+        "Argentina",
+        "Australia",
+        "Brazil",
+        "Burkina Faso",
+        "Canada",
+        "Chile",
+        "Colombia",
+        "Czech Republic",
+        "Estonia",
+        "Georgia",
+        "Guatemala",
+        "Italy",
+        "Mexico",
+        "Panama",
+        "Philippines",
+        "Spain",
+        "Sweden",
+        "United Kingdom",
+        "United States"
+      ],
+      "variants": {
+        "birdnet": {
+          "focal_n": 44,
+          "focal": 32,
+          "focal_top1": 26,
+          "focal_top3": 33,
+          "second_n": 44,
+          "second": 29,
+          "second_top1": 6,
+          "second_top3": 29,
+          "pair_n": 44,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "offset": {
+          "focal_n": 44,
+          "focal": 32,
+          "focal_top1": 26,
+          "focal_top3": 33,
+          "second_n": 44,
+          "second": 29,
+          "second_top1": 6,
+          "second_top3": 29,
+          "pair_n": 44,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "embedding": {
+          "focal_n": 44,
+          "focal": 32,
+          "focal_top1": 26,
+          "focal_top3": 34,
+          "second_n": 44,
+          "second": 29,
+          "second_top1": 6,
+          "second_top3": 29,
+          "pair_n": 44,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "temporal": {
+          "focal_n": 44,
+          "focal": 32,
+          "focal_top1": 26,
+          "focal_top3": 34,
+          "second_n": 44,
+          "second": 29,
+          "second_top1": 5,
+          "second_top3": 27,
+          "pair_n": 44,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "spectral": {
+          "focal_n": 44,
+          "focal": 32,
+          "focal_top1": 26,
+          "focal_top3": 33,
+          "second_n": 44,
+          "second": 29,
+          "second_top1": 5,
+          "second_top3": 28,
+          "pair_n": 44,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "acoustic": {
+          "focal_n": 44,
+          "focal": 32,
+          "focal_top1": 26,
+          "focal_top3": 33,
+          "second_n": 44,
+          "second": 29,
+          "second_top1": 5,
+          "second_top3": 28,
+          "pair_n": 44,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "paired": {
+          "focal_n": 44,
+          "focal": 32,
+          "focal_top1": 26,
+          "focal_top3": 33,
+          "second_n": 44,
+          "second": 29,
+          "second_top1": 4,
+          "second_top3": 28,
+          "pair_n": 44,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        }
+      },
+      "discordance": {
+        "offset": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "embedding": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "temporal": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "spectral": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "paired": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "paired_delta": {
+        "offset": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "embedding": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "temporal": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "spectral": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "phone_file_focal": {
+      "records": 67,
+      "audio_files": 67,
+      "groups": 49,
+      "countries": [
+        "Argentina",
+        "Australia",
+        "Brazil",
+        "Burkina Faso",
+        "Canada",
+        "Chile",
+        "Colombia",
+        "Czech Republic",
+        "Estonia",
+        "Georgia",
+        "Guatemala",
+        "Italy",
+        "Mexico",
+        "Panama",
+        "Philippines",
+        "Spain",
+        "Sweden",
+        "United Kingdom",
+        "United States"
+      ],
+      "variants": {
+        "birdnet": {
+          "focal_n": 67,
+          "focal": 50,
+          "focal_top1": 44,
+          "focal_top3": 51,
+          "second_n": 44,
+          "second": 29,
+          "second_top1": 6,
+          "second_top3": 29,
+          "pair_n": 44,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "offset": {
+          "focal_n": 67,
+          "focal": 50,
+          "focal_top1": 44,
+          "focal_top3": 51,
+          "second_n": 44,
+          "second": 29,
+          "second_top1": 6,
+          "second_top3": 29,
+          "pair_n": 44,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "embedding": {
+          "focal_n": 67,
+          "focal": 50,
+          "focal_top1": 44,
+          "focal_top3": 52,
+          "second_n": 44,
+          "second": 29,
+          "second_top1": 6,
+          "second_top3": 29,
+          "pair_n": 44,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "temporal": {
+          "focal_n": 67,
+          "focal": 50,
+          "focal_top1": 44,
+          "focal_top3": 52,
+          "second_n": 44,
+          "second": 29,
+          "second_top1": 5,
+          "second_top3": 27,
+          "pair_n": 44,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "spectral": {
+          "focal_n": 67,
+          "focal": 50,
+          "focal_top1": 44,
+          "focal_top3": 51,
+          "second_n": 44,
+          "second": 29,
+          "second_top1": 5,
+          "second_top3": 28,
+          "pair_n": 44,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "acoustic": {
+          "focal_n": 67,
+          "focal": 50,
+          "focal_top1": 44,
+          "focal_top3": 51,
+          "second_n": 44,
+          "second": 29,
+          "second_top1": 5,
+          "second_top3": 28,
+          "pair_n": 44,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "paired": {
+          "focal_n": 67,
+          "focal": 50,
+          "focal_top1": 44,
+          "focal_top3": 51,
+          "second_n": 44,
+          "second": 29,
+          "second_top1": 4,
+          "second_top3": 28,
+          "pair_n": 44,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        }
+      },
+      "discordance": {
+        "offset": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "embedding": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "temporal": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "spectral": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "paired": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "paired_delta": {
+        "offset": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "embedding": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "temporal": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "spectral": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "xc_italy": {
+      "records": 12,
+      "audio_files": 12,
+      "groups": 10,
+      "countries": [
+        "Italy"
+      ],
+      "variants": {
+        "birdnet": {
+          "focal_n": 12,
+          "focal": 8,
+          "focal_top1": 7,
+          "focal_top3": 8,
+          "second_n": 12,
+          "second": 7,
+          "second_top1": 2,
+          "second_top3": 7,
+          "pair_n": 12,
+          "pair": 5,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "offset": {
+          "focal_n": 12,
+          "focal": 8,
+          "focal_top1": 7,
+          "focal_top3": 8,
+          "second_n": 12,
+          "second": 7,
+          "second_top1": 2,
+          "second_top3": 7,
+          "pair_n": 12,
+          "pair": 5,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "embedding": {
+          "focal_n": 12,
+          "focal": 8,
+          "focal_top1": 7,
+          "focal_top3": 9,
+          "second_n": 12,
+          "second": 7,
+          "second_top1": 2,
+          "second_top3": 7,
+          "pair_n": 12,
+          "pair": 5,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "temporal": {
+          "focal_n": 12,
+          "focal": 8,
+          "focal_top1": 8,
+          "focal_top3": 9,
+          "second_n": 12,
+          "second": 7,
+          "second_top1": 1,
+          "second_top3": 6,
+          "pair_n": 12,
+          "pair": 5,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "spectral": {
+          "focal_n": 12,
+          "focal": 8,
+          "focal_top1": 8,
+          "focal_top3": 8,
+          "second_n": 12,
+          "second": 7,
+          "second_top1": 1,
+          "second_top3": 7,
+          "pair_n": 12,
+          "pair": 5,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "acoustic": {
+          "focal_n": 12,
+          "focal": 8,
+          "focal_top1": 8,
+          "focal_top3": 8,
+          "second_n": 12,
+          "second": 7,
+          "second_top1": 1,
+          "second_top3": 7,
+          "pair_n": 12,
+          "pair": 5,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "paired": {
+          "focal_n": 12,
+          "focal": 8,
+          "focal_top1": 8,
+          "focal_top3": 8,
+          "second_n": 12,
+          "second": 7,
+          "second_top1": 0,
+          "second_top3": 7,
+          "pair_n": 12,
+          "pair": 5,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        }
+      },
+      "discordance": {
+        "offset": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "embedding": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "temporal": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "spectral": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "paired": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "paired_delta": {
+        "offset": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "embedding": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "temporal": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "spectral": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "xc_italy_focal": {
+      "records": 23,
+      "audio_files": 23,
+      "groups": 23,
+      "countries": [
+        "Italy"
+      ],
+      "variants": {
+        "birdnet": {
+          "focal_n": 23,
+          "focal": 18,
+          "focal_top1": 18,
+          "focal_top3": 18,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "offset": {
+          "focal_n": 23,
+          "focal": 18,
+          "focal_top1": 18,
+          "focal_top3": 18,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "embedding": {
+          "focal_n": 23,
+          "focal": 18,
+          "focal_top1": 18,
+          "focal_top3": 18,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "temporal": {
+          "focal_n": 23,
+          "focal": 18,
+          "focal_top1": 18,
+          "focal_top3": 18,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "spectral": {
+          "focal_n": 23,
+          "focal": 18,
+          "focal_top1": 18,
+          "focal_top3": 18,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "acoustic": {
+          "focal_n": 23,
+          "focal": 18,
+          "focal_top1": 18,
+          "focal_top3": 18,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        },
+        "paired": {
+          "focal_n": 23,
+          "focal": 18,
+          "focal_top1": 18,
+          "focal_top3": 18,
+          "second_n": 0,
+          "second": 0,
+          "second_top1": 0,
+          "second_top3": 0,
+          "pair_n": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0,
+          "unmatched_windows": 0
+        }
+      },
+      "discordance": {
+        "offset": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "embedding": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "temporal": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "spectral": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "paired": {
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "paired_delta": {
+        "offset": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "embedding": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "temporal": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "spectral": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "acoustic": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

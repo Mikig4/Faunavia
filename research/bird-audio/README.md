@@ -34,6 +34,8 @@ La [ricerca sui filtri in frequenza e sulla testa BirdNET](FILTRI-E-TESTA.md) co
 
 Il [protocollo di addestramento della testa](PROTOCOLLO-TESTA.md) specifica feature, controlli con e senza la seconda voce, ruolo dei modelli di Markov e criteri per la verifica su nuovi telefoni italiani.
 
+Il [confronto delle teste addestrate su nuovi telefoni](TEST-TESTA-TELEFONI.md) misura il recupero della focale, della seconda specie e i falsi suggerimenti al minuto, con cross-validation per gruppi e test finale a uso singolo.
+
 La [prova sui telefoni](TELEFONI.md) confronta BirdNET con e senza attenuazione del fondo su vocalizzazioni naturalmente sovrapposte, con risultati per la seconda specie e il dettaglio dei casi italiani.
 
 L'[esperimento di estrazione per specie](ESTRAZIONE.md) ricostruisce una traccia mono per ogni candidata e misura sia la fedeltà del suono su miscele controllate, sia il riconoscimento su telefoni e registrazioni ambientali.
