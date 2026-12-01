@@ -1,0 +1,2061 @@
+{
+  "finished": "2026-12-01T13:32:28.699551+00:00",
+  "sha256": "601dfb101dda6b0fff115f6381e3c0eccefb03af974a555e51b66fa8931db098",
+  "lock_sha256": "108cc746a9a68841ce5efab45a53c5600e8d7339b44bdeb565d24f05dec15050",
+  "panels": {
+    "coincident_point": {
+      "records": 1,
+      "groups": 1,
+      "metrics": {
+        "birdnet": {
+          "focal": 0,
+          "second": 1,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 1,
+          "second_n": 1,
+          "pair_n": 1
+        },
+        "mined": {
+          "focal": 0,
+          "second": 1,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 1,
+          "second_n": 1,
+          "pair_n": 1
+        },
+        "guarded": {
+          "focal": 0,
+          "second": 1,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 1,
+          "second_n": 1,
+          "pair_n": 1
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "controlled": {
+      "records": 246,
+      "groups": 1,
+      "metrics": {
+        "birdnet": {
+          "focal": 102,
+          "second": 60,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 246,
+          "second_n": 246,
+          "pair_n": 246
+        },
+        "mined": {
+          "focal": 102,
+          "second": 61,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 246,
+          "second_n": 246,
+          "pair_n": 246
+        },
+        "guarded": {
+          "focal": 102,
+          "second": 60,
+          "pair": 21,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 246,
+          "second_n": 246,
+          "pair_n": 246
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.4065040650406504,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 1,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "controlled_db_-12": {
+      "records": 82,
+      "groups": 1,
+      "metrics": {
+        "birdnet": {
+          "focal": 34,
+          "second": 19,
+          "pair": 7,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 82,
+          "second_n": 82,
+          "pair_n": 82
+        },
+        "mined": {
+          "focal": 34,
+          "second": 19,
+          "pair": 7,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 82,
+          "second_n": 82,
+          "pair_n": 82
+        },
+        "guarded": {
+          "focal": 34,
+          "second": 19,
+          "pair": 7,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 82,
+          "second_n": 82,
+          "pair_n": 82
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "controlled_db_-6": {
+      "records": 82,
+      "groups": 1,
+      "metrics": {
+        "birdnet": {
+          "focal": 35,
+          "second": 19,
+          "pair": 6,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 82,
+          "second_n": 82,
+          "pair_n": 82
+        },
+        "mined": {
+          "focal": 35,
+          "second": 19,
+          "pair": 6,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 82,
+          "second_n": 82,
+          "pair_n": 82
+        },
+        "guarded": {
+          "focal": 35,
+          "second": 19,
+          "pair": 6,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 82,
+          "second_n": 82,
+          "pair_n": 82
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "controlled_db_0": {
+      "records": 82,
+      "groups": 1,
+      "metrics": {
+        "birdnet": {
+          "focal": 33,
+          "second": 22,
+          "pair": 8,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 82,
+          "second_n": 82,
+          "pair_n": 82
+        },
+        "mined": {
+          "focal": 33,
+          "second": 23,
+          "pair": 8,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 82,
+          "second_n": 82,
+          "pair_n": 82
+        },
+        "guarded": {
+          "focal": 33,
+          "second": 22,
+          "pair": 8,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 82,
+          "second_n": 82,
+          "pair_n": 82
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 1.2195121951219512,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 1,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "controlled_ordered_across_windows": {
+      "records": 54,
+      "groups": 1,
+      "metrics": {
+        "birdnet": {
+          "focal": 27,
+          "second": 12,
+          "pair": 6,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 54,
+          "second_n": 54,
+          "pair_n": 54
+        },
+        "mined": {
+          "focal": 27,
+          "second": 12,
+          "pair": 6,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 54,
+          "second_n": 54,
+          "pair_n": 54
+        },
+        "guarded": {
+          "focal": 27,
+          "second": 12,
+          "pair": 6,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 54,
+          "second_n": 54,
+          "pair_n": 54
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "controlled_ordered_same_window": {
+      "records": 96,
+      "groups": 1,
+      "metrics": {
+        "birdnet": {
+          "focal": 37,
+          "second": 27,
+          "pair": 6,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 96,
+          "second_n": 96,
+          "pair_n": 96
+        },
+        "mined": {
+          "focal": 37,
+          "second": 27,
+          "pair": 6,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 96,
+          "second_n": 96,
+          "pair_n": 96
+        },
+        "guarded": {
+          "focal": 37,
+          "second": 27,
+          "pair": 6,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 96,
+          "second_n": 96,
+          "pair_n": 96
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "controlled_overlap": {
+      "records": 96,
+      "groups": 1,
+      "metrics": {
+        "birdnet": {
+          "focal": 38,
+          "second": 21,
+          "pair": 9,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 96,
+          "second_n": 96,
+          "pair_n": 96
+        },
+        "mined": {
+          "focal": 38,
+          "second": 22,
+          "pair": 9,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 96,
+          "second_n": 96,
+          "pair_n": 96
+        },
+        "guarded": {
+          "focal": 38,
+          "second": 21,
+          "pair": 9,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 96,
+          "second_n": 96,
+          "pair_n": 96
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 1.0416666666666667,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 1,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "explicit_entry": {
+      "records": 4,
+      "groups": 4,
+      "metrics": {
+        "birdnet": {
+          "focal": 3,
+          "second": 2,
+          "pair": 2,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 4,
+          "second_n": 4,
+          "pair_n": 4
+        },
+        "mined": {
+          "focal": 3,
+          "second": 2,
+          "pair": 2,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 4,
+          "second_n": 4,
+          "pair_n": 4
+        },
+        "guarded": {
+          "focal": 3,
+          "second": 2,
+          "pair": 2,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 4,
+          "second_n": 4,
+          "pair_n": 4
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "human_boxes_coarse_file": {
+      "records": 4,
+      "groups": 1,
+      "metrics": {
+        "birdnet": {
+          "focal": 2,
+          "second": 2,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 4,
+          "second_n": 4,
+          "pair_n": 4
+        },
+        "mined": {
+          "focal": 2,
+          "second": 2,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 4,
+          "second_n": 4,
+          "pair_n": 4
+        },
+        "guarded": {
+          "focal": 2,
+          "second": 2,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 4,
+          "second_n": 4,
+          "pair_n": 4
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "human_boxes_fine": {
+      "records": 3,
+      "groups": 2,
+      "metrics": {
+        "birdnet": {
+          "focal": 2,
+          "second": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 3,
+          "second_n": 3,
+          "pair_n": 3
+        },
+        "mined": {
+          "focal": 2,
+          "second": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 3,
+          "second_n": 3,
+          "pair_n": 3
+        },
+        "guarded": {
+          "focal": 2,
+          "second": 0,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 3,
+          "second_n": 3,
+          "pair_n": 3
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "marked_background": {
+      "records": 5,
+      "groups": 5,
+      "metrics": {
+        "birdnet": {
+          "focal": 4,
+          "second": 2,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 5,
+          "second_n": 5,
+          "pair_n": 5
+        },
+        "mined": {
+          "focal": 4,
+          "second": 2,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 5,
+          "second_n": 5,
+          "pair_n": 5
+        },
+        "guarded": {
+          "focal": 4,
+          "second": 2,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 5,
+          "second_n": 5,
+          "pair_n": 5
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "natural_file_tags": {
+      "records": 67,
+      "groups": 63,
+      "metrics": {
+        "birdnet": {
+          "focal": 56,
+          "second": 38,
+          "pair": 34,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 67,
+          "second_n": 67,
+          "pair_n": 67
+        },
+        "mined": {
+          "focal": 56,
+          "second": 38,
+          "pair": 34,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 67,
+          "second_n": 67,
+          "pair_n": 67
+        },
+        "guarded": {
+          "focal": 56,
+          "second": 38,
+          "pair": 34,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 67,
+          "second_n": 67,
+          "pair_n": 67
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "natural_localized": {
+      "records": 19,
+      "groups": 17,
+      "metrics": {
+        "birdnet": {
+          "focal": 13,
+          "second": 8,
+          "pair": 5,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 19,
+          "second_n": 19,
+          "pair_n": 19
+        },
+        "mined": {
+          "focal": 13,
+          "second": 8,
+          "pair": 5,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 19,
+          "second_n": 19,
+          "pair_n": 19
+        },
+        "guarded": {
+          "focal": 13,
+          "second": 8,
+          "pair": 5,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 19,
+          "second_n": 19,
+          "pair_n": 19
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "natural_ordered": {
+      "records": 13,
+      "groups": 11,
+      "metrics": {
+        "birdnet": {
+          "focal": 9,
+          "second": 5,
+          "pair": 4,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 13,
+          "second_n": 13,
+          "pair_n": 13
+        },
+        "mined": {
+          "focal": 9,
+          "second": 5,
+          "pair": 4,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 13,
+          "second_n": 13,
+          "pair_n": 13
+        },
+        "guarded": {
+          "focal": 9,
+          "second": 5,
+          "pair": 4,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 13,
+          "second_n": 13,
+          "pair_n": 13
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "negative_phone": {
+      "records": 400,
+      "groups": 400,
+      "metrics": {
+        "birdnet": {
+          "focal": 0,
+          "second": 0,
+          "pair": 0,
+          "fp": 96,
+          "seconds": 4023.4520181405896,
+          "focal_n": 0,
+          "second_n": 0,
+          "pair_n": 0
+        },
+        "mined": {
+          "focal": 0,
+          "second": 0,
+          "pair": 0,
+          "fp": 96,
+          "seconds": 4023.4520181405896,
+          "focal_n": 0,
+          "second_n": 0,
+          "pair_n": 0
+        },
+        "guarded": {
+          "focal": 0,
+          "second": 0,
+          "pair": 0,
+          "fp": 95,
+          "seconds": 4023.4520181405896,
+          "focal_n": 0,
+          "second_n": 0,
+          "pair_n": 0
+        }
+      },
+      "delta": {
+        "mined": {
+          "fp": {
+            "delta": 0.0,
+            "ci95": [
+              -0.07429153046866518,
+              0.07450465188022797
+            ]
+          }
+        },
+        "guarded": {
+          "fp": {
+            "delta": -0.014912567548830514,
+            "ci95": [
+              -0.04490254939508504,
+              0.0
+            ]
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "ordered_points": {
+      "records": 6,
+      "groups": 5,
+      "metrics": {
+        "birdnet": {
+          "focal": 4,
+          "second": 3,
+          "pair": 2,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 6,
+          "second_n": 6,
+          "pair_n": 6
+        },
+        "mined": {
+          "focal": 4,
+          "second": 3,
+          "pair": 2,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 6,
+          "second_n": 6,
+          "pair_n": 6
+        },
+        "guarded": {
+          "focal": 4,
+          "second": 3,
+          "pair": 2,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 6,
+          "second_n": 6,
+          "pair_n": 6
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "ordered_same_window_coarse_file": {
+      "records": 1,
+      "groups": 1,
+      "metrics": {
+        "birdnet": {
+          "focal": 0,
+          "second": 1,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 1,
+          "second_n": 1,
+          "pair_n": 1
+        },
+        "mined": {
+          "focal": 0,
+          "second": 1,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 1,
+          "second_n": 1,
+          "pair_n": 1
+        },
+        "guarded": {
+          "focal": 0,
+          "second": 1,
+          "pair": 0,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 1,
+          "second_n": 1,
+          "pair_n": 1
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "overlap_coarse_file": {
+      "records": 3,
+      "groups": 1,
+      "metrics": {
+        "birdnet": {
+          "focal": 2,
+          "second": 1,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 3,
+          "second_n": 3,
+          "pair_n": 3
+        },
+        "mined": {
+          "focal": 2,
+          "second": 1,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 3,
+          "second_n": 3,
+          "pair_n": 3
+        },
+        "guarded": {
+          "focal": 2,
+          "second": 1,
+          "pair": 1,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 3,
+          "second_n": 3,
+          "pair_n": 3
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": null
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": null
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    },
+    "recordist_times": {
+      "records": 16,
+      "groups": 15,
+      "metrics": {
+        "birdnet": {
+          "focal": 11,
+          "second": 8,
+          "pair": 5,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 16,
+          "second_n": 16,
+          "pair_n": 16
+        },
+        "mined": {
+          "focal": 11,
+          "second": 8,
+          "pair": 5,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 16,
+          "second_n": 16,
+          "pair_n": 16
+        },
+        "guarded": {
+          "focal": 11,
+          "second": 8,
+          "pair": 5,
+          "fp": 0,
+          "seconds": 0.0,
+          "focal_n": 16,
+          "second_n": 16,
+          "pair_n": 16
+        }
+      },
+      "delta": {
+        "mined": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "guarded": {
+          "focal": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "second": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pair": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "discordance": {
+        "mined": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "guarded": {
+          "second": {
+            "gained": 0,
+            "lost": 0
+          },
+          "focal": {
+            "gained": 0,
+            "lost": 0
+          },
+          "pair": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    }
+  }
+}

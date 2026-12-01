@@ -1,0 +1,2761 @@
+{
+  "test_lock": "108cc746a9a68841ce5efab45a53c5600e8d7339b44bdeb565d24f05dec15050",
+  "prediction_sha256": "601dfb101dda6b0fff115f6381e3c0eccefb03af974a555e51b66fa8931db098",
+  "cases": [
+    {
+      "id": "XC187124",
+      "source": "https://xeno-canto.org/187124",
+      "device": "iPhone",
+      "country": "Italy",
+      "reference": "Phoenicurus phoenicurus",
+      "time_s": 57,
+      "panels": [
+        "natural_localized",
+        "recordist_times",
+        "marked_background"
+      ],
+      "trained": true,
+      "guarded_scale": 0.0,
+      "branches": {
+        "birdnet": {
+          "at_reference": true,
+          "anywhere": true
+        },
+        "guarded": {
+          "at_reference": true,
+          "anywhere": true
+        },
+        "mined": {
+          "at_reference": true,
+          "anywhere": true
+        }
+      }
+    },
+    {
+      "id": "XC785542",
+      "source": "https://xeno-canto.org/785542",
+      "device": "iPhone13Pro",
+      "country": "Australia",
+      "reference": "Trichoglossus moluccanus",
+      "time_s": 1,
+      "panels": [
+        "natural_localized",
+        "recordist_times",
+        "marked_background"
+      ],
+      "trained": false,
+      "guarded_scale": 0,
+      "branches": {
+        "birdnet": {
+          "at_reference": true,
+          "anywhere": true
+        },
+        "guarded": {
+          "at_reference": true,
+          "anywhere": true
+        },
+        "mined": {
+          "at_reference": true,
+          "anywhere": true
+        }
+      }
+    },
+    {
+      "id": "XC884943",
+      "source": "https://xeno-canto.org/884943",
+      "device": "Samsung Galaxy A34 5G",
+      "country": "Australia",
+      "reference": "Acanthiza lineata",
+      "time_s": 6,
+      "panels": [
+        "natural_localized",
+        "recordist_times",
+        "explicit_entry",
+        "natural_ordered"
+      ],
+      "trained": false,
+      "guarded_scale": 0,
+      "branches": {
+        "birdnet": {
+          "at_reference": false,
+          "anywhere": true
+        },
+        "guarded": {
+          "at_reference": false,
+          "anywhere": true
+        },
+        "mined": {
+          "at_reference": false,
+          "anywhere": true
+        }
+      }
+    },
+    {
+      "id": "XC978637",
+      "source": "https://xeno-canto.org/978637",
+      "device": "Phone",
+      "country": "Puerto Rico",
+      "reference": "Zenaida macroura",
+      "time_s": 27,
+      "panels": [
+        "natural_localized",
+        "recordist_times",
+        "ordered_points",
+        "natural_ordered"
+      ],
+      "trained": false,
+      "guarded_scale": 0,
+      "branches": {
+        "birdnet": {
+          "at_reference": true,
+          "anywhere": true
+        },
+        "guarded": {
+          "at_reference": true,
+          "anywhere": true
+        },
+        "mined": {
+          "at_reference": true,
+          "anywhere": true
+        }
+      }
+    },
+    {
+      "id": "XC1064651",
+      "source": "https://xeno-canto.org/1064651",
+      "device": "iPhone",
+      "country": "Italy",
+      "reference": "Jynx torquilla",
+      "time_s": 4,
+      "panels": [
+        "natural_localized",
+        "recordist_times",
+        "explicit_entry",
+        "natural_ordered"
+      ],
+      "trained": false,
+      "guarded_scale": 0,
+      "branches": {
+        "birdnet": {
+          "at_reference": true,
+          "anywhere": true
+        },
+        "guarded": {
+          "at_reference": true,
+          "anywhere": true
+        },
+        "mined": {
+          "at_reference": true,
+          "anywhere": true
+        }
+      }
+    },
+    {
+      "id": "XC1092530",
+      "source": "https://xeno-canto.org/1092530",
+      "device": "Redmi 12",
+      "country": "Mexico",
+      "reference": "Turdus rufopalliatus",
+      "time_s": 47,
+      "panels": [
+        "natural_localized",
+        "recordist_times",
+        "marked_background"
+      ],
+      "trained": false,
+      "guarded_scale": 0,
+      "branches": {
+        "birdnet": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "guarded": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "mined": {
+          "at_reference": false,
+          "anywhere": false
+        }
+      }
+    },
+    {
+      "id": "XC1140509",
+      "source": "https://xeno-canto.org/1140509",
+      "device": "iPhone 14",
+      "country": "United States",
+      "reference": "Accipiter cooperii",
+      "time_s": 16,
+      "panels": [
+        "natural_localized",
+        "recordist_times",
+        "coincident_point"
+      ],
+      "trained": false,
+      "guarded_scale": 0,
+      "branches": {
+        "birdnet": {
+          "at_reference": true,
+          "anywhere": true
+        },
+        "guarded": {
+          "at_reference": true,
+          "anywhere": true
+        },
+        "mined": {
+          "at_reference": true,
+          "anywhere": true
+        }
+      }
+    },
+    {
+      "id": "XC859306",
+      "source": "https://xeno-canto.org/859306",
+      "device": "iPhone",
+      "country": "Sweden",
+      "reference": "Fulica atra",
+      "time_s": 273,
+      "panels": [
+        "natural_localized",
+        "recordist_times",
+        "ordered_points",
+        "natural_ordered"
+      ],
+      "trained": false,
+      "guarded_scale": 0,
+      "branches": {
+        "birdnet": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "guarded": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "mined": {
+          "at_reference": false,
+          "anywhere": false
+        }
+      }
+    },
+    {
+      "id": "XC859296",
+      "source": "https://xeno-canto.org/859296",
+      "device": "iPhone",
+      "country": "Sweden",
+      "reference": "Poecile montanus",
+      "time_s": 560,
+      "panels": [
+        "natural_localized",
+        "recordist_times",
+        "ordered_points",
+        "natural_ordered"
+      ],
+      "trained": true,
+      "guarded_scale": 0.0,
+      "branches": {
+        "birdnet": {
+          "at_reference": true,
+          "anywhere": true
+        },
+        "guarded": {
+          "at_reference": true,
+          "anywhere": true
+        },
+        "mined": {
+          "at_reference": true,
+          "anywhere": true
+        }
+      }
+    },
+    {
+      "id": "XC858248",
+      "source": "https://xeno-canto.org/858248",
+      "device": "ARBIMON II - (LG Cellphone)",
+      "country": "Madagascar",
+      "reference": "Neomixis tenella",
+      "time_s": 23,
+      "panels": [
+        "natural_localized",
+        "recordist_times",
+        "ordered_points",
+        "natural_ordered"
+      ],
+      "trained": false,
+      "guarded_scale": 0,
+      "branches": {
+        "birdnet": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "guarded": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "mined": {
+          "at_reference": false,
+          "anywhere": false
+        }
+      }
+    },
+    {
+      "id": "XC896938",
+      "source": "https://xeno-canto.org/896938",
+      "device": "Android smartphone",
+      "country": "Mexico",
+      "reference": "Lampornis clemenciae",
+      "time_s": 3,
+      "panels": [
+        "natural_localized",
+        "recordist_times",
+        "ordered_points",
+        "natural_ordered"
+      ],
+      "trained": false,
+      "guarded_scale": 0,
+      "branches": {
+        "birdnet": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "guarded": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "mined": {
+          "at_reference": false,
+          "anywhere": false
+        }
+      }
+    },
+    {
+      "id": "XC1041387",
+      "source": "https://xeno-canto.org/1041387",
+      "device": "Pixel 7 phone",
+      "country": "Australia",
+      "reference": "Trichoglossus moluccanus",
+      "time_s": 20,
+      "panels": [
+        "natural_localized",
+        "recordist_times",
+        "marked_background"
+      ],
+      "trained": false,
+      "guarded_scale": 0,
+      "branches": {
+        "birdnet": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "guarded": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "mined": {
+          "at_reference": false,
+          "anywhere": false
+        }
+      }
+    },
+    {
+      "id": "XC982267",
+      "source": "https://xeno-canto.org/982267",
+      "device": "iPhone 11",
+      "country": "United States",
+      "reference": "Leucophaeus atricilla",
+      "time_s": 4,
+      "panels": [
+        "natural_localized",
+        "recordist_times",
+        "explicit_entry",
+        "natural_ordered"
+      ],
+      "trained": false,
+      "guarded_scale": 0,
+      "branches": {
+        "birdnet": {
+          "at_reference": true,
+          "anywhere": true
+        },
+        "guarded": {
+          "at_reference": true,
+          "anywhere": true
+        },
+        "mined": {
+          "at_reference": true,
+          "anywhere": true
+        }
+      }
+    },
+    {
+      "id": "XC766468",
+      "source": "https://xeno-canto.org/766468",
+      "device": "Apple iPhone 7 Plus",
+      "country": "United States",
+      "reference": "Gygis alba",
+      "time_s": 0,
+      "panels": [
+        "natural_localized",
+        "recordist_times",
+        "marked_background"
+      ],
+      "trained": false,
+      "guarded_scale": 0,
+      "branches": {
+        "birdnet": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "guarded": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "mined": {
+          "at_reference": false,
+          "anywhere": false
+        }
+      }
+    },
+    {
+      "id": "XC923422",
+      "source": "https://xeno-canto.org/923422",
+      "device": "Cell phone",
+      "country": "United States",
+      "reference": "Vireo griseus",
+      "time_s": 4,
+      "panels": [
+        "natural_localized",
+        "recordist_times",
+        "ordered_points",
+        "natural_ordered"
+      ],
+      "trained": false,
+      "guarded_scale": 0,
+      "branches": {
+        "birdnet": {
+          "at_reference": true,
+          "anywhere": true
+        },
+        "guarded": {
+          "at_reference": true,
+          "anywhere": true
+        },
+        "mined": {
+          "at_reference": true,
+          "anywhere": true
+        }
+      }
+    },
+    {
+      "id": "XC1073694",
+      "source": "https://xeno-canto.org/1073694",
+      "device": "iPhone",
+      "country": "Australia",
+      "reference": "Cacomantis variolosus",
+      "time_s": 17,
+      "panels": [
+        "natural_localized",
+        "recordist_times",
+        "explicit_entry",
+        "natural_ordered"
+      ],
+      "trained": false,
+      "guarded_scale": 0,
+      "branches": {
+        "birdnet": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "guarded": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "mined": {
+          "at_reference": false,
+          "anywhere": false
+        }
+      }
+    },
+    {
+      "id": "XC795302",
+      "source": "https://xeno-canto.org/795302",
+      "device": "Cell phone",
+      "country": "Portugal",
+      "reference": "Cyanistes caeruleus",
+      "time_s": 4.74,
+      "panels": [
+        "natural_localized",
+        "natural_ordered",
+        "human_boxes_fine"
+      ],
+      "trained": true,
+      "guarded_scale": 0.5,
+      "branches": {
+        "birdnet": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "guarded": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "mined": {
+          "at_reference": false,
+          "anywhere": false
+        }
+      }
+    },
+    {
+      "id": "XC1196140",
+      "source": "https://xeno-canto.org/1196140",
+      "device": "iPhone 16e",
+      "country": "Kenya",
+      "reference": "Corvus albus",
+      "time_s": 7.9054,
+      "panels": [
+        "natural_localized",
+        "natural_ordered",
+        "human_boxes_fine"
+      ],
+      "trained": false,
+      "guarded_scale": 0,
+      "branches": {
+        "birdnet": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "guarded": {
+          "at_reference": false,
+          "anywhere": false
+        },
+        "mined": {
+          "at_reference": false,
+          "anywhere": false
+        }
+      }
+    },
+    {
+      "id": "XC1196191",
+      "source": "https://xeno-canto.org/1196191",
+      "device": "iPhone SE",
+      "country": "Kenya",
+      "reference": "Motacilla aguimp",
+      "time_s": 26.4788,
+      "panels": [
+        "natural_localized",
+        "natural_ordered",
+        "human_boxes_fine"
+      ],
+      "trained": false,
+      "guarded_scale": 0,
+      "branches": {
+        "birdnet": {
+          "at_reference": false,
+          "anywhere": true
+        },
+        "guarded": {
+          "at_reference": false,
+          "anywhere": true
+        },
+        "mined": {
+          "at_reference": false,
+          "anywhere": true
+        }
+      }
+    }
+  ],
+  "negative_counts": {
+    "birdnet": {
+      "Acrocephalus scirpaceus": 1,
+      "Alauda arvensis": 1,
+      "Alcedo atthis": 1,
+      "Anthus pratensis": 1,
+      "Aramus guarauna": 1,
+      "Ardea purpurea": 1,
+      "Asio otus": 1,
+      "Attila spadiceus": 1,
+      "Branta canadensis": 1,
+      "Bubo virginianus": 3,
+      "Buteo buteo": 1,
+      "Buteo jamaicensis": 1,
+      "Certhia americana": 1,
+      "Chlorophoneus sulfureopectus": 1,
+      "Columba livia": 2,
+      "Columba palumbus": 9,
+      "Corvus brachyrhynchos": 1,
+      "Corvus macrorhynchos": 1,
+      "Corvus monedula": 4,
+      "Dacelo novaeguineae": 1,
+      "Dendrocopos major": 1,
+      "Emberiza cia": 1,
+      "Erithacus rubecula": 9,
+      "Fringilla coelebs": 1,
+      "Fulica atra": 1,
+      "Fulmarus glacialis": 1,
+      "Gallus gallus": 1,
+      "Garrulax merulinus": 1,
+      "Gavia stellata": 1,
+      "Hirundo rustica": 1,
+      "Larus argentatus": 2,
+      "Larus delawarensis": 1,
+      "Larus fuscus": 1,
+      "Larus michahellis": 1,
+      "Loxia curvirostra": 2,
+      "Mellisuga helenae": 1,
+      "Melospiza melodia": 1,
+      "Nannus troglodytes": 3,
+      "Numenius phaeopus": 1,
+      "Parus major": 2,
+      "Passer domesticus": 3,
+      "Pheugopedius genibarbis": 1,
+      "Phylloscopus fuscatus": 1,
+      "Pica hudsonia": 1,
+      "Pica pica": 2,
+      "Pluvialis squatarola": 1,
+      "Prunella modularis": 2,
+      "Regulus ignicapilla": 1,
+      "Regulus regulus": 2,
+      "Regulus satrapa": 1,
+      "Seiurus aurocapilla": 1,
+      "Serinus serinus": 2,
+      "Sitta europaea": 3,
+      "Streptopelia decaocto": 2,
+      "Strix aluco": 1,
+      "Sylvia atricapilla": 1,
+      "Turdus merula": 3,
+      "Upupa epops": 1
+    },
+    "guarded": {
+      "Acrocephalus scirpaceus": 1,
+      "Alauda arvensis": 1,
+      "Alcedo atthis": 1,
+      "Anthus pratensis": 1,
+      "Aramus guarauna": 1,
+      "Ardea purpurea": 1,
+      "Asio otus": 1,
+      "Attila spadiceus": 1,
+      "Branta canadensis": 1,
+      "Bubo virginianus": 3,
+      "Buteo buteo": 1,
+      "Buteo jamaicensis": 1,
+      "Certhia americana": 1,
+      "Chlorophoneus sulfureopectus": 1,
+      "Columba livia": 2,
+      "Columba palumbus": 8,
+      "Corvus brachyrhynchos": 1,
+      "Corvus macrorhynchos": 1,
+      "Corvus monedula": 4,
+      "Dacelo novaeguineae": 1,
+      "Dendrocopos major": 1,
+      "Emberiza cia": 1,
+      "Erithacus rubecula": 9,
+      "Fringilla coelebs": 1,
+      "Fulica atra": 1,
+      "Fulmarus glacialis": 1,
+      "Gallus gallus": 1,
+      "Garrulax merulinus": 1,
+      "Gavia stellata": 1,
+      "Hirundo rustica": 1,
+      "Larus argentatus": 2,
+      "Larus delawarensis": 1,
+      "Larus fuscus": 1,
+      "Larus michahellis": 1,
+      "Loxia curvirostra": 2,
+      "Mellisuga helenae": 1,
+      "Melospiza melodia": 1,
+      "Nannus troglodytes": 3,
+      "Numenius phaeopus": 1,
+      "Parus major": 2,
+      "Passer domesticus": 3,
+      "Pheugopedius genibarbis": 1,
+      "Phylloscopus fuscatus": 1,
+      "Pica hudsonia": 1,
+      "Pica pica": 2,
+      "Pluvialis squatarola": 1,
+      "Prunella modularis": 2,
+      "Regulus ignicapilla": 1,
+      "Regulus regulus": 2,
+      "Regulus satrapa": 1,
+      "Seiurus aurocapilla": 1,
+      "Serinus serinus": 2,
+      "Sitta europaea": 3,
+      "Streptopelia decaocto": 2,
+      "Strix aluco": 1,
+      "Sylvia atricapilla": 1,
+      "Turdus merula": 3,
+      "Upupa epops": 1
+    },
+    "mined": {
+      "Acrocephalus scirpaceus": 1,
+      "Alauda arvensis": 1,
+      "Alcedo atthis": 1,
+      "Anthus pratensis": 1,
+      "Aramus guarauna": 1,
+      "Ardea purpurea": 1,
+      "Asio otus": 1,
+      "Attila spadiceus": 1,
+      "Branta canadensis": 1,
+      "Bubo virginianus": 3,
+      "Buteo buteo": 1,
+      "Buteo jamaicensis": 1,
+      "Certhia americana": 1,
+      "Chlorophoneus sulfureopectus": 1,
+      "Columba livia": 2,
+      "Columba palumbus": 7,
+      "Corvus brachyrhynchos": 1,
+      "Corvus macrorhynchos": 1,
+      "Corvus monedula": 4,
+      "Dacelo novaeguineae": 1,
+      "Dendrocopos major": 1,
+      "Emberiza cia": 1,
+      "Erithacus rubecula": 8,
+      "Fringilla coelebs": 1,
+      "Fulica atra": 1,
+      "Fulmarus glacialis": 1,
+      "Gallus gallus": 1,
+      "Garrulax merulinus": 1,
+      "Gavia stellata": 1,
+      "Hirundo rustica": 1,
+      "Larus argentatus": 2,
+      "Larus delawarensis": 1,
+      "Larus fuscus": 1,
+      "Larus michahellis": 1,
+      "Loxia curvirostra": 2,
+      "Mellisuga helenae": 1,
+      "Melospiza melodia": 1,
+      "Nannus troglodytes": 3,
+      "Numenius phaeopus": 1,
+      "Parus major": 2,
+      "Passer domesticus": 3,
+      "Pheugopedius genibarbis": 1,
+      "Phylloscopus collybita": 2,
+      "Phylloscopus fuscatus": 1,
+      "Pica hudsonia": 1,
+      "Pica pica": 2,
+      "Pluvialis squatarola": 1,
+      "Prunella modularis": 2,
+      "Regulus ignicapilla": 1,
+      "Regulus regulus": 2,
+      "Regulus satrapa": 1,
+      "Seiurus aurocapilla": 1,
+      "Serinus serinus": 2,
+      "Sitta europaea": 3,
+      "Streptopelia decaocto": 2,
+      "Strix aluco": 1,
+      "Sylvia atricapilla": 1,
+      "Turdus merula": 4,
+      "Upupa epops": 1
+    }
+  },
+  "negative_events": [
+    {
+      "id": "00ee6deb-2307-4abc-a6a5",
+      "branch": "birdnet",
+      "species": "Melospiza melodia",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "00ee6deb-2307-4abc-a6a5",
+      "branch": "guarded",
+      "species": "Melospiza melodia",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "00ee6deb-2307-4abc-a6a5",
+      "branch": "mined",
+      "species": "Melospiza melodia",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "015d98ec-9836-4c33-b28b",
+      "branch": "birdnet",
+      "species": "Bubo virginianus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "015d98ec-9836-4c33-b28b",
+      "branch": "guarded",
+      "species": "Bubo virginianus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "015d98ec-9836-4c33-b28b",
+      "branch": "mined",
+      "species": "Bubo virginianus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "016833a7-1a51-4a0e-b6b8",
+      "branch": "birdnet",
+      "species": "Larus argentatus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "016833a7-1a51-4a0e-b6b8",
+      "branch": "guarded",
+      "species": "Larus argentatus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "016833a7-1a51-4a0e-b6b8",
+      "branch": "mined",
+      "species": "Larus argentatus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "03b74a06-e1ca-41a5-b886",
+      "branch": "birdnet",
+      "species": "Columba palumbus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "03b74a06-e1ca-41a5-b886",
+      "branch": "guarded",
+      "species": "Columba palumbus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "03b74a06-e1ca-41a5-b886",
+      "branch": "mined",
+      "species": "Columba palumbus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "0dbc306e-af99-427c-9955",
+      "branch": "birdnet",
+      "species": "Buteo buteo",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "0dbc306e-af99-427c-9955",
+      "branch": "guarded",
+      "species": "Buteo buteo",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "0dbc306e-af99-427c-9955",
+      "branch": "mined",
+      "species": "Buteo buteo",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "0f3a6873-c832-4785-bdae",
+      "branch": "birdnet",
+      "species": "Certhia americana",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "0f3a6873-c832-4785-bdae",
+      "branch": "guarded",
+      "species": "Certhia americana",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "0f3a6873-c832-4785-bdae",
+      "branch": "mined",
+      "species": "Certhia americana",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "115a42a0-8c0a-4a3b-b696",
+      "branch": "birdnet",
+      "species": "Regulus ignicapilla",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "115a42a0-8c0a-4a3b-b696",
+      "branch": "guarded",
+      "species": "Regulus ignicapilla",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "115a42a0-8c0a-4a3b-b696",
+      "branch": "mined",
+      "species": "Regulus ignicapilla",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "12c917b2-2c57-47c6-9794",
+      "branch": "birdnet",
+      "species": "Columba livia",
+      "start_s": 0.0,
+      "end_s": 9.998299319727892
+    },
+    {
+      "id": "12c917b2-2c57-47c6-9794",
+      "branch": "guarded",
+      "species": "Columba livia",
+      "start_s": 0.0,
+      "end_s": 9.998299319727892
+    },
+    {
+      "id": "12c917b2-2c57-47c6-9794",
+      "branch": "mined",
+      "species": "Columba livia",
+      "start_s": 0.0,
+      "end_s": 9.998299319727892
+    },
+    {
+      "id": "16f5ed03-ac33-4f2e-850a",
+      "branch": "birdnet",
+      "species": "Gallus gallus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "16f5ed03-ac33-4f2e-850a",
+      "branch": "birdnet",
+      "species": "Passer domesticus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "16f5ed03-ac33-4f2e-850a",
+      "branch": "guarded",
+      "species": "Gallus gallus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "16f5ed03-ac33-4f2e-850a",
+      "branch": "guarded",
+      "species": "Passer domesticus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "16f5ed03-ac33-4f2e-850a",
+      "branch": "mined",
+      "species": "Gallus gallus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "16f5ed03-ac33-4f2e-850a",
+      "branch": "mined",
+      "species": "Passer domesticus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "18c6f25c-0c8d-479a-9f94",
+      "branch": "birdnet",
+      "species": "Sitta europaea",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "18c6f25c-0c8d-479a-9f94",
+      "branch": "birdnet",
+      "species": "Columba palumbus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "18c6f25c-0c8d-479a-9f94",
+      "branch": "guarded",
+      "species": "Sitta europaea",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "18c6f25c-0c8d-479a-9f94",
+      "branch": "mined",
+      "species": "Sitta europaea",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "1fa029bd-6b66-484e-90b3",
+      "branch": "birdnet",
+      "species": "Loxia curvirostra",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "1fa029bd-6b66-484e-90b3",
+      "branch": "guarded",
+      "species": "Loxia curvirostra",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "1fa029bd-6b66-484e-90b3",
+      "branch": "mined",
+      "species": "Loxia curvirostra",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "24c02a07-b7d4-4595-aad8",
+      "branch": "birdnet",
+      "species": "Phylloscopus fuscatus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "24c02a07-b7d4-4595-aad8",
+      "branch": "guarded",
+      "species": "Phylloscopus fuscatus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "24c02a07-b7d4-4595-aad8",
+      "branch": "mined",
+      "species": "Phylloscopus fuscatus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "288f71a1-04e4-41f1-8bd0",
+      "branch": "birdnet",
+      "species": "Seiurus aurocapilla",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "288f71a1-04e4-41f1-8bd0",
+      "branch": "guarded",
+      "species": "Seiurus aurocapilla",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "288f71a1-04e4-41f1-8bd0",
+      "branch": "mined",
+      "species": "Seiurus aurocapilla",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "28928379-dafe-40f4-b609",
+      "branch": "birdnet",
+      "species": "Anthus pratensis",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "28928379-dafe-40f4-b609",
+      "branch": "guarded",
+      "species": "Anthus pratensis",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "28928379-dafe-40f4-b609",
+      "branch": "mined",
+      "species": "Anthus pratensis",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "2b1f2658-faa4-4390-a560",
+      "branch": "birdnet",
+      "species": "Loxia curvirostra",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "2b1f2658-faa4-4390-a560",
+      "branch": "guarded",
+      "species": "Loxia curvirostra",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "2b1f2658-faa4-4390-a560",
+      "branch": "mined",
+      "species": "Loxia curvirostra",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "3d334bd6-747b-4ec3-8f37",
+      "branch": "birdnet",
+      "species": "Passer domesticus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "3d334bd6-747b-4ec3-8f37",
+      "branch": "guarded",
+      "species": "Passer domesticus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "3d334bd6-747b-4ec3-8f37",
+      "branch": "mined",
+      "species": "Passer domesticus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "3d7ae939-13e7-43c7-853c",
+      "branch": "birdnet",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "3d7ae939-13e7-43c7-853c",
+      "branch": "guarded",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "3d7ae939-13e7-43c7-853c",
+      "branch": "mined",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "3e54821b-5b56-4619-813c",
+      "branch": "birdnet",
+      "species": "Mellisuga helenae",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "3e54821b-5b56-4619-813c",
+      "branch": "guarded",
+      "species": "Mellisuga helenae",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "3e54821b-5b56-4619-813c",
+      "branch": "mined",
+      "species": "Mellisuga helenae",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "420a63b7-67d9-46c8-b903",
+      "branch": "birdnet",
+      "species": "Pluvialis squatarola",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "420a63b7-67d9-46c8-b903",
+      "branch": "guarded",
+      "species": "Pluvialis squatarola",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "420a63b7-67d9-46c8-b903",
+      "branch": "mined",
+      "species": "Pluvialis squatarola",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "42f0d325-4856-4c83-bbf7",
+      "branch": "birdnet",
+      "species": "Alauda arvensis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "42f0d325-4856-4c83-bbf7",
+      "branch": "guarded",
+      "species": "Alauda arvensis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "42f0d325-4856-4c83-bbf7",
+      "branch": "mined",
+      "species": "Alauda arvensis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "47008a73-64ff-423b-93eb",
+      "branch": "birdnet",
+      "species": "Branta canadensis",
+      "start_s": 0.0,
+      "end_s": 9.983356009070295
+    },
+    {
+      "id": "47008a73-64ff-423b-93eb",
+      "branch": "guarded",
+      "species": "Branta canadensis",
+      "start_s": 0.0,
+      "end_s": 9.983356009070295
+    },
+    {
+      "id": "47008a73-64ff-423b-93eb",
+      "branch": "mined",
+      "species": "Branta canadensis",
+      "start_s": 0.0,
+      "end_s": 9.983356009070295
+    },
+    {
+      "id": "4825165f-8223-47ed-8a0f",
+      "branch": "birdnet",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "4825165f-8223-47ed-8a0f",
+      "branch": "birdnet",
+      "species": "Larus argentatus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "4825165f-8223-47ed-8a0f",
+      "branch": "guarded",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "4825165f-8223-47ed-8a0f",
+      "branch": "guarded",
+      "species": "Larus argentatus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "4825165f-8223-47ed-8a0f",
+      "branch": "mined",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "4825165f-8223-47ed-8a0f",
+      "branch": "mined",
+      "species": "Larus argentatus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "4f501b0c-996c-4562-bafb",
+      "branch": "birdnet",
+      "species": "Passer domesticus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "4f501b0c-996c-4562-bafb",
+      "branch": "guarded",
+      "species": "Passer domesticus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "4f501b0c-996c-4562-bafb",
+      "branch": "mined",
+      "species": "Passer domesticus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "54b957ac-f8dc-4699-9acb",
+      "branch": "birdnet",
+      "species": "Columba palumbus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "54b957ac-f8dc-4699-9acb",
+      "branch": "guarded",
+      "species": "Columba palumbus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "54b957ac-f8dc-4699-9acb",
+      "branch": "mined",
+      "species": "Columba palumbus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "55635fd7-aba8-47c4-8db7",
+      "branch": "birdnet",
+      "species": "Larus delawarensis",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "55635fd7-aba8-47c4-8db7",
+      "branch": "guarded",
+      "species": "Larus delawarensis",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "55635fd7-aba8-47c4-8db7",
+      "branch": "mined",
+      "species": "Larus delawarensis",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "589a6bfe-ad2c-48b4-8474",
+      "branch": "birdnet",
+      "species": "Regulus satrapa",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "589a6bfe-ad2c-48b4-8474",
+      "branch": "guarded",
+      "species": "Regulus satrapa",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "589a6bfe-ad2c-48b4-8474",
+      "branch": "mined",
+      "species": "Regulus satrapa",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "58de9093-f075-4441-8537",
+      "branch": "birdnet",
+      "species": "Erithacus rubecula",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "58de9093-f075-4441-8537",
+      "branch": "guarded",
+      "species": "Erithacus rubecula",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "58de9093-f075-4441-8537",
+      "branch": "mined",
+      "species": "Erithacus rubecula",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "5d83d5d4-e8e2-4804-add2",
+      "branch": "birdnet",
+      "species": "Turdus merula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "5d83d5d4-e8e2-4804-add2",
+      "branch": "guarded",
+      "species": "Turdus merula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "5d83d5d4-e8e2-4804-add2",
+      "branch": "mined",
+      "species": "Turdus merula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "5f34ea0a-ab9a-47d1-978c",
+      "branch": "birdnet",
+      "species": "Sitta europaea",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "5f34ea0a-ab9a-47d1-978c",
+      "branch": "guarded",
+      "species": "Sitta europaea",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "5f34ea0a-ab9a-47d1-978c",
+      "branch": "mined",
+      "species": "Sitta europaea",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "60329dbd-6f62-4ea5-b8fa",
+      "branch": "birdnet",
+      "species": "Emberiza cia",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "60329dbd-6f62-4ea5-b8fa",
+      "branch": "birdnet",
+      "species": "Columba palumbus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "60329dbd-6f62-4ea5-b8fa",
+      "branch": "guarded",
+      "species": "Emberiza cia",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "60329dbd-6f62-4ea5-b8fa",
+      "branch": "guarded",
+      "species": "Columba palumbus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "60329dbd-6f62-4ea5-b8fa",
+      "branch": "mined",
+      "species": "Emberiza cia",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "60a95b52-c245-4509-b17f",
+      "branch": "birdnet",
+      "species": "Numenius phaeopus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "60a95b52-c245-4509-b17f",
+      "branch": "guarded",
+      "species": "Numenius phaeopus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "60a95b52-c245-4509-b17f",
+      "branch": "mined",
+      "species": "Numenius phaeopus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "60efc23a-9095-47e1-9b1c",
+      "branch": "birdnet",
+      "species": "Attila spadiceus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "60efc23a-9095-47e1-9b1c",
+      "branch": "guarded",
+      "species": "Attila spadiceus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "60efc23a-9095-47e1-9b1c",
+      "branch": "mined",
+      "species": "Attila spadiceus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "6b1bcb9c-72e4-447f-a30f",
+      "branch": "birdnet",
+      "species": "Corvus monedula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "6b1bcb9c-72e4-447f-a30f",
+      "branch": "guarded",
+      "species": "Corvus monedula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "6b1bcb9c-72e4-447f-a30f",
+      "branch": "mined",
+      "species": "Corvus monedula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "6b8fdabe-458b-49d1-b9f8",
+      "branch": "birdnet",
+      "species": "Corvus brachyrhynchos",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "6b8fdabe-458b-49d1-b9f8",
+      "branch": "birdnet",
+      "species": "Bubo virginianus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "6b8fdabe-458b-49d1-b9f8",
+      "branch": "guarded",
+      "species": "Corvus brachyrhynchos",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "6b8fdabe-458b-49d1-b9f8",
+      "branch": "guarded",
+      "species": "Bubo virginianus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "6b8fdabe-458b-49d1-b9f8",
+      "branch": "mined",
+      "species": "Corvus brachyrhynchos",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "6b8fdabe-458b-49d1-b9f8",
+      "branch": "mined",
+      "species": "Bubo virginianus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "6ef97261-0714-4576-8241",
+      "branch": "birdnet",
+      "species": "Fulmarus glacialis",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "6ef97261-0714-4576-8241",
+      "branch": "guarded",
+      "species": "Fulmarus glacialis",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "6ef97261-0714-4576-8241",
+      "branch": "mined",
+      "species": "Fulmarus glacialis",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "6f836765-3b05-4494-b0e0",
+      "branch": "birdnet",
+      "species": "Dendrocopos major",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "6f836765-3b05-4494-b0e0",
+      "branch": "guarded",
+      "species": "Dendrocopos major",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "6f836765-3b05-4494-b0e0",
+      "branch": "mined",
+      "species": "Dendrocopos major",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "759ed722-0f94-493e-b406",
+      "branch": "birdnet",
+      "species": "Asio otus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "759ed722-0f94-493e-b406",
+      "branch": "guarded",
+      "species": "Asio otus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "759ed722-0f94-493e-b406",
+      "branch": "mined",
+      "species": "Asio otus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "7651e6e1-267b-4d23-b2f4",
+      "branch": "birdnet",
+      "species": "Gavia stellata",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "7651e6e1-267b-4d23-b2f4",
+      "branch": "guarded",
+      "species": "Gavia stellata",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "7651e6e1-267b-4d23-b2f4",
+      "branch": "mined",
+      "species": "Gavia stellata",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "770e1566-23e9-41ae-a887",
+      "branch": "birdnet",
+      "species": "Chlorophoneus sulfureopectus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "770e1566-23e9-41ae-a887",
+      "branch": "guarded",
+      "species": "Chlorophoneus sulfureopectus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "770e1566-23e9-41ae-a887",
+      "branch": "mined",
+      "species": "Chlorophoneus sulfureopectus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "86354d42-8998-44e5-9cfe",
+      "branch": "birdnet",
+      "species": "Corvus monedula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "86354d42-8998-44e5-9cfe",
+      "branch": "birdnet",
+      "species": "Ardea purpurea",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "86354d42-8998-44e5-9cfe",
+      "branch": "guarded",
+      "species": "Corvus monedula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "86354d42-8998-44e5-9cfe",
+      "branch": "guarded",
+      "species": "Ardea purpurea",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "86354d42-8998-44e5-9cfe",
+      "branch": "mined",
+      "species": "Corvus monedula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "86354d42-8998-44e5-9cfe",
+      "branch": "mined",
+      "species": "Ardea purpurea",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "8815317a-c2df-4c4b-88dd",
+      "branch": "birdnet",
+      "species": "Columba palumbus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "8815317a-c2df-4c4b-88dd",
+      "branch": "birdnet",
+      "species": "Sitta europaea",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "8815317a-c2df-4c4b-88dd",
+      "branch": "birdnet",
+      "species": "Pica pica",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "8815317a-c2df-4c4b-88dd",
+      "branch": "guarded",
+      "species": "Columba palumbus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "8815317a-c2df-4c4b-88dd",
+      "branch": "guarded",
+      "species": "Sitta europaea",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "8815317a-c2df-4c4b-88dd",
+      "branch": "guarded",
+      "species": "Pica pica",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "8815317a-c2df-4c4b-88dd",
+      "branch": "mined",
+      "species": "Columba palumbus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "8815317a-c2df-4c4b-88dd",
+      "branch": "mined",
+      "species": "Sitta europaea",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "8815317a-c2df-4c4b-88dd",
+      "branch": "mined",
+      "species": "Pica pica",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "8d76a626-746d-4f29-85a1",
+      "branch": "birdnet",
+      "species": "Turdus merula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "8d76a626-746d-4f29-85a1",
+      "branch": "birdnet",
+      "species": "Fringilla coelebs",
+      "start_s": 10.0,
+      "end_s": 10.316848072562358
+    },
+    {
+      "id": "8d76a626-746d-4f29-85a1",
+      "branch": "guarded",
+      "species": "Turdus merula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "8d76a626-746d-4f29-85a1",
+      "branch": "guarded",
+      "species": "Fringilla coelebs",
+      "start_s": 10.0,
+      "end_s": 10.316848072562358
+    },
+    {
+      "id": "8d76a626-746d-4f29-85a1",
+      "branch": "mined",
+      "species": "Turdus merula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "8d76a626-746d-4f29-85a1",
+      "branch": "mined",
+      "species": "Fringilla coelebs",
+      "start_s": 10.0,
+      "end_s": 10.316848072562358
+    },
+    {
+      "id": "93e9401c-5f70-49eb-a3ee",
+      "branch": "birdnet",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "93e9401c-5f70-49eb-a3ee",
+      "branch": "guarded",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "93e9401c-5f70-49eb-a3ee",
+      "branch": "mined",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "96dafde7-d6c6-4ebe-8bf2",
+      "branch": "birdnet",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "96dafde7-d6c6-4ebe-8bf2",
+      "branch": "guarded",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "96dafde7-d6c6-4ebe-8bf2",
+      "branch": "mined",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "98ea5aaf-f3f7-4cc8-9fa3",
+      "branch": "birdnet",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "98ea5aaf-f3f7-4cc8-9fa3",
+      "branch": "guarded",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "98ea5aaf-f3f7-4cc8-9fa3",
+      "branch": "mined",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "998bbe67-a4e3-4544-b543",
+      "branch": "birdnet",
+      "species": "Nannus troglodytes",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "998bbe67-a4e3-4544-b543",
+      "branch": "guarded",
+      "species": "Nannus troglodytes",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "998bbe67-a4e3-4544-b543",
+      "branch": "mined",
+      "species": "Nannus troglodytes",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "9d41b1d9-fed4-4a00-8354",
+      "branch": "birdnet",
+      "species": "Strix aluco",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "9d41b1d9-fed4-4a00-8354",
+      "branch": "guarded",
+      "species": "Strix aluco",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "9d41b1d9-fed4-4a00-8354",
+      "branch": "mined",
+      "species": "Strix aluco",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "9d993b5b-ce15-48c7-92e9",
+      "branch": "birdnet",
+      "species": "Columba livia",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "9d993b5b-ce15-48c7-92e9",
+      "branch": "guarded",
+      "species": "Columba livia",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "9d993b5b-ce15-48c7-92e9",
+      "branch": "mined",
+      "species": "Columba livia",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "9e2c1852-4bcf-4357-8fc5",
+      "branch": "birdnet",
+      "species": "Columba palumbus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "9e2c1852-4bcf-4357-8fc5",
+      "branch": "guarded",
+      "species": "Columba palumbus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "9e2c1852-4bcf-4357-8fc5",
+      "branch": "mined",
+      "species": "Columba palumbus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "9f158682-21ba-40cf-ac0f",
+      "branch": "birdnet",
+      "species": "Larus michahellis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "9f158682-21ba-40cf-ac0f",
+      "branch": "birdnet",
+      "species": "Larus fuscus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "9f158682-21ba-40cf-ac0f",
+      "branch": "birdnet",
+      "species": "Nannus troglodytes",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "9f158682-21ba-40cf-ac0f",
+      "branch": "guarded",
+      "species": "Larus michahellis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "9f158682-21ba-40cf-ac0f",
+      "branch": "guarded",
+      "species": "Larus fuscus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "9f158682-21ba-40cf-ac0f",
+      "branch": "guarded",
+      "species": "Nannus troglodytes",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "9f158682-21ba-40cf-ac0f",
+      "branch": "mined",
+      "species": "Larus michahellis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "9f158682-21ba-40cf-ac0f",
+      "branch": "mined",
+      "species": "Larus fuscus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "9f158682-21ba-40cf-ac0f",
+      "branch": "mined",
+      "species": "Nannus troglodytes",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "a3efd0f6-1657-44db-98fb",
+      "branch": "mined",
+      "species": "Phylloscopus collybita",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "a7dc6d73-ce03-47bf-91d7",
+      "branch": "birdnet",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "a7dc6d73-ce03-47bf-91d7",
+      "branch": "guarded",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "a7dc6d73-ce03-47bf-91d7",
+      "branch": "mined",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "a8df66ae-6306-4591-88f0",
+      "branch": "birdnet",
+      "species": "Hirundo rustica",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "a8df66ae-6306-4591-88f0",
+      "branch": "guarded",
+      "species": "Hirundo rustica",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "a8df66ae-6306-4591-88f0",
+      "branch": "mined",
+      "species": "Hirundo rustica",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "b1adbe65-5f69-4d32-b264",
+      "branch": "birdnet",
+      "species": "Regulus regulus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "b1adbe65-5f69-4d32-b264",
+      "branch": "guarded",
+      "species": "Regulus regulus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "b1adbe65-5f69-4d32-b264",
+      "branch": "mined",
+      "species": "Regulus regulus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "bbd1c783-8451-497b-b12a",
+      "branch": "birdnet",
+      "species": "Streptopelia decaocto",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "bbd1c783-8451-497b-b12a",
+      "branch": "guarded",
+      "species": "Streptopelia decaocto",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "bbd1c783-8451-497b-b12a",
+      "branch": "mined",
+      "species": "Streptopelia decaocto",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "bc48d79a-45ab-46b1-b332",
+      "branch": "birdnet",
+      "species": "Aramus guarauna",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "bc48d79a-45ab-46b1-b332",
+      "branch": "guarded",
+      "species": "Aramus guarauna",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "bc48d79a-45ab-46b1-b332",
+      "branch": "mined",
+      "species": "Aramus guarauna",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "be80860d-2a34-46f2-be84",
+      "branch": "birdnet",
+      "species": "Serinus serinus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "be80860d-2a34-46f2-be84",
+      "branch": "guarded",
+      "species": "Serinus serinus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "be80860d-2a34-46f2-be84",
+      "branch": "mined",
+      "species": "Serinus serinus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "c249f6d6-6235-4c89-8498",
+      "branch": "mined",
+      "species": "Turdus merula",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "c79b1382-ad04-498c-a3a6",
+      "branch": "birdnet",
+      "species": "Pica hudsonia",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "c79b1382-ad04-498c-a3a6",
+      "branch": "birdnet",
+      "species": "Pica pica",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "c79b1382-ad04-498c-a3a6",
+      "branch": "guarded",
+      "species": "Pica hudsonia",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "c79b1382-ad04-498c-a3a6",
+      "branch": "guarded",
+      "species": "Pica pica",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "c79b1382-ad04-498c-a3a6",
+      "branch": "mined",
+      "species": "Pica hudsonia",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "c79b1382-ad04-498c-a3a6",
+      "branch": "mined",
+      "species": "Pica pica",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "c948e7fb-9f53-4f00-97fe",
+      "branch": "birdnet",
+      "species": "Fulica atra",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "c948e7fb-9f53-4f00-97fe",
+      "branch": "guarded",
+      "species": "Fulica atra",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "c948e7fb-9f53-4f00-97fe",
+      "branch": "mined",
+      "species": "Fulica atra",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "cab6ab63-e2bb-444c-9915",
+      "branch": "birdnet",
+      "species": "Upupa epops",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "cab6ab63-e2bb-444c-9915",
+      "branch": "guarded",
+      "species": "Upupa epops",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "cab6ab63-e2bb-444c-9915",
+      "branch": "mined",
+      "species": "Upupa epops",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "ccec7a89-28ec-4c72-8d69",
+      "branch": "birdnet",
+      "species": "Columba palumbus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "ccec7a89-28ec-4c72-8d69",
+      "branch": "guarded",
+      "species": "Columba palumbus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "ccec7a89-28ec-4c72-8d69",
+      "branch": "mined",
+      "species": "Columba palumbus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "cdea0103-aaa2-4009-aa17",
+      "branch": "birdnet",
+      "species": "Acrocephalus scirpaceus",
+      "start_s": 5.0,
+      "end_s": 9.999478458049886
+    },
+    {
+      "id": "cdea0103-aaa2-4009-aa17",
+      "branch": "guarded",
+      "species": "Acrocephalus scirpaceus",
+      "start_s": 5.0,
+      "end_s": 9.999478458049886
+    },
+    {
+      "id": "cdea0103-aaa2-4009-aa17",
+      "branch": "mined",
+      "species": "Acrocephalus scirpaceus",
+      "start_s": 5.0,
+      "end_s": 9.999478458049886
+    },
+    {
+      "id": "d034e68d-bedc-4b7a-9416",
+      "branch": "birdnet",
+      "species": "Garrulax merulinus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "d034e68d-bedc-4b7a-9416",
+      "branch": "guarded",
+      "species": "Garrulax merulinus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "d034e68d-bedc-4b7a-9416",
+      "branch": "mined",
+      "species": "Garrulax merulinus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "d460d8a0-0c69-4754-abef",
+      "branch": "birdnet",
+      "species": "Corvus monedula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "d460d8a0-0c69-4754-abef",
+      "branch": "guarded",
+      "species": "Corvus monedula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "d460d8a0-0c69-4754-abef",
+      "branch": "mined",
+      "species": "Corvus monedula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "d9027281-7e36-45ac-9502",
+      "branch": "birdnet",
+      "species": "Columba palumbus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "d9027281-7e36-45ac-9502",
+      "branch": "guarded",
+      "species": "Columba palumbus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "d9027281-7e36-45ac-9502",
+      "branch": "mined",
+      "species": "Columba palumbus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "da98f644-1fe6-4298-b03a",
+      "branch": "birdnet",
+      "species": "Nannus troglodytes",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "da98f644-1fe6-4298-b03a",
+      "branch": "guarded",
+      "species": "Nannus troglodytes",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "da98f644-1fe6-4298-b03a",
+      "branch": "mined",
+      "species": "Nannus troglodytes",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "dd066d64-0932-4090-a0bc",
+      "branch": "birdnet",
+      "species": "Sylvia atricapilla",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "dd066d64-0932-4090-a0bc",
+      "branch": "guarded",
+      "species": "Sylvia atricapilla",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "dd066d64-0932-4090-a0bc",
+      "branch": "mined",
+      "species": "Sylvia atricapilla",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "e028e8e4-55ac-496d-a698",
+      "branch": "birdnet",
+      "species": "Streptopelia decaocto",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "e028e8e4-55ac-496d-a698",
+      "branch": "guarded",
+      "species": "Streptopelia decaocto",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "e028e8e4-55ac-496d-a698",
+      "branch": "mined",
+      "species": "Streptopelia decaocto",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "e1931b22-e4f0-4d0a-822e",
+      "branch": "birdnet",
+      "species": "Corvus monedula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "e1931b22-e4f0-4d0a-822e",
+      "branch": "guarded",
+      "species": "Corvus monedula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "e1931b22-e4f0-4d0a-822e",
+      "branch": "mined",
+      "species": "Corvus monedula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "e1c3a046-5b75-429d-a171",
+      "branch": "birdnet",
+      "species": "Erithacus rubecula",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "e1c3a046-5b75-429d-a171",
+      "branch": "guarded",
+      "species": "Erithacus rubecula",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "e27589ff-d9cd-430e-bcca",
+      "branch": "birdnet",
+      "species": "Pheugopedius genibarbis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "e27589ff-d9cd-430e-bcca",
+      "branch": "guarded",
+      "species": "Pheugopedius genibarbis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "e27589ff-d9cd-430e-bcca",
+      "branch": "mined",
+      "species": "Pheugopedius genibarbis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "e3cd734c-ba50-49bb-b351",
+      "branch": "birdnet",
+      "species": "Regulus regulus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "e3cd734c-ba50-49bb-b351",
+      "branch": "birdnet",
+      "species": "Columba palumbus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "e3cd734c-ba50-49bb-b351",
+      "branch": "guarded",
+      "species": "Regulus regulus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "e3cd734c-ba50-49bb-b351",
+      "branch": "guarded",
+      "species": "Columba palumbus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "e3cd734c-ba50-49bb-b351",
+      "branch": "mined",
+      "species": "Regulus regulus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "e3cd734c-ba50-49bb-b351",
+      "branch": "mined",
+      "species": "Columba palumbus",
+      "start_s": 5.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "e96c0be6-a006-49df-944a",
+      "branch": "birdnet",
+      "species": "Bubo virginianus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "e96c0be6-a006-49df-944a",
+      "branch": "guarded",
+      "species": "Bubo virginianus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "e96c0be6-a006-49df-944a",
+      "branch": "mined",
+      "species": "Bubo virginianus",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "e9f165f2-630a-4de8-b2b0",
+      "branch": "mined",
+      "species": "Phylloscopus collybita",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "eb3d62c9-1bfc-45c7-b8e5",
+      "branch": "birdnet",
+      "species": "Turdus merula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "eb3d62c9-1bfc-45c7-b8e5",
+      "branch": "guarded",
+      "species": "Turdus merula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "eb3d62c9-1bfc-45c7-b8e5",
+      "branch": "mined",
+      "species": "Turdus merula",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "f0a4872a-0274-4b73-b561",
+      "branch": "birdnet",
+      "species": "Prunella modularis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "f0a4872a-0274-4b73-b561",
+      "branch": "guarded",
+      "species": "Prunella modularis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "f0a4872a-0274-4b73-b561",
+      "branch": "mined",
+      "species": "Prunella modularis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "f0caba35-d98d-4f0c-bc5c",
+      "branch": "birdnet",
+      "species": "Prunella modularis",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "f0caba35-d98d-4f0c-bc5c",
+      "branch": "guarded",
+      "species": "Prunella modularis",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "f0caba35-d98d-4f0c-bc5c",
+      "branch": "mined",
+      "species": "Prunella modularis",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "f20deb0e-5129-4918-8d1d",
+      "branch": "birdnet",
+      "species": "Buteo jamaicensis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "f20deb0e-5129-4918-8d1d",
+      "branch": "guarded",
+      "species": "Buteo jamaicensis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "f20deb0e-5129-4918-8d1d",
+      "branch": "mined",
+      "species": "Buteo jamaicensis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "f54e53d1-0d83-4884-a55a",
+      "branch": "birdnet",
+      "species": "Parus major",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "f54e53d1-0d83-4884-a55a",
+      "branch": "guarded",
+      "species": "Parus major",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "f54e53d1-0d83-4884-a55a",
+      "branch": "mined",
+      "species": "Parus major",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "f8a2ed17-823e-4e93-bdeb",
+      "branch": "birdnet",
+      "species": "Serinus serinus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "f8a2ed17-823e-4e93-bdeb",
+      "branch": "guarded",
+      "species": "Serinus serinus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "f8a2ed17-823e-4e93-bdeb",
+      "branch": "mined",
+      "species": "Serinus serinus",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "f9b237f8-5eed-4faa-a34f",
+      "branch": "birdnet",
+      "species": "Corvus macrorhynchos",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "f9b237f8-5eed-4faa-a34f",
+      "branch": "guarded",
+      "species": "Corvus macrorhynchos",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "f9b237f8-5eed-4faa-a34f",
+      "branch": "mined",
+      "species": "Corvus macrorhynchos",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "fbe4eb2a-ca28-4691-9139",
+      "branch": "birdnet",
+      "species": "Dacelo novaeguineae",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "fbe4eb2a-ca28-4691-9139",
+      "branch": "guarded",
+      "species": "Dacelo novaeguineae",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "fbe4eb2a-ca28-4691-9139",
+      "branch": "mined",
+      "species": "Dacelo novaeguineae",
+      "start_s": 0.0,
+      "end_s": 10.0
+    },
+    {
+      "id": "ff72d9f0-dca1-4760-9041",
+      "branch": "birdnet",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "ff72d9f0-dca1-4760-9041",
+      "branch": "guarded",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "ff72d9f0-dca1-4760-9041",
+      "branch": "mined",
+      "species": "Erithacus rubecula",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "ffefe98b-47f7-4703-ae02",
+      "branch": "birdnet",
+      "species": "Alcedo atthis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "ffefe98b-47f7-4703-ae02",
+      "branch": "birdnet",
+      "species": "Parus major",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "ffefe98b-47f7-4703-ae02",
+      "branch": "guarded",
+      "species": "Alcedo atthis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "ffefe98b-47f7-4703-ae02",
+      "branch": "guarded",
+      "species": "Parus major",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "ffefe98b-47f7-4703-ae02",
+      "branch": "mined",
+      "species": "Alcedo atthis",
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "id": "ffefe98b-47f7-4703-ae02",
+      "branch": "mined",
+      "species": "Parus major",
+      "start_s": 0.0,
+      "end_s": 5.0
+    }
+  ]
+}
