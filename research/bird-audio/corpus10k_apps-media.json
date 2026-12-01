@@ -21,7 +21,12 @@
       "sha256": "016c7e495660c00978855c8a56a5d06e4fece6ef13dbb11202edfd5667ccd6c5",
       "bytes": 497376,
       "duration_s": 5.181,
-      "recordist_username": "suadams"
+      "recordist_username": "suadams",
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -42,7 +47,12 @@
       "sha256": "2a2b946af472e2e664b77d0165636f94abec0c91ce49640a17c1abc20f9f5d80",
       "bytes": 1526936,
       "duration_s": 17.312,
-      "recordist_username": "bstaffan"
+      "recordist_username": "bstaffan",
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -63,7 +73,12 @@
       "sha256": "1cd27bf2aa7714516b3f21dd715fece480bca90d18d3ed7c4ad5857eaf8c4f22",
       "bytes": 2087422,
       "duration_s": 23.665,
-      "recordist_username": "truthseqr"
+      "recordist_username": "truthseqr",
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -84,7 +99,12 @@
       "sha256": "94b46c65f932b5e44cd0c3fe82c516422f93aaeb316f260f970eec97fb4e6389",
       "bytes": 2321866,
       "duration_s": 26.322,
-      "recordist_username": "truthseqr"
+      "recordist_username": "truthseqr",
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -105,7 +125,12 @@
       "sha256": "aa03d1868cb65049b5fffa8e3c2cb75090bfa0aee453a2d41c0ca094810779b2",
       "bytes": 249822,
       "duration_s": 2.602,
-      "recordist_username": "olrett"
+      "recordist_username": "olrett",
+      "has_photos": true,
+      "observation_photo_count": 1,
+      "observation_sound_count": 4,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -126,7 +151,12 @@
       "sha256": "514717d814a32bdb9011a13ce32e8be14dec4eea0267eea08c117d4d8d14942f",
       "bytes": 276020,
       "duration_s": 31.232,
-      "recordist_username": "cquirin"
+      "recordist_username": "cquirin",
+      "has_photos": true,
+      "observation_photo_count": 1,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -147,7 +177,23 @@
       "sha256": "3a0d6b46316c9a4a33296ca617268a0a55ca86ccd575c3c463f35ce6c0f190c5",
       "bytes": 203044,
       "duration_s": 2.302,
-      "recordist_username": "myacadianforest"
+      "recordist_username": "myacadianforest",
+      "identification_assistance": [
+        {
+          "application": "Merlin",
+          "method": "automated_suggestion",
+          "reported_outcome": "reported_match",
+          "evidence_scope": "observation",
+          "source_phrase": "Recorded and identified by MERLIN using a Pixel 6A phone.",
+          "source_url": "https://www.inaturalist.org/observations/155351921"
+        }
+      ],
+      "automated_identification_assisted": true,
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -168,7 +214,23 @@
       "sha256": "980dd7f4b054e741a12c1ca62bbcd0d73263605d1da26f438d22af0ca7246666",
       "bytes": 333312,
       "duration_s": 3.779,
-      "recordist_username": "myacadianforest"
+      "recordist_username": "myacadianforest",
+      "identification_assistance": [
+        {
+          "application": "Merlin",
+          "method": "automated_suggestion",
+          "reported_outcome": "reported_match",
+          "evidence_scope": "observation",
+          "source_phrase": "IDed by Merlin",
+          "source_url": "https://www.inaturalist.org/observations/161812853"
+        }
+      ],
+      "automated_identification_assisted": true,
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -189,7 +251,12 @@
       "sha256": "e531b9e01a68882314c4c708d6492020d15daa1292f69d261ae2379e616b717c",
       "bytes": 1977692,
       "duration_s": 10.3,
-      "recordist_username": "kjudge"
+      "recordist_username": "kjudge",
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -210,7 +277,12 @@
       "sha256": "da9c150a64a636628c556d7ac059c04a2530019e45dc126c4051d88217bef493",
       "bytes": 369475,
       "duration_s": 23.092,
-      "recordist_username": "william_deml"
+      "recordist_username": "william_deml",
+      "has_photos": true,
+      "observation_photo_count": 2,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -231,7 +303,12 @@
       "sha256": "72366d91b6d7dffea5063cf56074804614f672937cb91f7c6da9af89e76d6aed",
       "bytes": 1519508,
       "duration_s": 15.828,
-      "recordist_username": "scottcrabtree"
+      "recordist_username": "scottcrabtree",
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -252,7 +329,12 @@
       "sha256": "b43ecfdc3fa1db1409b463cc3eac0bcf1e859a7846a04c9b56193e3e7f52be95",
       "bytes": 4195920,
       "duration_s": 23.786,
-      "recordist_username": "cvharris"
+      "recordist_username": "cvharris",
+      "has_photos": true,
+      "observation_photo_count": 4,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -273,7 +355,12 @@
       "sha256": "78e073da6cf284373c0f731288c443425f6b42686a590f12112bb597c66b7f4a",
       "bytes": 1513680,
       "duration_s": 8.58,
-      "recordist_username": "cvharris"
+      "recordist_username": "cvharris",
+      "has_photos": true,
+      "observation_photo_count": 13,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -294,7 +381,12 @@
       "sha256": "658cb8fa2707b33d2bb4a25ee67874d11e8ee18904198f55e415cf4ed4e2631f",
       "bytes": 2661200,
       "duration_s": 15.086,
-      "recordist_username": "cvharris"
+      "recordist_username": "cvharris",
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -315,7 +407,12 @@
       "sha256": "d88793a7680ae4fe457c93b3514b265ad9791731fa411493e95f362cadb250fc",
       "bytes": 1383440,
       "duration_s": 7.842,
-      "recordist_username": "cvharris"
+      "recordist_username": "cvharris",
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -336,7 +433,12 @@
       "sha256": "04f9a3b5296d27d21259909d3ae6c3e29f8e90f019f4303304a36ebf139fd034",
       "bytes": 1193360,
       "duration_s": 6.765,
-      "recordist_username": "cvharris"
+      "recordist_username": "cvharris",
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -357,7 +459,12 @@
       "sha256": "653fc684c8f3df2771ad53eff15b92e5f69ddad79e6db7dc36923c1391fe9d09",
       "bytes": 961306,
       "duration_s": 30.041,
-      "recordist_username": "william_deml"
+      "recordist_username": "william_deml",
+      "has_photos": true,
+      "observation_photo_count": 1,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -378,7 +485,12 @@
       "sha256": "852e4d6f37dae77e4d51e78797d7da599940ee0a61dd8c19ddb685fd88cdc5ae",
       "bytes": 8217960,
       "duration_s": 31.055,
-      "recordist_username": "o-12"
+      "recordist_username": "o-12",
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -399,7 +511,12 @@
       "sha256": "1ffc073635db8926cc1ec40ce54307967c1f6b70e9178f739ed5074172a41073",
       "bytes": 526209,
       "duration_s": 32.828,
-      "recordist_username": "o-12"
+      "recordist_username": "o-12",
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -420,7 +537,12 @@
       "sha256": "a608aabdce9b04c9a67b95a283a353eeecc85e33d7a8e80574560dc665f45898",
       "bytes": 545017,
       "duration_s": 34.0,
-      "recordist_username": "o-12"
+      "recordist_username": "o-12",
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -441,7 +563,12 @@
       "sha256": "1488ce30d035ba2b9a62b32c66a00022c1561f6d1f8ab09a7792bfe15be39af5",
       "bytes": 4984620,
       "duration_s": 56.503,
-      "recordist_username": "cliftonladd"
+      "recordist_username": "cliftonladd",
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -462,7 +589,12 @@
       "sha256": "b39c88d4c4eb16082181db7d0c3620dd13c5ac8257786e1011edc6b737961e5c",
       "bytes": 213746,
       "duration_s": 18.194,
-      "recordist_username": "deefinder200"
+      "recordist_username": "deefinder200",
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -483,7 +615,40 @@
       "sha256": "6d1805e81205c97181af2dfb8c2a2530a3aa72132be1e44544da2c5ca708bb07",
       "bytes": 1735856,
       "duration_s": 9.84,
-      "recordist_username": "deefinder200"
+      "recordist_username": "deefinder200",
+      "time_marks": [
+        {
+          "kind": "presence_at",
+          "start_s": 4,
+          "end_s": null,
+          "scientific_name": "Poecile atricapillus",
+          "source_label": "focal",
+          "taxon_status": "focal_research_grade_taxon",
+          "source_confidence": "recordist_reported",
+          "source_phrase": "Calls at 0:04 and 0:09.",
+          "source_url": "https://www.inaturalist.org/observations/389333726",
+          "timebase": "published_audio",
+          "annotation_method": "recordist_description"
+        },
+        {
+          "kind": "presence_at",
+          "start_s": 9,
+          "end_s": null,
+          "scientific_name": "Poecile atricapillus",
+          "source_label": "focal",
+          "taxon_status": "focal_research_grade_taxon",
+          "source_confidence": "recordist_reported",
+          "source_phrase": "Calls at 0:04 and 0:09.",
+          "source_url": "https://www.inaturalist.org/observations/389333726",
+          "timebase": "published_audio",
+          "annotation_method": "recordist_description"
+        }
+      ],
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -504,7 +669,38 @@
       "sha256": "14f4b2b234d6eb4362b7c93afa9ab99cb73ea02a4c54263a133fab1dfa97d385",
       "bytes": 11369680,
       "duration_s": 64.454,
-      "recordist_username": "ladymoth"
+      "recordist_username": "ladymoth",
+      "identification_assistance": [
+        {
+          "application": "Merlin",
+          "method": "automated_suggestion",
+          "reported_outcome": "no_suggestion",
+          "evidence_scope": "observation",
+          "source_phrase": "Merlin could not id.",
+          "source_url": "https://www.inaturalist.org/observations/390402630"
+        }
+      ],
+      "automated_identification_assisted": false,
+      "time_marks": [
+        {
+          "kind": "presence_at",
+          "start_s": 43,
+          "end_s": null,
+          "scientific_name": "Strix aluco",
+          "source_label": "focal",
+          "taxon_status": "focal_research_grade_taxon",
+          "source_confidence": "recordist_reported",
+          "source_phrase": "Last call is at 43 seconds",
+          "source_url": "https://www.inaturalist.org/observations/390402630",
+          "timebase": "published_audio",
+          "annotation_method": "recordist_description"
+        }
+      ],
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -525,7 +721,27 @@
       "sha256": "b4b0f8e48723b93e3c69759cf62a96990189dad8dc35fd4fb110591c36405205",
       "bytes": 1951616,
       "duration_s": 22.081,
-      "recordist_username": "lj355"
+      "recordist_username": "lj355",
+      "time_marks": [
+        {
+          "kind": "presence_at",
+          "start_s": 15,
+          "end_s": null,
+          "scientific_name": "Contopus virens",
+          "source_label": "focal",
+          "taxon_status": "focal_research_grade_taxon",
+          "source_confidence": "recordist_reported",
+          "source_phrase": "About 15 seconds after recording starts, Pee-wee call.",
+          "source_url": "https://www.inaturalist.org/observations/390671655",
+          "timebase": "published_audio",
+          "annotation_method": "recordist_description"
+        }
+      ],
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -546,7 +762,27 @@
       "sha256": "675bda559a9f1c252e551094564d4cc0c10b76fcdf64e559f21156c4a1289776",
       "bytes": 576044,
       "duration_s": 12.0,
-      "recordist_username": "deefinder200"
+      "recordist_username": "deefinder200",
+      "time_marks": [
+        {
+          "kind": "onset",
+          "start_s": 6,
+          "end_s": null,
+          "scientific_name": "Poecile atricapillus",
+          "source_label": "focal",
+          "taxon_status": "focal_research_grade_taxon",
+          "source_confidence": "recordist_reported",
+          "source_phrase": "Most noticeable vocalizations start at 0:06.",
+          "source_url": "https://www.inaturalist.org/observations/394222698",
+          "timebase": "published_audio",
+          "annotation_method": "recordist_description"
+        }
+      ],
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -567,7 +803,12 @@
       "sha256": "2d1f155effa26606a2327f79df7ecb06a2b1833626bb90435c198097db41bc25",
       "bytes": 262087,
       "duration_s": 16.085,
-      "recordist_username": "murrayoke"
+      "recordist_username": "murrayoke",
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -588,7 +829,23 @@
       "sha256": "37cc449b0125392b5871aaecfcd40bb72b3274dadc19353a6900519d64aca4cf",
       "bytes": 3877968,
       "duration_s": 21.983,
-      "recordist_username": "derbyshirewoodwose"
+      "recordist_username": "derbyshirewoodwose",
+      "identification_assistance": [
+        {
+          "application": "Merlin",
+          "method": "automated_suggestion",
+          "reported_outcome": "reported_match",
+          "evidence_scope": "observation",
+          "source_phrase": "Recorded and ID'd by Merlin.",
+          "source_url": "https://www.inaturalist.org/observations/399952179"
+        }
+      ],
+      "automated_identification_assisted": true,
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -609,7 +866,66 @@
       "sha256": "f6566c23fc197339722bc169af0c0dc138593628f072d0227b0ef07c90a65e80",
       "bytes": 4394000,
       "duration_s": 49.772,
-      "recordist_username": "goldencoatl"
+      "recordist_username": "goldencoatl",
+      "time_marks": [
+        {
+          "kind": "presence_at",
+          "start_s": 8,
+          "end_s": null,
+          "scientific_name": "Corvus corax",
+          "source_label": "focal",
+          "taxon_status": "focal_research_grade_taxon",
+          "source_confidence": "recordist_reported",
+          "source_phrase": "Raven calls are at 0:08, 0:22, 0:32, and 0:42.",
+          "source_url": "https://www.inaturalist.org/observations/404039762",
+          "timebase": "published_audio",
+          "annotation_method": "recordist_description"
+        },
+        {
+          "kind": "presence_at",
+          "start_s": 22,
+          "end_s": null,
+          "scientific_name": "Corvus corax",
+          "source_label": "focal",
+          "taxon_status": "focal_research_grade_taxon",
+          "source_confidence": "recordist_reported",
+          "source_phrase": "Raven calls are at 0:08, 0:22, 0:32, and 0:42.",
+          "source_url": "https://www.inaturalist.org/observations/404039762",
+          "timebase": "published_audio",
+          "annotation_method": "recordist_description"
+        },
+        {
+          "kind": "presence_at",
+          "start_s": 32,
+          "end_s": null,
+          "scientific_name": "Corvus corax",
+          "source_label": "focal",
+          "taxon_status": "focal_research_grade_taxon",
+          "source_confidence": "recordist_reported",
+          "source_phrase": "Raven calls are at 0:08, 0:22, 0:32, and 0:42.",
+          "source_url": "https://www.inaturalist.org/observations/404039762",
+          "timebase": "published_audio",
+          "annotation_method": "recordist_description"
+        },
+        {
+          "kind": "presence_at",
+          "start_s": 42,
+          "end_s": null,
+          "scientific_name": "Corvus corax",
+          "source_label": "focal",
+          "taxon_status": "focal_research_grade_taxon",
+          "source_confidence": "recordist_reported",
+          "source_phrase": "Raven calls are at 0:08, 0:22, 0:32, and 0:42.",
+          "source_url": "https://www.inaturalist.org/observations/404039762",
+          "timebase": "published_audio",
+          "annotation_method": "recordist_description"
+        }
+      ],
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -630,7 +946,12 @@
       "sha256": "f26d7a0d3f986d57126e25319c2a9a4f006fba0f27acc343d3f1e7071ba1661b",
       "bytes": 179729,
       "duration_s": 15.279,
-      "recordist_username": "andrejus"
+      "recordist_username": "andrejus",
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -651,7 +972,53 @@
       "sha256": "c078eb5ec6b4230a6cff53e1518d82a6f90a999cc99f903d4dc82db3fdd45c4d",
       "bytes": 3612160,
       "duration_s": 40.948,
-      "recordist_username": "cliftonladd"
+      "recordist_username": "cliftonladd",
+      "time_marks": [
+        {
+          "kind": "presence_at",
+          "start_s": 4,
+          "end_s": null,
+          "scientific_name": "Megascops kennicottii",
+          "source_label": "focal",
+          "taxon_status": "focal_research_grade_taxon",
+          "source_confidence": "recordist_reported",
+          "source_phrase": "Listen at about 4, 18, and 37 seconds in this recording.",
+          "source_url": "https://www.inaturalist.org/observations/414635420",
+          "timebase": "published_audio",
+          "annotation_method": "recordist_description"
+        },
+        {
+          "kind": "presence_at",
+          "start_s": 18,
+          "end_s": null,
+          "scientific_name": "Megascops kennicottii",
+          "source_label": "focal",
+          "taxon_status": "focal_research_grade_taxon",
+          "source_confidence": "recordist_reported",
+          "source_phrase": "Listen at about 4, 18, and 37 seconds in this recording.",
+          "source_url": "https://www.inaturalist.org/observations/414635420",
+          "timebase": "published_audio",
+          "annotation_method": "recordist_description"
+        },
+        {
+          "kind": "presence_at",
+          "start_s": 37,
+          "end_s": null,
+          "scientific_name": "Megascops kennicottii",
+          "source_label": "focal",
+          "taxon_status": "focal_research_grade_taxon",
+          "source_confidence": "recordist_reported",
+          "source_phrase": "Listen at about 4, 18, and 37 seconds in this recording.",
+          "source_url": "https://www.inaturalist.org/observations/414635420",
+          "timebase": "published_audio",
+          "annotation_method": "recordist_description"
+        }
+      ],
+      "has_photos": false,
+      "observation_photo_count": 0,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     },
     {
       "source": "iNaturalist",
@@ -672,7 +1039,12 @@
       "sha256": "d18ed760908c17af7be39172b0a13374f77da0ca2ade6a1ec69e623d4d8f3452",
       "bytes": 824398,
       "duration_s": 9.346,
-      "recordist_username": "emetica"
+      "recordist_username": "emetica",
+      "has_photos": true,
+      "observation_photo_count": 11,
+      "observation_sound_count": 1,
+      "selected_sound_still_listed": true,
+      "observation_media_checked_on": "2026-12-01"
     }
   ],
   "uganda_iPhone_X": [

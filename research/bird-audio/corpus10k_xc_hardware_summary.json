@@ -1,0 +1,41 @@
+{
+  "manifest": "corpus10k_xc_hardware.jsonl.gz",
+  "manifest_sha256": "54f7e9977d80a939d8872d53a5e8c3c9366ed2a871970c8d87feecb2fbd3d6bc",
+  "archive_sha256": "a06de454e5f097d73b0f21591ee468bf692d1c0f410de19f25ff516088ed97fa",
+  "archive_counts": {
+    "source_sound_rows": 936770,
+    "source_phone_sound_rows": 453,
+    "historical_phone_or_timed_rows": 99,
+    "source_candidates_without_confirmed_focal_or_recordist": 24
+  },
+  "counts": {
+    "catalogue_rows": 330,
+    "phone_rows": 330,
+    "with_background_species": 130,
+    "phone_with_background_species": 130,
+    "with_timed_boxes": 0,
+    "phone_with_timed_boxes": 0,
+    "timed_boxes": 0,
+    "with_100ms_overlap": 0,
+    "phone_with_100ms_overlap": 0,
+    "audio_allows_derivatives": 321,
+    "phone_allows_derivatives": 321
+  },
+  "phone_families": {
+    "Xiaomi": 173,
+    "Samsung Galaxy": 61,
+    "Generic phone": 48,
+    "Motorola": 34,
+    "Apple iPhone": 10,
+    "Other named phone": 4
+  },
+  "audio_licenses": {
+    "CC BY-NC-SA 4.0": 313,
+    "CC BY-NC-ND 4.0": 9,
+    "CC BY-SA 4.0": 4,
+    "CC0": 2,
+    "CC BY 4.0": 2
+  },
+  "focal_species": 162,
+  "recordists_by_name": 36
+}

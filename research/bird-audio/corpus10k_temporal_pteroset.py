@@ -1,6 +1,7 @@
 """Rebuild the selected natural PteroSet bursts and their human annotations."""
 
 import argparse
+import concurrent.futures
 import csv
 import hashlib
 import io
@@ -197,8 +198,7 @@ def original_audio(root, key, member, entry, span):
     return relative, raw
 
 
-def materialize(root, key, rows, entry, attribution, span):
-    member = directory(root / "catalogue", entry, suffix=".wav")[key[1]]
+def materialize(root, key, rows, entry, member, attribution, span):
     relative, raw = original_audio(root, key, member, entry, span)
     parent_sha = hashlib.sha256(raw).hexdigest()
     output = root / "audio" / "pteroset" / key[0]
@@ -240,10 +240,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--range-mib", type=int, default=4)
+    parser.add_argument("--workers", type=int, default=1, help="Number of different publisher ZIP members to transfer concurrently")
     parser.add_argument("--plan-only", action="store_true")
     args = parser.parse_args()
-    if args.range_mib < 1:
-        parser.error("--range-mib must be positive")
+    if args.range_mib < 1 or args.workers < 1:
+        parser.error("--range-mib and --workers must be positive")
     root = args.output
     files, attribution, groups = build_plan(root)
     print(f"{sum(len(rows) for rows in groups.values())} captures from {len(groups)} parent members", flush=True)
@@ -266,19 +267,28 @@ def main():
                 if audio.is_file() and hashlib.sha256(audio.read_bytes()).hexdigest() == row["sha256"]:
                     verified[row["id"]] = row
     replace_bytes(journal, "".join(json.dumps(verified[key], ensure_ascii=False) + "\n" for key in sorted(verified)).encode("utf-8"))
+    pending = {key: [row for row in rows if row["id"] not in verified] for key, rows in groups.items()}
+    archives = {
+        project: directory(root / "catalogue", files[project + ".zip"], suffix=".wav")
+        for project in sorted({key[0] for key, rows in pending.items() if rows})
+    }
+    span = args.range_mib * 1024 * 1024
     failures = 0
-    for key, rows in groups.items():
-        pending = [row for row in rows if row["id"] not in verified]
-        if not pending:
-            continue
-        try:
-            for row in materialize(root, key, pending, files[key[0] + ".zip"], attribution, args.range_mib * 1024 * 1024):
-                verified[row["id"]] = row
-        except (OSError, ValueError, RuntimeError) as error:
-            failures += 1
-            print(f"FAILED {key[1]}: {error}", flush=True)
-        replace_bytes(journal, "".join(json.dumps(verified[key], ensure_ascii=False) + "\n" for key in sorted(verified)).encode("utf-8"))
-        print(f"Verified {len(verified)} captures", flush=True)
+
+    def acquire_member(key, rows):
+        project, name = key
+        return list(materialize(root, key, rows, files[project + ".zip"], archives[project][name], attribution, span))
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as executor:
+        futures = {executor.submit(acquire_member, key, rows): key for key, rows in pending.items() if rows}
+        for future in concurrent.futures.as_completed(futures):
+            try:
+                verified.update((row["id"], row) for row in future.result())
+            except (OSError, ValueError, RuntimeError) as error:
+                failures += 1
+                print(f"FAILED {futures[future][1]}: {error}", flush=True)
+            replace_bytes(journal, "".join(json.dumps(verified[key], ensure_ascii=False) + "\n" for key in sorted(verified)).encode("utf-8"))
+            print(f"Verified {len(verified)} captures", flush=True)
     return int(bool(failures))
 
 

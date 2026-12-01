@@ -373,6 +373,19 @@ def write_manifest(path, rows):
     tmp.replace(path)
 
 
+def order_for_new_sites(queue, all_rows, root):
+    present_ids = {row["id"] for row in all_rows if (root / row["audio"]).is_file()}
+    seen = {(row["country"], row["locality"]) for row in all_rows
+            if row["id"] in present_ids and row["locality"]}
+    preferred = set()
+    for row in queue:
+        site = (row["country"], row["locality"])
+        if row["id"] not in present_ids and row["locality"] and site not in seen:
+            seen.add(site)
+            preferred.add(row["id"])
+    return sorted(queue, key=lambda row: (row["id"] not in present_ids, row["id"] not in preferred))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--taxonomy", type=Path, nargs="+", required=True)
@@ -386,6 +399,7 @@ def main():
     parser.add_argument("--multispecies-only", action="store_true")
     parser.add_argument("--xc-id", action="append", default=[])
     parser.add_argument("--recover-from-release", action="store_true")
+    parser.add_argument("--prioritize-new-sites", action="store_true")
     parser.add_argument("--plan-only", action="store_true")
     args = parser.parse_args()
     rows, counts, historical_hashes = plan(args.tables, species_codes(args.taxonomy), args.birds)
@@ -394,6 +408,8 @@ def main():
              and (not args.maximum_file_bytes or row["bytes"] <= args.maximum_file_bytes)
              and (not args.multispecies_only or len(row["species"]) >= 2)
              and (not args.xc_id or row["xc_id"] in args.xc_id)]
+    if args.prioritize_new_sites:
+        queue = order_for_new_sites(queue, rows, args.root)
     print(dict(counts), "planned", len(queue), "bytes", sum(row["bytes"] for row in queue), flush=True)
     if args.plan_only:
         return
@@ -412,7 +428,9 @@ def main():
             if row:
                 results[row["id"]] = row
             else:
-                failures[downloads[job]["id"]] = error
+                identifier = downloads[job]["id"]
+                results.pop(identifier, None)
+                failures[identifier] = error
             if index % 20 == 0:
                 write_manifest(args.output, results.values())
                 print(index, "finished", len(results), "eligible media verified", len(failures), "failed", flush=True)

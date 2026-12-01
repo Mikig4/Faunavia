@@ -44,7 +44,11 @@
       "publisher_no_bird_rows": 170,
       "publisher_no_bird_intervals_valid": 169,
       "publisher_no_bird_boxes_covering_about_60s": 8,
-      "publisher_annotation_rows_excluded_for_invalid_time_bounds": [408, 1488, 3546],
+      "publisher_annotation_rows_excluded_for_invalid_time_bounds": [
+        408,
+        1488,
+        3546
+      ],
       "parents_without_valid_species_intervals": 219,
       "parents_with_valid_unresolved_intervals_only": 217,
       "taxonomy_evidence": "BirdNET+ v3.0 Aves labels",
@@ -130,6 +134,293 @@
         "Coccothraustes vespertinus": "Hesperiphona vespertina",
         "Dryobates villosus": "Leuconotopicus villosus",
         "Troglodytes hiemalis": "Nannus hiemalis"
+      },
+      "revision_comparison": {
+        "source_records": [
+          "18041381",
+          "20038954"
+        ],
+        "metadata": {
+          "old_rows": 1302,
+          "new_rows": 1302,
+          "same_recording_names": 1302,
+          "columns_added": [
+            "Dataset_ID",
+            "Round1_Annotator",
+            "Round2_Annotator",
+            "Round3_Annotator"
+          ],
+          "columns_removed_or_renamed": [
+            "SubCollection_ID"
+          ],
+          "annotator_columns_completeness": {
+            "Round1_Annotator": 1302,
+            "Round2_Annotator": 1302,
+            "Round3_Annotator": 1302
+          },
+          "metadata_sha256": {
+            "recording_metadata.csv": "805b890cf43956e0cbbc83e02c8c51c718b4fc314c49157d8bc8ee3f89a46c37",
+            "species_metadata.csv": "0c2f5e5d2943da387bea343d15c300f822851b771e8a221a5619089da13de999",
+            "data_dictionary.csv": "8245276f44b3d13ea87d689285e65877876062ac6b46e6f76e79b5120572e3bf",
+            "ReadMe.txt": "51aeb0c3a22cf983cde72bacaaf0eed335de6206d2e5840b0315f32d885783b4"
+          }
+        },
+        "species_code_changes": {
+          "shared_label_differences": {},
+          "old_only": [
+            "BAOR",
+            "BAOW"
+          ],
+          "new_only": [
+            "BADO",
+            "EATO"
+          ]
+        },
+        "subcollections": {
+          "ACAD": {
+            "old_annotation_zip_md5": "md5:3a5d13bf8fdf95e5465560aae3fb468f",
+            "new_annotation_zip_md5": "md5:4350d1347c4c4234841a274e2c4106f6",
+            "old_table_count": 396,
+            "new_table_count": 396,
+            "same_table_basename": 396,
+            "identical_raw_table_crc": 0,
+            "table_basenames_only_old": [],
+            "table_basenames_only_new": [],
+            "columns_only_old": [
+              "Begin Path",
+              "File Offset (s)"
+            ],
+            "columns_only_new": [],
+            "old_annotation_rows": 42844,
+            "new_annotation_rows": 43091,
+            "selection_ids_removed": 1,
+            "selection_ids_added": 248,
+            "shared_selection_temporal_bounds_changed": 5,
+            "shared_selection_species_changed": 2,
+            "shared_selection_background_flag_changed": 1,
+            "changed_selection_tables": 49
+          },
+          "MABI": {
+            "old_annotation_zip_md5": "md5:9842aacd5ca3f7a1223cb764b197a5fb",
+            "new_annotation_zip_md5": "md5:f1f740c47bba3bba8aa759143dccb160",
+            "old_table_count": 477,
+            "new_table_count": 477,
+            "same_table_basename": 477,
+            "identical_raw_table_crc": 0,
+            "table_basenames_only_old": [],
+            "table_basenames_only_new": [],
+            "columns_only_old": [
+              "Begin Path",
+              "File Offset (s)"
+            ],
+            "columns_only_new": [],
+            "old_annotation_rows": 94050,
+            "new_annotation_rows": 95205,
+            "selection_ids_removed": 119,
+            "selection_ids_added": 1274,
+            "shared_selection_species_changed": 298,
+            "shared_selection_temporal_bounds_changed": 73,
+            "shared_selection_background_flag_changed": 24,
+            "shared_selection_frequency_bounds_changed": 2,
+            "changed_selection_tables": 176
+          },
+          "SIMR": {
+            "old_annotation_zip_md5": "md5:87240d5658565367980758e3ab6b87c4",
+            "new_annotation_zip_md5": "md5:0fc3e7668eede2e46efcc48ef6284bac",
+            "old_table_count": 429,
+            "new_table_count": 429,
+            "same_table_basename": 429,
+            "identical_raw_table_crc": 0,
+            "table_basenames_only_old": [],
+            "table_basenames_only_new": [],
+            "columns_only_old": [
+              "Begin Path",
+              "File Offset (s)"
+            ],
+            "columns_only_new": [],
+            "old_annotation_rows": 38858,
+            "new_annotation_rows": 45911,
+            "selection_ids_removed": 53,
+            "selection_ids_added": 7107,
+            "shared_selection_temporal_bounds_changed": 885,
+            "shared_selection_species_changed": 441,
+            "shared_selection_frequency_bounds_changed": 1,
+            "shared_selection_background_flag_changed": 11,
+            "changed_selection_tables": 377
+          }
+        },
+        "plan_comparison": {
+          "old_positive_total": 1267,
+          "new_positive_total_using_same_filter": 1267,
+          "positive_ids_intersection": 1267,
+          "old_positives_absent_from_new": [],
+          "new_positive_candidates": [],
+          "shared_positive_recordings_with_selection_changes": 593,
+          "new_scientific_names": [
+            "Agelaius phoeniceus",
+            "Anas platyrhynchos",
+            "Archilochus colubris",
+            "Astur cooperii",
+            "Baeolophus bicolor",
+            "Bombycilla cedrorum",
+            "Bonasa umbellus",
+            "Branta canadensis",
+            "Buteo platypterus",
+            "Cardellina canadensis",
+            "Cardinalis cardinalis",
+            "Catharus fuscescens",
+            "Catharus guttatus",
+            "Catharus ustulatus",
+            "Certhia americana",
+            "Chaetura pelagica",
+            "Coccothraustes vespertinus",
+            "Coccyzus americanus",
+            "Colaptes auratus",
+            "Contopus cooperi",
+            "Contopus virens",
+            "Corvus brachyrhynchos",
+            "Corvus corax",
+            "Cyanocitta cristata",
+            "Dolichonyx oryzivorus",
+            "Dryobates pubescens",
+            "Dryobates villosus",
+            "Dryocopus pileatus",
+            "Dumetella carolinensis",
+            "Empidonax alnorum",
+            "Empidonax flaviventris",
+            "Empidonax minimus",
+            "Empidonax virescens",
+            "Gavia immer",
+            "Geothlypis philadelphia",
+            "Geothlypis trichas",
+            "Haemorhous purpureus",
+            "Hylocichla mustelina",
+            "Junco hyemalis",
+            "Larus smithsonianus",
+            "Leiothlypis peregrina",
+            "Leiothlypis ruficapilla",
+            "Lophodytes cucullatus",
+            "Loxia curvirostra",
+            "Loxia leucoptera",
+            "Megaceryle alcyon",
+            "Meleagris gallopavo",
+            "Melospiza georgiana",
+            "Melospiza melodia",
+            "Mergus merganser",
+            "Mniotilta varia",
+            "Myiarchus crinitus",
+            "Parkesia motacilla",
+            "Parkesia noveboracensis",
+            "Passerina cyanea",
+            "Pheucticus ludovicianus",
+            "Pipilo erythrophthalmus",
+            "Piranga olivacea",
+            "Poecile atricapillus",
+            "Poecile hudsonicus",
+            "Quiscalus quiscula",
+            "Regulus satrapa",
+            "Sayornis phoebe",
+            "Seiurus aurocapilla",
+            "Setophaga americana",
+            "Setophaga caerulescens",
+            "Setophaga castanea",
+            "Setophaga citrina",
+            "Setophaga coronata",
+            "Setophaga discolor",
+            "Setophaga fusca",
+            "Setophaga magnolia",
+            "Setophaga pensylvanica",
+            "Setophaga petechia",
+            "Setophaga pinus",
+            "Setophaga ruticilla",
+            "Setophaga striata",
+            "Setophaga tigrina",
+            "Setophaga virens",
+            "Sitta canadensis",
+            "Sitta carolinensis",
+            "Sphyrapicus varius",
+            "Spinus tristis",
+            "Spizella passerina",
+            "Spizella pusilla",
+            "Strix varia",
+            "Thryothorus ludovicianus",
+            "Troglodytes aedon",
+            "Troglodytes hiemalis",
+            "Turdus migratorius",
+            "Tyrannus tyrannus",
+            "Vireo olivaceus",
+            "Vireo solitarius",
+            "Zenaida macroura",
+            "Zonotrichia albicollis"
+          ]
+        },
+        "audio_comparison": {
+          "MABI": {
+            "old_zip_md5": "md5:9103e2b4fff5870af1ca4cf06a1751d6",
+            "new_zip_md5": "md5:bfa39363159c2b8b04843ee903de36d3",
+            "old_members": 477,
+            "new_members": 477,
+            "same_basename_crc32_bytes": 477,
+            "different_crc32_or_bytes_same_basename": [],
+            "possible_identical_renamed_by_crc32_bytes": {},
+            "missing_old_basename": [],
+            "new_basename": [],
+            "different_offset_identical_media": 477
+          },
+          "SIMR": {
+            "old_zip_md5": "md5:6c68fe0a05b9ccd8c0f6ae05a041f701",
+            "new_zip_md5": "md5:1f4da72e8ba4c89ba73c38d0da2ecca5",
+            "old_members": 429,
+            "new_members": 429,
+            "same_basename_crc32_bytes": 429,
+            "different_crc32_or_bytes_same_basename": [],
+            "possible_identical_renamed_by_crc32_bytes": {},
+            "missing_old_basename": [],
+            "new_basename": [],
+            "different_offset_identical_media": 429
+          },
+          "ACAD": {
+            "old_zip_md5": "md5:28bcd75a93625a77e2d1c76175c41650",
+            "new_zip_md5": "md5:113d959eb38b6816147c192dc6ddf14c",
+            "old_members": 396,
+            "new_members": 396,
+            "same_basename_crc32_bytes": 396,
+            "different_crc32_or_bytes_same_basename": [],
+            "possible_identical_renamed_by_crc32_bytes": {},
+            "missing_old_basename": [],
+            "new_basename": [],
+            "different_offset_identical_media": 396
+          }
+        },
+        "manifest": "corpus10k_temporal-ena-20038954-annotations.jsonl.gz",
+        "manifest_sha256": "55b94d9c28fbfdd53b0af5b4e0ea5f1063d480450a11dfb95fd3cd833186c5f7",
+        "revised_curated_scope": {
+          "positive_parents": 1267,
+          "multispecies": 1241,
+          "overlap_100ms": 1171,
+          "species": 95,
+          "timing_rows": 181879,
+          "resolved_species_timing_rows": 180311,
+          "currently_verified_local_media_cross_checked": 110,
+          "background_indicators": 5838
+        },
+        "annotator_workflow": {
+          "published_per_event_independent_reviews": false,
+          "distinct_annotators_by_round": {
+            "Round1_Annotator": 15,
+            "Round2_Annotator": 3,
+            "Round3_Annotator": 2
+          },
+          "third_round_annotator_in_first_or_second_for_count": 0
+        },
+        "publication_scope": {
+          "recordings": 110,
+          "multispecies": 110,
+          "overlap_100ms": 110,
+          "background_indicators": 418,
+          "audio_join": "id and basename and member CRC-32 and uncompressed bytes verified against local audio"
+        },
+        "annotation_plan_sha256": "4c2ad6e5cba850ab5b576dc70be715bdd560636ef00d7a6e4e575abfcc8fabfd"
       }
     },
     "jeantet_et_dufourq": {
@@ -138,6 +429,27 @@
       "distinct_xc_parent": 967,
       "resolved_species_count": 22,
       "distinct_multispecies_timed_parent": 0
+    }
+  },
+  "materialized": {
+    "birdeep": {
+      "manifest": "corpus10k_temporal-birdeep.jsonl.gz",
+      "manifest_sha256": "ed99fbe9c7a7187a5fa95dad409022615ebbf91763cd126170bd5f4f1e9c0225",
+      "media_root": "%LOCALAPPDATA%/Faunavia/datasets/uccelli-10k/ambientali/birdeep",
+      "source_parent_count": 242,
+      "recording_rows": 242,
+      "multispecies": 164,
+      "overlap_100ms": 95,
+      "total_intervals": 2258,
+      "bytes": 929398096,
+      "audio_duration_s": 14520.0,
+      "species": 26,
+      "verified_utc": "2026-12-01T16:36:13.434294+00:00",
+      "uncertain_manifest": "corpus10k_temporal-birdeep-uncertain.jsonl.gz",
+      "uncertain_manifest_sha256": "4df18e5d3aa175a284c8d5e89adf459e5c3bd5ebb6410f793af7e8f68475bc7f",
+      "originals_with_uncertain_intervals": 249,
+      "originals_without_resolved_species_in_uncertain_manifest": 62,
+      "originals_with_author_no_bird_intervals": 62
     }
   }
 }

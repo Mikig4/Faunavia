@@ -11,11 +11,14 @@ import json
 import os
 import re
 import struct
+import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 import zlib
+from email.utils import parsedate_to_datetime
 from pathlib import Path, PurePosixPath
 
 
@@ -26,19 +29,62 @@ COLLECTIONS = ("ACAD", "MABI", "SIMR")
 ZIP_HEADER = struct.Struct("<4s5H3I2H")
 CHUNK = 128 * 1024
 PARENT_NAME = re.compile(rb"\b[\w.-]+(?:ACAD|MABI|SIMR)[\w.-]+\.(?:flac|wav)", re.I)
+RATE_LOCK = threading.Lock()
+RATE_LIMITS = {}
+
+
+def wait_for_origin(url):
+    origin = urllib.parse.urlsplit(url).netloc
+    while True:
+        with RATE_LOCK:
+            delay = RATE_LIMITS.get(origin, 0) - time.monotonic()
+        if delay <= 0:
+            return
+        time.sleep(delay)
+
+
+def retry_after(error, url):
+    headers = error.headers
+    value = headers.get("Retry-After", "")
+    if value.isdecimal():
+        delay = int(value)
+    elif value:
+        try:
+            delay = parsedate_to_datetime(value).timestamp() - time.time()
+        except (ValueError, TypeError, OverflowError):
+            delay = 60
+    else:
+        reset = headers.get("X-RateLimit-Reset", "")
+        delay = int(reset) - time.time() if reset.isdecimal() else 60
+    origin = urllib.parse.urlsplit(url).netloc
+    with RATE_LOCK:
+        RATE_LIMITS[origin] = max(RATE_LIMITS.get(origin, 0), time.monotonic() + max(1, delay))
 
 
 def request(url, byte_range=None):
+    wait_for_origin(url)
     headers = {"User-Agent": "Faunavia Bird Audio Research/1.0"}
     if byte_range:
         headers["Range"] = f"bytes={byte_range[0]}-{byte_range[1]}"
-    return urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=45)
+    try:
+        return urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=45)
+    except urllib.error.HTTPError as error:
+        if error.code == 429:
+            retry_after(error, url)
+        raise
 
 
 def replace_bytes(path, data):
     temporary = path.with_suffix(path.suffix + ".writing")
     temporary.write_bytes(data)
-    temporary.replace(path)
+    for attempt in range(5):
+        try:
+            temporary.replace(path)
+            return
+        except PermissionError:
+            if attempt == 4:
+                raise
+            time.sleep(0.1 * (attempt + 1))
 
 
 def catalogue_file(path, url, size=None, md5=None):

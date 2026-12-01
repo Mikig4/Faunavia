@@ -25,11 +25,6 @@ INAT_BACKGROUNDS = {
     2157748: ["Erithacus rubecula"], 2245130: ["Corvus corone"],
 }
 
-# Seconds explicitly reported for the focal taxon in the original app collection.
-INAT_APPROXIMATE_POINTS = {
-    2110176: (4, 9), 2114887: (43,), 2116105: (15,), 2132955: (6,),
-    2175831: (8, 22, 32, 42), 2228771: (4, 18, 37),
-}
 
 def records(path):
     with (gzip.open(path, "rt", encoding="utf-8") if path.suffix==".gz" else path.open(encoding="utf-8")) as stream:
@@ -75,16 +70,24 @@ def entry(iterator, audio_path, source, phone=False, member=None):
         overlap=r.get("max_natural_overlap_s",r.get("max_overlap_s"))
         if overlap is None and r.get("usable_timed_boxes"):
             overlap=overlap_seconds(r["usable_timed_boxes"])
+        focal=r.get("focal_species") or r.get("focal_scientific_name")
         events=list(normalized_events(boxes,marks))
         for event in events:
             if not event["annotator"] and event["kind"] not in {"interval","unresolved_bird_interval"}:
                 event["annotator"]=r.get("recordist") or r.get("recordist_username")
+            named=event["species"]
+            if not focal or not named or event["source_confidence"]=="tentative":
+                event["role_relative_to_focal"]=None
+            elif event["taxon_status"]=="focal_research_grade_taxon" or named.split()[:2]==focal.split()[:2]:
+                event["role_relative_to_focal"]="focal"
+            else:
+                event["role_relative_to_focal"]="different_named_species"
         yield dict(id=r["id"],parent=r.get("parent_id") or r["id"],source=source if source=="ceb-xc" else r.get("source") or source,
                    phone=phone or bool(r.get("phone_verified")),file=audio_path(r),member=member(r) if member else "",
-                   focal_species=r.get("focal_species") or r.get("focal_scientific_name"),
+                   focal_species=focal,
                    species=normalize_species(names),boxes=len(boxes),time_marks=len(marks),
                    overlap_100ms=(overlap or 0)>=.1,seconds=r["duration_s"],bytes=r["bytes"],sha256=r["sha256"],
-                   pcm_sha256=r.get("pcm_sha256"),
+                   pcm_sha256=r.get("pcm_sha256"),pcm_reader_version=r.get("pcm_reader_version"),
                    license=r.get("audio_license") or r.get("license"),author=r.get("attribution") or r.get("recordist"),
                    date=r.get("recording_date") or r.get("date") or r.get("observed_on") or r.get("recording_period"),
                    country=r.get("country") or r.get("recording_country"),
@@ -92,6 +95,7 @@ def entry(iterator, audio_path, source, phone=False, member=None):
                    device_evidence=r.get("recorder_evidence") or r.get("device_evidence_fragment") or r.get("phone_evidence_text") or r.get("recording_device_evidence"),
                    bird_seen=r.get("animal_seen"),playback=r.get("playback_used",r.get("playback_reported")),
                    identification_assisted=r.get("automated_identification_assisted"),
+                   observation_photo_count=r.get("observation_photo_count"),observation_sound_count=r.get("observation_sound_count"),
                    annotation_scope=r.get("annotation_scope") or r.get("label_scope"),
                    url=r.get("observation_url") or r.get("original") or r.get("source_url"),
                    events=events)
@@ -113,21 +117,30 @@ def collect_entries(root,phone_manifest=None):
                      "xc-soundscapes",True,lambda r:"strong/phone-scapes/"+r["audio"])
     with ZipFile(root/"supplementi.zip") as archive:
         apps=json.loads(archive.read("apps/manifest.json"))
+    reviewed=json.loads((HERE/"corpus10k_apps-media.json").read_text(encoding="utf-8"))
+    app_sounds={r["sound_id"]:r for r in reviewed["iNaturalist_phone"]}
     for r in apps:
-        token="inat-sound:"+str(r["sound_id"]) if "sound_id" in r else "uganda:"+r["archive_member"]
+        if "sound_id" in r:
+            current=app_sounds[r["sound_id"]]
+            if (r["sha256"],r["observation_id"])!=(current["sha256"],current["observation_id"]):
+                raise ValueError(f"Different iNaturalist attachment: {r['sound_id']}")
+            r={**r,**current}
+            token="inat-sound:"+str(r["sound_id"])
+        else:
+            token="uganda:"+r["archive_member"]
         row=dict(r,id=token,focal_species=r["focal_scientific_name"],device=r["recording_device_evidence"],
                  background_birds=INAT_BACKGROUNDS.get(r.get("sound_id"),[]))
         if "observation_id" in row:
             row["parent_id"]="inat:"+str(row["observation_id"])
         elif "archive_member" in row:
             row["group"]="uganda/iphone-x"
-        row["time_marks"]=[dict(species=row["focal_species"],at_s=at,kind="recordist_approximate_point",
-                                evidence=r["recordist_species_note"],recordist=r.get("recordist_username"))
-                           for at in INAT_APPROXIMATE_POINTS.get(r.get("sound_id"),())]
         phone_confirmed=r["recording_device_evidence"]!="Merlin Sound ID"
         yield from entry([row],lambda r:"supplementi.zip","phone-apps",phone_confirmed,lambda r:"apps/"+r["local_file"])
     yield from entry(records(HERE/"corpus10k_nbm.jsonl.gz"),
                      lambda r:"ambientali/nbm/"+r["audio"],"nbm")
+    panels=HERE/"corpus10k_panels.jsonl.gz"
+    if panels.is_file():
+        yield from entry(records(panels),lambda r:"ambientali/panels/"+r["audio"],"panels")
     for field in ("birdeep","ena","pteroset"):
         folder=Path("ambientali")/field
         yield from entry(records(root/folder/"verified.jsonl"),lambda r:(folder/r["audio"]).as_posix(),field)
@@ -137,6 +150,13 @@ def collect_entries(root,phone_manifest=None):
     inat=Path("telefoni-inaturalist")
     if (root/inat/"verified.jsonl").is_file():
         yield from entry(records(root/inat/"verified.jsonl"),lambda r:(inat/r["audio"]).as_posix(),"iNaturalist")
+    scapes=Path("telefoni-paesaggi-sonori")
+    if (root/scapes/"verified.jsonl.gz").is_file():
+        yield from entry(records(root/scapes/"verified.jsonl.gz"),lambda r:(scapes/r["audio"]).as_posix(),"xc-soundscapes",True)
+    hardware=Path("telefoni-attrezzatura")
+    if (root/hardware/"catalogo.jsonl.gz").is_file():
+        for r in entry(records(root/hardware/"catalogo.jsonl.gz"),lambda r:(hardware/r["local_audio"]).as_posix(),"xc-hardware",True):
+            yield dict(r,source="xc-hardware")
 
 
 def verify_asset(root, row, archives, rehash, complete_pcm):
@@ -163,7 +183,7 @@ def verify_asset(root, row, archives, rehash, complete_pcm):
         with open_file() as file:
             if hashlib.file_digest(file,"sha256").hexdigest()!=row["sha256"]:
                 raise ValueError("Media digest mismatch: "+row["id"])
-    if complete_pcm and not row["pcm_sha256"]:
+    if complete_pcm and (not row["pcm_sha256"] or row["pcm_reader_version"]!=2):
         from corpus10k_audio import inspect_audio, inspect_pcm
         if not row["member"]:
             proof=inspect_audio(path,None)
@@ -180,6 +200,7 @@ def verify_asset(root, row, archives, rehash, complete_pcm):
         if abs(proof["duration_s"]-row["seconds"])>max(.25,row["seconds"]*.001):
             raise ValueError("Decoded duration differs from the source manifest: "+row["id"])
         row["pcm_sha256"]=proof["pcm_sha256"]
+        row["pcm_reader_version"]=2
 
 
 def second_annotated_species(events):
@@ -231,9 +252,20 @@ def build(root, rehash, phone_manifest=None, complete_pcm=False):
     if not plan.exists():
         plan=root/"fonti/telefoni-con-recupero.jsonl.gz"
     phone_evidence={r["id"]:r for r in records(plan)}
+    for catalogue in ("telefoni-hardware-completo.jsonl.gz","telefoni-hardware-indice.jsonl.gz"):
+        if (root/"fonti"/catalogue).exists():
+            phone_evidence.update((r["id"],r) for r in records(root/"fonti"/catalogue))
+            break
+    noises=defaultdict(set)
+    with (HERE/"corpus10k_xc_noise_annotations.csv").open(newline="",encoding="utf-8-sig") as file:
+        for note in csv.DictReader(file):
+            noises[note["id"]].add(note["category"])
     for row in rows:
         original=phone_evidence.get(row["parent"])
         row["device_source"]=None
+        # A note about ambient sound on a full original cannot identify noise in a shortened release.
+        original_sound=row["source"] in {"xc-phones","xc-phone-timed","xc-hardware","xc-soundscapes"}
+        row["recordist_reported_noises"]=" | ".join(sorted(noises.get(row["id"],()))) if original_sound else ""
         if original and row["source"] in {"nbm","ceb-xc"}:
             row.update(phone=True,device=original["device"],device_source=original["observation_url"],
                        device_evidence=original["device_evidence_fragment"])
@@ -288,7 +320,7 @@ def build(root, rehash, phone_manifest=None, complete_pcm=False):
         writer=csv.DictWriter(stream,fieldnames=("original_group",*(k for k in rows[0] if k!="events")),extrasaction="ignore")
         time_writer=csv.DictWriter(timed,fieldnames=("original_group","source","id","file","member","species","kind","start_s",
                                                      "end_s","low_hz","high_hz","annotator","note","annotation_license",
-                                                     "taxon_status","source_confidence","source_label"))
+                                                     "taxon_status","source_confidence","source_label","role_relative_to_focal"))
         writer.writeheader()
         time_writer.writeheader()
         for key in sorted(groups):
@@ -315,6 +347,15 @@ def build(root, rehash, phone_manifest=None, complete_pcm=False):
         writer.writerows(entrances)
     os.replace(entrance_tmp,root/"ingressi-annotati.csv")
     clear_entries=[e for e in entrances if e["overlaps_first_at_entry_100ms"] and not e["unresolved_intervals_before_or_at_entry"]]
+    noted_others=[(key,e["kind"]) for key,group in groups.items() for r in group if r["phone"] for e in r["events"]
+                  if e["role_relative_to_focal"]=="different_named_species" and e["kind"]!="interval"]
+    source_groups=defaultdict(set)
+    phone_source_groups=defaultdict(set)
+    for key,group in groups.items():
+        for r in group:
+            source_groups[r["source"]].add(key)
+            if r["phone"]:
+                phone_source_groups[r["source"]].add(key)
     stats=dict(checkpoint=bool(phone_manifest),originals=len(groups),published_files=len(rows),unique_file_hashes=len({r["sha256"] for r in rows}),
                representations_with_pcm_digest=sum(bool(r["pcm_sha256"]) for r in rows),
                phone_originals=sum(any(r["phone"] for r in group) for group in groups.values()),
@@ -324,6 +365,11 @@ def build(root, rehash, phone_manifest=None, complete_pcm=False):
                interval_originals=sum(any(r["boxes"] for r in group) for group in groups.values()),
                overlap_originals=sum(any(r["overlap_100ms"] for r in group) for group in groups.values()),
                phone_originals_with_timestamps=sum(any(r["phone"] and r["events"] for r in group) for group in groups.values()),
+               phone_originals_with_recordist_reported_noise=sum(
+                   any(r["phone"] and r["recordist_reported_noises"] for r in group) for group in groups.values()),
+               phone_originals_with_timed_recordist_note_on_another_species=len({key for key,kind in noted_others}),
+               phone_originals_with_recordist_onset_of_another_species=len({key for key,kind in noted_others
+                    if kind in {"first_onset","first_onset_rounded_second","recordist_reported_onset"}}),
                phone_originals_with_timed_overlap=sum(any(r["phone"] and r["overlap_100ms"] for r in group) for group in groups.values()),
                phone_originals_after_reported_source_cutoff=sum(any(r["phone"] and r["after_reported_source_cutoff"] for r in group) for group in groups.values()),
                phone_originals_after_model_release=sum(any(r["phone"] and r["after_model_release"] for r in group) for group in groups.values()),
@@ -331,10 +377,13 @@ def build(root, rehash, phone_manifest=None, complete_pcm=False):
                second_entries_during_first_without_prior_unresolved=len({e["original_group"] for e in clear_entries}),
                phone_second_entries_during_first_without_prior_unresolved=len({e["original_group"] for e in clear_entries if e["phone"]}),
                source_files=dict(Counter(r["source"] for r in rows)),
+               source_originals={src:len(ids) for src,ids in sorted(source_groups.items())},
+               source_phone_originals={src:len(ids) for src,ids in sorted(phone_source_groups.items())},
                temporal_references_by_kind=dict(Counter(e["kind"] for r in rows for e in r["events"])),
                source_names_without_exact_naturalis_match=unresolved_names,
                unique_scientific_names=len({n for r in rows for n in r["species"]}),
                bytes_unique_files=sum(dict((r["sha256"],r["bytes"]) for r in rows).values()),
+               seconds_unique_files=sum(dict((r["sha256"],r["seconds"]) for r in rows).values()),
                catalogues_sha256=publish_tables(root))
     text=json.dumps(stats,ensure_ascii=False,indent=2)+"\n"
     (root/"riepilogo-generale.json").write_text(text,encoding="utf-8")

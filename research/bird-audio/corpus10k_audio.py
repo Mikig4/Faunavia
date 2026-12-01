@@ -7,6 +7,7 @@ from datetime import date
 import csv
 import gzip
 import hashlib
+import http.client
 import json
 import os
 from pathlib import Path
@@ -16,7 +17,9 @@ import subprocess
 import threading
 import time
 import tempfile
-from urllib.parse import quote, unquote, urlsplit
+from urllib.error import HTTPError
+from urllib.parse import quote, unquote, urlencode, urlsplit
+from urllib.request import Request, urlopen
 import zipfile
 
 import numpy as np
@@ -237,12 +240,16 @@ def inspect_audio(path, reference_duration):
 def download_part(session,url,temporary,checkpoint,saved,offset):
     chunked=url.startswith(ORIGINALS)
     last=offset+2*1024*1024-1
-    headers={"Range":f"bytes={offset}-{last}"} if chunked else {}
-    params={"generation":saved["storage_generation"]} if offset and "generation=" not in urlsplit(url).query else {}
-    with session.get(url,params=params,headers=headers,stream=True,timeout=(15,75)) as response:
-        response.raise_for_status()
+    headers={"User-Agent":session.headers["User-Agent"],"Accept-Encoding":"identity"}
+    if chunked:
+        headers["Range"]=f"bytes={offset}-{last}"
+    request_url=url
+    if offset and "generation=" not in urlsplit(url).query:
+        query=urlencode({"generation":saved["storage_generation"]})
+        request_url+=("&" if urlsplit(url).query else "?")+query
+    with urlopen(Request(request_url,headers=headers),timeout=75) as response:
         generation=response.headers.get("x-goog-generation")
-        if response.status_code==206:
+        if response.status==206:
             extent=re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)",response.headers.get("Content-Range",""))
             if not extent or not chunked or not generation:
                 raise OSError("Unverified byte range from media mirror")
@@ -259,11 +266,11 @@ def download_part(session,url,temporary,checkpoint,saved,offset):
         if total<=0:
             raise ValueError("Empty storage object")
         if not offset:
-            saved=dict(url=url,bytes=total,storage_hash=response.headers.get("x-goog-hash",""),
+            saved=dict(url=url,bytes=total,storage_hash=",".join(response.headers.get_all("x-goog-hash",[])),
                        storage_generation=generation)
             checkpoint.write_text(json.dumps(saved),encoding="utf-8")
         with temporary.open("ab" if offset else "wb") as out:
-            for block in response.iter_content(64*1024):
+            while block:=response.read(64*1024):
                 out.write(block)
     if temporary.stat().st_size!=expected_size:
         raise OSError("Incomplete byte range")
@@ -330,9 +337,9 @@ def fetch_one(task):
             os.replace(receipt_tmp,receipt)
             tmp.with_suffix(".transfer").unlink(missing_ok=True)
             return sid,proof,None
-        except (OSError,ValueError,RuntimeError,requests.RequestException,KeyError) as error:
+        except (OSError,ValueError,RuntimeError,http.client.HTTPException,requests.RequestException,KeyError) as error:
             reason=str(error)
-            if isinstance(error,requests.HTTPError) and error.response.status_code in {400,403,404,410}:
+            if isinstance(error,HTTPError) and error.code in {400,403,404,410}:
                 break
             if isinstance(error,(ValueError,sf.LibsndfileError)):
                 tmp.unlink(missing_ok=True)
@@ -355,7 +362,7 @@ def transfer_order(rows):
         band=0 if size<=512_000 else 1 if size<=4_000_000 else 2
         queues[band].append(index)
     while any(queues):
-        for queue,share in zip(queues,(5,2,1)):
+        for queue,share in zip(queues,(12,3,1)):
             for _ in range(min(share,len(queue))):
                 yield queue.popleft()
 

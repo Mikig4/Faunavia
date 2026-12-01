@@ -22,6 +22,7 @@ from corpus10k_inat_search import LICENSES, USER_AGENT
 
 CDN_HOSTS = {"static.inaturalist.org", "inaturalist-open-data.s3.amazonaws.com"}
 FORMATS = {".wav", ".mp3", ".m4a", ".aac", ".flac", ".ogg", ".oga", ".opus", ".aif", ".aiff", ".wma", ".mp4"}
+ATTACHMENT_COUNTS = Path(__file__).with_name("corpus10k_inat_observation_media.csv")
 
 
 def json_lines(path):
@@ -110,10 +111,32 @@ def automated_identification_assisted(reports):
     return any(row["reported_outcome"] != "no_suggestion" for row in automated)
 
 
-def plan(cache, selection, time_evidence, identification_path):
+def load_attachment_counts(path):
+    counts = {}
+    if path.is_file():
+        for key, rows in load_evidence(path).items():
+            if len(rows) != 1:
+                raise ValueError(f"Multiple attachment counts for observation and sound {key}")
+            row = rows[0]
+            if not row["observation_sound_count"]:
+                continue
+            photos = int(row["observation_photo_count"])
+            sounds = int(row["observation_sound_count"])
+            counts[key] = {
+                "has_photos": photos > 0,
+                "observation_photo_count": photos,
+                "observation_sound_count": sounds,
+                "selected_sound_still_listed": row["selected_sound_still_listed"] == "true",
+                "observation_media_checked_on": row["checked_on"],
+            }
+    return counts
+
+
+def plan(cache, selection, time_evidence, identification_path, attachment_path=ATTACHMENT_COUNTS):
     observations = {item["id"]: item for item in json.loads(cache.read_bytes())}
     timing = load_evidence(time_evidence)
     identifications = load_evidence(identification_path)
+    attachment_counts = load_attachment_counts(attachment_path)
     with selection.open(encoding="utf-8-sig", newline="") as stream:
         reviewed = list(csv.DictReader(stream))
     for row in reviewed:
@@ -171,6 +194,7 @@ def plan(cache, selection, time_evidence, identification_path):
             "time_marks": plan_time_marks(timing.pop(provenance_key, []), description, scientific_name, source_url),
             "identification_assistance": assistance,
             "automated_identification_assisted": automated_identification_assisted(assistance),
+            **attachment_counts.get(provenance_key, {}),
             "matched_search_terms": observation["matched_terms"],
             "media_scope": "published_file_retained_byte_for_byte",
         }
@@ -218,7 +242,14 @@ def write_audio(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".writing")
     temporary.write_bytes(data)
-    temporary.replace(path)
+    for attempt in range(5):
+        try:
+            temporary.replace(path)
+            return
+        except PermissionError:
+            if attempt == 4:
+                raise
+            time.sleep(0.1 * (attempt + 1))
 
 
 def write_journal(path, rows):
@@ -247,6 +278,7 @@ def main():
     parser.add_argument("--previous", type=Path, default=Path(__file__).with_name("corpus10k_apps-media.json"))
     parser.add_argument("--time-evidence", type=Path, default=Path(__file__).with_name("corpus10k_inat_time_evidence.csv"))
     parser.add_argument("--identification-evidence", type=Path, default=Path(__file__).with_name("corpus10k_inat_identification_assistance.csv"))
+    parser.add_argument("--attachment-counts", type=Path, default=ATTACHMENT_COUNTS)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--plan-only", action="store_true")
     args = parser.parse_args()
@@ -258,7 +290,7 @@ def main():
     sounds = {row["sound_id"] for row in previous}
     hashes = {row["sha256"] for row in previous}
     targets = {}
-    for row in plan(args.observations, args.reviewed, args.time_evidence, args.identification_evidence):
+    for row in plan(args.observations, args.reviewed, args.time_evidence, args.identification_evidence, args.attachment_counts):
         if row["observation_id"] in observations or row["sound_id"] in sounds:
             raise ValueError(f"Observation or sound already represented: {row['id']}")
         observations.add(row["observation_id"])

@@ -4,15 +4,19 @@ La raccolta serve a riconoscere una seconda specie che vocalizza in presenza di 
 
 ## Registrazioni telefoniche
 
-Al secondo controllo il [catalogo unificato](corpus10k_inventory.json) comprende 6.031 originali distinti, di cui 2.776 da telefono e 3.436 con più specie identificate. Su 823 originali due intervalli annotati si sovrappongono per almeno 0,1 s. In 478 la seconda specie annotata entra mentre la prima sta vocalizzando e prima di quell'istante non ci sono intervalli annotati di identità irrisolta. Uno di questi ultimi originali ha anche un telefono documentato.
+Il terzo controllo comprende **10.555 registrazioni originali distinte** con 2.900 nomi scientifici. Sono documentati **5.639 originali da telefono**, di cui **2.730 con almeno due specie nominate**. Su 111 telefoni sono disponibili riferimenti temporali e in 32 il recordista indica quando si sente una specie diversa da quella focale. Fra tutte le sorgenti, 4.042 originali sono multispecie e 890 contengono due intervalli annotati che si sovrappongono per almeno 0,1 s. [Riepilogo verificato](corpus10k_inventory.json)
+
+In 509 originali la seconda specie annotata entra mentre la prima sta vocalizzando, senza intervalli di identità sconosciuta annotati prima dell'ingresso. Un originale di questo gruppo ha il telefono documentato. Nella versione CEB di XC795995, lo scricciolo (*Troglodytes troglodytes*) entra a **5,07 s** durante il canto del beccafico (*Sylvia borin*), con 0,34 s di intersezione dei due riquadri. I tempi si riferiscono al file CEB distribuito. [Tavola degli ingressi](corpus10k_entries.csv.gz) · [Scheda del recordista](https://xeno-canto.org/795995)
 
 I CSV compressi possono essere consultati anche senza scaricare l'audio. [Catalogo per registrazione](corpus10k_inventory.csv.gz) · [Annotazioni con tempi](corpus10k_events.csv.gz) · [Ingressi ordinati](corpus10k_entries.csv.gz)
 
-Il [lotto telefonico Xeno-canto](corpus10k_recordings.jsonl.gz) incluso nel conteggio comprende 2.465 registrazioni uniche, 1.533 specie focali e 451 recordisti in 103 paesi. In 2.143 file è indicato almeno un altro uccello. Il lotto include 54 punti o ingressi dalle note di 27 registrazioni. La selezione per il trasferimento privilegia i file multispecie. [Verifica su audio decodificato](corpus10k_audit.json)
+Il lotto principale Xeno-canto incluso nel conteggio comprende 4.907 registrazioni uniche, 2.460 specie focali e 705 recordisti in 119 paesi. In 2.543 file è indicato almeno un altro uccello. Il lotto include 60 indicazioni temporali dalle note di 32 registrazioni. [Manifesto dei telefoni Xeno-canto](corpus10k_recordings.jsonl.gz) · [Verifica su audio decodificato](corpus10k_audit.json)
 
 Il catalogo Naturalis degli uccelli contiene 23.589 potenziali registrazioni con una specie identificata e una dichiarazione di acquisizione su telefono. La prova del dispositivo viene dal campo dell'attrezzatura o da una frase del recordista. L'incrocio con la versione del 22 giugno 2026 del mirror Earth Species Project restituisce 17.890 identificativi. Di questi, 15.913 superano i controlli preliminari, e per 5.074 il recordista segnala una seconda specie di uccello. Il piano include anche gli originali con clausola ND, contrassegnati nel catalogo. Il nome di una famiglia di telefoni permette di confrontare apparecchi diversi quando i recordisti o i dispositivi sono identificabili. [Cataloghi e fonti Naturalis](corpus10k_xc_sources.md) · [Implementazione del mirror ESP](https://github.com/earthspecies/alp-data/blob/main/alp_data/datasets/xeno_canto.py)
 
 Le note temporali conservano la frase dell'autore, la lingua, la specie, il secondo e il tipo di evidenza. «Udibile a 11 secondi» individua un punto del richiamo. Un primo ingresso richiede una descrizione esplicita dell'inizio. Per misurare la sovrapposizione di due versi usiamo intervalli riferiti allo stesso audio. Nelle note di 97 candidati abbiamo verificato 197 segnalazioni temporali, di cui 8 primi ingressi. I candidati con annotazioni e audio disponibile entrano nel catalogo verificato. [Punti e primi ingressi](corpus10k_xc_note_times.json)
+
+L'elenco completo degli oggetti del mirror ha permesso di trovare 1.875 originali telefonici ulteriori, fra cui 468 con una specie di sfondo e 957 registrati oltre il 6 gennaio 2026. Il piano principale arriva così a 17.788 candidati con un oggetto rintracciabile. Un secondo esame dell'attrezzatura dichiarata ha individuato altri 300 originali in una lista disgiunta. Gli originali entrano nei totali verificati dopo il trasferimento, la decodifica e il controllo dei duplicati. [Ricerca sugli oggetti ESP](corpus10k_esp_recovery.py) · [Dichiarazioni sull'attrezzatura](corpus10k_xc_hardware_summary.json)
 
 | Lotto supplementare già verificato | Audio | Riferimenti disponibili |
 |---|---:|---|
@@ -34,7 +38,11 @@ Nella cartella locale, `catalogo-generale.csv` collega ciascun file alla registr
 
 Per una verifica su telefoni nuovi si possono raggruppare le riprese per recordista o per dispositivo identificato. Per i dati pubblici di BirdNET+ 3.0 la data dichiarata di raccolta arriva al 6 gennaio 2026 per Xeno-canto e al 12 gennaio per iNaturalist. Il catalogo distingue gli audio registrati oltre la rispettiva data da quelli registrati dopo la pubblicazione dei pesi del 13 novembre 2026. Per molti originali più vecchi resta sconosciuta l'appartenenza al preaddestramento. [Scheda di BirdNET+ 3.0](https://zenodo.org/records/24162518)
 
+Nel terzo controllo 227 originali telefonici risultano successivi alla data della rispettiva sorgente e quattro anche alla pubblicazione dei pesi. I quattro provengono da osservazioni iNaturalist con audio come unico tipo di prova allegata. Il catalogo conserva il numero di allegati e le eventuali dichiarazioni di assistenza di un'app nell'identificazione. [Raccolta iNaturalist](corpus10k_inat.md)
+
 ## Rumori che generano falsi suggerimenti
+
+Per 21 originali telefonici nel terzo controllo il recordista segnala un rumore riconoscibile insieme agli uccelli. Si possono selezionare con la colonna `recordist_reported_noises`. L'indice esteso riporta 84 etichette su 77 telefoni candidati, ciascuna con la frase originale e l'eventuale filtro dichiarato. Le categorie valgono per la registrazione intera. [Note del recordista sul rumore](corpus10k_xc_noise_annotations.csv)
 
 I 5.754 nuovi WAV di Freefield1010 con assenza di uccelli annotata da persone coprono 959 minuti. Alla soglia 0,25 BirdNET+ 3.0 produce 240 falsi eventi in 213 file, pari a 0,250 eventi al minuto. Fra i suggerimenti più frequenti ci sono passero domestico (17), colibrì di Elena (14) e merlo (11). I dati comprendono ambienti e dispositivi diversi. Il catalogo dei negativi conserva anche i 5.541 file in cui il modello resta sotto soglia, così si può misurare il tasso su tutta l'esposizione. Per Warblr, tutti i 1.955 negativi di sviluppo risultavano già nei manifesti precedenti del progetto. [Audio e risultati Freefield1010](corpus10k_noise_freefield.md) · [Punteggi per file](corpus10k_noise_freefield_scores.jsonl.gz) · [Compito DCASE](https://dcase.community/challenge2018/task-bird-audio-detection)
 
@@ -46,11 +54,13 @@ Gli script richiedono Python 3.11 o successivo, NumPy, SoundFile, Requests e, pe
 $dati = Join-Path $env:LOCALAPPDATA 'Faunavia/datasets/uccelli-10k'
 $fonti = Join-Path $dati 'fonti'
 $codice = 'research/bird-audio'
-$piano = Join-Path $fonti 'telefoni.jsonl.gz'
+$piano = Join-Path $fonti 'telefoni-con-recupero.jsonl.gz'
 $naturalis = Join-Path $fonti 'naturalis.dwca.zip'
 python -B "$codice/corpus10k_audio.py" plan --root $dati --archive $naturalis --index (Join-Path $fonti 'esp-all-20260622.csv') --plan $piano --catalogues "$codice/corpus10k_xc_catalogue.jsonl.gz" "$codice/corpus10k_xc_remarks.jsonl.gz" "$codice/corpus10k_xc_device_extra.jsonl.gz"
-python -B "$codice/corpus10k_audio.py" collect --root $dati --plan $piano --all --target 10000 --workers 32
-python -B "$codice/corpus10k_audio.py" audit --root $dati --archive $naturalis --plan $piano --target 10000
+python -B "$codice/corpus10k_audio.py" collect --root $dati --plan $piano --all --interleave --target 10000 --workers 32
+python -B "$codice/corpus10k_audio.py" audit --root $dati --archive $naturalis --plan $piano --target 10000 --from-receipts
 ```
 
 Il download conserva una ricevuta per ogni file completato. Una ripresa riutilizza le ricevute corrispondenti all'oggetto e alla dimensione attesi. La verifica finale rilegge ogni byte, decodifica il flusso audio e controlla durata e duplicati del segnale PCM. Il CSV finale contiene percorso, specie, dispositivo, recordista, condizioni di riuso e annotazioni temporali. Le specie omesse dalle annotazioni parziali hanno presenza sconosciuta.
+
+Alcuni MP3 dichiarano nell'intestazione più campioni di quelli restituiti dal lettore. L'audit conta i campioni effettivamente letti e, se necessario, ripete la decodifica con FFmpeg. Il riepilogo conserva gli ID per cui la durata o l'impronta PCM iniziali sono state corrette, insieme agli originali esclusi. Le fonti supplementari hanno script di acquisizione dedicati. A lotti acquisiti il comando `python -B research/bird-audio/corpus10k_inventory.py $dati --rehash --complete-pcm` rigenera i tre CSV e li riconcilia per originale, byte e segnale decodificato.

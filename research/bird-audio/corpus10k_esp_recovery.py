@@ -12,8 +12,8 @@ from corpus10k_audio import binomial, digest, diverse_order, json_lines, known_b
 from corpus10k_esp_objects import PREFIX, API
 
 
-def build(folder):
-    base=folder/"telefoni-con-recupero.jsonl.gz"
+def build(folder,base=None,merged=None,catalogues=None):
+    base=base or folder/"telefoni-con-recupero.jsonl.gz"
     reviewed=folder/"telefoni-da-rivedere.jsonl.gz"
     originals=list(json_lines(base))
     excluded={r["id"] for r in originals}
@@ -29,7 +29,7 @@ def build(folder):
     archive=folder/"naturalis.dwca.zip"
     birds=known_birds(archive,verify_order=True)
     candidates={}
-    for catalogue in (CATALOGUE,HERE/"corpus10k_xc_remarks.jsonl.gz",HERE/"corpus10k_xc_device_extra.jsonl.gz"):
+    for catalogue in catalogues or (CATALOGUE,HERE/"corpus10k_xc_remarks.jsonl.gz",HERE/"corpus10k_xc_device_extra.jsonl.gz"):
         for r in json_lines(catalogue):
             if (r["id"] not in indexed and r["id"] not in excluded and r["id"] not in DEVICE_CONFLICTS
                     and r["phone_family"] and not TABLET.search(r["device"]) and r["playback_used"]!="yes"
@@ -65,7 +65,7 @@ def build(folder):
                           listed_md5=obj.get("md5Hash"),listed_size=int(obj["size"]),
                           mirror_url=ORIGINALS+quote(rel,safe="/")+"?generation="+obj["generation"],
                           reference_duration_s=nominal_seconds(r),local_audio=f"audio/{sid[-2:]}/{sid}{suffix}"))
-    merged=folder/"telefoni-completo.jsonl.gz"
+    merged=merged or folder/"telefoni-completo.jsonl.gz"
     write_rows(merged,diverse_order(originals+added))
     source=json.loads(base.with_suffix(".source.json").read_text(encoding="utf-8"))
     if source["index_sha256"]!=INDEX_SHA256:
@@ -79,4 +79,8 @@ def build(folder):
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("sources",type=Path)
-    build(cli.parse_args().sources)
+    cli.add_argument("--base",type=Path)
+    cli.add_argument("--merged",type=Path)
+    cli.add_argument("--catalogues",type=Path,nargs="+")
+    args=cli.parse_args()
+    build(args.sources,args.base,args.merged,args.catalogues)

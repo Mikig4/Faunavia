@@ -106,14 +106,39 @@ def device_metadata(path):
     return tags, phone
 
 
+def attach_times(row):
+    row.update(annotations=[], time_marks=[])
+    evidence = dict(recordist=row["recordist"], species=row["focal_species"], evidence=row["observation_note"])
+    if row["observation_id"] == "OBS2313882" and row["duration_s"] >= 5:
+        row["time_marks"] = [dict(evidence, at_s=4, end_s=5, kind="first_onset_rounded_second")]
+    if row["observation_id"] == "OBS1101436" and row["duration_s"] >= 19:
+        row["annotations"] = [dict(evidence, start_s=start, end_s=end, annotator=row["recordist"])
+                              for start, end in [(13, 14), (18, 19)]]
+    return row
+
+
+def save_receipt(receipt,row):
+    staged=receipt.with_suffix(".partial")
+    staged.write_text(json.dumps(row,ensure_ascii=False),encoding="utf-8")
+    os.replace(staged,receipt)
+    return row
+
+
 def acquire(item):
-    root, row = item
+    root, row, verify_only = item
     path = root/row["audio"]
     receipt = root/"receipts"/(row["media_id"]+".json")
     if path.exists() and receipt.exists():
         old = json.loads(receipt.read_bytes())
         if old.get("original_url") == row["original_url"] and digest(path) == old["sha256"]:
-            return old
+            if old.get("pcm_reader_version")==2:
+                return old
+            proof=inspect_audio(path,None)
+            if any(old.get(k)!=v for k,v in proof.items()):
+                old["previous_decoded_duration_s"]=old["duration_s"]
+            return save_receipt(receipt,attach_times(dict(old,**proof,pcm_reader_version=2)))
+    if verify_only:
+        raise ValueError("Missing or mismatched previously acquired original")
     if not hasattr(LOCAL, "session"):
         LOCAL.session = requests.Session()
         LOCAL.session.headers.update({"User-Agent": "Faunavia-Bioacoustics/1.0", "Accept-Encoding": "identity"})
@@ -140,22 +165,13 @@ def acquire(item):
             time.sleep(2**attempt)
     proof = inspect_audio(tmp, None)
     tags, phone = device_metadata(tmp)
-    row = dict(row, **proof, sha256=digest(tmp), bytes=size, storage_etag=etag, device_metadata=tags,
-               recorder=tags.get("model"), phone_verified=phone, annotations=[], time_marks=[])
-    evidence = dict(recordist=row["recordist"], species=row["focal_species"], evidence=row["observation_note"])
-    if row["observation_id"] == "OBS2313882" and proof["duration_s"] >= 5:
-        row["time_marks"] = [dict(evidence, at_s=4, end_s=5, kind="first_onset_rounded_second")]
-    if row["observation_id"] == "OBS1101436" and proof["duration_s"] >= 19:
-        row["annotations"] = [dict(evidence, start_s=start, end_s=end, annotator=row["recordist"])
-                              for start, end in [(13, 14), (18, 19)]]
+    row = attach_times(dict(row, **proof, sha256=digest(tmp), bytes=size, storage_etag=etag, device_metadata=tags,
+                       recorder=tags.get("model"), phone_verified=phone, pcm_reader_version=2))
     os.replace(tmp, path)
-    staged = receipt.with_suffix(".partial")
-    staged.write_text(json.dumps(row, ensure_ascii=False), encoding="utf-8")
-    os.replace(staged, receipt)
-    return row
+    return save_receipt(receipt,row)
 
 
-def main(root, workers):
+def main(root, workers, verify_only):
     rows = plan(root/"fonti/plutof-naturesound.zip")
     folder = root/"telefonia-plutof"
     for child in ("audio", "receipts"):
@@ -165,7 +181,7 @@ def main(root, workers):
     def publish():
         write_rows(folder/"verified.jsonl.gz", sorted(acquired, key=lambda r:r["id"]))
     with ThreadPoolExecutor(workers) as pool:
-        tasks = {pool.submit(acquire, (folder, r)):r["id"] for r in rows}
+        tasks = {pool.submit(acquire, (folder, r, verify_only)):r["id"] for r in rows}
         for task in as_completed(tasks):
             try:
                 acquired.append(task.result())
@@ -173,7 +189,8 @@ def main(root, workers):
                 failures[tasks[task]] = str(error)
                 continue
             if len(acquired)%100 == 0:
-                publish()
+                if not verify_only:
+                    publish()
                 print(len(acquired), "verified audio files", flush=True)
     publish()
     write_rows(HERE/"corpus10k_plutof.jsonl.gz", sorted(acquired, key=lambda r:r["id"]))
@@ -185,5 +202,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     cli.add_argument("--workers", type=int, default=6)
+    cli.add_argument("--verify-only",action="store_true",help="Rehash local originals and upgrade legacy audio measurements offline")
     args = cli.parse_args()
-    main(args.root, args.workers)
+    main(args.root, args.workers, args.verify_only)

@@ -1,23 +1,23 @@
 {
-  "recordings": 50,
-  "seconds": 1973.7331037414965,
-  "bytes": 229057427,
+  "recordings": 53,
+  "seconds": 2173.1657071995464,
+  "bytes": 288172877,
   "focal_species": 40,
   "recordists": 16,
   "countries": 15,
   "multispecies": 16,
-  "timed_recordings": 50,
-  "timed_boxes": 403,
+  "timed_recordings": 53,
+  "timed_boxes": 449,
   "recordings_with_note_times": 0,
   "note_time_marks": 0,
   "file_level_and_note_species": 75,
   "phone_families": {},
   "licences": {
-    "CC BY-NC-SA 4.0": 35,
+    "CC BY-NC-SA 4.0": 38,
     "CC BY-NC-SA 3.0": 13,
     "CC0": 2
   },
-  "verified_storage_md5": 50,
+  "verified_storage_md5": 53,
   "verify": "Full decode, nonconstant PCM, sample count, source-duration tolerance, file and PCM SHA-256, unique XC IDs",
   "phone_evidence": {},
   "excluded_historical_ids": 1951,
@@ -44,9 +44,26 @@
     },
     "plan_sha256": "17805ebc205b95f22ce034bb5b635f4b7d5d506af6ab182038e266834f0f2bbf"
   },
-  "receipt_counts": {},
+  "receipt_counts": {
+    "without_completed_receipt": 3
+  },
   "removed_by_species_check": {
     "background_tags": 0
   },
-  "manifest_sha256": "703cce10870b513ee37063cc1962445f7f9575bbac85cf1ac4678f31b66cf5c5"
+  "legacy_decodes_recomputed": [
+    "XC4401",
+    "XC4827",
+    "XC4318",
+    "XC23832",
+    "XC62928",
+    "XC4276",
+    "XC8",
+    "XC4812",
+    "XC4402",
+    "XC4392",
+    "XC4273",
+    "XC62929"
+  ],
+  "media_exclusions": {},
+  "manifest_sha256": "d70b5183023db119d6b3e2d5bba1788f1c217bd33f1767b73e22013e63142f90"
 }

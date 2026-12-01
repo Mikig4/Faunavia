@@ -1,0 +1,17 @@
+# Pannelli ambientali con sovrapposizioni annotate
+
+Il manifesto `corpus10k_panels.jsonl.gz` contiene i file acquisiti nella radice `%LOCALAPPDATA%/Faunavia/datasets/uccelli-10k/ambientali/panels`. `corpus10k_panels_summary.json` riporta il conteggio verificato, le esclusioni e il SHA-256 del manifesto. Per ogni audio il manifesto conserva il percorso relativo, il membro ZIP, le dimensioni, il CRC-32 pubblicato, il SHA-256, l'attribuzione, il dispositivo, il gruppo e gli intervalli annotati nel riferimento temporale del file distribuito.
+
+| Fonte | Acquisizione mirata | Originale e annotazioni |
+|---|---|---|
+| Hawaiʻi | Fra 635 registrazioni, 300 con almeno due specie nominate in sovrapposizione per ≥100 ms dopo l'esclusione del sito di Hakalau, già rappresentato in WABAD. Selezione a favore di siti e specie aggiuntivi. | FLAC del rilascio, convertiti dagli autori a 32 kHz. Annotazioni manuali di ornitologi con tempi e frequenze. Wildlife Acoustics Song Meter 2, 4 o Mini secondo il dispiegamento. CC BY 4.0, Navine et al. [Zenodo](https://zenodo.org/records/7078499) |
+| Sierra Nevada meridionale | Fra 100 clip, 51 con sovrapposizioni di specie nominate ≥100 ms. Quattro finestre selezionate con almeno 24 h e 10 min tra gli inizi per ridurre il rischio che provengano dallo stesso audio continuo da 24 h. Il rilascio non associa i singoli file ai dieci laghi. | Clip FLAC pubblicate di dieci minuti, convertite dagli autori a 32 kHz. Sorgente Wildlife Acoustics Song Meter SM2+, annotazioni manuali con revisione esperta delle identificazioni dubbie. CC BY 4.0, Clapp et al. [Zenodo](https://zenodo.org/records/7525805) |
+| Powdermill | Fra 77 clip, 74 con sovrapposizioni annotate ≥100 ms. Una clip di cinque minuti per ognuna delle quattro sessioni originali. Il manifesto include l'offset del segmento nella sessione. | WAV dell'archivio Zenodo v1, annotazioni Raven abbinate per nome e convertite da codice ornitologico alla specie scientifica tramite la tabella degli autori. AudioMoth 1.0, CC0 1.0, Chronister et al. [Zenodo](https://zenodo.org/records/4656848) · [Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.d2547d81z) |
+
+I conteggi di sovrapposizione derivano dalle intersezioni temporali tra box di specie diverse. Gli annotatori di Hawaiʻi potevano accorpare richiami consecutivi con pause inferiori a 500 ms. Per ogni file il manifesto indica anche se una specie inizia almeno 100 ms dopo l'altra e i due box si intersecano ancora per almeno 100 ms.
+
+Il controllo della durata vale per tutti i pannelli. Il CSV pubblicato termina quattro box Hawaiʻi a 300,0 s nei file 366, 377, 392 e 394. La decodifica integrale dei quattro FLAC verificati con il CRC-32 del rilascio ha contato 9.599.687 campioni a 32 kHz ciascuno, pari a 299,99021875 s. Il manifesto limita questi quattro estremi alla durata decodificata e conserva 300,0 s nel campo `source_end_s`. Un'annotazione senza intervallo valido o con eccedenza superiore a 10 ms fa fallire la verifica.
+
+Gli estratti pubblicati rimangono nel gruppo del sito di acquisizione o dell'intero studio quando manca il sito. Porzioni di Hawaiʻi e Sierra Nevada sono già comparse nelle competizioni BirdCLEF 2022 e 2020, rispettivamente. L'appartenenza dei singoli file a quelle porzioni resta indeterminata. Sono fonti da registratori ambientali.
+
+I confronti con l'archivio di ricerca di Faunavia hanno trovato tutti i 669 file NIPS4Bplus con annotazioni temporali già nel materiale storico. Altri cinque CSV temporali sono vuoti e quel pannello non ha aggiunto audio al rilascio.

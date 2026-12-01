@@ -1,0 +1,47 @@
+{
+  "audio_root": "C:\\Users\\MicheleGreco\\AppData\\Local\\Faunavia\\datasets\\uccelli-10k\\ambientali\\panels",
+  "manifest_sha256": "2355c629392f345922a2fb75e25c259153d6869ed07444c0359a1d67c6627398",
+  "files": 26,
+  "bytes": 296418389,
+  "hours": 2.365804,
+  "species": 64,
+  "sources": {
+    "hawaii": {
+      "published_audio_members": 635,
+      "annotated_files": 635,
+      "no_overlap_at_100_ms": 194,
+      "site_hakalau_excluded": 141,
+      "candidates_with_overlap": 300,
+      "selected_parents": 18,
+      "verified_parents": 18,
+      "human_boxes": 2510,
+      "annotation_endpoints_trimmed": 4,
+      "named_species": 24,
+      "later_entry_during_other_call": 18
+    },
+    "hsn": {
+      "published_audio_members": 100,
+      "annotated_files": 100,
+      "no_overlap_at_100_ms": 49,
+      "candidates_with_overlap": 51,
+      "selected_parents": 4,
+      "verified_parents": 4,
+      "human_boxes": 361,
+      "annotation_endpoints_trimmed": 0,
+      "named_species": 13,
+      "later_entry_during_other_call": 3
+    },
+    "pow": {
+      "published_audio_members": 77,
+      "annotated_files": 76,
+      "no_overlap_at_100_ms": 2,
+      "candidates_with_overlap": 74,
+      "selected_parents": 4,
+      "verified_parents": 4,
+      "human_boxes": 1188,
+      "annotation_endpoints_trimmed": 0,
+      "named_species": 31,
+      "later_entry_during_other_call": 4
+    }
+  }
+}

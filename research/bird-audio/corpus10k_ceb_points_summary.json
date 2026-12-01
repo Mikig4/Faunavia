@@ -1,0 +1,39 @@
+{
+  "source_url": "https://zenodo.org/records/21821133",
+  "archive_url": "https://zenodo.org/records/21821133/files/train_soundscape.tar.gz?download=1",
+  "archive_size": 46546155778,
+  "archive_md5": "56d088cf27def2f22b8a905bb70c925c",
+  "annotation_url": "https://zenodo.org/records/21821133/files/train_soundscape.csv?download=1",
+  "annotation_md5": "55b5e3f99566c5bb3ba4fb5b833424da",
+  "archive_prefix_bytes": 18927156,
+  "verified_archive_md5": false,
+  "ended_at_partial_member": true,
+  "published_files": 18469,
+  "published_annotations": 62298,
+  "published_annotation_status": {
+    "valid": 57981,
+    "10s_adjusted": 4244,
+    "missing_ebird_code": 73
+  },
+  "published_files_with_multiple_codes": 4558,
+  "published_multi_label_windows": 5070,
+  "published_files_with_multi_label_window": 2984,
+  "decoded_files": 8,
+  "distinct_pcm_files": 8,
+  "decoded_files_from_verified_slices": 2,
+  "project_groups": [
+    "TR001"
+  ],
+  "parent_sessions_verified": 0,
+  "counted_as_new_originals": 0,
+  "decoded_seconds": 480.768,
+  "decoded_annotations": 14,
+  "files_with_multiple_species": 1,
+  "validated_multi_label_windows": 1,
+  "windows_outside_media": 0,
+  "annotation_status": {
+    "valid": 14
+  },
+  "exceptions": {},
+  "manifest_sha256": "c4fd757e5667b3baef11e40c085513aa8b2ead79a7ac1070743249fb0b5abbe8"
+}
