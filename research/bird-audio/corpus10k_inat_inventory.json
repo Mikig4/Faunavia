@@ -1,0 +1,522 @@
+{
+  "source": "https://api.inaturalist.org/v2/observations",
+  "snapshot_date": "2026-12-01",
+  "query_scope": {
+    "taxon_id": 3,
+    "quality_grade": "research",
+    "sounds": true,
+    "search_on": "description",
+    "sound_licenses": [
+      "cc0",
+      "cc-by",
+      "cc-by-nc",
+      "cc-by-sa",
+      "cc-by-nd",
+      "cc-by-nc-sa",
+      "cc-by-nc-nd"
+    ],
+    "query_count": 86,
+    "unique_observations": 1797,
+    "published_sound_candidates_by_license": {
+      "cc-by-nc-nd": 35,
+      "cc-by-nc": 1445,
+      "cc-by": 298,
+      "cc0": 161,
+      "cc-by-nc-sa": 57,
+      "cc-by-sa": 15,
+      "cc-by-nd": 3
+    },
+    "terms": [
+      {
+        "query": "Android",
+        "reported_matches": 43,
+        "retrieved": 43
+      },
+      {
+        "query": "cel",
+        "reported_matches": 2,
+        "retrieved": 2
+      },
+      {
+        "query": "cell phone",
+        "reported_matches": 74,
+        "retrieved": 74
+      },
+      {
+        "query": "cellphone",
+        "reported_matches": 64,
+        "retrieved": 64
+      },
+      {
+        "query": "cellular",
+        "reported_matches": 3,
+        "retrieved": 3
+      },
+      {
+        "query": "cellular phone",
+        "reported_matches": 2,
+        "retrieved": 2
+      },
+      {
+        "query": "cellulare",
+        "reported_matches": 3,
+        "retrieved": 3
+      },
+      {
+        "query": "celular",
+        "reported_matches": 53,
+        "retrieved": 53
+      },
+      {
+        "query": "cep telefonu",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "Essential Phone",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "Fairphone",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "Galaxy",
+        "reported_matches": 18,
+        "retrieved": 18
+      },
+      {
+        "query": "Google Pixel",
+        "reported_matches": 13,
+        "retrieved": 13
+      },
+      {
+        "query": "GSM",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "handphone",
+        "reported_matches": 1,
+        "retrieved": 1
+      },
+      {
+        "query": "Handy",
+        "reported_matches": 11,
+        "retrieved": 11
+      },
+      {
+        "query": "Huawei",
+        "reported_matches": 1,
+        "retrieved": 1
+      },
+      {
+        "query": "iOS",
+        "reported_matches": 24,
+        "retrieved": 24
+      },
+      {
+        "query": "iPhone",
+        "reported_matches": 472,
+        "retrieved": 472
+      },
+      {
+        "query": "komórka",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "mobieltje",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "mobiiltelefon",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "mobil",
+        "reported_matches": 40,
+        "retrieved": 40
+      },
+      {
+        "query": "mobile",
+        "reported_matches": 40,
+        "retrieved": 40
+      },
+      {
+        "query": "mobile phone",
+        "reported_matches": 22,
+        "retrieved": 22
+      },
+      {
+        "query": "mobile recording",
+        "reported_matches": 23,
+        "retrieved": 23
+      },
+      {
+        "query": "Mobilfunktelefon",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "Mobiltelefon",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "mobiltelefon",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "Motorola",
+        "reported_matches": 4,
+        "retrieved": 4
+      },
+      {
+        "query": "movil",
+        "reported_matches": 12,
+        "retrieved": 12
+      },
+      {
+        "query": "móvil",
+        "reported_matches": 12,
+        "retrieved": 12
+      },
+      {
+        "query": "Nokia",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "OnePlus",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "Oppo",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "phone",
+        "reported_matches": 719,
+        "retrieved": 719
+      },
+      {
+        "query": "Pixel",
+        "reported_matches": 45,
+        "retrieved": 45
+      },
+      {
+        "query": "ponsel",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "portable",
+        "reported_matches": 8,
+        "retrieved": 8
+      },
+      {
+        "query": "puhelin",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "Realme",
+        "reported_matches": 2,
+        "retrieved": 2
+      },
+      {
+        "query": "Redmi",
+        "reported_matches": 1,
+        "retrieved": 1
+      },
+      {
+        "query": "Samsung",
+        "reported_matches": 31,
+        "retrieved": 31
+      },
+      {
+        "query": "smart phone",
+        "reported_matches": 28,
+        "retrieved": 28
+      },
+      {
+        "query": "smartphone",
+        "reported_matches": 63,
+        "retrieved": 63
+      },
+      {
+        "query": "Sony Xperia",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "telefon",
+        "reported_matches": 1,
+        "retrieved": 1
+      },
+      {
+        "query": "telefone",
+        "reported_matches": 1,
+        "retrieved": 1
+      },
+      {
+        "query": "telefone celular",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "telefonem",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "telefonino",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "telefono",
+        "reported_matches": 27,
+        "retrieved": 27
+      },
+      {
+        "query": "telefoon",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "telefón",
+        "reported_matches": 1,
+        "retrieved": 1
+      },
+      {
+        "query": "telemovel",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "telemóvel",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "telephone",
+        "reported_matches": 79,
+        "retrieved": 79
+      },
+      {
+        "query": "teléfono",
+        "reported_matches": 27,
+        "retrieved": 27
+      },
+      {
+        "query": "téléphone",
+        "reported_matches": 79,
+        "retrieved": 79
+      },
+      {
+        "query": "téléphone mobile",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "téléphone portable",
+        "reported_matches": 2,
+        "retrieved": 2
+      },
+      {
+        "query": "voice memo",
+        "reported_matches": 41,
+        "retrieved": 41
+      },
+      {
+        "query": "voice recorder",
+        "reported_matches": 170,
+        "retrieved": 170
+      },
+      {
+        "query": "Xiaomi",
+        "reported_matches": 12,
+        "retrieved": 12
+      },
+      {
+        "query": "τηλέφωνο",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "смартфон",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "смартфоном",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "телефон",
+        "reported_matches": 16,
+        "retrieved": 16
+      },
+      {
+        "query": "телефона",
+        "reported_matches": 20,
+        "retrieved": 20
+      },
+      {
+        "query": "телефоном",
+        "reported_matches": 1,
+        "retrieved": 1
+      },
+      {
+        "query": "الجوال",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "الهاتف",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "هاتف",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "मोबाइल",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "मोबाईल",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "โทรศัพท",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "โทรศัพท์",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "スマホ",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "スマートフォン",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "手机",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "手機",
+        "reported_matches": 1,
+        "retrieved": 1
+      },
+      {
+        "query": "携帯電話",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "智能手机",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "스마트폰",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "핸드폰",
+        "reported_matches": 0,
+        "retrieved": 0
+      },
+      {
+        "query": "휴대폰",
+        "reported_matches": 0,
+        "retrieved": 0
+      }
+    ],
+    "pagination_errors": {}
+  },
+  "prior_iNaturalist_records_excluded": 32,
+  "reviewed_plan": {
+    "records": 812,
+    "focal_species": 383,
+    "media_license_counts": {
+      "cc-by": 130,
+      "cc-by-nc": 568,
+      "cc-by-nc-nd": 16,
+      "cc-by-nc-sa": 13,
+      "cc-by-sa": 7,
+      "cc0": 78
+    },
+    "observed_after_2026_01_12": 151,
+    "observed_after_2026_11_13": 4,
+    "earliest_observed_date": "2008-05-01",
+    "latest_observed_date": "2026-11-25",
+    "file": "corpus10k_inat_reviewed.csv",
+    "sha256": "137443c018494a8f0eed82c6ab4f6fc0fc81c6e9c32e7be5f7ffb1ea60d2dc8a",
+    "recordist_timing_notes": 18,
+    "recordist_species_or_context_notes": 41,
+    "identification_evidence_csv": "corpus10k_inat_identification_assistance.csv",
+    "identification_evidence_sha256": "85e36565cfc8e7aa81399df2885054cd82fa5e60647522799eb776323e434500",
+    "identification_tools_disclosed_records": 56,
+    "automated_identification_assisted_records": 54,
+    "time_evidence_csv": "corpus10k_inat_time_evidence.csv",
+    "time_evidence_sha256": "d8f4335a00ae135d04efd4f3db31ef39d07ad7c0188bb5c8da6a8a628d1a3a7d",
+    "time_evidence_count": 175
+  },
+  "verified_media": {
+    "records": 233,
+    "focal_species": 178,
+    "media_license_counts": {
+      "cc-by": 42,
+      "cc-by-nc": 175,
+      "cc-by-sa": 1,
+      "cc0": 15
+    },
+    "observed_after_2026_01_12": 147,
+    "observed_after_2026_11_13": 4,
+    "earliest_observed_date": "2025-06-26",
+    "latest_observed_date": "2026-11-25",
+    "manifest": "corpus10k_inat_verified.jsonl.gz",
+    "manifest_sha256": "3d25bd1e9e88d013ee1de8336f78920ada3fd693d1f6cab46db5e96939eb58bd",
+    "local_media_root": "%LOCALAPPDATA%/Faunavia/datasets/uccelli-10k/telefoni-inaturalist",
+    "original_bytes": 455416462,
+    "duration_s": 5967.26775,
+    "duplicate_source_ids_with_identical_audio": 4,
+    "pending_plan_observations": 575,
+    "recordist_timing_notes": 7,
+    "recordist_species_or_context_notes": 22,
+    "state": "in_progress",
+    "as_of_utc": "2026-12-01T16:09:56.935816+00:00",
+    "automated_identification_assisted_records": 15,
+    "identification_tools_disclosed_records": 16,
+    "recordist_time_marks": 128,
+    "unresolved_recordist_time_marks": 7,
+    "verified_observations_with_time_marks": 34,
+    "unvalidated_out_of_bounds_time_marks": 0
+  }
+}

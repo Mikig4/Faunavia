@@ -1,0 +1,52 @@
+{
+  "recordings": 50,
+  "seconds": 1973.7331037414965,
+  "bytes": 229057427,
+  "focal_species": 40,
+  "recordists": 16,
+  "countries": 15,
+  "multispecies": 16,
+  "timed_recordings": 50,
+  "timed_boxes": 403,
+  "recordings_with_note_times": 0,
+  "note_time_marks": 0,
+  "file_level_and_note_species": 75,
+  "phone_families": {},
+  "licences": {
+    "CC BY-NC-SA 4.0": 35,
+    "CC BY-NC-SA 3.0": 13,
+    "CC0": 2
+  },
+  "verified_storage_md5": 50,
+  "verify": "Full decode, nonconstant PCM, sample count, source-duration tolerance, file and PCM SHA-256, unique XC IDs",
+  "phone_evidence": {},
+  "excluded_historical_ids": 1951,
+  "population": "timed-field",
+  "eligible_candidates": 56,
+  "original_only_nd": 0,
+  "no_nc_or_nd_in_media_licences": 2,
+  "since_birdnet_xc_cutoff": 0,
+  "since_cutoff_seen_no_playback": 0,
+  "source": {
+    "population": "timed-field",
+    "metadata_candidates": 261,
+    "eligible": 56,
+    "index": "https://storage.googleapis.com/esp-data-274503/xeno-canto/v0.1.0/raw/all_20260622_v1.csv",
+    "index_sha256": "3de00ab6c754ea1bce4bc4f6f8d24561f556509417b71576164a11e448311199",
+    "archive_sha256": "a06de454e5f097d73b0f21591ee468bf692d1c0f410de19f25ff516088ed97fa",
+    "input_catalogues": {
+      "corpus10k_xc_catalogue.jsonl.gz": "e13d2a86ee69275146b3fafaf5db508ac0a94fceb07ae9d1a7b5759823b13931"
+    },
+    "exclusions": {
+      "missing_audio_or_taxonomy_disagreement": 1,
+      "playback_or_identification_evidence": 21,
+      "media_identity": 6
+    },
+    "plan_sha256": "17805ebc205b95f22ce034bb5b635f4b7d5d506af6ab182038e266834f0f2bbf"
+  },
+  "receipt_counts": {},
+  "removed_by_species_check": {
+    "background_tags": 0
+  },
+  "manifest_sha256": "703cce10870b513ee37063cc1962445f7f9575bbac85cf1ac4678f31b66cf5c5"
+}

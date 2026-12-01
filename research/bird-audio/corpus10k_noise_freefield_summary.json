@@ -1,0 +1,19 @@
+{
+  "source_url": "https://dcase.community/challenge2018/task-bird-audio-detection",
+  "archive": "https://archive.org/download/ff1010bird/ff1010bird_wav.zip",
+  "archive_md5": "1307223a4d18b2e712140241e29d4881",
+  "annotation_url": "https://ndownloader.figshare.com/files/10853303",
+  "annotation_sha256": "6ce8c7c2aba04e253f771ce110f2ea769421ee1e8b1e16dcd797bd7fa223d697",
+  "validation_index_sha256": "7036116b2a947746160218090cda352edd3a04a56a41bb6642ceca79f4f0b831",
+  "reference_metadata_url": "https://archive.org/download/freefield1010/metadataonly.zip",
+  "attribution": "Dan Stowell and Freesound users",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "labelled_absent": 5755,
+  "previous_source_ids": 1,
+  "verified_downloads": 5754,
+  "duplicates": [],
+  "unretrieved": 0,
+  "hours": 15.983333333333333,
+  "range_failures": [],
+  "manifest_sha256": "ded13cb1bc81f1a5829fbac9792cc41436411f1bf378ef333528c1545f95f679"
+}

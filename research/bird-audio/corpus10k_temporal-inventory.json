@@ -1,0 +1,143 @@
+{
+  "checked_on": "2026-12-01",
+  "overlap_minimum_s": 0.1,
+  "sources": {
+    "sonoma": {
+      "public_archive": "https://zenodo.org/records/6512218",
+      "institutional_archive": "https://doi.org/10.3334/ORNLDAAC/2341",
+      "test_wav_total": 661,
+      "test_wav_lg": 188,
+      "lg_parent_roi_positive": 8376,
+      "lg_parent_expert_onset": 188,
+      "test_lg_roi_positive": 87,
+      "test_lg_expert_onset": 187,
+      "test_lg_annotated_union": 188,
+      "test_lg_annotated_union_historical": 188,
+      "new_lg_annotated_public_parent_names": [],
+      "training_wav_total": 79888,
+      "training_aug_filenames": 23920,
+      "training_lg_parent_names": 0,
+      "sha256": {
+        "test_zip_tail": "adfb5dfac9f1fcc5a0835fdf73d5d8a7f7413d8599837e1b92a1ebe840bd5f50",
+        "training_zip_tail": "e39f653a5e45bf6a21866539e0bb6c0f311e7d73bd2aa725cf1610e7f22dc636",
+        "all_rois": "f1334425ab93ada93822e551c56d28be1750dac84e93280fc20a210a093c3120",
+        "expert_onsets": "cca668b784632a366a8182031d54c19859bd88c5b15800d1de7a3b58570f192f"
+      }
+    },
+    "birdeep": {
+      "publisher": "https://huggingface.co/datasets/GrunCrow/BIRDeep_AudioAnnotations",
+      "publisher_commit": "4168dcc5e6c3ac421c24dc83cf72191e8d26f935",
+      "license": "MIT",
+      "annotation_rows": 3749,
+      "indexed_annotated_parent": 461,
+      "parent_named_positive": 242,
+      "parent_named_multispecies": 164,
+      "parent_named_overlap_100ms": 95,
+      "publisher_csv_sha256": "554b01be606b8f09c7c5eecd4145d13ee71f3d6c6926f6a41083362e28354e7d",
+      "mirror_alp_combined_csv_sha256": "0f95c05c25a71f727576fd8174f5dffd1ec2f19fa05a4c409e4f3ce9c75f3be4",
+      "probe_original_sha256": "0e41c4c12a3ccef42de1496bb316b8a233248d358eb53eb38813e5f8d85c174f",
+      "probe_mirror_sha256": "0e41c4c12a3ccef42de1496bb316b8a233248d358eb53eb38813e5f8d85c174f",
+      "publisher_media_index_count": 641,
+      "publisher_media_index_pin_sha256": "46ad63b466a2a60248c9e0ce94c66abdc6f9c34edb926fb4285bae99c61fdb39",
+      "publisher_space_in_filename_count": 9,
+      "validated_avian_species": 26,
+      "publisher_no_bird_rows": 170,
+      "publisher_no_bird_intervals_valid": 169,
+      "publisher_no_bird_boxes_covering_about_60s": 8,
+      "publisher_annotation_rows_excluded_for_invalid_time_bounds": [408, 1488, 3546],
+      "parents_without_valid_species_intervals": 219,
+      "parents_with_valid_unresolved_intervals_only": 217,
+      "taxonomy_evidence": "BirdNET+ v3.0 Aves labels",
+      "taxonomy_table_sha256": "88d976477fac81127ac8ac4c215c37749d0a6537944112ea606d321317cb7640"
+    },
+    "pteroset": {
+      "publisher": "https://zenodo.org/records/24290526",
+      "license": "CC BY 4.0",
+      "published_container_count": 563,
+      "publisher_species_file_annotation_rows": 6702,
+      "original_capture_named_positive": 2697,
+      "original_capture_named_multispecies": 791,
+      "original_capture_named_overlap_100ms": 346,
+      "container_count_with_overlap_captures": 139,
+      "sha256": {
+        "ptero-labels-full.json": "a377e3b58d84e961200579fe77c9b98f81094aa54e177a41e41c9dda4511d398",
+        "ptero-identification.json": "40f8052ea68f158256cd78f7fc078d97e924852eaebe1fce9e7c92bde0a64315",
+        "ptero-segment-manifest.csv": "30f83e9626cc21a68b9461549207ec4daa0d0bee2ef52b47341ce539de3dafe5",
+        "ptero-overlap-strict.json": "bba405e7997336c630c0c71213fa8c65fd5f43256cc7adee77139c5ad7ad4b08",
+        "ptero-overlap-clean.json": "01798c86d1a937087a3bae3a595865f6e60fc0fa4dcdaba9464ca97b0bb63289",
+        "ptero-overlap-verified-taxa.json": "5642f6497280c47572e180cb6b238e4fec61ebe285673af90b621434fd872483"
+      },
+      "annotations_spanning_capture_boundary_excluded": 1167,
+      "named_annotation_ids_not_contained_in_clean_capture": 1247,
+      "ppa1_excluded_crossfade_s_at_each_edge": 1,
+      "planned_full_parent_by_captures": {
+        "pteroset:MAP1:P6-G026_06-05_tlapse.wav": 4,
+        "pteroset:MAP1:Z6-G047_05-28_tlapse.wav": 7,
+        "pteroset:PPA1:G6384_20240220.wav": 5,
+        "pteroset:MAP1:Z5-G034_06-03_tlapse.wav": 6
+      },
+      "planned_capture_ids": [
+        "segment-0-0018",
+        "segment-0-0020",
+        "segment-0-0029",
+        "segment-0-0034",
+        "segment-82-0012",
+        "segment-82-0018",
+        "segment-82-0020",
+        "segment-82-0021",
+        "segment-82-0022",
+        "segment-82-0023",
+        "segment-82-0024",
+        "segment-165-0013",
+        "segment-165-0016",
+        "segment-165-0019",
+        "segment-165-0022",
+        "segment-165-0035",
+        "segment-290-0014",
+        "segment-290-0015",
+        "segment-290-0019",
+        "segment-290-0023",
+        "segment-290-0029",
+        "segment-290-0035"
+      ],
+      "unresolved_annotation_ids_in_publisher_species_file": 54,
+      "named_annotations_count_after_taxonomy_audit": 6648,
+      "nominal_publisher_segment_rows": 27011
+    },
+    "ena": {
+      "publisher": "https://zenodo.org/records/18041381",
+      "paper": "https://doi.org/10.1038/s41597-026-08226-8",
+      "license": "CC BY 4.0",
+      "original_catalogue_count": 1302,
+      "original_raven_match_count": 1294,
+      "historical_original_count": 18,
+      "planned_parent_named_positive": 1267,
+      "planned_parent_named_multispecies": 1238,
+      "planned_parent_named_overlap_100ms": 1162,
+      "planned_duration_s": 760200,
+      "planned_original_flac_bytes": 26904487801,
+      "plan_sha256": "43be51a34b462e10f2806a8b6dc7edef7cd162ff5e34787e46a378f70f7e21a6",
+      "sha256": {
+        "DatasetACAD_Annotations.zip": "390639ee84f4910e17af61a804ee765ab9cb3e8cce16111868babeaac6c53964",
+        "DatasetACAD_Recordings.zip.tail": "fcbe5f23bc6a64528e3077ae672929916b357f52a20d89b60d58a8fb25c660e4",
+        "DatasetMABI_Annotations.zip": "1c2fe53d0595eb96c953971f1278a8946ab411557667c6e0ef8f07631a08fbf1",
+        "DatasetMABI_Recordings.zip.tail": "ccac17ee799c61334e7931e655c580003d3008deba8ab8419ca7e69df5706429",
+        "DatasetSIMR_Annotations.zip": "7dcdd5b79b76a3d5fd605ffad8515e8c322861d7b029127a32f56b526028271c",
+        "DatasetSIMR_Recordings.zip.tail": "a037aab0737eb1c04917c7bf6b869dd891329f5d4951db6f180a783a931bc0be"
+      },
+      "plan_group_count": 151,
+      "verified_legacy_names_by_current_taxonomy": {
+        "Coccothraustes vespertinus": "Hesperiphona vespertina",
+        "Dryobates villosus": "Leuconotopicus villosus",
+        "Troglodytes hiemalis": "Nannus hiemalis"
+      }
+    },
+    "jeantet_et_dufourq": {
+      "publisher": "https://zenodo.org/records/7828148",
+      "mirror_csv_sha256": "cf453e39b59c3b5c4245fc58436ee0b2373caf0ce21a95716217f3e002023a2f",
+      "distinct_xc_parent": 967,
+      "resolved_species_count": 22,
+      "distinct_multispecies_timed_parent": 0
+    }
+  }
+}

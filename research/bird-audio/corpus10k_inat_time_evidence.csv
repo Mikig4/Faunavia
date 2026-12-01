@@ -1,0 +1,176 @@
+observation_id,sound_id,kind,start_s,end_s,scientific_name,source_label,taxon_status,source_confidence,source_phrase
+399416405,2155620,interval,114,122,Glaucidium gnoma,focal,focal_research_grade_taxon,recordist_reported,Second individual: 1:54 to 2:02
+384137898,2083925,presence_at,4,,Astur atricapillus,focal,focal_research_grade_taxon,recordist_reported,"Begging calls, juvenile 4, 30, 51 s"
+384137898,2083925,presence_at,30,,Astur atricapillus,focal,focal_research_grade_taxon,recordist_reported,"Begging calls, juvenile 4, 30, 51 s"
+384137898,2083925,presence_at,51,,Astur atricapillus,focal,focal_research_grade_taxon,recordist_reported,"Begging calls, juvenile 4, 30, 51 s"
+374469387,2037787,presence_at,4,,Leiothlypis peregrina,focal,focal_research_grade_taxon,recordist_reported,"TEWA at 0:04, 0:11, 0:16, 0:23"
+374469387,2037787,presence_at,11,,Leiothlypis peregrina,focal,focal_research_grade_taxon,recordist_reported,"TEWA at 0:04, 0:11, 0:16, 0:23"
+374469387,2037787,presence_at,16,,Leiothlypis peregrina,focal,focal_research_grade_taxon,recordist_reported,"TEWA at 0:04, 0:11, 0:16, 0:23"
+374469387,2037787,presence_at,23,,Leiothlypis peregrina,focal,focal_research_grade_taxon,recordist_reported,"TEWA at 0:04, 0:11, 0:16, 0:23"
+374469387,2037787,presence_at,0,,Spizella passerina,CHSP,recordist_named_species,recordist_reported,"CHSP at start, overlapping with TEWA at 0:11"
+374469387,2037787,presence_at,11,,Spizella passerina,CHSP,recordist_named_species,recordist_reported,"CHSP at start, overlapping with TEWA at 0:11"
+374469387,2037787,presence_at,7,,Junco hyemalis,DEJU,recordist_named_species,recordist_reported,DEJU at 0:07
+374469387,2037787,presence_at,0,,Sitta canadensis,RBNU,recordist_named_species,recordist_reported,RBNU at start
+374469387,2037787,presence_at,27,,Spinus pinus,PISI,recordist_named_species,recordist_reported,PISI at 0:27
+374445794,2037671,presence_at,4,,Leiothlypis celata,focal,focal_research_grade_taxon,recordist_reported,"Singing from high in DF top: 0:04, 0:20, 0:33, 0:48"
+374445794,2037671,presence_at,20,,Leiothlypis celata,focal,focal_research_grade_taxon,recordist_reported,"Singing from high in DF top: 0:04, 0:20, 0:33, 0:48"
+374445794,2037671,presence_at,33,,Leiothlypis celata,focal,focal_research_grade_taxon,recordist_reported,"Singing from high in DF top: 0:04, 0:20, 0:33, 0:48"
+374445794,2037671,presence_at,48,,Leiothlypis celata,focal,focal_research_grade_taxon,recordist_reported,"Singing from high in DF top: 0:04, 0:20, 0:33, 0:48"
+374445794,2037671,presence_at,0,,Leiothlypis peregrina,TEWA,recordist_named_species,recordist_reported,"TEWA at start, 0:14"
+374445794,2037671,presence_at,14,,Leiothlypis peregrina,TEWA,recordist_named_species,recordist_reported,"TEWA at start, 0:14"
+374445794,2037671,presence_at,7,,Spizella passerina,CHSP,recordist_named_species,recordist_reported,CHSP at 0:07
+374445794,2037671,presence_at,9,,Piranga ludoviciana,WETA,recordist_named_species,recordist_reported,WETA at 0:09
+374445794,2037671,presence_at,8,,Catharus ustulatus,SWTH,recordist_named_species,recordist_reported,SWTH at 0:08
+374445794,2037671,presence_at,15,,Corvus corax,CORA,recordist_named_species,recordist_reported,"CORA at 0:15, 0:19"
+374445794,2037671,presence_at,19,,Corvus corax,CORA,recordist_named_species,recordist_reported,"CORA at 0:15, 0:19"
+374445794,2037671,presence_at,12,,Turdus migratorius,AMRO,recordist_named_species,recordist_reported,"AMRO at 0.07, 0:12"
+374445794,2037671,presence_at,37,,Seiurus aurocapilla,OVEN,recordist_named_species,recordist_reported,OVEN at 0:37
+374445794,2037671,presence_at,100,,Loxia curvirostra,RECR,recordist_named_species,recordist_reported,RECR at 1:40 and on
+372158844,2024479,presence_at,3,,Pipilo maculatus,focal,focal_research_grade_taxon,recordist_reported,"Typical towhee trills at 3, 13, and 21 s"
+372158844,2024479,presence_at,13,,Pipilo maculatus,focal,focal_research_grade_taxon,recordist_reported,"Typical towhee trills at 3, 13, and 21 s"
+372158844,2024479,presence_at,21,,Pipilo maculatus,focal,focal_research_grade_taxon,recordist_reported,"Typical towhee trills at 3, 13, and 21 s"
+372158844,2024479,presence_at,17,,Troglodytes aedon,NHWR,recordist_named_species,recordist_reported,NHWR at 17 s
+372158844,2024479,presence_at,27,,Contopus sordidulus,WEWP,recordist_named_species,recordist_reported,WEWP at 27s
+372157041,2024471,interval,0,90,Dumetella carolinensis,focal,focal_research_grade_taxon,recordist_reported,"Start-01:30, mew calls"
+372157041,2024471,interval,90,end,Dumetella carolinensis,focal,focal_research_grade_taxon,recordist_reported,"01:30-end, short song before flying away"
+372157041,2024471,presence_at,1,,Spizella pallida,CCSP,recordist_named_species,recordist_reported,"CCSP at 1, 17 s"
+372157041,2024471,presence_at,17,,Spizella pallida,CCSP,recordist_named_species,recordist_reported,"CCSP at 1, 17 s"
+372157041,2024471,presence_at,5,,Setophaga aestiva,YEWA,recordist_named_species,recordist_reported,YEWA at 5 s
+372157041,2024471,presence_at,9,,Antigone canadensis,SACR,recordist_named_species,recordist_reported,SACR at 9 s
+372157041,2024471,presence_at,15,,Troglodytes aedon,NHWR,recordist_named_species,recordist_reported,NHWR at 15 s
+372157041,2024471,presence_at,28,,Colaptes auratus,NOFL,recordist_named_species,recordist_reported,"NOFL at 28, 33 s"
+372157041,2024471,presence_at,33,,Colaptes auratus,NOFL,recordist_named_species,recordist_reported,"NOFL at 28, 33 s"
+372157041,2024471,presence_at,54,,Gallinago delicata,WISN,recordist_named_species,recordist_reported,WISN at 54 s
+370791044,2016615,presence_at,3,,Spizella pallida,focal,focal_research_grade_taxon,recordist_reported,"CCSP at 3, 28, and 51 s"
+370791044,2016615,presence_at,28,,Spizella pallida,focal,focal_research_grade_taxon,recordist_reported,"CCSP at 3, 28, and 51 s"
+370791044,2016615,presence_at,51,,Spizella pallida,focal,focal_research_grade_taxon,recordist_reported,"CCSP at 3, 28, and 51 s"
+370791044,2016615,presence_at,57,,Spizella pallida,focal,focal_research_grade_taxon,recordist_reported,Second individual at 57 s
+370791044,2016615,presence_at,20,,Sturnella neglecta,WEME,recordist_named_species,recordist_reported,WEME at 20 s
+370791044,2016615,presence_at,53,,Melospiza melodia,SOSP,recordist_named_species,recordist_reported,SOSP at 53 s
+368783945,2004021,interval,2,3,Xanthocephalus xanthocephalus,YHBL,recordist_named_species,recordist_reported,YHBL (2-3 s)
+368783945,2004021,interval,3,4,Geothlypis trichas,COYE,recordist_named_species,recordist_reported,COYE (3-4 s)
+368783945,2004021,interval,6,21,Spatula cyanoptera,focal,focal_research_grade_taxon,recordist_reported,It's most audible ~6-21 s
+368783945,2004021,presence_at,15,,Mareca strepera,GADW,recordist_named_species,recordist_reported,"GADW, 15 s"
+368772470,2003974,presence_at,3,,Spatula clypeata,focal,focal_research_grade_taxon,recordist_reported,"3 sets of their two-parted ""shook-shook"" call, 3, 4, and 5 s"
+368772470,2003974,presence_at,4,,Spatula clypeata,focal,focal_research_grade_taxon,recordist_reported,"3 sets of their two-parted ""shook-shook"" call, 3, 4, and 5 s"
+368772470,2003974,presence_at,5,,Spatula clypeata,focal,focal_research_grade_taxon,recordist_reported,"3 sets of their two-parted ""shook-shook"" call, 3, 4, and 5 s"
+368772470,2003974,presence_at,2,,Mareca strepera,GADW,recordist_named_species,recordist_reported,GADW at 2 s
+368744517,2003816,presence_at,3,,Mareca americana,focal,focal_research_grade_taxon,recordist_reported,"AMWI's 3 and 4 part whistles at 3, 10, 14, 20 s"
+368744517,2003816,presence_at,10,,Mareca americana,focal,focal_research_grade_taxon,recordist_reported,"AMWI's 3 and 4 part whistles at 3, 10, 14, 20 s"
+368744517,2003816,presence_at,14,,Mareca americana,focal,focal_research_grade_taxon,recordist_reported,"AMWI's 3 and 4 part whistles at 3, 10, 14, 20 s"
+368744517,2003816,presence_at,20,,Mareca americana,focal,focal_research_grade_taxon,recordist_reported,"AMWI's 3 and 4 part whistles at 3, 10, 14, 20 s"
+368744517,2003816,presence_at,19,,Mareca strepera,GADW,recordist_named_species,recordist_reported,"GADW ""depp"" at 19 s"
+368534469,2002462,presence_at,3,,Porzana carolina,focal,focal_research_grade_taxon,recordist_reported,"Sora at 3, 5, 6, 8 s"
+368534469,2002462,presence_at,5,,Porzana carolina,focal,focal_research_grade_taxon,recordist_reported,"Sora at 3, 5, 6, 8 s"
+368534469,2002462,presence_at,6,,Porzana carolina,focal,focal_research_grade_taxon,recordist_reported,"Sora at 3, 5, 6, 8 s"
+368534469,2002462,presence_at,8,,Porzana carolina,focal,focal_research_grade_taxon,recordist_reported,"Sora at 3, 5, 6, 8 s"
+368534469,2002462,presence_at,6,,,RWBB,unresolved,recordist_reported,RWBB at 6 and 8 s (faint)
+368534469,2002462,presence_at,8,,,RWBB,unresolved,recordist_reported,RWBB at 6 and 8 s (faint)
+368534469,2002462,presence_at,20,,,YHBB,unresolved,recordist_reported,YHBB at 20 s
+368534469,2002462,presence_at,17,,Geothlypis trichas,COYE,recordist_named_species,recordist_reported,COYE at 17 (faint) and 28 s
+368534469,2002462,presence_at,28,,Geothlypis trichas,COYE,recordist_named_species,recordist_reported,COYE at 17 (faint) and 28 s
+368230185,2000596,presence_at,3,,Leiothlypis celata,focal,focal_research_grade_taxon,recordist_reported,"OCWA at 3, 8, 14, 22, 28, and 38 s"
+368230185,2000596,presence_at,8,,Leiothlypis celata,focal,focal_research_grade_taxon,recordist_reported,"OCWA at 3, 8, 14, 22, 28, and 38 s"
+368230185,2000596,presence_at,14,,Leiothlypis celata,focal,focal_research_grade_taxon,recordist_reported,"OCWA at 3, 8, 14, 22, 28, and 38 s"
+368230185,2000596,presence_at,22,,Leiothlypis celata,focal,focal_research_grade_taxon,recordist_reported,"OCWA at 3, 8, 14, 22, 28, and 38 s"
+368230185,2000596,presence_at,28,,Leiothlypis celata,focal,focal_research_grade_taxon,recordist_reported,"OCWA at 3, 8, 14, 22, 28, and 38 s"
+368230185,2000596,presence_at,38,,Leiothlypis celata,focal,focal_research_grade_taxon,recordist_reported,"OCWA at 3, 8, 14, 22, 28, and 38 s"
+368230185,2000596,presence_at,0,,Piranga ludoviciana,WETA,recordist_named_species,recordist_reported,WETA at start of recording
+368230185,2000596,interval,7,12,Loxia curvirostra,RECR,recordist_named_species,recordist_reported,RECR 7-12 s
+368230185,2000596,presence_at,26,,Spizella passerina,CHSP,recordist_named_species,recordist_reported,CHSP at 26 s
+368230185,2000596,presence_at,32,,Setophaga coronata,YRWA,recordist_named_species,recordist_reported,YRWA at 32 s
+368230185,2000596,presence_at,35,,,empid flycatcher,unresolved,recordist_reported,empid flycatcher at 35 s (Dusky or Hammond's)
+368968656,2005445,presence_at,3,,Empidonax oberholseri,focal,focal_research_grade_taxon,recordist_reported,"DUFL at 3, 8, 16 s"
+368968656,2005445,presence_at,8,,Empidonax oberholseri,focal,focal_research_grade_taxon,recordist_reported,"DUFL at 3, 8, 16 s"
+368968656,2005445,presence_at,16,,Empidonax oberholseri,focal,focal_research_grade_taxon,recordist_reported,"DUFL at 3, 8, 16 s"
+368968656,2005445,presence_at,0,,Haemorhous cassinii,CAFI,recordist_named_species,recordist_reported,CAFI (at start)
+368968656,2005445,presence_at,25,,Troglodytes aedon,NHWR,recordist_named_species,recordist_reported,"NHWR (e.g., 25 s)"
+350955889,1868125,presence_at,3,,Eremophila alpestris,focal,focal_research_grade_taxon,recordist_reported,"3 s, chip call (2 notes)"
+350955889,1868125,presence_at,10,,Eremophila alpestris,focal,focal_research_grade_taxon,recordist_reported,"10 s, 2 individuals countersinging"
+350262143,1862716,presence_at,5,,Bubo virginianus,Great Horned,recordist_named_species,tentative,I think I picked up a faint call around the 5-sec mark
+347963835,1844943,presence_at,3,,Spinus pinus,PISI,recordist_named_species,recordist_reported,PISI single call notes in the background (e.g. at 3 s)
+345406879,1824989,presence_at,3,,Xanthocephalus xanthocephalus,focal,focal_research_grade_taxon,recordist_reported,0:03 song element; 0:09 song element
+345406879,1824989,presence_at,9,,Xanthocephalus xanthocephalus,focal,focal_research_grade_taxon,recordist_reported,0:03 song element; 0:09 song element
+345406879,1824989,presence_at,16,,Xanthocephalus xanthocephalus,focal,focal_research_grade_taxon,recordist_reported,"0:16 ""rusty hinge""; 0:22 ""rusty hinge"""
+345406879,1824989,presence_at,22,,Xanthocephalus xanthocephalus,focal,focal_research_grade_taxon,recordist_reported,"0:16 ""rusty hinge""; 0:22 ""rusty hinge"""
+345406879,1824989,interval,33,39,Xanthocephalus xanthocephalus,focal,focal_research_grade_taxon,recordist_reported,0:33-0:39 calls from 5+ individuals
+345406879,1824989,presence_at,50,,Xanthocephalus xanthocephalus,focal,focal_research_grade_taxon,recordist_reported,0:50 song element
+345575612,1826341,presence_at,18,,Pipilo maculatus,SPTO,recordist_named_species,recordist_reported,"SPTO, 0:18"
+342672488,1803732,presence_at,6,,Junco hyemalis,focal,focal_research_grade_taxon,recordist_reported,"Typical chip calls at 0:06, high-pitched trill at 0:13, and kew calls at 0:36"
+342672488,1803732,presence_at,13,,Junco hyemalis,focal,focal_research_grade_taxon,recordist_reported,"Typical chip calls at 0:06, high-pitched trill at 0:13, and kew calls at 0:36"
+342672488,1803732,presence_at,36,,Junco hyemalis,focal,focal_research_grade_taxon,recordist_reported,"Typical chip calls at 0:06, high-pitched trill at 0:13, and kew calls at 0:36"
+342163583,1799328,interval,0,3,Trogon mexicanus,Trogón,focal_research_grade_taxon,recordist_reported,Trogón: 0:00 a 00:03 y 00:20 a 00:23
+342163583,1799328,interval,20,23,Trogon mexicanus,Trogón,focal_research_grade_taxon,recordist_reported,Trogón: 0:00 a 00:03 y 00:20 a 00:23
+342163583,1799328,interval,3,12,,Jilguero,unresolved,recordist_reported,Jilguero: 00:03 a 00:12
+342163583,1799328,interval,13,20,,Otro,unresolved,recordist_reported,Otro: 00.13 a 00:20
+337021409,1756001,presence_at,13,,Spinus pinus,PISI,recordist_named_species,recordist_reported,0:13 for PISI
+337021409,1756001,presence_at,28,,Poecile gambeli,MOCH,recordist_named_species,recordist_reported,0:28 MOCH
+337021409,1756001,presence_at,21,,Picoides dorsalis,ATTW,recordist_named_species,recordist_reported,ATTW at 0:21 (faint)
+333269775,1731319,interval,0,7,Pteroglossus aracari,focal,focal_research_grade_taxon,recordist_reported,Momento da vocalização: 00:00 - 00:07
+332639796,1727734,interval,1,9,Loxia curvirostra,focal,focal_research_grade_taxon,recordist_reported,"1-9 s: typical ""jip"" flight calls"
+332639796,1727734,interval,18,47,Loxia curvirostra,focal,focal_research_grade_taxon,recordist_reported,18-47 s: series of call phrases in pairs
+326184108,1692247,presence_at,63,,Aegolius acadicus,focal,focal_research_grade_taxon,recordist_reported,second individual at 1:03
+325103472,1687172,interval,11,18,Glaucidium brasilianum,focal,focal_research_grade_taxon,recordist_reported,Momento da vocalização: 00:11 - 00:18
+324270350,1683395,presence_at,1,,Cormobates leucophaea,White-throated Treecreeper,recordist_named_species,recordist_reported,White-throated Treecreeper at 0:01
+324270350,1683395,presence_at,8,,Rhipidura albiscapa,Grey Fantail,recordist_named_species,recordist_reported,Grey Fantail at 0:08
+324270350,1683395,interval,0,end,,unknown four note call,unresolved,recordist_reported,an unknown four note call throughout
+324280478,1683441,interval,0,7,Gymnorhina tibicen,Australian Magpie,recordist_named_species,recordist_reported,Australian Magpie juvenile from 0:00 to 0:07
+317811116,1653883,presence_at,22,,Regulus satrapa,GCKI,recordist_named_species,recordist_reported,0:22: GCKI overlap at the tail end
+317811116,1653883,interval,37,40,Certhia americana,focal,focal_research_grade_taxon,recordist_reported,0:37-0:40: Double song from two individuals
+311735828,1626349,presence_at,49,,Glaucidium gnoma,focal,focal_research_grade_taxon,recordist_reported,"At the end (0:49), you can hear a second individual"
+310665769,1621636,presence_at,38,,Strix nebulosa,focal,focal_research_grade_taxon,recordist_reported,"a second far away and faint (0:38, 1:17)"
+310665769,1621636,presence_at,77,,Strix nebulosa,focal,focal_research_grade_taxon,recordist_reported,"a second far away and faint (0:38, 1:17)"
+324799182,1685766,presence_at,2,,Empidonax difficilis,focal,focal_research_grade_taxon,recordist_reported,"At 2, 9, and 15 s"
+324799182,1685766,presence_at,9,,Empidonax difficilis,focal,focal_research_grade_taxon,recordist_reported,"At 2, 9, and 15 s"
+324799182,1685766,presence_at,15,,Empidonax difficilis,focal,focal_research_grade_taxon,recordist_reported,"At 2, 9, and 15 s"
+298204393,1569662,presence_at,37,,Bubo virginianus,focal,focal_research_grade_taxon,recordist_reported,single screech at 0:37
+298250495,1569782,presence_at,3,,Chordeiles minor,focal,focal_research_grade_taxon,recordist_reported,Diving sound (0:03)
+316337632,1647004,presence_at,4,,Melospiza georgiana,focal,focal_research_grade_taxon,recordist_reported,"first at about 4 seconds into the recording, and again slightly slower at about 16 seconds"
+316337632,1647004,presence_at,16,,Melospiza georgiana,focal,focal_research_grade_taxon,recordist_reported,"first at about 4 seconds into the recording, and again slightly slower at about 16 seconds"
+292630099,1541193,interval,12,20,Empidonax minimus,focal,focal_research_grade_taxon,recordist_reported,"At 0:12-0:20, second LEFL in background"
+292192967,1538898,presence_at,16,,Piranga ludoviciana,WETA,recordist_named_species,recordist_reported,WETA at 0:16
+292192967,1538898,presence_at,20,,Setophaga coronata,YRWA,recordist_named_species,recordist_reported,YRWA at 0:20 (faint)
+291656175,1536056,presence_at,7,,Setophaga aestiva,YEWA,recordist_named_species,recordist_reported,YEWA at 0:07
+303300476,1591388,interval,6,7,Falco peregrinus,focal,focal_research_grade_taxon,recordist_reported,"Most audible at 6-7 seconds, 19-24, 49-53, and 59-60"
+303300476,1591388,interval,19,24,Falco peregrinus,focal,focal_research_grade_taxon,recordist_reported,"Most audible at 6-7 seconds, 19-24, 49-53, and 59-60"
+303300476,1591388,interval,49,53,Falco peregrinus,focal,focal_research_grade_taxon,recordist_reported,"Most audible at 6-7 seconds, 19-24, 49-53, and 59-60"
+303300476,1591388,interval,59,60,Falco peregrinus,focal,focal_research_grade_taxon,recordist_reported,"Most audible at 6-7 seconds, 19-24, 49-53, and 59-60"
+287580540,1510315,presence_at,48,,Contopus sordidulus,western wood pewee,recordist_named_species,recordist_reported,western wood pewee at 0:48
+287580540,1510315,presence_at,183,,Bonasa umbellus,ruffed grouse,recordist_named_species,recordist_reported,ruffed grouse at ~3:03
+287580540,1510315,presence_at,225,,Empidonax hammondii,Hammond’s flycatcher,recordist_named_species,recordist_reported,Hammond's flycatcher at 3:45
+281876209,1468712,presence_at,4,,Corthylio calendula,RCKI,recordist_named_species,recordist_reported,"4 s, RCKI; 6 s, AMRO; 10 s MGWA; 13 s RCKI"
+281876209,1468712,presence_at,13,,Corthylio calendula,RCKI,recordist_named_species,recordist_reported,"4 s, RCKI; 6 s, AMRO; 10 s MGWA; 13 s RCKI"
+281876209,1468712,presence_at,6,,Turdus migratorius,AMRO,recordist_named_species,recordist_reported,"6 s, AMRO"
+281876209,1468712,presence_at,10,,Geothlypis tolmiei,MGWA,recordist_named_species,recordist_reported,10 s MGWA
+280100296,1453721,presence_at,7,,,AUWA,unresolved,recordist_reported,"AUWA at 7, 18, 29, 40, and 50 seconds"
+280100296,1453721,presence_at,18,,,AUWA,unresolved,recordist_reported,"AUWA at 7, 18, 29, 40, and 50 seconds"
+280100296,1453721,presence_at,29,,,AUWA,unresolved,recordist_reported,"AUWA at 7, 18, 29, 40, and 50 seconds"
+280100296,1453721,presence_at,40,,,AUWA,unresolved,recordist_reported,"AUWA at 7, 18, 29, 40, and 50 seconds"
+280100296,1453721,presence_at,50,,,AUWA,unresolved,recordist_reported,"AUWA at 7, 18, 29, 40, and 50 seconds"
+161523102,696107,onset,77,,Catharus fuscescens,focal,focal_research_grade_taxon,recordist_reported,Veery calls start at 1:17
+149939155,606130,presence_at,5,,Pterodroma cookii,focal,focal_research_grade_taxon,recordist_reported,call at 5 second mark
+144683347,574420,presence_at,11,,Bubo virginianus,focal,focal_research_grade_taxon,recordist_reported,"Calls are at 11, 18, 23, 44 and 55 seconds"
+144683347,574420,presence_at,18,,Bubo virginianus,focal,focal_research_grade_taxon,recordist_reported,"Calls are at 11, 18, 23, 44 and 55 seconds"
+144683347,574420,presence_at,23,,Bubo virginianus,focal,focal_research_grade_taxon,recordist_reported,"Calls are at 11, 18, 23, 44 and 55 seconds"
+144683347,574420,presence_at,44,,Bubo virginianus,focal,focal_research_grade_taxon,recordist_reported,"Calls are at 11, 18, 23, 44 and 55 seconds"
+144683347,574420,presence_at,55,,Bubo virginianus,focal,focal_research_grade_taxon,recordist_reported,"Calls are at 11, 18, 23, 44 and 55 seconds"
+137024620,543145,presence_at,3,,Zonotrichia albicollis,focal,focal_research_grade_taxon,recordist_reported,sings at ~3 seconds
+137024038,543142,interval,3,9,Sitta canadensis,focal,focal_research_grade_taxon,recordist_reported,Calling around 3-9 seconds
+129436862,514358,onset,38,,Tyrannus melancholicus,focal,focal_research_grade_taxon,recordist_reported,volvieron a emitir las vocalizaciones a los 0:38 segundos
+92640435,297489,onset,0,,Gerygone olivacea,focal,focal_research_grade_taxon,recordist_reported,Sound file has its call starting at zero and 20 seconds
+92640435,297489,onset,20,,Gerygone olivacea,focal,focal_research_grade_taxon,recordist_reported,Sound file has its call starting at zero and 20 seconds
+72893531,181624,presence_at,9,,Corvus ossifragus,focal,focal_research_grade_taxon,recordist_reported,Just one brief call at 9s
+61254559,139582,presence_at,0,,Nyctibius jamaicensis,focal,focal_research_grade_taxon,recordist_reported,"three times: at the beginning, at second 24, and at second 58"
+61254559,139582,presence_at,24,,Nyctibius jamaicensis,focal,focal_research_grade_taxon,recordist_reported,"three times: at the beginning, at second 24, and at second 58"
+61254559,139582,presence_at,58,,Nyctibius jamaicensis,focal,focal_research_grade_taxon,recordist_reported,"three times: at the beginning, at second 24, and at second 58"
+44430252,80508,presence_at,6,,Megascops asio,focal,focal_research_grade_taxon,recordist_reported,"Heard at 0:06, 0:24, and 0:47"
+44430252,80508,presence_at,24,,Megascops asio,focal,focal_research_grade_taxon,recordist_reported,"Heard at 0:06, 0:24, and 0:47"
+44430252,80508,presence_at,47,,Megascops asio,focal,focal_research_grade_taxon,recordist_reported,"Heard at 0:06, 0:24, and 0:47"
+38709720,57967,onset,16,,Cygnus columbianus,focal,focal_research_grade_taxon,recordist_reported,Loudest calls start around 0:16
+70742986,169782,interval,3,4,Grallaria kaestneri,focal,focal_research_grade_taxon,recordist_reported,"Song can be heard at 0:03-0:04, 0:18-0:19, 0:25-0:26"
+70742986,169782,interval,18,19,Grallaria kaestneri,focal,focal_research_grade_taxon,recordist_reported,"Song can be heard at 0:03-0:04, 0:18-0:19, 0:25-0:26"
+70742986,169782,interval,25,26,Grallaria kaestneri,focal,focal_research_grade_taxon,recordist_reported,"Song can be heard at 0:03-0:04, 0:18-0:19, 0:25-0:26"
+24815610,38209,presence_at,2,,Vireo griseus,focal,focal_research_grade_taxon,recordist_reported,Male sings once at 2sec
+11029752,19533,presence_at,16,,Formicarius moniliger,focal,focal_research_grade_taxon,recordist_reported,At 0:16 and 00:30 on this recording
+11029752,19533,presence_at,30,,Formicarius moniliger,focal,focal_research_grade_taxon,recordist_reported,At 0:16 and 00:30 on this recording
+5849255,11060,presence_at,45,,Laterallus jamaicensis,focal,focal_research_grade_taxon,tentative,Gets a bit louder around 45 sec in

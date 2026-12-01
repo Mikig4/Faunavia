@@ -1,0 +1,58 @@
+observation_id,sound_id,application,method,reported_outcome,evidence_scope,source_phrase
+57536476,132610,BirdNET,automated_suggestion,reported_match,related_edited_version,"I ran the edited version through BirdNET, and it still could tell it was a yellow-billed cuckoo"
+75434402,196635,BirdNET,automated_suggestion,reported_match,observation,Identified by Birdnet
+75643506,198047,BirdNET,automated_suggestion,result_not_reported,observation,using BirdNet app to identify
+85412813,266819,BirdNET,automated_suggestion,reported_match,observation,"According to the Cornell BirdNET sound analyzer, this is the call of a Chuck-wills-widow"
+116022833,429529,BirdNET,automated_suggestion,reported_match,observation,Вид определён с помощью приложения BirdNET
+117165009,439580,BirdNET,automated_suggestion,reported_match,observation,Вид определён с помощью приложения BirdNET
+117832826,444423,BirdNET,automated_suggestion,reported_match,observation,Вид определён с помощью приложения BirdNET
+118254949,447638,BirdNET,automated_suggestion,reported_match,observation,Вид определён с помощью приложения BirdNET
+118540730,449798,BirdNET,automated_suggestion,reported_match,observation,Вид определён с помощью приложения BirdNET
+118628948,450439,BirdNET,automated_suggestion,reported_match,observation,Вид определён с помощью приложения BirdNET
+118631168,450478,BirdNET,automated_suggestion,reported_match,observation,Вид определён с помощью приложения BirdNET
+118631398,450482,BirdNET,automated_suggestion,reported_match,observation,Вид определён с помощью приложения BirdNET
+118975808,452912,BirdNET,automated_suggestion,reported_match,observation,Вид определён с помощью приложения BirdNET
+121720593,471084,BirdNET,automated_suggestion,reported_match,observation,Вид определён с помощью приложения BirdNET
+152968091,628595,BirdNET,automated_suggestion,reported_match,observation,L'aplicació BirdNet me'ls ha detectat de seguida com a Tallarols Xerraires
+152968091,628595,Merlin,automated_suggestion,reported_match,observation,The Merlin application detected them for me immediately as Curruca curruca
+155726781,659670,Merlin,automated_suggestion,reported_match,observation,IDed by Merlin
+156208944,653394,Merlin,automated_suggestion,reported_match,observation,IDed with Merlin
+157156402,660516,Merlin,automated_suggestion,reported_match,observation,IDed by Merlin
+160073962,683714,Merlin,automated_suggestion,reported_match,observation,IDed by Merlin
+161074147,692283,Merlin,automated_suggestion,reported_match,observation,IDed by Merlin
+161812374,698458,Merlin,automated_suggestion,reported_match,observation,IDed by Merlin
+161814135,698477,Merlin,automated_suggestion,reported_match,observation,IDed by Merlin
+161823748,698562,Merlin,automated_suggestion,reported_match,observation,IDed by Merlin
+161976521,699702,Merlin,automated_suggestion,reported_match,observation,IDed by Merlin
+161976523,699703,Merlin,automated_suggestion,reported_match,observation,IDed by Merlin
+162306370,702251,Merlin,automated_suggestion,reported_match,observation,IDed by Merlin
+162506990,703823,Merlin,automated_suggestion,reported_match,observation,IDed by Merlin
+164000102,714400,Merlin,automated_suggestion,reported_match,observation,IDed by Merlin
+166901804,735946,Merlin,automated_suggestion,reported_match,observation,the Merlin app identified the song as that of a willow flycatcher
+169608355,752082,Merlin,automated_suggestion,reported_match,observation,Merlin ID via cell phone recording
+169608356,752083,Merlin,automated_suggestion,reported_match,observation,Merlin ID via cell phone recording
+169608358,752084,Merlin,automated_suggestion,reported_match,observation,Merlin ID via cell phone recording
+195188461,867402,Merlin,automated_suggestion,reported_match,observation,used Merlin Bird ID to identify it
+250404249,1244109,Merlin,automated_suggestion,reported_match,observation,"Merlin identified as Blue Jay,"
+250404744,1244117,Merlin,automated_suggestion,reported_match,observation,"Merlin identified as Brown-headed Cowbird,"
+250404842,1244121,Merlin,automated_suggestion,reported_match,observation,"Merlin identified as Carolina Wren,"
+250404926,1244122,Merlin,automated_suggestion,reported_match,observation,"Merlin identified as Northern Cardinal,"
+250405061,1244124,Merlin,automated_suggestion,reported_match,observation,"Merlin identified as Northern Flicker,"
+273485456,1400477,Merlin,automated_suggestion,reported_disagreement_or_alternative,observation,Merlin thought it was an Indigo Bunting at first but changed its mind
+279680106,1450359,Merlin,automated_suggestion,no_suggestion,observation,Merlin didn't have a suggestion
+316337632,1647004,Merlin,automated_suggestion,reported_match,observation,"*Merlin*, the birdsong identification program from the Cornell Ornithological Laboratory, matched it with the song of the Swamp Sparrow"
+316450131,1647535,Merlin,automated_suggestion,reported_match,observation,Call confirmed on Merlin app
+345943458,1828849,Merlin,automated_suggestion,reported_match,observation,Recorded with Merlin on iPhone 13. Popped up as American Robin
+345943459,1828871,Merlin,automated_suggestion,reported_match,observation,began recording and it showed up as Carolina Wren
+345943460,1828885,Merlin,automated_suggestion,reported_match,observation,Recorded with Merlin on iPhone 13. Showed up as Brown Thrasher
+345943466,1828886,Merlin,automated_suggestion,reported_match,observation,popped up as Blue Jay on Merlin
+365256551,1979434,Merlin,automated_suggestion,reported_match,observation,suggested by Merlin
+366332953,1987409,Merlin,reference_audio_comparison,reported_match,observation,"Refer to Merlin, sample calls for LEOW, juveniles, American. Calls we heard were extremely similar"
+372399328,2025835,BirdNET,automated_suggestion,reported_match,observation,ID initiated by BirdNET Analyzer
+372405450,2025870,BirdNET,automated_suggestion,reported_match,observation,ID suggested by BirdNET Analyzer
+373246645,2030827,BirdNET,automated_suggestion,reported_match,observation,analyzed in BirdNET - ID yielding confidence 0.9923
+373261433,2030907,BirdNET,automated_suggestion,reported_match,observation,analyzed by BirdNET yielding a confidence of 0.9693
+373276265,2030967,BirdNET,automated_suggestion,reported_match,observation,analyzed in BirdNET yielding a confidence of 0.6968
+373283383,2031008,BirdNET,automated_suggestion,reported_match,observation,"ID from BirdNET, confidence 0.9550"
+379971533,2065306,BirdNET,automated_suggestion,reported_match,observation,Analyzed in BirdNET yielding an ID confidence of 0.9811
+409694192,2205678,Merlin,automated_suggestion,reported_match,observation,Merlin positively identified the bird calls consistently

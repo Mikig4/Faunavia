@@ -3,6 +3,7 @@ import argparse
 import base64
 from collections import Counter, defaultdict, deque
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from datetime import date
 import csv
 import gzip
 import hashlib
@@ -71,6 +72,13 @@ def digest(path):
 def nominal_seconds(row):
     found=re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*s\s*",row["duration_archive"])
     return float(found[1]) if found else None
+
+
+def recorded_after_cutoff(row):
+    try:
+        return date.fromisoformat(row.get("date") or "")>date(2026,1,6)
+    except ValueError:
+        return False
 
 
 def diverse_order(rows):
@@ -187,9 +195,9 @@ def inspect_pcm(path, reference_duration):
         pcm_hash.update(f"{rate}/{channels}/s16le\n".encode())
         frames=0
         floor,ceiling=32767,-32768
-        for block in sound.blocks(blocksize=65536,dtype="int16",always_2d=True):
-            if not len(block):
-                continue
+        # A compressed stream can end sooner than the frame count in its header.
+        # SoundFile.blocks uses the requested length even after a short read.
+        while len(block:=sound.read(65536,dtype="int16",always_2d=True)):
             frames+=len(block)
             floor=min(floor,int(np.min(block)))
             ceiling=max(ceiling,int(np.max(block)))
@@ -315,7 +323,7 @@ def fetch_one(task):
                     (r.get("listed_md5") and "md5="+r["listed_md5"] not in object_proof["storage_hash"])):
                 raise ValueError("Object does not match the independent media inventory")
             info=inspect_audio(tmp,r["reference_duration_s"])
-            proof=dict(id=sid,mirror_url=r["mirror_url"],**object_proof,**info)
+            proof=dict(id=sid,mirror_url=r["mirror_url"],pcm_reader_version=2,**object_proof,**info)
             os.replace(tmp,path)
             receipt_tmp=receipt.with_suffix(".receipt-partial")
             receipt_tmp.write_text(json.dumps(proof),encoding="utf-8")
@@ -426,10 +434,10 @@ def receipt_rows(root,planned):
         proof=json.loads(receipt.read_text(encoding="utf-8"))
         if proof["id"]!=r["id"] or proof["mirror_url"]!=r["mirror_url"] or proof["bytes"]!=path.stat().st_size:
             raise ValueError("Receipt differs from media identity: "+r["id"])
-        if proof["pcm_sha256"] in seen:
-            counts["duplicate_pcm"]+=1
+        if proof["sha256"] in seen:
+            counts["duplicate_bytes"]+=1
             continue
-        seen.add(proof["pcm_sha256"])
+        seen.add(proof["sha256"])
         rows.append(verified_row(r,proof))
     return rows,dict(counts)
 
@@ -451,6 +459,8 @@ def audit(root,minimum,plan_path,population,release,summary,archive_path,from_re
         raise ValueError("Avian classification check failed")
     accepted=[]
     removed_taxa=Counter()
+    media_exclusions={}
+    corrected_receipts=[]
     seen={k:set() for k in ("id","sha256","pcm_sha256")}
     for r in rows:
         expected=planned.get(r["id"])
@@ -472,9 +482,26 @@ def audit(root,minimum,plan_path,population,release,summary,archive_path,from_re
         path=root/r["local_audio"]
         if not path.resolve().is_relative_to(root.resolve()) or digest(path)!=r["sha256"] or path.stat().st_size!=r["bytes"]:
             raise ValueError("Byte verification failed for "+r["id"])
-        decoded=inspect_audio(path,r["reference_duration_s"])
-        if any(r[k]!=v for k,v in decoded.items()) or not r["focal_species"] or not r["audio_license_url"]:
+        try:
+            decoded=inspect_audio(path,r["reference_duration_s"])
+        except (ValueError,RuntimeError) as error:
+            media_exclusions[r["id"]]=str(error)
+            continue
+        if any(r[k]!=v for k,v in decoded.items()):
+            if r.get("pcm_reader_version")==2 or inspect_audio(path,r["reference_duration_s"])!=decoded:
+                raise ValueError("Non-reproducible audio decode: "+r["id"])
+            corrected_receipts.append(r["id"])
+            r.update(decoded)
+            r["usable_timed_boxes"]=[b for b in r["usable_timed_boxes"] if b["end_time"]<=r["duration_s"]+1/r["sample_rate"]]
+            if population=="timed-field" and not r["usable_timed_boxes"]:
+                media_exclusions[r["id"]]="All timed bird labels outside the decoded audio"
+                continue
+        r["pcm_reader_version"]=2
+        if not r["focal_species"] or not r["audio_license_url"]:
             raise ValueError("Evidence mismatch for "+r["id"])
+        if r["pcm_sha256"] in seen["pcm_sha256"]:
+            media_exclusions[r["id"]]="Duplicate decoded PCM"
+            continue
         for k,values in seen.items():
             if r[k] in values:
                 raise ValueError("Duplicate "+k+" for "+r["id"])
@@ -489,7 +516,8 @@ def audit(root,minimum,plan_path,population,release,summary,archive_path,from_re
     shutil.copyfile(release,output/"catalogo.jsonl.gz")
     with (output/"catalogo.csv").open("w",encoding="utf-8-sig",newline="") as stream:
         fields=("id","local_audio","focal_species","background_birds","device","phone_evidence","country","recordist",
-                "date","duration_s","quality_rating","audio_license_url","mirror_license","original_only_nd",
+                "date","duration_s","quality_rating","animal_seen","playback_used","source_type_conflict",
+                "audio_license_url","mirror_license","original_only_nd",
                 "observation_url","usable_timed_boxes","recordist_time_marks","sha256")
         writer=csv.DictWriter(stream,fieldnames=fields,extrasaction="ignore")
         writer.writeheader()
@@ -515,7 +543,13 @@ def audit(root,minimum,plan_path,population,release,summary,archive_path,from_re
         verify="Full decode, nonconstant PCM, sample count, source-duration tolerance, file and PCM SHA-256, unique XC IDs",
         phone_evidence=dict(Counter(s["phone_evidence"] for s in rows if s["phone_evidence"])),excluded_historical_ids=len(historic),
         population=population,eligible_candidates=len(planned),original_only_nd=sum(s["original_only_nd"] for s in rows),
-        source=acquisition,receipt_counts=pending,removed_by_species_check=dict(removed_taxa),manifest_sha256=digest(release))
+        no_nc_or_nd_in_media_licences=sum(not any("nc" in url or "-nd" in url for url in
+            ((s["audio_license_url"] or "").lower(),(s.get("mirror_license") or "").lower())) for s in rows),
+        since_birdnet_xc_cutoff=sum(recorded_after_cutoff(s) for s in rows),
+        since_cutoff_seen_no_playback=sum(recorded_after_cutoff(s) and s.get("animal_seen")=="yes"
+            and s.get("playback_used")=="no" for s in rows),
+        source=acquisition,receipt_counts=pending,removed_by_species_check=dict(removed_taxa),
+        legacy_decodes_recomputed=corrected_receipts,media_exclusions=media_exclusions,manifest_sha256=digest(release))
     summary.write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (output/"verifica.json").write_bytes(summary.read_bytes())
     print(json.dumps(stats,ensure_ascii=False),flush=True)
