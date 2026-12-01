@@ -1,0 +1,33 @@
+{
+  "frozen_utc": "2026-12-01T11:45:19.098584+00:00",
+  "files": {
+    "head_features.py": "518337d909445f3dd6767a08f549cb8e6e132d009dcab19787f58527f7566f48",
+    "head_train.py": "02ad1a64a24a2b68ffb72e5a8adad36da451842409bb33ff964c8458ac052e8a",
+    "head_evaluate.py": "3c8c2f11b861de12aaea585c869d9b0235b8fc8122734ec2597182917c5366a7",
+    "evaluate.py": "36ed09cd850db2e88ba229e20244014715df9f70bee7e1561259f9787248cbe7",
+    "head_holdout.py": "a1aad6394432fe40a1a998f381c3814c454e8540640c0aec9e3d59751aa2be32",
+    "head_holdout_dedup.py": "79a4e8776bca6b35b61684c504ae17f706a1f288c76d90ec1cc8b411b1718c21",
+    "head_warblr.py": "9d761552c9828f07ac83fc1efda255bf2f8c9a836154c7dce1d50df8d10fec7d",
+    "evaluation-names.json": "867879e46d2f78719b38ad1e022b30ff7a915d2062b44749821ebc9846a33bf7",
+    "inputs.json": "88abd344b1094e87c7066deced1aadb9c8429005a6f1892d5c70abc0bf20f072",
+    "head-test-design.md": "a4f90857d1232b68eb96da41c1981422c9433ed2fe5a67aa5fbf342784853af4",
+    "head-development-manifest.json": "9ef1756952d6ef534b80aa2acc6cd2f8f97a76282a0fbde5831f0b946249f2f0",
+    "head-development-results.json": "5ce96d8eaa467a7e9ee68a1ad0f748f1c256c2db80deaa9c427d2d63f5042791",
+    "head-weights.npz": "cb974d4ab63744f5ee46d7dbad2181287163012af905954a4e01f38b594040f5",
+    "head-holdout.json": "04c454c8ddf2e3887b0cb84d4a6a5d5c48aec00dfde41987b30ddf741ea0885a",
+    "head-warblr.json": "9470c4ece94abfdc1d040868ddee7cd15518a4530ff998abc752e1cdc8982397"
+  },
+  "selected": "birdnet",
+  "variants": [
+    "birdnet",
+    "offset",
+    "embedding",
+    "temporal",
+    "spectral",
+    "acoustic",
+    "paired"
+  ],
+  "scope_count": 743,
+  "development_sha256": "cf2ec8927189434649aa53c62b4a9d5e6f4b889e0d30bf89cdfbb191a8ec53a1",
+  "text_digest": "SHA-256 after CRLF to LF"
+}
