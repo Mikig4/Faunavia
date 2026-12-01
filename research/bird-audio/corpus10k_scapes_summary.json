@@ -1,0 +1,59 @@
+{
+  "archive_url": "https://api.biodiversitydata.nl/v2/specimen/dwca/getDataSet/wildlife-sounds-soundscapes",
+  "archive_doi": "https://doi.org/10.15468/9u3zaq",
+  "archive_date": "2026-11-11",
+  "archive_sha256": "5f3dfb66158b31871d233d0a1a2cda31b396a4c5b52d42ab542adef8ed7b24ae",
+  "counts": {
+    "sound_rows": 40047,
+    "sound_ids": 40047,
+    "occurrence_rows": 40039,
+    "HumanObservation": 13242,
+    "joined_occurrences": 40038,
+    "MachineObservation": 26797,
+    "phone_occurrences": 465,
+    "phone_device_field": 452,
+    "new_phone_named_bird": 350,
+    "new_phone_multispecies": 241,
+    "new_phone_formal_boxes": 0,
+    "new_phone_two_species_with_formal_boxes": 0,
+    "new_phone_100ms_formal_overlap": 0,
+    "new_phone_without_named_bird": 107,
+    "historical_phone_occurrences": 8,
+    "phone_device_named_in_microphone_field": 3,
+    "source_timed_boxes": 68449,
+    "occurrences_with_usable_raw_boxes": 21260,
+    "unusable_timed_boxes": 56,
+    "phone_recordist_capture_note": 10,
+    "timed_boxes_explicit_automation": 24
+  },
+  "historical_phones_with_bird_boxes": [
+    {
+      "id": "XC1102885",
+      "species": [
+        "Dendrocopos major",
+        "Parus major",
+        "Phylloscopus collybita",
+        "Troglodytes troglodytes"
+      ],
+      "timed_boxes": 7,
+      "overlap_s": 0.6481
+    }
+  ],
+  "candidate_license_counts": {
+    "CC BY-NC-SA 4.0": 330,
+    "CC BY-NC-ND 4.0": 6,
+    "CC BY 4.0": 2,
+    "CC0": 5,
+    "CC BY-SA 4.0": 7
+  },
+  "candidate_basis_of_record": {
+    "HumanObservation": 324,
+    "MachineObservation": 26
+  },
+  "xcdc_index_ids": 576,
+  "xcdc_candidate_ids": [
+    "XC377134"
+  ],
+  "esp_index_rows": 744242,
+  "esp_candidate_ids": []
+}

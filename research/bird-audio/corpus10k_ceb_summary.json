@@ -1,0 +1,23 @@
+{
+  "recordings": 648,
+  "species": 120,
+  "multispecies": 502,
+  "overlaps": 401,
+  "boxes": 5046,
+  "seconds": 9311.324875,
+  "bytes": 759327279,
+  "source": "https://doi.org/10.5281/zenodo.21821133",
+  "exclusions": {
+    "XC207113": "missing or conflicting media attribution",
+    "XC261441": "missing or conflicting media attribution",
+    "XC277632": "missing or conflicting media attribution",
+    "XC282107": "missing or conflicting media attribution",
+    "XC284734": "missing or conflicting media attribution",
+    "XC284735": "missing or conflicting media attribution",
+    "XC377264": "missing or conflicting media attribution",
+    "XC600214": "missing or conflicting media attribution",
+    "XC806522": "missing or conflicting media attribution",
+    "XC840578": "missing or conflicting media attribution",
+    "XC840708": "missing or conflicting media attribution"
+  }
+}

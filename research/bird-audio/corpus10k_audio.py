@@ -1,0 +1,432 @@
+"""Collect and audit identified phone recordings from a published audio mirror."""
+import argparse
+import base64
+from collections import Counter, defaultdict, deque
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+import csv
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import threading
+import time
+import tempfile
+from urllib.parse import quote, unquote, urlsplit
+import zipfile
+
+import numpy as np
+import requests
+import soundfile as sf
+
+HERE = Path(__file__).resolve().parent
+WORK = Path(tempfile.gettempdir()) / "faunavia-corpus10k" / "xc"
+ORIGINALS = "https://storage.googleapis.com/esp-data-274503/xeno-canto/v0.1.0/raw/audio/"
+INDEX = "https://storage.googleapis.com/esp-data-274503/xeno-canto/v0.1.0/raw/all_20260622_v1.csv"
+INDEX_SHA256 = "3de00ab6c754ea1bce4bc4f6f8d24561f556509417b71576164a11e448311199"
+CATALOGUE = HERE / "corpus10k_xc_catalogue.jsonl.gz"
+RELEASE = HERE / "corpus10k_recordings.jsonl.gz"
+SUMMARY = HERE / "corpus10k_audit.json"
+TARGET = 10240
+LOCAL = threading.local()
+MACHINE_ID = re.compile(r"(?:identif(?:ied|ication)|detect(?:ion|ed))\s+(?:only\s+)?(?:by|with|using|from)\s+(?:the\s+)?(?:merlin|birdnet)|(?:merlin|birdnet)[ -](?:identification|detection)", re.I)
+TABLET = re.compile(r"\b(i[ -]?pad|i[ -]?pod|tablet|galaxy\s+tab|matebook|laptop)\b", re.I)
+OTHER_CAPTURE = re.compile(r"\b(?:recorded|recording made|captured|enregistré|grabado|registrat[oa])\s+"
+                           r"(?:with|on|using|avec|sur|con|su)\s+(?:(?:my|a|an|the|un|una)\s+)?"
+                           r"(?:Canon\s+(?:EOS|R\d)|Nikon\s+[DZ]\d|Tascam\s+DR|Zoom\s+[HF]\d|AudioMoth)\b",re.I)
+DEVICE_CONFLICTS = {"XC1084919": "The recordist names a Canon R3 in the November Naturalis notes."}
+# Orders in the species rows of the published eBird taxonomy used by evaluate.py
+# (taxonomy.csv SHA-256 4dc6121e3767b965188da1db0383a5867c905f6128830a4d96bfc0e8a851aedc).
+BIRD_ORDERS = set("""ACCIPITRIFORMES AEGOTHELIFORMES ANSERIFORMES APODIFORMES APTERYGIFORMES
+BUCEROTIFORMES CAPRIMULGIFORMES CARIAMIFORMES CASUARIIFORMES CATHARTIFORMES CHARADRIIFORMES
+CICONIIFORMES COLIIFORMES COLUMBIFORMES CORACIIFORMES CUCULIFORMES EURYPYGIFORMES FALCONIFORMES
+GALLIFORMES GAVIIFORMES GRUIFORMES LEPTOSOMIFORMES MESITORNITHIFORMES MUSOPHAGIFORMES
+NYCTIBIIFORMES OPISTHOCOMIFORMES OTIDIFORMES PASSERIFORMES PELECANIFORMES PHAETHONTIFORMES
+PHOENICOPTERIFORMES PICIFORMES PODARGIFORMES PODICIPEDIFORMES PROCELLARIIFORMES PSITTACIFORMES
+PTEROCLIFORMES RHEIFORMES SPHENISCIFORMES STEATORNITHIFORMES STRIGIFORMES STRUTHIONIFORMES
+SULIFORMES TINAMIFORMES TROGONIFORMES""".split())
+
+
+def json_lines(path):
+    with gzip.open(path,"rt",encoding="utf-8") as handle:
+        yield from map(json.loads,handle)
+
+
+def write_rows(path, rows):
+    temp = path.with_suffix(".partial")
+    with temp.open("wb") as raw, gzip.GzipFile(filename="",fileobj=raw,mode="wb",mtime=0) as out:
+        for row in rows:
+            out.write((json.dumps(row,ensure_ascii=False,separators=(",",":"))+"\n").encode())
+    os.replace(temp,path)
+
+
+def digest(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f,"sha256").hexdigest()
+
+
+def nominal_seconds(row):
+    found=re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*s\s*",row["duration_archive"])
+    return float(found[1]) if found else None
+
+
+def diverse_order(rows):
+    """Keep discoveries repeatable and spread each priority tier across focal species."""
+    tiers=defaultdict(lambda:defaultdict(list))
+    for r in rows:
+        tier=0 if r["timed_boxes"] else 1 if r["background_birds"] else 2
+        tiers[tier][r["focal_species"]].append(r)
+    for groups in sorted(tiers):
+        species=tiers[groups]
+        queues=[]
+        for name in sorted(species):
+            part=species[name]
+            part.sort(key=lambda r:hashlib.sha256(("phones-v4/"+r["id"]).encode()).digest())
+            queues.append(deque(part))
+        while queues:
+            for queue in queues:
+                yield queue.popleft()
+            queues=[q for q in queues if q]
+
+
+def binomial(name):
+    return " ".join(name.split()[:2])
+
+
+def known_birds(archive_path, verify_order=False):
+    from corpus10k_xc import archive_rows
+    with zipfile.ZipFile(archive_path) as archive:
+        return {r["genus"]+" "+r["specificEpithet"] for r in archive_rows(archive,"Occurrence.txt")
+                if r["collectionCode"]=="Wildlife sounds - Birds" and r["taxonRank"] in {"species","subspecies"}
+                and (not verify_order or BIRD_ORDERS.intersection(r["higherClassification"].upper().split("|")))}
+
+
+def plan(index, destination, catalogues, archive_path, multi_only=False, population="phone"):
+    csv.field_size_limit(32_000_000)
+    birds=known_birds(archive_path)
+    rows={}
+    for catalogue in catalogues:
+        for r in json_lines(catalogue):
+            eligible=r["phone_family"] if population=="phone" else not r["phone_family"] and r["timed_boxes"]
+            if eligible and r["focal_species"].casefold()!="mystery mystery":
+                rows.setdefault(r["id"],r)
+    selected={}
+    skipped=Counter()
+    with index.open(encoding="utf-8-sig",errors="replace" if index.suffix==".part" else "strict",newline="") as stream:
+        for m in csv.DictReader(stream):
+            if any(value is None for value in m.values()) or None in m:
+                continue
+            sid="XC"+m["xc_id"].strip()
+            if sid not in rows or sid in selected:
+                continue
+            r=rows[sid]
+            license_url=m["media_license_url"].lower().replace("http://","https://").rstrip("/")
+            source_license=(r["audio_license_url"] or "").lower().rstrip("/")
+            names={v.strip().casefold() for v in (m["species"],m["scientific_name_unified"],m["canonical_name"])}
+            rel=m["relative_path"]
+            notes=" ".join(m.get(f) or "" for f in ("fieldNotes","description","occurrenceRemarks"))
+            old_name=unquote(urlsplit(m.get("media_url") or "").path).rsplit("/",1)[-1]
+            source_name=unquote(urlsplit(r["audio_url"]).path).rsplit("/",1)[-1]
+            same_filename=bool(source_name and old_name==source_name and
+                               source_name==unquote(rel.rsplit("/",1)[-1]))
+            if population=="phone" and (TABLET.search(r["device"]) or OTHER_CAPTURE.search(notes) or sid in DEVICE_CONFLICTS):
+                skipped["conflicting_capture_device"]+=1
+            elif not all(urlsplit(url).hostname in {"creativecommons.org","www.creativecommons.org"}
+                       for url in (license_url,source_license)):
+                skipped["licence"]+=1
+            elif m["audio_exists"].lower()!="true" or m["class"].lower()!="aves" or (
+                    r["focal_species"].casefold() not in names and not same_filename):
+                skipped["missing_audio_or_taxonomy_disagreement"]+=1
+            elif (m["basisOfRecord"].upper()!="HUMAN_OBSERVATION" or r.get("playback_used")=="yes"
+                  or re.search(r"playback used:\s*yes",notes,re.I) or MACHINE_ID.search(notes)
+                  or r.get("possible_software_identification_in_remarks")):
+                skipped["playback_or_identification_evidence"]+=1
+            elif (not rel or Path(rel).suffix.lower() not in {".mp3",".wav",".flac",".ogg"}
+                  or not (re.match(rf"^{sid}(?!\d)",rel.rsplit("/",1)[-1],re.I) or same_filename)):
+                skipped["media_identity"]+=1
+            else:
+                backgrounds=sorted({binomial(name) for name in r["background_species"] if binomial(name) in birds}
+                                   - {binomial(r["focal_species"]),"Mystery mystery"})
+                boxes=[box for box in r["timed_boxes"] if binomial(box["scientific_name"]) in birds]
+                if population=="timed-field" and not boxes:
+                    skipped["no_accepted_bird_box"]+=1
+                    continue
+                selected[sid]=dict(r,background_birds=backgrounds,timed_boxes=boxes,
+                    original_only_nd=any("-nd" in url for url in (license_url,source_license)),
+                    mirror_species=m["species"],mirror_species_matches=r["focal_species"].casefold() in names,
+                    population=population,phone_evidence=r.get("device_evidence") if r["phone_family"] else None,
+                    mirror_url=ORIGINALS+quote(rel,safe="/"),mirror_license=license_url,
+                    local_audio="audio/"+sid[-2:]+"/"+sid+Path(rel).suffix.lower(),mirror_index=INDEX,
+                    reference_duration_s=nominal_seconds(r))
+    ordered=list(diverse_order(r for r in selected.values() if not multi_only or r["background_birds"]))
+    write_rows(destination,ordered)
+    if index.stat().st_size==1_174_503_110:
+        provenance=dict(population=population,metadata_candidates=len(rows),eligible=len(ordered),
+                        index=INDEX,index_sha256=digest(index),archive_sha256=digest(archive_path),
+                        input_catalogues={c.name:digest(c) for c in catalogues},exclusions=dict(skipped),
+                        plan_sha256=digest(destination))
+        destination.with_suffix(".source.json").write_text(json.dumps(provenance,indent=2)+"\n",encoding="utf-8")
+    print("Selected",len(ordered),population,"originals,",sum(bool(r["background_birds"]) for r in ordered),
+          "with backgrounds; exclusions",dict(skipped),flush=True)
+
+
+def inspect_pcm(path, reference_duration):
+    pcm_hash=hashlib.sha256()
+    with sf.SoundFile(path) as sound:
+        rate,channels=sound.samplerate,sound.channels
+        if rate<=0 or channels<=0:
+            raise ValueError("Invalid stream geometry")
+        pcm_hash.update(f"{rate}/{channels}/s16le\n".encode())
+        frames=0
+        floor,ceiling=32767,-32768
+        for block in sound.blocks(blocksize=65536,dtype="int16",always_2d=True):
+            if not len(block):
+                continue
+            frames+=len(block)
+            floor=min(floor,int(np.min(block)))
+            ceiling=max(ceiling,int(np.max(block)))
+            pcm_hash.update(block.astype("<i2",copy=False).tobytes())
+        duration=frames/rate
+        if not frames or ceiling<=floor or frames!=sound.frames:
+            raise ValueError("Silent, empty or truncated audio")
+        if reference_duration is not None and abs(duration-reference_duration)>max(1.5,reference_duration*0.04):
+            raise ValueError(f"Duration differs from catalogue ({duration:.3f}, {reference_duration})")
+    return dict(sample_rate=rate,channels=channels,frames=frames,duration_s=duration,pcm_sha256=pcm_hash.hexdigest())
+
+
+def inspect_audio(path, reference_duration):
+    try:
+        return inspect_pcm(path, reference_duration)
+    except (ValueError, RuntimeError) as original_error:
+        ffmpeg=shutil.which("ffmpeg")
+        if not ffmpeg:
+            try:
+                from imageio_ffmpeg import get_ffmpeg_exe
+                ffmpeg=get_ffmpeg_exe()
+            except (ImportError,RuntimeError):
+                raise original_error
+        with tempfile.TemporaryDirectory() as directory:
+            wav=Path(directory)/"decoded.wav"
+            command=[ffmpeg,"-nostdin","-v","error","-xerror","-i",str(path),"-map","0:a:0",
+                     "-c:a","pcm_s16le","-f","wav",str(wav)]
+            try:
+                result=subprocess.run(command,capture_output=True,timeout=600)
+            except subprocess.TimeoutExpired:
+                raise ValueError("Secondary decoder timed out") from original_error
+            if result.returncode:
+                raise original_error
+            return inspect_pcm(wav, reference_duration)
+
+
+def fetch_one(task):
+    root,r=task
+    sid=r["id"]
+    path=root/r["local_audio"]
+    receipt=path.with_suffix(".json")
+    if path.exists() and receipt.exists():
+        old=json.loads(receipt.read_text(encoding="utf-8"))
+        if old["mirror_url"]==r["mirror_url"] and old["bytes"]==path.stat().st_size:
+            return sid,old,None
+    path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix(".partial")
+    if not hasattr(LOCAL,"session"):
+        LOCAL.session=requests.Session()
+        LOCAL.session.headers.update({"User-Agent":"Faunavia-Bioacoustics/1.0","Accept-Encoding":"identity"})
+    for attempt in range(3):
+        try:
+            with LOCAL.session.get(r["mirror_url"],stream=True,timeout=(15,75)) as resp:
+                resp.raise_for_status()
+                length=int(resp.headers["Content-Length"])
+                if length<=0:
+                    raise ValueError(f"Unexpected object size {length}")
+                storage_hash=resp.headers.get("x-goog-hash","")
+                md5=hashlib.md5()
+                sha256=hashlib.sha256()
+                with tmp.open("wb") as out:
+                    for chunk in resp.iter_content(128*1024):
+                        out.write(chunk)
+                        md5.update(chunk)
+                        sha256.update(chunk)
+                md5_b64=base64.b64encode(md5.digest()).decode()
+                if tmp.stat().st_size!=length or ("md5=" in storage_hash and "md5="+md5_b64 not in storage_hash):
+                    raise ValueError("Transferred bytes differ from object metadata")
+                info=inspect_audio(tmp,r["reference_duration_s"])
+                proof=dict(id=sid,mirror_url=r["mirror_url"],bytes=length,sha256=sha256.hexdigest(),
+                           storage_hash=storage_hash,storage_generation=resp.headers.get("x-goog-generation"),**info)
+            os.replace(tmp,path)
+            receipt_tmp=receipt.with_suffix(".receipt-partial")
+            receipt_tmp.write_text(json.dumps(proof),encoding="utf-8")
+            os.replace(receipt_tmp,receipt)
+            return sid,proof,None
+        except (OSError,ValueError,RuntimeError,requests.RequestException,KeyError) as error:
+            reason=str(error)
+            if isinstance(error,requests.HTTPError) and error.response.status_code in {400,403,404,410}:
+                break
+            if isinstance(error,(ValueError,sf.LibsndfileError)) and "Transferred bytes" not in reason:
+                break
+            time.sleep(2**attempt)
+    tmp.unlink(missing_ok=True)
+    return sid,None,reason
+
+
+def collect(plan_path,root,target,workers,all_candidates=False):
+    rows=list(json_lines(plan_path))
+    goal=len(rows) if all_candidates else target
+    root.mkdir(exist_ok=True,parents=True)
+    unique=set()
+    success=[]
+    failures={}
+    previous=0
+    with ThreadPoolExecutor(workers) as executor, (root/"in-corso.jsonl").open("w",encoding="utf-8") as journal:
+        cursor=0
+        dispatched=0
+        pending={}
+        completed={}
+        while cursor<len(rows) and len(unique)<goal:
+            limit=len(rows) if all_candidates else min(len(rows),cursor+workers*12,cursor+goal-len(unique))
+            while len(pending)<workers and dispatched<limit:
+                task=executor.submit(fetch_one,(root,rows[dispatched]))
+                pending[task]=dispatched
+                dispatched+=1
+            if pending:
+                finished,_=wait(pending,return_when=FIRST_COMPLETED)
+                for task in finished:
+                    completed[pending.pop(task)]=task.result()
+            while cursor in completed and len(unique)<goal:
+                r=rows[cursor]
+                sid,proof,error=completed.pop(cursor)
+                cursor+=1
+                if error:
+                    failures[sid]=error
+                elif proof["pcm_sha256"] in unique:
+                    failures[sid]="duplicate decoded PCM"
+                else:
+                    unique.add(proof["pcm_sha256"])
+                    usable=[e for e in r["timed_boxes"] if 0<=e["start_time"]<e["end_time"]<=proof["duration_s"]+1/proof["sample_rate"]]
+                    verified=dict(r,usable_timed_boxes=usable,**{k:v for k,v in proof.items() if k not in r})
+                    success.append(verified)
+                    journal.write(json.dumps(verified,ensure_ascii=False,separators=(",",":"))+"\n")
+            if len(success)//250!=previous or len(unique)>=goal:
+                previous=len(success)//250
+                journal.flush()
+                print(len(success),"distinct recordings,",len(failures),"skipped",flush=True)
+    write_rows(root/"recordings.jsonl.gz",success)
+    (root/"in-corso.jsonl").unlink(missing_ok=True)
+    (root/"exclusions.json").write_text(json.dumps(failures,ensure_ascii=False,indent=2),encoding="utf-8")
+    print("Materialized",len(success),"distinct full recordings",flush=True)
+    if len(success)<target:
+        raise SystemExit("Available verified files below target; the manifest is retained")
+
+
+def audit(root,minimum,plan_path,population,release,summary,archive_path):
+    from corpus10k_xc import historical_ids
+    rows=list(json_lines(root/"recordings.jsonl.gz"))
+    planned={r["id"]:r for r in json_lines(plan_path)}
+    by_id=defaultdict(list)
+    note_file=HERE/"corpus10k_xc_note_times.json"
+    if note_file.exists():
+        for mark in json.loads(note_file.read_text(encoding="utf-8")):
+            by_id[mark["id"]].append(mark)
+    historic,_=historical_ids()
+    avian_names=known_birds(archive_path,verify_order=True)
+    if "Vulpes vulpes" in avian_names or "Turdus merula" not in avian_names:
+        raise ValueError("Avian classification check failed")
+    accepted=[]
+    removed_taxa=Counter()
+    seen={k:set() for k in ("id","sha256","pcm_sha256")}
+    for r in rows:
+        expected=planned.get(r["id"])
+        if not expected or any(r.get(k)!=v for k,v in expected.items()) or int(r["id"][2:]) in historic:
+            raise ValueError("Recording or annotation differs from the eligible source intersection: "+r["id"])
+        if binomial(r["focal_species"]) not in avian_names:
+            removed_taxa["focal"]+=1
+            continue
+        joined=[n for n in r["background_birds"] if binomial(n) in avian_names]
+        removed_taxa["background_tags"]+=len(r["background_birds"])-len(joined)
+        r["background_birds"]=joined
+        r["usable_timed_boxes"]=[b for b in r["usable_timed_boxes"] if binomial(b["scientific_name"]) in avian_names]
+        if population=="timed-field" and not r["usable_timed_boxes"]:
+            removed_taxa["field_without_usable_bird_boxes"]+=1
+            continue
+        if (not r["recordist"] or (population=="phone" and not r["device"])
+                or not r["mirror_url"].startswith(ORIGINALS) or r["population"]!=population):
+            raise ValueError("Missing attribution, device or mirror evidence: "+r["id"])
+        path=root/r["local_audio"]
+        if not path.resolve().is_relative_to(root.resolve()) or digest(path)!=r["sha256"] or path.stat().st_size!=r["bytes"]:
+            raise ValueError("Byte verification failed for "+r["id"])
+        decoded=inspect_audio(path,r["reference_duration_s"])
+        if any(r[k]!=v for k,v in decoded.items()) or not r["focal_species"] or not r["audio_license_url"]:
+            raise ValueError("Evidence mismatch for "+r["id"])
+        for k,values in seen.items():
+            if r[k] in values:
+                raise ValueError("Duplicate "+k+" for "+r["id"])
+            values.add(r[k])
+        r["recordist_time_marks"]=[m for m in by_id[r["id"]] if 0<=m["seconds"]<r["duration_s"]
+                                  and binomial(m["species"]) in avian_names]
+        accepted.append(r)
+    rows=accepted
+    if len(rows)<minimum:
+        raise ValueError("Fewer than the required distinct recordings")
+    write_rows(release,rows)
+    shutil.copyfile(release,root/"catalogo.jsonl.gz")
+    with (root/"catalogo.csv").open("w",encoding="utf-8-sig",newline="") as output:
+        fields=("id","local_audio","focal_species","background_birds","device","phone_evidence","country","recordist",
+                "date","duration_s","quality_rating","audio_license_url","mirror_license","original_only_nd",
+                "observation_url","usable_timed_boxes","recordist_time_marks","sha256")
+        writer=csv.DictWriter(output,fieldnames=fields,extrasaction="ignore")
+        writer.writeheader()
+        for r in rows:
+            writer.writerow(dict(r,background_birds=" | ".join(r["background_birds"]),
+                                 usable_timed_boxes=json.dumps(r["usable_timed_boxes"],ensure_ascii=False),
+                                 recordist_time_marks=json.dumps(r["recordist_time_marks"],ensure_ascii=False)))
+    acquisition=json.loads(plan_path.with_suffix(".source.json").read_text(encoding="utf-8"))
+    if acquisition["plan_sha256"]!=digest(plan_path) or acquisition["index_sha256"]!=INDEX_SHA256:
+        raise ValueError("Plan or full media index differs from its source digest")
+    stats=dict(recordings=len(rows),seconds=sum(s["duration_s"] for s in rows),bytes=sum(s["bytes"] for s in rows),
+        focal_species=len({s["focal_species"] for s in rows}),recordists=len({s["recordist"] for s in rows}),
+        countries=len({s["country"] for s in rows if s["country"]}),multispecies=sum(bool(s["background_birds"]) for s in rows),
+        timed_recordings=sum(bool(s["usable_timed_boxes"]) for s in rows),
+        timed_boxes=sum(len(s["usable_timed_boxes"]) for s in rows),
+        recordings_with_note_times=sum(bool(s["recordist_time_marks"]) for s in rows),
+        note_time_marks=sum(len(s["recordist_time_marks"]) for s in rows),
+        file_level_and_note_species=len({binomial(n) for s in rows for n in
+             [s["focal_species"],*s["background_birds"],*(m["species"] for m in s["recordist_time_marks"])]}),
+        phone_families=dict(Counter(s["phone_family"] for s in rows if s["phone_family"])),
+        licences=dict(Counter(s["audio_license"] for s in rows)),
+        verified_storage_md5=sum("md5=" in s["storage_hash"] for s in rows),
+        verify="Full decode, nonconstant PCM, sample count, source-duration tolerance, file and PCM SHA-256, unique XC IDs",
+        phone_evidence=dict(Counter(s["phone_evidence"] for s in rows if s["phone_evidence"])),excluded_historical_ids=len(historic),
+        population=population,eligible_candidates=len(planned),original_only_nd=sum(s["original_only_nd"] for s in rows),
+        source=acquisition,removed_by_species_check=dict(removed_taxa),manifest_sha256=digest(release))
+    summary.write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    (root/"verifica.json").write_bytes(summary.read_bytes())
+    print(json.dumps(stats,ensure_ascii=False),flush=True)
+
+
+if __name__=="__main__":
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("stage",choices=("plan","collect","audit"))
+    cli.add_argument("--index",type=Path,default=WORK/"esp-all-20260622.csv")
+    cli.add_argument("--archive",type=Path,default=WORK/"naturalis.dwca.zip")
+    cli.add_argument("--catalogues",type=Path,nargs="+",default=[CATALOGUE])
+    cli.add_argument("--plan",type=Path,default=WORK/"audio-plan.jsonl.gz")
+    cli.add_argument("--root",type=Path,required=True)
+    cli.add_argument("--population",choices=("phone","timed-field"),default="phone")
+    cli.add_argument("--release",type=Path,default=RELEASE)
+    cli.add_argument("--summary",type=Path,default=SUMMARY)
+    cli.add_argument("--target",type=int,default=TARGET)
+    cli.add_argument("--workers",type=int,default=12)
+    cli.add_argument("--multi-only",action="store_true",help="Select named distinct background birds only")
+    cli.add_argument("--all",action="store_true",help="Try every eligible source even after reaching the minimum target")
+    args=cli.parse_args()
+    if args.target<=0 or args.workers<=0:
+        cli.error("A positive target and worker count are required")
+    if args.stage=="plan":
+        plan(args.index,args.plan,args.catalogues,args.archive,args.multi_only,args.population)
+    elif args.stage=="collect":
+        collect(args.plan,args.root,args.target,args.workers,args.all)
+    else:
+        audit(args.root,args.target,args.plan,args.population,args.release,args.summary,args.archive)

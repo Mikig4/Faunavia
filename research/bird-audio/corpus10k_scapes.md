@@ -1,0 +1,19 @@
+# Soundscape Xeno-canto registrati da telefono
+
+Lo snapshot Soundscapes dell’11 novembre 2026 contiene 40.039 occorrenze e 40.047 righe audio. Il join trova 40.038 occorrenze con un media associato. Fra queste, 465 documentano un telefono nel campo del dispositivo, nel campo del microfono oppure in una nota esplicita di acquisizione. Il [catalogo dei candidati](corpus10k_scapes_candidates.jsonl.gz) comprende 350 nuovi ID con almeno un taxon aviario riconoscibile, di cui 241 con più specie. Altri 107 telefoni erano privi di un taxon aviario risolto e otto ID erano già presenti negli inventari Faunavia. I nomi di specie sono verificati nelle versioni locali della tassonomia eBird. [Soundscapes, Xeno-canto e Naturalis](https://doi.org/10.15468/9u3zaq) · [Tassonomia eBird](https://github.com/CornellLabofOrnithology/auk)
+
+## Tempi e sovrapposizioni
+
+Fra i 350 nuovi candidati, **zero** hanno riquadri temporali per specie aviarie. L’unico telefono con riquadri nel catalogo è `XC1102885`, già usato nella [prova dell’estrattore temporale](ESTRATTORE-TEMPORALE.md). L’iPhone ha sette intervalli annotati da Burooj Ghani per quattro specie e un’intersezione massima di 0,6481 s. Il media è CC BY-NC-SA 4.0 e il set di annotazioni è CC BY 4.0. [Scheda XC1102885](https://xeno-canto.org/1102885)
+
+Due originali acquisiti hanno un punto indicato dal recordista per una specie. Nel file `XC1002314`, *Cettia cetti* è udibile a 70 s e *Luscinia luscinia* è intermittente lungo la registrazione. Nel file `XC921231`, *Tyto alba* è udibile a 64 s e *Athene noctua* è descritta in canto dopo l’avvio della registrazione. Le note lasciano sconosciuti l’inizio esatto di ciascun verso e l’eventuale intersezione fra le due specie. [XC1002314](https://xeno-canto.org/1002314) · [XC921231](https://xeno-canto.org/921231)
+
+## Archivio e verifica
+
+Il [riepilogo](corpus10k_scapes_summary.json) fissa l’impronta dell’archivio e il conteggio delle esclusioni. [Lo script](corpus10k_scapes.py) rilegge l’archivio Naturalis e una o più tabelle eBird passate con `--taxonomy`. Il campo `Associated Taxa` offre etichette a livello di registrazione. La presenza senza intervallo non consente di assegnare una finestra positiva o di stimare un falso allarme.
+
+L’indice pubblico XCDC contiene 576 registrazioni e un solo ID in comune con i 350 candidati. `XC377134` documenta un iPhone con microfono Rode iXY e 14 specie nel catalogo Naturalis. L’indice XCDC pubblica etichette a livello di file. Il confronto con tutte le 744.242 righe dell’indice ESP `all_20260622_v1.csv` e con le 51 schede elencate sotto il prefisso Soundscape di Wikimedia Commons ha trovato zero corrispondenze. [XCDC, indice e archivio](https://zenodo.org/records/15420487) · [ESP, indice con generazione verificata](https://storage.googleapis.com/esp-data-274503/xeno-canto/v0.1.0/raw/all_20260622_v1.csv?generation=1783102772636112)
+
+I **24 originali acquisiti** provengono dai riferimenti del deposito Naturalis. Coprono 70,50 minuti e 19 recordisti. Il [manifesto degli audio](corpus10k_scapes_acquired.jsonl.gz) contiene percorsi relativi a `%TEMP%/faunavia-corpus10k/strong/phone-scapes`, licenze, durata, SHA-256 dei media e impronte dei frame decodificati. Tutti i file sono stati decodificati integralmente. Quattro media dichiarati come MP3 nel catalogo contengono WAV e usano l’estensione coerente con i byte.
+
+Il recupero mirato ha incluso i due file con un punto temporale esplicito, tutti i 19 candidati da 5 a 60 s con più specie registrati dopo il termine di raccolta XC dichiarato per BirdNET+ e l’unico candidato comune a XCDC. La parte ancora in catalogo conserva i riferimenti ai media per un eventuale rilascio del fornitore. Xeno-canto scoraggia i trasferimenti automatizzati indiscriminati. [Condizioni Xeno-canto](https://xeno-canto.org/about/terms) · [Scheda BirdNET+](https://zenodo.org/records/24162518)

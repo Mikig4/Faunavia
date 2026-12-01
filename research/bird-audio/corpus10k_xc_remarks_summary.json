@@ -1,0 +1,45 @@
+{
+  "manifest": "corpus10k_xc_remarks.jsonl.gz",
+  "manifest_sha256": "747e3485799a99d1acda1966b24624456db02fc0d909c389c63af43a9e226514",
+  "archive_sha256": "a06de454e5f097d73b0f21591ee468bf692d1c0f410de19f25ff516088ed97fa",
+  "capture_phrases_found": 1931,
+  "existing_catalogue_ids_upgraded": 0,
+  "counts": {
+    "catalogue_rows": 1271,
+    "phone_rows": 1271,
+    "with_background_species": 571,
+    "phone_with_background_species": 571,
+    "with_timed_boxes": 0,
+    "phone_with_timed_boxes": 0,
+    "timed_boxes": 0,
+    "with_100ms_overlap": 0,
+    "phone_with_100ms_overlap": 0,
+    "audio_allows_derivatives": 1248,
+    "phone_allows_derivatives": 1248
+  },
+  "phone_families": {
+    "Apple iPhone": 595,
+    "Generic phone": 304,
+    "Samsung Galaxy": 186,
+    "Nokia": 114,
+    "Huawei": 43,
+    "Motorola": 15,
+    "Other named phone": 5,
+    "LG": 5,
+    "Xiaomi": 2,
+    "Honor": 1,
+    "Google Pixel": 1
+  },
+  "audio_licenses": {
+    "CC BY-NC-SA 4.0": 1201,
+    "CC BY-NC-SA 3.0": 29,
+    "CC BY-NC-ND 4.0": 22,
+    "CC BY-SA 4.0": 10,
+    "CC BY-SA 3.0": 4,
+    "CC BY 4.0": 3,
+    "CC BY-NC-ND 2.5": 1,
+    "CC0": 1
+  },
+  "focal_species": 649,
+  "recordists_by_name": 303
+}

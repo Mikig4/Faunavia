@@ -1,0 +1,41 @@
+{
+  "manifest": "corpus10k_xc_device_extra.jsonl.gz",
+  "manifest_sha256": "7361d62d8d6c56accaf5cf3e97dfe354a6b8301c787362ff9c693c767b6843e7",
+  "archive_sha256": "a06de454e5f097d73b0f21591ee468bf692d1c0f410de19f25ff516088ed97fa",
+  "archive_counts": {
+    "source_sound_rows": 936770,
+    "source_phone_sound_rows": 4910,
+    "historical_phone_or_timed_rows": 2925,
+    "source_candidates_without_confirmed_focal_or_recordist": 843
+  },
+  "counts": {
+    "catalogue_rows": 1142,
+    "phone_rows": 1142,
+    "with_background_species": 472,
+    "phone_with_background_species": 472,
+    "with_timed_boxes": 0,
+    "phone_with_timed_boxes": 0,
+    "timed_boxes": 0,
+    "with_100ms_overlap": 0,
+    "phone_with_100ms_overlap": 0,
+    "audio_allows_derivatives": 649,
+    "phone_allows_derivatives": 649
+  },
+  "phone_families": {
+    "Samsung Galaxy": 516,
+    "Samsung phone": 179,
+    "Apple iPhone": 138,
+    "Xiaomi": 122,
+    "Generic phone": 108,
+    "Oukitel": 56,
+    "Ulefone": 23
+  },
+  "audio_licenses": {
+    "CC BY-NC-SA 4.0": 594,
+    "CC BY-NC-ND 4.0": 493,
+    "CC BY-SA 4.0": 31,
+    "CC0": 24
+  },
+  "focal_species": 582,
+  "recordists_by_name": 56
+}
