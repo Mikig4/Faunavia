@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "scope": "New development-only recordists, point annotations without verified duration",
+  "recordings": [
+    {
+      "id": "XC805325",
+      "number": "805325",
+      "source": "https://xeno-canto.org/805325",
+      "url": "https://xeno-canto.org/sounds/uploaded/RCTJJHSQGO/XC805325-105359141.mp3",
+      "author": "Alex Lin-Moore",
+      "author_page": "https://xeno-canto.org/contributor/RCTJJHSQGO",
+      "group": "xc/alex lin moore",
+      "country": "United States",
+      "date": "2018-06-23",
+      "time": "19:00",
+      "uploaded": "2023-05-30",
+      "site": "Shallotte, Brunswick County, North Carolina",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "device": "iPhone SE",
+      "device_key": "iphone se",
+      "device_evidence": "technical_details_device",
+      "microphone": "not specified",
+      "known_duration_s": 41.5,
+      "focal": "Peucaea aestivalis",
+      "background": [
+        "Colinus virginianus"
+      ],
+      "source_quality": "C",
+      "metadata_sha256": "76a74789740e01bb19d58d2daa5d808c412a3cd5947a7583d2e7c9d2fbe11abc",
+      "xc_annotations_url": null,
+      "split": "train",
+      "domain": "phone-xc-recordist",
+      "panel": "development_timed_multispecies",
+      "events": [
+        {
+          "species": "Peucaea aestivalis",
+          "start_s": 4,
+          "end_s": null,
+          "resolution_s": 1,
+          "kind": "recordist_point",
+          "annotation_source": "https://xeno-canto.org/805325",
+          "annotator": "Alex Lin-Moore"
+        },
+        {
+          "species": "Colinus virginianus",
+          "start_s": 36,
+          "end_s": null,
+          "resolution_s": 1,
+          "kind": "recordist_point",
+          "annotation_source": "https://xeno-canto.org/805325",
+          "annotator": "Alex Lin-Moore"
+        },
+        {
+          "species": "Peucaea aestivalis",
+          "start_s": 38,
+          "end_s": null,
+          "resolution_s": 1,
+          "kind": "recordist_point",
+          "annotation_source": "https://xeno-canto.org/805325",
+          "annotator": "Alex Lin-Moore"
+        }
+      ],
+      "sha256": "df951a88d0c6742ecded6d7ae83ecd73fb82ba8f7c92f8edf519d240ab6cbf62",
+      "original_sha256": "c323da75c7f3140122e6510f1bf8026d58d01fe8d3bee89b0396e2caeb948c5c",
+      "pcm_sha256": "bdd3b535e0d97a97f62925004ae64c9f5655fac2c1e1bc9c4d337bbab393a3e7",
+      "audio": "audio/train/XC805325.wav",
+      "sample_rate": 16000,
+      "channels": 1,
+      "frames": 664704,
+      "duration_s": 41.544,
+      "events_out_of_bounds_or_duplicated": 0,
+      "label_origin": "xc_recordist_remarks",
+      "uncertain_mark_seconds": [
+        20
+      ],
+      "cooccurrence_windows": [
+        {
+          "start_s": 35,
+          "end_s": 40,
+          "species": [
+            "Colinus virginianus",
+            "Peucaea aestivalis"
+          ],
+          "overlap_known": false
+        }
+      ]
+    }
+  ]
+}

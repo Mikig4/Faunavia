@@ -1,0 +1,765 @@
+{
+  "model": "BirdNET+ 3.0",
+  "model_sha256": "e78c3b50e224cd79d549d3c3b5efde2436acd1d3fbd72694f2a0b8547fa18685",
+  "threshold": 0.25,
+  "measure": "Species proposals; adjacent threshold crossings of the same species merge per file",
+  "aves_truth": "unknown",
+  "corpora": {
+    "jspaw": {
+      "scenes": {
+        "E1": {
+          "files": 16,
+          "seconds": 35.8228125,
+          "files_with_proposal": 0,
+          "proposed_species_events": {},
+          "proposal_events": 0
+        },
+        "E2": {
+          "files": 16,
+          "seconds": 37.080062500000004,
+          "files_with_proposal": 0,
+          "proposed_species_events": {},
+          "proposal_events": 0
+        },
+        "E3": {
+          "files": 16,
+          "seconds": 38.014874999999996,
+          "files_with_proposal": 0,
+          "proposed_species_events": {},
+          "proposal_events": 0
+        }
+      },
+      "recordings": [
+        {
+          "id": "F006_R1_E1_M2_BT",
+          "device": "Apple iPhone 8",
+          "source_label": "E1",
+          "sha256": "7bee0dc6ccd34e2881c553ed6e3afe4e41f69c0b9a45e7812b68d075c7c44fae",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F011_R3_E1_M2_BX",
+          "device": "Apple iPhone 8",
+          "source_label": "E1",
+          "sha256": "c913ee283ecbf588fe569b9be355627f43254ba5b96ed61d8e589e5c1035a251",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F004_R1_E1_M2_BV",
+          "device": "Apple iPhone 8",
+          "source_label": "E1",
+          "sha256": "c29c80c6ab9f61586354877a8f6562e610c1b9fd801ac1d63b7d9b94b5fc6d18",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F008_R1_E1_M2_BT",
+          "device": "Apple iPhone 8",
+          "source_label": "E1",
+          "sha256": "ab554a6c2cc306c210a3a4fd61063f6fdcee46312c2bfc43e0e4226aa0c78914",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F003_R1_E1_M2_BV",
+          "device": "Apple iPhone 8",
+          "source_label": "E1",
+          "sha256": "2a796babc21efc6a8179ff3fd9938b89ebc80180e6454c583aaa8f02e3da3ca6",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F009_R1_E1_M2_BV",
+          "device": "Apple iPhone 8",
+          "source_label": "E1",
+          "sha256": "140576530b8e6c4b6f7e61e4fc7df8c2464975651bcc369f6769e0dfd991d553",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F007_R1_E1_M2_BW",
+          "device": "Apple iPhone 8",
+          "source_label": "E1",
+          "sha256": "cd85936d7738584055b732f9114640a39e40fcb393f20308be135e99f2985559",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F010_R3_E1_M2_BX",
+          "device": "Apple iPhone 8",
+          "source_label": "E1",
+          "sha256": "9ca383d39ad49a4e1d62cf48b9f4686f9534da4bfd88a85b61285f53bd400a0a",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F002_R1_E1_M2_BV",
+          "device": "Apple iPhone 8",
+          "source_label": "E1",
+          "sha256": "57f2c91cc0894228790255d1e1f049006d13f2df62f9f75e39dcf010c42ee987",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F012_R3_E1_M2_BT",
+          "device": "Apple iPhone 8",
+          "source_label": "E1",
+          "sha256": "2f6a35a9d876a95e837090744bc9e3c9a7689d6c5a14a5a054c6f5590acbf839",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F001_R1_E1_M2_BT",
+          "device": "Apple iPhone 8",
+          "source_label": "E1",
+          "sha256": "6425e27af16d3e9a775e4b22497fcf6dbff9f80617dbd64a7b6b4e4903371ddf",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F015_R3_E1_M2_BV",
+          "device": "Apple iPhone 8",
+          "source_label": "E1",
+          "sha256": "b5a4e6f05b31e62681429d862ad651aeb4ec08e0167d143293b641ede7a26ee3",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F005_R1_E1_M2_BT",
+          "device": "Apple iPhone 8",
+          "source_label": "E1",
+          "sha256": "3a2462ee3eb6b742e80d2d96ee182d1bce482f3411413decfb8070835e78dbca",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F014_R3_E1_M2_BT",
+          "device": "Apple iPhone 8",
+          "source_label": "E1",
+          "sha256": "5a05db8025b3becae36dfbd261955d9eca6bdaf952bed302060aac18d263fdf9",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F013_R3_E1_M2_BT",
+          "device": "Apple iPhone 8",
+          "source_label": "E1",
+          "sha256": "f20bffcfd412b5f38d3be6f3051b8ddb778b970f60e400604b22a9ad10890adc",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F017_R3_E1_M2_BX",
+          "device": "Apple iPhone 8",
+          "source_label": "E1",
+          "sha256": "3e9a784177d597f68722d464ccb02fbcfb275d30af1cd3906486fb52414f60c7",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F013_R3_E2_M2_BU",
+          "device": "Apple iPhone 8",
+          "source_label": "E2",
+          "sha256": "32a8b077d813c396c40342998e215a8065cdb1eee36c9d6b3341f2e83b7bd559",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F002_R1_E2_M2_BV",
+          "device": "Apple iPhone 8",
+          "source_label": "E2",
+          "sha256": "664a458ef1b84669cc5959d6de1cd39f48f09532a6af953e095295593bd19545",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F010_R3_E2_M2_BT",
+          "device": "Apple iPhone 8",
+          "source_label": "E2",
+          "sha256": "255fb55105e60fb5ab63890a5196e8142d8c32beebdf93ad653547ac45310455",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F012_R3_E2_M2_BV",
+          "device": "Apple iPhone 8",
+          "source_label": "E2",
+          "sha256": "c95e1e77089f5f4f0f3a3403ab3d3b5a4a92985b14765c66661bad4ced677ad0",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F015_R3_E2_M2_BX",
+          "device": "Apple iPhone 8",
+          "source_label": "E2",
+          "sha256": "2f9aa8b04d328a4714c00c066ca35f64275ad405ddab869f3b1a4e17032d4fe1",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F017_R3_E2_M2_BT",
+          "device": "Apple iPhone 8",
+          "source_label": "E2",
+          "sha256": "9219fde4ddb565a9ebead252f8876806a3594a47b959b2d4d55a6eac5204856d",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F011_R3_E2_M2_BX",
+          "device": "Apple iPhone 8",
+          "source_label": "E2",
+          "sha256": "1788437ff0f960a32016c2176481094d4fb7ae8fbb410a87a92f3a31bedb57c3",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F005_R1_E2_M2_BW",
+          "device": "Apple iPhone 8",
+          "source_label": "E2",
+          "sha256": "bda2f34f30e92c067ab9d1b857ceb706314752054b39d457f6cd2cd429725555",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F019_R3_E2_M2_BV",
+          "device": "Apple iPhone 8",
+          "source_label": "E2",
+          "sha256": "803c179e2da958f2636340818f46f5c076978622d00db8b83c8ef8a0d3dae24c",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F006_R1_E2_M2_BV",
+          "device": "Apple iPhone 8",
+          "source_label": "E2",
+          "sha256": "a85363e7f92713dfdac85c66d5a8c3e54b41a372d3c738de3f1d8e55681d0c55",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F009_R1_E2_M2_BX",
+          "device": "Apple iPhone 8",
+          "source_label": "E2",
+          "sha256": "35581a8b668fc84b93b6c16b4fd58311ee7fc14948c07db937d8e484cfb7113b",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F018_R3_E2_M2_BW",
+          "device": "Apple iPhone 8",
+          "source_label": "E2",
+          "sha256": "3b6a2a5a66fe3deaa90ecdbbfa9787ebda4cb6493ccef427242d17fbda3d63d2",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F001_R1_E2_M2_BT",
+          "device": "Apple iPhone 8",
+          "source_label": "E2",
+          "sha256": "dfe8d739438a95c8a65844986b346bed5eaabcced8599266cc33c12c1d209ae5",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F014_R3_E2_M2_BX",
+          "device": "Apple iPhone 8",
+          "source_label": "E2",
+          "sha256": "7bddb56471c3ffa693b95151babd174bc03d324b021592a7148a15526954090b",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F003_R1_E2_M2_BV",
+          "device": "Apple iPhone 8",
+          "source_label": "E2",
+          "sha256": "2da77b2098651a55fe8aab316ae2b7299526b208f3bf0f439572132aef2e5528",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F008_R1_E2_M2_BT",
+          "device": "Apple iPhone 8",
+          "source_label": "E2",
+          "sha256": "51b3745f575498517425cfa88d1421c422e482dc05275628ad61af2e3e587e88",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F018_R3_E3_M2_BV",
+          "device": "Apple iPhone 8",
+          "source_label": "E3",
+          "sha256": "9065d0ad909da00aba8dc948ca5b918796a2d717db39ea579fd1cdfece290981",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F012_R3_E3_M2_BX",
+          "device": "Apple iPhone 8",
+          "source_label": "E3",
+          "sha256": "8efdb6260f1bc11a68466cf2fd9aa75275c24c95253e273e936830957d2605dc",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F015_R3_E3_M2_BX",
+          "device": "Apple iPhone 8",
+          "source_label": "E3",
+          "sha256": "503c82c8463811a1a8c3f562409193dc855888464da5ffdb9bee487f2f3d39c8",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F007_R1_E3_M2_BW",
+          "device": "Apple iPhone 8",
+          "source_label": "E3",
+          "sha256": "e5bd65c9c503989f05499706e88c73ccf91cdd45619874d1d4e249d1515c6bf7",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F001_R1_E3_M2_BU",
+          "device": "Apple iPhone 8",
+          "source_label": "E3",
+          "sha256": "802f8559f218a3f92ff422325739f69c6e8018fed1b93e460e0e1d4f7b48da1a",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F005_R1_E3_M2_BU",
+          "device": "Apple iPhone 8",
+          "source_label": "E3",
+          "sha256": "aa7212291f52574d7022061273eb11472700aff98986fa514ca33a336a18214a",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F011_R3_E3_M2_BW",
+          "device": "Apple iPhone 8",
+          "source_label": "E3",
+          "sha256": "deea9fe0770dfd289fba8638eaa066378eddf659c897b01b9642a2355df37b0c",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F017_R3_E3_M2_BV",
+          "device": "Apple iPhone 8",
+          "source_label": "E3",
+          "sha256": "90c5146dfa96c9e29d79473e703154faa9a361c187e377bfdd15b5140a0553a1",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F006_R1_E3_M2_BX",
+          "device": "Apple iPhone 8",
+          "source_label": "E3",
+          "sha256": "cb2bd054300be7ec9e66afae4408988bf09a0d887d7abebfa0eb879445b21e7d",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F013_R3_E3_M2_BX",
+          "device": "Apple iPhone 8",
+          "source_label": "E3",
+          "sha256": "452c652858fb032cc6e59b6eed5f3b16d1acfda483202dc36bb51192a03736a2",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F019_R3_E3_M2_BU",
+          "device": "Apple iPhone 8",
+          "source_label": "E3",
+          "sha256": "bcb75a56f94058794cad83009f08e3c9d77a740b64dbf12983634d90fefddab8",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F003_R1_E3_M2_BU",
+          "device": "Apple iPhone 8",
+          "source_label": "E3",
+          "sha256": "a285fdf2bbef99f92e883f60bdc49947cc9553e9ad86ed50d6957c6405eb1d06",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F010_R3_E3_M2_BX",
+          "device": "Apple iPhone 8",
+          "source_label": "E3",
+          "sha256": "2e6dfcce51df1124964e82ee214e9df9a3186bf2827a7b2018356bc51a30c81e",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F008_R1_E3_M2_BU",
+          "device": "Apple iPhone 8",
+          "source_label": "E3",
+          "sha256": "b4e3df7f4b254bb657042c40a550f68167ed67a712f7dd83c7ebb9c475ba74e6",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F002_R1_E3_M2_BX",
+          "device": "Apple iPhone 8",
+          "source_label": "E3",
+          "sha256": "ded1d911d132e5ed52825915fdc2a59a95bb65c8809787d9806250bc23aeb53b",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "F014_R3_E3_M2_BX",
+          "device": "Apple iPhone 8",
+          "source_label": "E3",
+          "sha256": "2310c1afbcc962c48ab8f99c0dd79de520c47d4624b5c42337ec17be39b14d86",
+          "aves_truth": "unknown",
+          "proposals": []
+        }
+      ]
+    },
+    "tau": {
+      "scenes": {
+        "shopping_mall": {
+          "files": 6,
+          "seconds": 60.0,
+          "files_with_proposal": 0,
+          "proposed_species_events": {},
+          "proposal_events": 0
+        },
+        "bus": {
+          "files": 6,
+          "seconds": 60.0,
+          "files_with_proposal": 0,
+          "proposed_species_events": {},
+          "proposal_events": 0
+        },
+        "street_pedestrian": {
+          "files": 6,
+          "seconds": 60.0,
+          "files_with_proposal": 0,
+          "proposed_species_events": {},
+          "proposal_events": 0
+        },
+        "metro": {
+          "files": 6,
+          "seconds": 60.0,
+          "files_with_proposal": 0,
+          "proposed_species_events": {},
+          "proposal_events": 0
+        },
+        "street_traffic": {
+          "files": 6,
+          "seconds": 60.0,
+          "files_with_proposal": 1,
+          "proposed_species_events": {
+            "Quiscalus quiscula": 1
+          },
+          "proposal_events": 1
+        },
+        "tram": {
+          "files": 6,
+          "seconds": 60.0,
+          "files_with_proposal": 0,
+          "proposed_species_events": {},
+          "proposal_events": 0
+        }
+      },
+      "recordings": [
+        {
+          "id": "shopping_mall-lisbon-1176-44108-c",
+          "device": "Apple iPhone SE",
+          "source_label": "shopping_mall",
+          "sha256": "4ccdb954b6cce8efc5b44470a8d54fcf578628f91b4f9b6a1d762f110dd719f1",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "shopping_mall-milan-1049-40209-c",
+          "device": "Apple iPhone SE",
+          "source_label": "shopping_mall",
+          "sha256": "04dcb6a5d440ff06730c25394d903794b2777c3dfc46a1e93f1f0571a4b344ea",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "bus-lisbon-1013-42666-c",
+          "device": "Apple iPhone SE",
+          "source_label": "bus",
+          "sha256": "c83f6d32a854be92f499be094b91a0266401a90b96a7266a539a3139ac871a79",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "street_pedestrian-milan-1205-44980-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "street_pedestrian",
+          "sha256": "d44dde274752ac25a97266cb52fb10219c69b47176613188b61e91eefbf19b4d",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "street_pedestrian-lyon-1162-45000-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "street_pedestrian",
+          "sha256": "e23d949e06aa919de33e29e64c56d08a467bf01c89536241d5de850046b99f2b",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "bus-milan-1078-42639-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "bus",
+          "sha256": "eabb0372428d03c86b27f363b392b4015a3d7d3428cdccfa02ed36c5fc156a18",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "shopping_mall-lyon-1043-44032-c",
+          "device": "Apple iPhone SE",
+          "source_label": "shopping_mall",
+          "sha256": "54885e920ca97cd3b792f22b973c9eb811b59776af16d9d49fe467538b9a695c",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "metro-lisbon-1121-41245-c",
+          "device": "Apple iPhone SE",
+          "source_label": "metro",
+          "sha256": "9c0634dc04b0e0461f1b08a65f0299be7234d5d235926552ebf760a6dc7dbfab",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "metro-london-223-6774-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "metro",
+          "sha256": "46f29eaacbacdd8163b984c9c4aa5588d393cea9eb4f4f33c2992ae3fbc6526e",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "metro-stockholm-55-1616-c",
+          "device": "Apple iPhone SE",
+          "source_label": "metro",
+          "sha256": "be4861eedec802b12a500727e410c794a7cefa9fd5f89075f6880b35dc62f46d",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "street_traffic-vienna-178-5506-c",
+          "device": "Apple iPhone SE",
+          "source_label": "street_traffic",
+          "sha256": "35dd1e70974c7552b2df3eae94e40da546c4121719f16bb947687a3db7303ab2",
+          "aves_truth": "unknown",
+          "proposals": [
+            {
+              "species": "Quiscalus quiscula",
+              "start_s": 5.0,
+              "end_s": 10.0,
+              "native_probability": 0.32393038272857666
+            }
+          ]
+        },
+        {
+          "id": "tram-barcelona-275-8398-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "tram",
+          "sha256": "d88f240ef31ba5611fefe6a0d2b912074859d8c729ee292945f71659135c99c5",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "street_pedestrian-barcelona-260-7903-c",
+          "device": "Apple iPhone SE",
+          "source_label": "street_pedestrian",
+          "sha256": "50072220631e30985816c32cf1562dd65fb2f247550446f8ba4b4ef3214d7e2a",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "metro-prague-1163-44094-c",
+          "device": "Apple iPhone SE",
+          "source_label": "metro",
+          "sha256": "4773b2f7c9874a5f9f0842cc56413cb780d0d58fa593889ef73a519ab6c6a7f9",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "shopping_mall-london-131-3945-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "shopping_mall",
+          "sha256": "da6274c74b9384b2dc8c6bc66f00ee8b6ac0458385fa0863a7ad6046f052e157",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "street_pedestrian-milan-1005-40762-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "street_pedestrian",
+          "sha256": "6d357c04e943d355928df7e14e5a69a6d9769c1e792cab01a09be5d73a9f89b1",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "street_traffic-helsinki-166-5109-c",
+          "device": "Apple iPhone SE",
+          "source_label": "street_traffic",
+          "sha256": "82338a66838e426749d6e5bbde1eaa7c9ec733f71523c6a6123255d19609c2d6",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "tram-lyon-1225-44737-c",
+          "device": "Apple iPhone SE",
+          "source_label": "tram",
+          "sha256": "ae9116a102d3801b613929c1d9a53c9b1bf865744ae03556ebff671f8cfcb9e1",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "street_traffic-paris-172-5270-c",
+          "device": "Apple iPhone SE",
+          "source_label": "street_traffic",
+          "sha256": "85a7f17e2cc89672cf691b15872446d1fc38d48f6f36024d4254c690f450dda5",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "bus-barcelona-210-6408-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "bus",
+          "sha256": "b0ef0ffce35cb45c6ee484dbe287a3aaf101dc92f667eb214f06516fe349b96b",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "street_traffic-helsinki-165-5067-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "street_traffic",
+          "sha256": "fd9efd4cfa8b4a2a5e8f904ed0cc05a6ee989742114a5742acfab5768eeaf936",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "tram-vienna-202-6120-c",
+          "device": "Apple iPhone SE",
+          "source_label": "tram",
+          "sha256": "a3a26bee20e26e87ae3185e8414c35c63c99dc19a658465e870d11cb20677c73",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "bus-helsinki-20-789-c",
+          "device": "Apple iPhone SE",
+          "source_label": "bus",
+          "sha256": "05d4901edb8ba4410fa6c2c5162502e31d26caa4892a69dc36d928f4e6d8da02",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "metro-helsinki-45-1361-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "metro",
+          "sha256": "3256bf04990448cb66c0a71a44d872c8bd2c061a26e88c3a9ea856b9f816ae1a",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "street_traffic-london-169-5183-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "street_traffic",
+          "sha256": "59f0afd0e28be964629d6d5dfc8af938c265b37ccede8c818fe31dcf67064f9f",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "street_pedestrian-stockholm-155-4714-c",
+          "device": "Apple iPhone SE",
+          "source_label": "street_pedestrian",
+          "sha256": "ae65da6c9184d8a240b65102b4d547625163ce6740e43d4dadd39b5e9236e4d5",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "metro-stockholm-57-1707-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "metro",
+          "sha256": "26aa51ebbcead8bb802a596d8d0ffe67c7b3175285016383e4fbd19243021bb6",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "tram-london-278-8454-c",
+          "device": "Apple iPhone SE",
+          "source_label": "tram",
+          "sha256": "3b09da688738ccb5fed59cfbe8a14eb50fafc76387cf7a45c74806f140fded03",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "tram-lisbon-1100-43401-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "tram",
+          "sha256": "f3d40ff9f1553d7849e4bca277c260a6c5721c398ce7bc35aaa5fd6b10c206b1",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "street_traffic-milan-1166-44207-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "street_traffic",
+          "sha256": "89631a34334f7bdc3b7b54965f3a3673b3626c0f2fabd2640a151105b83b55e8",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "bus-helsinki-19-759-c",
+          "device": "Apple iPhone SE",
+          "source_label": "bus",
+          "sha256": "0af0cadcf64c009cb7b763dbcb98b1a61cbf98207994cecc8f9260367130534a",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "shopping_mall-barcelona-125-3716-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "shopping_mall",
+          "sha256": "9c2acce8dd79eee2e7abc95d73ece97989085e4ddc7238e7f7b93c5104b34412",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "street_pedestrian-milan-1080-42694-c",
+          "device": "Apple iPhone SE",
+          "source_label": "street_pedestrian",
+          "sha256": "3383951709eb009d139c8123fcb3553d0b97628921d36f59907d6039cff08031",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "tram-paris-282-8541-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "tram",
+          "sha256": "f766ee5fdaea8f3fc8377192763d875ecf6ff25e0cb43e83084a8f5844069b41",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "shopping_mall-milan-1084-40312-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "shopping_mall",
+          "sha256": "f0beab1dbeb15d16cfbd1c175da4bda1ced994310415c9bc063a0f3c4e3ae368",
+          "aves_truth": "unknown",
+          "proposals": []
+        },
+        {
+          "id": "bus-barcelona-15-633-b",
+          "device": "Samsung Galaxy S7",
+          "source_label": "bus",
+          "sha256": "cb82942d46abb18ca3b390c1d598b9139bf909a2a9743ad4fbbcd77f5a2c20c5",
+          "aves_truth": "unknown",
+          "proposals": []
+        }
+      ]
+    }
+  }
+}

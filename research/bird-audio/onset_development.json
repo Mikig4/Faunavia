@@ -1,0 +1,5093 @@
+{
+  "components": [
+    {
+      "file": "expanded.npz",
+      "sha256": "085e79b36206694bb3ab606702c0cf676aef2d6f371fd6ac7492f8357c8db101",
+      "kept": 4802,
+      "excluded": 169,
+      "excluded_groups": [
+        "synthetic/esc50 shared",
+        "xc/karol łanocha",
+        "xc/oliver fowler",
+        "xc/stef van zimmeren"
+      ]
+    },
+    {
+      "file": "new-sonoma.npz",
+      "sha256": "e4ebfed86dbcffdeb6fd0b51a0364d059b7de034340076b1a24a97fb7a46250e",
+      "kept": 263,
+      "excluded": 0,
+      "excluded_groups": []
+    },
+    {
+      "file": "new-remarks.npz",
+      "sha256": "d081e22ba9a1c4c418a3a63322bb0622acfc82e8675df7a82ce89b4cc9f96243",
+      "kept": 46,
+      "excluded": 0,
+      "excluded_groups": []
+    },
+    {
+      "file": "new-xc.npz",
+      "sha256": "b2fdba35e32284ea295395cc90c24c7f373e75eec946cfc7eba76af53e824098",
+      "kept": 73,
+      "excluded": 0,
+      "excluded_groups": []
+    },
+    {
+      "file": "new-noise.npz",
+      "sha256": "21310c805e3638f4cb7c01410794f09d51e9057b49b2d4dee55f722449485c77",
+      "kept": 1484,
+      "excluded": 0,
+      "excluded_groups": []
+    },
+    {
+      "file": "new-supplemental-marks.npz",
+      "sha256": "aa3c0581d2affff3515a3601bf73034fe50aa13e5e922d444f63cef7fa197b3e",
+      "kept": 2,
+      "excluded": 0,
+      "excluded_groups": []
+    }
+  ],
+  "groups_excluded": [
+    "warblr/0037a7c2 02d6 489b a236",
+    "warblr/00a91d50 1b15 480a b533",
+    "warblr/00ee6deb 2307 4abc a6a5",
+    "warblr/0127bd53 fd77 462d b3b9",
+    "warblr/015d98ec 9836 4c33 b28b",
+    "warblr/016833a7 1a51 4a0e b6b8",
+    "warblr/0375ba5b 7051 4412 9220",
+    "warblr/03b74a06 e1ca 41a5 b886",
+    "warblr/03c929d7 09df 470d 9c1c",
+    "warblr/03fa9e37 8d85 4b1c 9fc5",
+    "warblr/03fcb83b bacc 4117 b06f",
+    "warblr/043e031a b2b0 46f6 9860",
+    "warblr/0535f845 5455 44a8 901a",
+    "warblr/0561ad57 30cc 4462 b6f3",
+    "warblr/05699a36 30f0 49cc b24c",
+    "warblr/062e32f5 458f 40bf 8f76",
+    "warblr/0635fe27 c51f 47a8 ad00",
+    "warblr/0801fd5d 0dcf 4ac1 8a52",
+    "warblr/09022cbd 2796 4ac4 b11e",
+    "warblr/09a62bb5 c96d 4c68 9c86",
+    "warblr/09a7af2c 15c1 4f79 9b74",
+    "warblr/0a0b783d f9a3 4652 a01d",
+    "warblr/0b1d9726 8913 424c 9339",
+    "warblr/0b856a74 0d5b 44b5 a204",
+    "warblr/0c59dfdb 1514 4538 a5b7",
+    "warblr/0c7a889c 7119 40b4 8e03",
+    "warblr/0cec0700 cf4e 4538 9a6d",
+    "warblr/0dbc306e af99 427c 9955",
+    "warblr/0e0d3cd8 af5f 44a4 badc",
+    "warblr/0f3a6873 c832 4785 bdae",
+    "warblr/1077ba11 234c 482b 93c6",
+    "warblr/114142f2 e22d 4e02 95d0",
+    "warblr/115a42a0 8c0a 4a3b b696",
+    "warblr/11fd6a99 a120 40f4 9ed2",
+    "warblr/12c917b2 2c57 47c6 9794",
+    "warblr/138c8d9d 2058 4f0b b643",
+    "warblr/13ea66f4 7d86 4570 8aa9",
+    "warblr/16ee79ce e648 45fc 9090",
+    "warblr/16f5ed03 ac33 4f2e 850a",
+    "warblr/178e34c3 26e8 476d a337",
+    "warblr/179a0d88 cd5e 472d b96a",
+    "warblr/18c6f25c 0c8d 479a 9f94",
+    "warblr/190c0234 cb74 4980 bde1",
+    "warblr/19195e80 ae95 4f63 9c85",
+    "warblr/1972d615 05cc 4c26 8108",
+    "warblr/1ae23836 9ac0 468b b09a",
+    "warblr/1c27179b 3783 449b ac18",
+    "warblr/1d1fdf57 f12b 46c8 b533",
+    "warblr/1ec9ff90 7f34 44ff 98cd",
+    "warblr/1fa029bd 6b66 484e 90b3",
+    "warblr/2032fbdc 2dbd 4430 87a0",
+    "warblr/20b5f82b 51e8 4559 bfbb",
+    "warblr/2157f951 2c86 4b61 ac0a",
+    "warblr/225df1a4 e8a1 44c8 aa66",
+    "warblr/22dd8c00 e25d 483a 937e",
+    "warblr/24a56c1e 31db 4ac7 9ad2",
+    "warblr/24bb6ef3 5d95 42cb bd5e",
+    "warblr/24c02a07 b7d4 4595 aad8",
+    "warblr/24f76df4 11c9 4981 a7c5",
+    "warblr/25c34a18 12bc 4830 9850",
+    "warblr/27fcf076 0a70 4c8b 992d",
+    "warblr/2827405c 4e30 414c a58d",
+    "warblr/283e8846 8c90 4f45 94be",
+    "warblr/288f71a1 04e4 41f1 8bd0",
+    "warblr/28928379 dafe 40f4 b609",
+    "warblr/290bc6c3 5010 4a3e aa42",
+    "warblr/29cfab8c f4c4 4c2d a7f4",
+    "warblr/2b1f2658 faa4 4390 a560",
+    "warblr/2b230828 2c1a 4bef b230",
+    "warblr/2b4cfc40 0b4e 42f7 8300",
+    "warblr/2c5c229e 2fb3 4005 b47d",
+    "warblr/2e127fcf 731f 411e 95fb",
+    "warblr/2e816b47 459c 462e acb1",
+    "warblr/2f1f21b7 ac9a 4560 8e68",
+    "warblr/2f8536ce d8b7 4d0e adfd",
+    "warblr/2fdbc37a 4cba 471d bff0",
+    "warblr/31bf35dd c015 4e79 8ab7",
+    "warblr/32178fc9 8b9c 46bb b3f8",
+    "warblr/33190df2 c7a2 4e2f a6a6",
+    "warblr/334341b5 7da1 4b69 a313",
+    "warblr/33a5ad54 077a 478b b670",
+    "warblr/34ad12eb a481 407e 8615",
+    "warblr/366126cf ba61 4fc4 ab17",
+    "warblr/379f00f2 0bcb 46ec ad60",
+    "warblr/37a5b823 371d 4b07 8d57",
+    "warblr/393aeda2 ab54 46da 90b1",
+    "warblr/395e22d9 9148 4c84 b622",
+    "warblr/3c72b864 7c69 45e2 8b51",
+    "warblr/3d334bd6 747b 4ec3 8f37",
+    "warblr/3d7ae939 13e7 43c7 853c",
+    "warblr/3d8c13d9 de33 4de3 9889",
+    "warblr/3e54821b 5b56 4619 813c",
+    "warblr/416a8af9 d22b 4826 88fd",
+    "warblr/41c7c686 f2e3 4b74 a853",
+    "warblr/420a63b7 67d9 46c8 b903",
+    "warblr/425e66a6 837e 4fc3 ac1d",
+    "warblr/42f0d325 4856 4c83 bbf7",
+    "warblr/43803c6c 9fb8 4074 a006",
+    "warblr/441b62b2 dc0c 42d0 8210",
+    "warblr/441b9ceb 6fbf 4b95 b3d7",
+    "warblr/4464f929 0cac 4b6e 93b4",
+    "warblr/44af3e40 83c6 41a6 b69e",
+    "warblr/4518698c 214f 4b77 ba21",
+    "warblr/4553c912 5a63 4ee2 bb8d",
+    "warblr/45ca707a dff9 4454 9e6d",
+    "warblr/45fd67da df3d 464b 9740",
+    "warblr/47008a73 64ff 423b 93eb",
+    "warblr/4825165f 8223 47ed 8a0f",
+    "warblr/4974f060 4bb6 4b53 9662",
+    "warblr/4bfaf524 9b7a 4f05 8216",
+    "warblr/4c9f7704 0a1f 46ac b7d1",
+    "warblr/4ca0cc29 f1f6 45f1 84f4",
+    "warblr/4d4db689 5ef1 4d6b ad20",
+    "warblr/4dc3396d 2f80 4cba 8b07",
+    "warblr/4e41885d f88e 4684 a099",
+    "warblr/4edb3ff4 8359 4296 9d32",
+    "warblr/4f501b0c 996c 4562 bafb",
+    "warblr/5004bf35 ec6a 4cd8 8e6f",
+    "warblr/513b6880 2984 4ca3 8bad",
+    "warblr/520f93a8 c124 4dc8 8852",
+    "warblr/5298d0ce 630b 4098 a91d",
+    "warblr/532668f5 fe42 4312 b4b9",
+    "warblr/5437db5b 7df2 4e2c b36d",
+    "warblr/54b957ac f8dc 4699 9acb",
+    "warblr/55635fd7 aba8 47c4 8db7",
+    "warblr/5867c6db 0887 49bd b17f",
+    "warblr/589a6bfe ad2c 48b4 8474",
+    "warblr/589ad505 8eb1 4264 91b1",
+    "warblr/58ab4b16 aee3 4a95 ac2d",
+    "warblr/58de9093 f075 4441 8537",
+    "warblr/5a613ae1 b57f 4c8e 8117",
+    "warblr/5bd9dfd2 dcdd 46da b77f",
+    "warblr/5cfd2247 1481 4f8d ae47",
+    "warblr/5d023497 a43e 4d3f bd7a",
+    "warblr/5d83d5d4 e8e2 4804 add2",
+    "warblr/5e4df84d cb01 485f 94c9",
+    "warblr/5e88354b 3890 4877 9f45",
+    "warblr/5f2a3cef f0de 41b9 85c7",
+    "warblr/5f34ea0a ab9a 47d1 978c",
+    "warblr/5f4e3d27 3bf0 44b4 89e8",
+    "warblr/60329dbd 6f62 4ea5 b8fa",
+    "warblr/6065f6b6 bd57 452f 8f02",
+    "warblr/60a95b52 c245 4509 b17f",
+    "warblr/60ae2dc9 c44c 4093 a4cf",
+    "warblr/60efc23a 9095 47e1 9b1c",
+    "warblr/617c69a4 9c8c 4f0b 97e6",
+    "warblr/6192003c adad 4391 ac5e",
+    "warblr/6289dc55 4e64 4b74 b214",
+    "warblr/62c8c839 5dd2 46eb 8c9b",
+    "warblr/63deb2f4 0ade 4368 bccd",
+    "warblr/63fef1d4 0933 4826 9a20",
+    "warblr/653ff836 54a1 47fe bbbf",
+    "warblr/656b5524 0bd4 41bb a816",
+    "warblr/66163a99 571a 45a9 8e97",
+    "warblr/66b12714 f340 42c3 a147",
+    "warblr/674478ba de45 46ce b038",
+    "warblr/69a386c5 85bf 4f74 b2d6",
+    "warblr/69b42ae6 e56d 4380 b977",
+    "warblr/69f5d1db 6d10 42d2 a86b",
+    "warblr/6a7637e2 a8e4 4752 8f3a",
+    "warblr/6b012d6a 4939 40c9 85cc",
+    "warblr/6b17cac9 5edb 4991 a7ae",
+    "warblr/6b1bcb9c 72e4 447f a30f",
+    "warblr/6b8fdabe 458b 49d1 b9f8",
+    "warblr/6c325ba7 4ff7 4c23 a751",
+    "warblr/6d7a82dd c11f 4dbe 8307",
+    "warblr/6e68da3e 2b71 4868 8d38",
+    "warblr/6e7e0bdb 7d53 4a77 907c",
+    "warblr/6eed82aa 4695 4d57 9895",
+    "warblr/6ef97261 0714 4576 8241",
+    "warblr/6f2a57e4 4477 44ee aa60",
+    "warblr/6f836765 3b05 4494 b0e0",
+    "warblr/7084ca3e 564c 49a3 96b1",
+    "warblr/711b5c63 d80a 4061 9e02",
+    "warblr/74505d11 eefc 4619 b2a3",
+    "warblr/759ed722 0f94 493e b406",
+    "warblr/75f2f6a3 c7fb 44da af25",
+    "warblr/7651e6e1 267b 4d23 b2f4",
+    "warblr/7678a970 4370 4526 877b",
+    "warblr/770e1566 23e9 41ae a887",
+    "warblr/777dea7a 2299 4885 84d3",
+    "warblr/77a1be32 bec9 4f09 985e",
+    "warblr/78fbb44f 2d68 46e1 a3b8",
+    "warblr/791dd213 5a1d 4315 ab5f",
+    "warblr/79df3651 c80b 44a8 b460",
+    "warblr/7ac6a15e 31a2 454f 8521",
+    "warblr/7b3e2e78 65fd 4c60 aced",
+    "warblr/7c9c3f17 68b4 406f 9ecb",
+    "warblr/8012b284 7b43 4741 88ea",
+    "warblr/80fa3740 3cea 47b6 b157",
+    "warblr/82e26f8f a712 48fa a62e",
+    "warblr/837075e7 33f1 41f3 a762",
+    "warblr/848eb6c3 4e9d 48c4 8526",
+    "warblr/84f99a2f 4717 48d8 b147",
+    "warblr/860bc551 0092 4adc b87b",
+    "warblr/86354d42 8998 44e5 9cfe",
+    "warblr/865b85a3 80ba 453c 8b52",
+    "warblr/86d63a36 e5f1 4f72 9135",
+    "warblr/8757d0d9 1e34 415e b830",
+    "warblr/8815317a c2df 4c4b 88dd",
+    "warblr/8951051b b9ce 4ec8 af3e",
+    "warblr/8af253ab 4913 4f2a bb18",
+    "warblr/8d37de04 9a7e 45b5 9249",
+    "warblr/8d76a626 746d 4f29 85a1",
+    "warblr/8de626c6 4465 46ef aa4c",
+    "warblr/8e68f129 c59e 4ad7 8491",
+    "warblr/8e6f2f74 f361 4724 905d",
+    "warblr/8f4af6c3 af79 43fa b17f",
+    "warblr/8f61e835 850a 44c5 ad64",
+    "warblr/8fc4a364 56c8 4a50 bcf8",
+    "warblr/8fd2d642 4179 428c 9b61",
+    "warblr/91b21587 bd76 434c 9b4c",
+    "warblr/921b5df4 720e 46a5 8e4d",
+    "warblr/9287c9e4 3a5c 4711 a772",
+    "warblr/92d9432c febc 4207 9eea",
+    "warblr/9342f46f 7844 4525 9db4",
+    "warblr/9348acd9 43bb 4c0d a3ec",
+    "warblr/93e9401c 5f70 49eb a3ee",
+    "warblr/94cb6c5c 6940 4465 b371",
+    "warblr/94ddd6b0 6752 402c bb02",
+    "warblr/95faec22 0475 4def bb12",
+    "warblr/962b5e9b aaa0 45c0 bce6",
+    "warblr/96ae8fca 8e09 45c3 b675",
+    "warblr/96dafde7 d6c6 4ebe 8bf2",
+    "warblr/97bf01cd 8f2a 47a0 b4ac",
+    "warblr/98ea5aaf f3f7 4cc8 9fa3",
+    "warblr/998bbe67 a4e3 4544 b543",
+    "warblr/99f9066e 8d38 4766 8af8",
+    "warblr/9adeef70 fc9d 42b2 9cb3",
+    "warblr/9aecb6e6 3367 444d bf85",
+    "warblr/9c1c1a33 20a8 4f38 a3de",
+    "warblr/9c2f9e8a 2979 4b03 9bc2",
+    "warblr/9c4263a0 9116 46e8 92a9",
+    "warblr/9cb0ea20 c7e6 4239 98e1",
+    "warblr/9cb845e6 f3ea 47ab b9c6",
+    "warblr/9d41b1d9 fed4 4a00 8354",
+    "warblr/9d993b5b ce15 48c7 92e9",
+    "warblr/9e2c1852 4bcf 4357 8fc5",
+    "warblr/9e45e019 d837 4899 ab96",
+    "warblr/9eeeacf2 3e71 4150 8245",
+    "warblr/9f158682 21ba 40cf ac0f",
+    "warblr/9f547a54 add9 476f a5e4",
+    "warblr/a06a694b db86 4d13 97b4",
+    "warblr/a216df84 1db4 4d54 98d5",
+    "warblr/a2c2d226 7e6d 45f6 aa93",
+    "warblr/a319972c 31ac 40d9 bf41",
+    "warblr/a3efd0f6 1657 44db 98fb",
+    "warblr/a54cd5de b72c 475e 9cc8",
+    "warblr/a54edfb5 92b4 4bff 9a9c",
+    "warblr/a64ee540 0728 41eb a837",
+    "warblr/a7dc6d73 ce03 47bf 91d7",
+    "warblr/a7e6610a b8b1 401c a4a7",
+    "warblr/a8bc1241 894b 4e42 b403",
+    "warblr/a8df66ae 6306 4591 88f0",
+    "warblr/aa2dee53 8e70 420e a226",
+    "warblr/aa91ba51 52e6 4d1b bf0e",
+    "warblr/ab52797f ab81 4754 9b81",
+    "warblr/ab72adbc 5518 4c0a 864b",
+    "warblr/ac1a6077 9b83 4fef 89a3",
+    "warblr/ac1ddcbf 3d92 48ba 8445",
+    "warblr/ad613cd3 41c3 4b4f 8f34",
+    "warblr/af57ab88 dfaf 4396 b16a",
+    "warblr/af605be1 c8e0 4e65 a46b",
+    "warblr/afe887c9 2080 40bc 9f7d",
+    "warblr/b02a375a 08db 4499 94ef",
+    "warblr/b0f3adf8 1f28 4ff9 96e1",
+    "warblr/b145e486 4c4e 4d2c acec",
+    "warblr/b1adbe65 5f69 4d32 b264",
+    "warblr/b3c6a790 8f68 4b5a ba4e",
+    "warblr/b3e61c0f 4712 49d8 898b",
+    "warblr/b4cb5788 37fc 4adc 9ba8",
+    "warblr/b5090346 7581 4917 9c6a",
+    "warblr/b655c3e6 d0d2 4921 bffa",
+    "warblr/b6b496c2 6636 4723 90aa",
+    "warblr/b7a49bf2 f898 41ec be40",
+    "warblr/b9270dd3 5fdf 4e3a 85fb",
+    "warblr/bacd5377 92e2 4244 992a",
+    "warblr/bbd1c783 8451 497b b12a",
+    "warblr/bc3c2b64 fe74 4c43 947b",
+    "warblr/bc48d79a 45ab 46b1 b332",
+    "warblr/bce0eb84 b38d 415c a80e",
+    "warblr/bce20007 37f8 4b7d 9d0c",
+    "warblr/bd92ea50 3cc5 4840 959c",
+    "warblr/be1d5f97 96f3 408c a854",
+    "warblr/be80860d 2a34 46f2 be84",
+    "warblr/bee570e2 cb3c 47b7 bbe2",
+    "warblr/beecfaaf c31a 4bb7 be45",
+    "warblr/bf025feb 4c42 473f a3bc",
+    "warblr/bf2ec644 9afb 4faf ac11",
+    "warblr/c002ff21 90c1 46c1 b74a",
+    "warblr/c0540d66 e233 4a76 80b1",
+    "warblr/c17d57d6 5f99 47f5 8777",
+    "warblr/c182c5cb dda2 4b7b 81cc",
+    "warblr/c249f6d6 6235 4c89 8498",
+    "warblr/c3801365 1827 4b82 a3ef",
+    "warblr/c3b85929 8306 4842 885c",
+    "warblr/c4e232a7 5773 4180 ac36",
+    "warblr/c501660f a41f 46c4 b44c",
+    "warblr/c50308f5 af8d 425a 8f0f",
+    "warblr/c6a7d8f9 9bb8 4336 8179",
+    "warblr/c79b1382 ad04 498c a3a6",
+    "warblr/c79e0303 3e39 4fed addd",
+    "warblr/c832e36f aa44 4ae8 a1d5",
+    "warblr/c840356c 14eb 426c be72",
+    "warblr/c84393fc 7159 4dae a6e0",
+    "warblr/c88bc4f7 eb3d 4847 bf72",
+    "warblr/c948e7fb 9f53 4f00 97fe",
+    "warblr/c9d3e72b 94ed 48fc 8ccd",
+    "warblr/c9e571c2 1b15 427a 953e",
+    "warblr/ca41ea6e f54f 4612 862e",
+    "warblr/cab6ab63 e2bb 444c 9915",
+    "warblr/cae8e25d ea96 4992 a4d9",
+    "warblr/cafdb149 6b8b 4e97 8000",
+    "warblr/cb853873 86d6 48ba a54c",
+    "warblr/ccec7a89 28ec 4c72 8d69",
+    "warblr/cd176584 9dc6 47b6 8e91",
+    "warblr/cdea0103 aaa2 4009 aa17",
+    "warblr/ce5ae232 9d11 4a94 b635",
+    "warblr/cfe3bc8e 2573 42a2 9c28",
+    "warblr/d034e68d bedc 4b7a 9416",
+    "warblr/d0688b42 8dd3 4298 b1c6",
+    "warblr/d0bda1b4 749d 40e8 9037",
+    "warblr/d1909a28 00cc 492f 9bad",
+    "warblr/d1976cad e3cd 4f16 a7ee",
+    "warblr/d4490fbc 1259 40a9 a672",
+    "warblr/d460d8a0 0c69 4754 abef",
+    "warblr/d4ac285e 5df3 4659 994d",
+    "warblr/d7640b62 4605 4a14 bd0d",
+    "warblr/d9027281 7e36 45ac 9502",
+    "warblr/da614d69 cd51 4722 b9e3",
+    "warblr/da6f710b 64fe 4ac0 ba54",
+    "warblr/da98f644 1fe6 4298 b03a",
+    "warblr/dbfb2a04 32c7 4b94 be72",
+    "warblr/dc07d9c3 8ad9 4848 83ed",
+    "warblr/dcffaa68 4f88 47a7 bf1e",
+    "warblr/dd066d64 0932 4090 a0bc",
+    "warblr/ddb6ec85 9ca3 4fa1 89f7",
+    "warblr/df4262cb cfd6 40a6 83ca",
+    "warblr/e028e8e4 55ac 496d a698",
+    "warblr/e065a894 0413 49fe ad63",
+    "warblr/e06ae878 7403 47bf ba5e",
+    "warblr/e1138905 4fac 48a1 b6cd",
+    "warblr/e1931b22 e4f0 4d0a 822e",
+    "warblr/e19bb797 3613 41d2 84cf",
+    "warblr/e1a82db0 c0c6 45b1 955e",
+    "warblr/e1c3a046 5b75 429d a171",
+    "warblr/e20bc92e 0fed 40c8 9258",
+    "warblr/e27589ff d9cd 430e bcca",
+    "warblr/e329623e b45b 4ec7 9891",
+    "warblr/e3bba308 ea3e 448e a670",
+    "warblr/e3c16151 7ccc 49c6 a445",
+    "warblr/e3cd734c ba50 49bb b351",
+    "warblr/e420c1c0 837e 441d a1f0",
+    "warblr/e4f8b01c 2ebc 4f20 8f05",
+    "warblr/e78b5524 9725 4218 b8f7",
+    "warblr/e96c0be6 a006 49df 944a",
+    "warblr/e9f165f2 630a 4de8 b2b0",
+    "warblr/ea94109d 54d8 4b0b ab68",
+    "warblr/eb3d62c9 1bfc 45c7 b8e5",
+    "warblr/eb91dee4 ffda 459d a834",
+    "warblr/ebad6a9f 97e1 4e17 af3d",
+    "warblr/ec03bbd5 bb92 4361 a39e",
+    "warblr/edd0c85b 624b 43e7 aae7",
+    "warblr/eec67940 1b6d 415c 8f7c",
+    "warblr/eececb92 1b4a 4a72 a2d6",
+    "warblr/ef3d6bb1 2664 4ba8 910f",
+    "warblr/f0844a1a ec41 48ee 81d0",
+    "warblr/f0a4872a 0274 4b73 b561",
+    "warblr/f0caba35 d98d 4f0c bc5c",
+    "warblr/f1439e46 b791 46ed bc54",
+    "warblr/f20deb0e 5129 4918 8d1d",
+    "warblr/f2328768 7c49 4328 ad29",
+    "warblr/f261e0d1 0539 4b22 a3a0",
+    "warblr/f30badc1 295c 4e27 bc2e",
+    "warblr/f514f075 7b02 4949 b0cf",
+    "warblr/f54e53d1 0d83 4884 a55a",
+    "warblr/f582c50b 09a4 4aa1 9844",
+    "warblr/f67cf698 01f6 4513 aaf0",
+    "warblr/f6b169e0 8c04 413c 95d4",
+    "warblr/f7702f15 77d2 4589 ad30",
+    "warblr/f800c2dc 792a 4af3 be13",
+    "warblr/f87932fe 7895 4967 9d1b",
+    "warblr/f8a2ed17 823e 4e93 bdeb",
+    "warblr/f8e4c3b5 1860 4a80 8f21",
+    "warblr/f8f21a26 6772 463e 9c4e",
+    "warblr/f901d066 15b1 410f bf81",
+    "warblr/f958b3ad 6d36 4239 9fa0",
+    "warblr/f99d5ead 3653 4ad9 a9fa",
+    "warblr/f9b237f8 5eed 4faa a34f",
+    "warblr/fa080390 6c34 427f bacf",
+    "warblr/fb85033b 1b35 4e7f 894f",
+    "warblr/fbc35bf6 0798 44d7 ac1a",
+    "warblr/fbe4eb2a ca28 4691 9139",
+    "warblr/fc3c6825 6c9c 4268 b0af",
+    "warblr/fc7df50a 6ae4 4bf7 83e8",
+    "warblr/fca2231e a8a4 4905 986f",
+    "warblr/fd1512d5 4b16 4a6a 9520",
+    "warblr/fe7e74c1 66ea 4ca7 9731",
+    "warblr/ff72d9f0 dca1 4760 9041",
+    "warblr/ffefe98b 47f7 4703 ae02",
+    "xc/a richardson",
+    "xc/adrian trost",
+    "xc/alan monroy ojeda",
+    "xc/amadeo a pombo eirin",
+    "xc/andrew durso",
+    "xc/andy hultberg",
+    "xc/augustas simkus",
+    "xc/baltasar pinheiro",
+    "xc/bill tollefson",
+    "xc/bjørn mo",
+    "xc/brian carruthers",
+    "xc/bruce roubin",
+    "xc/campbell fleming",
+    "xc/catalin ionescu",
+    "xc/charlie vogt",
+    "xc/cicero simao lima santos",
+    "xc/claudioveliz",
+    "xc/cristopher rodriguez moreira",
+    "xc/csont kelemen matyas",
+    "xc/daniel watson",
+    "xc/david heyrovsky",
+    "xc/dindo karl mari malonzo",
+    "xc/don henise",
+    "xc/e cla",
+    "xc/eddy smith",
+    "xc/emganin",
+    "xc/emil lundahl",
+    "xc/george gay",
+    "xc/ivan gutierrez",
+    "xc/jan huus",
+    "xc/jaume campderros",
+    "xc/joe greco",
+    "xc/jonas detterfelt",
+    "xc/jonas nilsson",
+    "xc/jose godinho",
+    "xc/josip ledinscak",
+    "xc/juan sebastian leon lleras",
+    "xc/liam benwell",
+    "xc/liz gould",
+    "xc/manuel pinochet rojas",
+    "xc/marcio alves cardoso",
+    "xc/marton molnar",
+    "xc/maudoc",
+    "xc/mei joan guyll",
+    "xc/nathan el",
+    "xc/nicolas martinez",
+    "xc/noah",
+    "xc/noe ferrari",
+    "xc/oliver fowler",
+    "xc/omkar godbole",
+    "xc/orlando acevedo charry",
+    "xc/pampa mistri",
+    "xc/panji gusti akbar",
+    "xc/paul van nuys",
+    "xc/phil brunner",
+    "xc/pramana yuda",
+    "xc/rem patagan",
+    "xc/remco hofland",
+    "xc/richard brahmstaedt",
+    "xc/richard broughton",
+    "xc/rob nicholson",
+    "xc/rodolfo salinas villarreal",
+    "xc/rodrigo e lorenzon",
+    "xc/rosa elena albornoz rosaelena naturaleza",
+    "xc/rosemary burk",
+    "xc/ruth appleby",
+    "xc/samuel ortion",
+    "xc/sawasawa",
+    "xc/saxony charlot",
+    "xc/scott olmstead",
+    "xc/sebastian perez barrera",
+    "xc/stef van zimmeren",
+    "xc/stijn van drongelen",
+    "xc/tim dinh annambirding",
+    "xc/tomasz kułakowski",
+    "xc/uffe damm andersen",
+    "xc/urias edgardo gonzalez carreno",
+    "xc/yingyod lapwong",
+    "xc/zsombor karolyi",
+    "xc/蔡明剛",
+    "xc/高建云"
+  ],
+  "weights_sha256": "7b40eca4f4985e1368e3e7e67509bfdee5bb7b5b078980e60b7497de1f2afe21",
+  "split_windows": {
+    "tune": 1142,
+    "calibration": 1189,
+    "train": 4339
+  },
+  "split_groups": {
+    "calibration": 201,
+    "train": 805,
+    "tune": 202
+  },
+  "domains": {
+    "CEB": 769,
+    "WABAD": 1679,
+    "phone-lg": 1083,
+    "phone-xc": 35,
+    "CEB-focal-new": 716,
+    "NE-USA": 205,
+    "phone-warblr-negative": 2062,
+    "phone-recordist-time": 48,
+    "phone-onset-xc-natural": 10,
+    "phone-onset-xc-controlled": 63
+  },
+  "trained": 116,
+  "guarded": 15,
+  "measures": [
+    "secondary_tp",
+    "focal_tp",
+    "all_tp",
+    "verified_negative_windows",
+    "negative_phone_events"
+  ],
+  "test_manifest_sha256": "38dbda389a88bc3ffa01c07a0c068acd1ffe366081c45546a3362e4dc2ce5a47",
+  "species": [
+    {
+      "species": "Acrocephalus schoenobaenus",
+      "training_positive": 4,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Aegithalos caudatus",
+      "training_positive": 6,
+      "hard_negative_positive_score": 2,
+      "tune_option": [
+        0.5,
+        -0.15
+      ],
+      "final_scale": 0.5,
+      "final_offset": -0.15000000596046448,
+      "native_tune": [
+        0,
+        0,
+        0,
+        3,
+        2
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        2,
+        2
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        6,
+        4
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        5,
+        3
+      ]
+    },
+    {
+      "species": "Agelaius phoeniceus",
+      "training_positive": 14,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        21,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        21,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Alauda arvensis",
+      "training_positive": 35,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Anser anser",
+      "training_positive": 5,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Anthus pratensis",
+      "training_positive": 6,
+      "hard_negative_positive_score": 2,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Anthus spinoletta",
+      "training_positive": 17,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Anthus trivialis",
+      "training_positive": 48,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "native_calibration": [
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        1,
+        1,
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Aphelocoma californica",
+      "training_positive": 10,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Baeolophus inornatus",
+      "training_positive": 48,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        8,
+        8,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        8,
+        8,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        2,
+        2,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Branta canadensis",
+      "training_positive": 13,
+      "hard_negative_positive_score": 4,
+      "tune_option": [
+        1.0,
+        0.0
+      ],
+      "final_scale": 1.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        9,
+        2,
+        17,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        9,
+        2,
+        18,
+        0,
+        0
+      ],
+      "native_calibration": [
+        3,
+        0,
+        4,
+        2,
+        1
+      ],
+      "candidate_calibration_before_guard": [
+        3,
+        0,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "species": "Calypte anna",
+      "training_positive": 6,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Linaria cannabina",
+      "training_positive": 4,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Carduelis carduelis",
+      "training_positive": 19,
+      "hard_negative_positive_score": 2,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Spinus spinus",
+      "training_positive": 30,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Catharus fuscescens",
+      "training_positive": 8,
+      "hard_negative_positive_score": 1,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Catharus guttatus",
+      "training_positive": 44,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        9,
+        0,
+        19,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        9,
+        0,
+        19,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Certhia americana",
+      "training_positive": 12,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        5,
+        1,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        5,
+        1,
+        0
+      ],
+      "native_calibration": [
+        0,
+        6,
+        6,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        6,
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Certhia brachydactyla",
+      "training_positive": 46,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        3,
+        0,
+        3,
+        1,
+        1
+      ],
+      "candidate_calibration_before_guard": [
+        3,
+        0,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "species": "Certhia familiaris",
+      "training_positive": 14,
+      "hard_negative_positive_score": 1,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Chamaea fasciata",
+      "training_positive": 13,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        5,
+        0,
+        7,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        5,
+        0,
+        7,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Chloris chloris",
+      "training_positive": 25,
+      "hard_negative_positive_score": 1,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Chroicocephalus ridibundus",
+      "training_positive": 5,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Cinclus cinclus",
+      "training_positive": 9,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Coccothraustes coccothraustes",
+      "training_positive": 27,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Coereba flaveola",
+      "training_positive": 19,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Corvus monedula",
+      "training_positive": 22,
+      "hard_negative_positive_score": 3,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        3,
+        3
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        3,
+        3
+      ]
+    },
+    {
+      "species": "Columba oenas",
+      "training_positive": 26,
+      "hard_negative_positive_score": 1,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Columba palumbus",
+      "training_positive": 41,
+      "hard_negative_positive_score": 22,
+      "tune_option": [
+        0.5,
+        -0.15
+      ],
+      "final_scale": 0.5,
+      "final_offset": -0.15000000596046448,
+      "native_tune": [
+        1,
+        1,
+        3,
+        8,
+        6
+      ],
+      "candidate_tune": [
+        1,
+        1,
+        3,
+        6,
+        4
+      ],
+      "native_calibration": [
+        1,
+        0,
+        1,
+        3,
+        3
+      ],
+      "candidate_calibration_before_guard": [
+        1,
+        0,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "species": "Corvus brachyrhynchos",
+      "training_positive": 38,
+      "hard_negative_positive_score": 1,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        3,
+        10,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        3,
+        10,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Corvus corax",
+      "training_positive": 25,
+      "hard_negative_positive_score": 1,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        1,
+        0,
+        3,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        1,
+        0,
+        3,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Corvus corone",
+      "training_positive": 66,
+      "hard_negative_positive_score": 1,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Corvus frugilegus",
+      "training_positive": 4,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "species": "Cuculus canorus",
+      "training_positive": 32,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "native_calibration": [
+        2,
+        1,
+        3,
+        1,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        2,
+        1,
+        3,
+        1,
+        0
+      ]
+    },
+    {
+      "species": "Curruca communis",
+      "training_positive": 21,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Cyanistes caeruleus",
+      "training_positive": 94,
+      "hard_negative_positive_score": 4,
+      "tune_option": [
+        0.5,
+        0.0
+      ],
+      "final_scale": 0.5,
+      "final_offset": 0.0,
+      "native_tune": [
+        4,
+        3,
+        30,
+        6,
+        4
+      ],
+      "candidate_tune": [
+        4,
+        3,
+        33,
+        6,
+        4
+      ],
+      "native_calibration": [
+        1,
+        0,
+        1,
+        6,
+        2
+      ],
+      "candidate_calibration_before_guard": [
+        1,
+        0,
+        1,
+        6,
+        2
+      ]
+    },
+    {
+      "species": "Cyanocitta stelleri",
+      "training_positive": 38,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "native_calibration": [
+        3,
+        0,
+        15,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        3,
+        0,
+        15,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Dendrocopos major",
+      "training_positive": 45,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        2,
+        4,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        2,
+        4,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        2,
+        2,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "species": "Dendrocoptes medius",
+      "training_positive": 7,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Dryocopus martius",
+      "training_positive": 27,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Emberiza calandra",
+      "training_positive": 75,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Emberiza cia",
+      "training_positive": 5,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Emberiza citrinella",
+      "training_positive": 38,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Empidonax difficilis",
+      "training_positive": 60,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        12,
+        0,
+        18,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        12,
+        0,
+        18,
+        0,
+        0
+      ],
+      "native_calibration": [
+        25,
+        19,
+        54,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        25,
+        19,
+        54,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Empidonax minimus",
+      "training_positive": 19,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Erithacus rubecula",
+      "training_positive": 254,
+      "hard_negative_positive_score": 24,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        13,
+        16,
+        45,
+        18,
+        9
+      ],
+      "candidate_tune": [
+        13,
+        16,
+        45,
+        18,
+        9
+      ],
+      "native_calibration": [
+        4,
+        1,
+        16,
+        8,
+        5
+      ],
+      "candidate_calibration_before_guard": [
+        4,
+        1,
+        16,
+        8,
+        5
+      ]
+    },
+    {
+      "species": "Ficedula hypoleuca",
+      "training_positive": 13,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        2,
+        2,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Fringilla coelebs",
+      "training_positive": 327,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        1.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        7,
+        5,
+        28,
+        8,
+        0
+      ],
+      "candidate_tune": [
+        7,
+        6,
+        32,
+        8,
+        0
+      ],
+      "native_calibration": [
+        6,
+        15,
+        38,
+        11,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        6,
+        15,
+        41,
+        17,
+        0
+      ]
+    },
+    {
+      "species": "Fringilla montifringilla",
+      "training_positive": 28,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Galerida cristata",
+      "training_positive": 4,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Gallus gallus",
+      "training_positive": 6,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Garrulus glandarius",
+      "training_positive": 12,
+      "hard_negative_positive_score": 5,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Geothlypis trichas",
+      "training_positive": 34,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Haemorhous mexicanus",
+      "training_positive": 20,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        12,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        12,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        11,
+        11,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        11,
+        11,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Hemitriccus striaticollis",
+      "training_positive": 11,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Junco hyemalis",
+      "training_positive": 65,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        1.0,
+        0.0
+      ],
+      "final_scale": 1.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        5,
+        3,
+        9,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        7,
+        7,
+        16,
+        0,
+        0
+      ],
+      "native_calibration": [
+        8,
+        12,
+        30,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        10,
+        12,
+        37,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Leiothlypis celata",
+      "training_positive": 88,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      "native_calibration": [
+        13,
+        0,
+        36,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        13,
+        0,
+        36,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Lophophanes cristatus",
+      "training_positive": 11,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Loxia curvirostra",
+      "training_positive": 30,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Lullula arborea",
+      "training_positive": 28,
+      "hard_negative_positive_score": 1,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Luscinia megarhynchos",
+      "training_positive": 54,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Melanerpes formicivorus",
+      "training_positive": 35,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        11,
+        11,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        11,
+        11,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Meleagris gallopavo",
+      "training_positive": 10,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Melospiza melodia",
+      "training_positive": 22,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Melozone crissalis",
+      "training_positive": 89,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        6,
+        6,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        6,
+        6,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Motacilla alba",
+      "training_positive": 5,
+      "hard_negative_positive_score": 2,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Motacilla flava",
+      "training_positive": 19,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Muscicapa striata",
+      "training_positive": 17,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "native_calibration": [
+        1,
+        0,
+        5,
+        2,
+        2
+      ],
+      "candidate_calibration_before_guard": [
+        1,
+        0,
+        5,
+        2,
+        2
+      ]
+    },
+    {
+      "species": "Oriolus oriolus",
+      "training_positive": 8,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Parus major",
+      "training_positive": 121,
+      "hard_negative_positive_score": 2,
+      "tune_option": [
+        1.0,
+        0.0
+      ],
+      "final_scale": 1.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        4,
+        7,
+        23,
+        1,
+        1
+      ],
+      "candidate_tune": [
+        5,
+        8,
+        25,
+        1,
+        1
+      ],
+      "native_calibration": [
+        3,
+        6,
+        12,
+        3,
+        3
+      ],
+      "candidate_calibration_before_guard": [
+        3,
+        6,
+        13,
+        3,
+        3
+      ]
+    },
+    {
+      "species": "Passer domesticus",
+      "training_positive": 27,
+      "hard_negative_positive_score": 4,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Passer montanus",
+      "training_positive": 4,
+      "hard_negative_positive_score": 1,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Passerina amoena",
+      "training_positive": 10,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        7,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        7,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Periparus ater",
+      "training_positive": 59,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        1,
+        2,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        1,
+        2,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Pheucticus melanocephalus",
+      "training_positive": 22,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        28,
+        29,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        28,
+        29,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Phoenicurus phoenicurus",
+      "training_positive": 4,
+      "hard_negative_positive_score": 1,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Phylloscopus collybita",
+      "training_positive": 187,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.5,
+        -0.15
+      ],
+      "final_scale": 0.5,
+      "final_offset": -0.15000000596046448,
+      "native_tune": [
+        2,
+        13,
+        23,
+        2,
+        0
+      ],
+      "candidate_tune": [
+        2,
+        13,
+        24,
+        2,
+        0
+      ],
+      "native_calibration": [
+        6,
+        7,
+        23,
+        3,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        6,
+        7,
+        23,
+        3,
+        0
+      ]
+    },
+    {
+      "species": "Phylloscopus sibilatrix",
+      "training_positive": 26,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        1,
+        0,
+        3,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        1,
+        0,
+        3,
+        0,
+        0
+      ],
+      "native_calibration": [
+        2,
+        2,
+        8,
+        2,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        2,
+        2,
+        8,
+        2,
+        0
+      ]
+    },
+    {
+      "species": "Phylloscopus trochilus",
+      "training_positive": 51,
+      "hard_negative_positive_score": 2,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "native_calibration": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Pica pica",
+      "training_positive": 13,
+      "hard_negative_positive_score": 2,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Picus canus",
+      "training_positive": 23,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Picus viridis",
+      "training_positive": 19,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        1,
+        1,
+        2,
+        1
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "species": "Pipilo maculatus",
+      "training_positive": 94,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.5,
+        0.0
+      ],
+      "final_scale": 0.5,
+      "final_offset": 0.0,
+      "native_tune": [
+        19,
+        31,
+        58,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        19,
+        31,
+        59,
+        0,
+        0
+      ],
+      "native_calibration": [
+        11,
+        0,
+        36,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        11,
+        0,
+        37,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Poecile montanus",
+      "training_positive": 20,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Poecile palustris",
+      "training_positive": 27,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "native_calibration": [
+        2,
+        1,
+        6,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        2,
+        1,
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Prunella modularis",
+      "training_positive": 50,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        2,
+        2
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        2,
+        2
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        5,
+        4
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        5,
+        4
+      ]
+    },
+    {
+      "species": "Pyrrhula pyrrhula",
+      "training_positive": 48,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Regulus ignicapilla",
+      "training_positive": 71,
+      "hard_negative_positive_score": 1,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        1,
+        0,
+        3,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        1,
+        0,
+        3,
+        0,
+        0
+      ],
+      "native_calibration": [
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "candidate_calibration_before_guard": [
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "species": "Regulus regulus",
+      "training_positive": 61,
+      "hard_negative_positive_score": 4,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "native_calibration": [
+        1,
+        1,
+        4,
+        1,
+        1
+      ],
+      "candidate_calibration_before_guard": [
+        1,
+        1,
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "species": "Sayornis nigricans",
+      "training_positive": 19,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        3,
+        3,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        3,
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Scolopax rusticola",
+      "training_positive": 13,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Seiurus aurocapilla",
+      "training_positive": 24,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.5,
+        -0.15
+      ],
+      "final_scale": 0.5,
+      "final_offset": -0.15000000596046448,
+      "native_tune": [
+        1,
+        2,
+        7,
+        2,
+        0
+      ],
+      "candidate_tune": [
+        1,
+        2,
+        7,
+        1,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Serinus serinus",
+      "training_positive": 7,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Setophaga nigrescens",
+      "training_positive": 19,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Sialia mexicana",
+      "training_positive": 15,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Sitta carolinensis",
+      "training_positive": 12,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Sitta europaea",
+      "training_positive": 35,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.5,
+        -0.15
+      ],
+      "final_scale": 0.5,
+      "final_offset": -0.15000000596046448,
+      "native_tune": [
+        1,
+        1,
+        5,
+        2,
+        2
+      ],
+      "candidate_tune": [
+        1,
+        1,
+        5,
+        1,
+        1
+      ],
+      "native_calibration": [
+        0,
+        2,
+        3,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        2,
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Streptopelia decaocto",
+      "training_positive": 9,
+      "hard_negative_positive_score": 4,
+      "tune_option": [
+        0.5,
+        0.0
+      ],
+      "final_scale": 0.5,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        3,
+        3
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        2,
+        2
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        2,
+        2
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "species": "Streptopelia turtur",
+      "training_positive": 22,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Strix aluco",
+      "training_positive": 17,
+      "hard_negative_positive_score": 3,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        1,
+        0,
+        2,
+        4,
+        2
+      ],
+      "candidate_tune": [
+        1,
+        0,
+        2,
+        4,
+        2
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        3,
+        2
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "species": "Sturnus vulgaris",
+      "training_positive": 24,
+      "hard_negative_positive_score": 1,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Sylvia atricapilla",
+      "training_positive": 205,
+      "hard_negative_positive_score": 1,
+      "tune_option": [
+        1.0,
+        0.0
+      ],
+      "final_scale": 1.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        3,
+        11,
+        16,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        4,
+        11,
+        17,
+        0,
+        0
+      ],
+      "native_calibration": [
+        7,
+        7,
+        19,
+        1,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        7,
+        7,
+        20,
+        1,
+        0
+      ]
+    },
+    {
+      "species": "Sylvia borin",
+      "training_positive": 24,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Tachybaptus ruficollis",
+      "training_positive": 28,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Thryomanes bewickii",
+      "training_positive": 87,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        17,
+        17,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        17,
+        17,
+        0,
+        0
+      ],
+      "native_calibration": [
+        23,
+        23,
+        58,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        23,
+        23,
+        58,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Nannus troglodytes",
+      "training_positive": 101,
+      "hard_negative_positive_score": 4,
+      "tune_option": [
+        0.5,
+        0.0
+      ],
+      "final_scale": 0.5,
+      "final_offset": 0.0,
+      "native_tune": [
+        3,
+        2,
+        17,
+        2,
+        1
+      ],
+      "candidate_tune": [
+        3,
+        3,
+        18,
+        2,
+        1
+      ],
+      "native_calibration": [
+        4,
+        7,
+        14,
+        2,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        4,
+        7,
+        14,
+        2,
+        0
+      ]
+    },
+    {
+      "species": "Turdus iliacus",
+      "training_positive": 33,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Turdus merula",
+      "training_positive": 354,
+      "hard_negative_positive_score": 3,
+      "tune_option": [
+        0.5,
+        -0.15
+      ],
+      "final_scale": 0.5,
+      "final_offset": -0.15000000596046448,
+      "native_tune": [
+        21,
+        15,
+        65,
+        13,
+        2
+      ],
+      "candidate_tune": [
+        22,
+        15,
+        66,
+        13,
+        2
+      ],
+      "native_calibration": [
+        3,
+        5,
+        16,
+        3,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        3,
+        5,
+        16,
+        3,
+        0
+      ]
+    },
+    {
+      "species": "Turdus migratorius",
+      "training_positive": 56,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        1.0,
+        0.0
+      ],
+      "final_scale": 1.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        15,
+        1,
+        20,
+        2,
+        0
+      ],
+      "candidate_tune": [
+        16,
+        1,
+        22,
+        2,
+        0
+      ],
+      "native_calibration": [
+        12,
+        12,
+        30,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        12,
+        12,
+        30,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Turdus philomelos",
+      "training_positive": 257,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        7,
+        10,
+        22,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        7,
+        10,
+        22,
+        0,
+        0
+      ],
+      "native_calibration": [
+        4,
+        8,
+        20,
+        1,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        4,
+        8,
+        20,
+        1,
+        0
+      ]
+    },
+    {
+      "species": "Turdus pilaris",
+      "training_positive": 25,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Turdus viscivorus",
+      "training_positive": 51,
+      "hard_negative_positive_score": 1,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "native_calibration": [
+        1,
+        1,
+        4,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        1,
+        1,
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Vireo chivi",
+      "training_positive": 21,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Vireo olivaceus",
+      "training_positive": 66,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        11,
+        13,
+        5,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        11,
+        13,
+        5,
+        0
+      ],
+      "native_calibration": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Vireo gilvus",
+      "training_positive": 92,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        7,
+        8,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        7,
+        8,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        11,
+        17,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        11,
+        17,
+        0,
+        0
+      ]
+    },
+    {
+      "species": "Vireo huttoni",
+      "training_positive": 15,
+      "hard_negative_positive_score": 0,
+      "tune_option": [
+        0.0,
+        0.0
+      ],
+      "final_scale": 0.0,
+      "final_offset": 0.0,
+      "native_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_tune": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_calibration": [
+        0,
+        5,
+        5,
+        0,
+        0
+      ],
+      "candidate_calibration_before_guard": [
+        0,
+        5,
+        5,
+        0,
+        0
+      ]
+    }
+  ]
+}

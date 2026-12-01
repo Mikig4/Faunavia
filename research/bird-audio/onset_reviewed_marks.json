@@ -1,0 +1,392 @@
+{
+  "schema": "Species names and source-relative seconds transcribed from the named recordist. Each value is a point in seconds or an explicitly reported [start,end] interval. Descriptive passages and example times do not establish completeness or silence elsewhere.",
+  "reviewed": "2026-12-01",
+  "recordings": {
+    "187124": {
+      "split": "test",
+      "device": "iPhone, declared in remarks",
+      "focal": "Cuculus canorus",
+      "second": "Phoenicurus phoenicurus",
+      "anchor_s": 57,
+      "kind": "marked_background",
+      "marks": {
+        "Phoenicurus phoenicurus": [
+          57
+        ]
+      }
+    },
+    "441640": {
+      "split": "train",
+      "device": "Xiaomi Redmi Note 4X",
+      "marks": {
+        "Menura novaehollandiae": [
+          0
+        ],
+        "Alisterus scapularis": [
+          17
+        ],
+        "Cracticus torquatus": [
+          24
+        ],
+        "Acanthorhynchus tenuirostris": [
+          38,
+          180
+        ],
+        "Phylidonyris novaehollandiae": [
+          42,
+          198,
+          401
+        ],
+        "Ptilonorhynchus violaceus": [
+          128
+        ],
+        "Leucosarcia melanoleuca": [
+          155
+        ],
+        "Trichoglossus moluccanus": [
+          180,
+          230
+        ]
+      }
+    },
+    "442272": {
+      "split": "train",
+      "device": "Xiaomi Redmi Note 4X",
+      "marks": {
+        "Caligavis chrysops": [
+          2,
+          10,
+          26,
+          32
+        ],
+        "Acanthorhynchus tenuirostris": [
+          2,
+          11,
+          26
+        ],
+        "Psophodes olivaceus": [
+          13
+        ]
+      }
+    },
+    "442361": {
+      "split": "train",
+      "device": "Xiaomi Redmi Note 4X",
+      "marks": {
+        "Anthochaera carunculata": [
+          86
+        ],
+        "Acanthiza pusilla": [
+          114
+        ]
+      }
+    },
+    "442377": {
+      "split": "train",
+      "device": "Xiaomi Redmi Note 4X",
+      "marks": {
+        "Psophodes olivaceus": [
+          0,
+          12,
+          26,
+          36,
+          46,
+          57,
+          92
+        ],
+        "Acanthorhynchus tenuirostris": [
+          72,
+          78
+        ],
+        "Anthochaera carunculata": [
+          14
+        ]
+      }
+    },
+    "442762": {
+      "split": "train",
+      "device": "Xiaomi Redmi Note 4X",
+      "marks": {
+        "Eopsaltria australis": [
+          0
+        ],
+        "Colluricincla harmonica": [
+          10
+        ],
+        "Gymnorhina tibicen": [
+          39
+        ],
+        "Menura novaehollandiae": [
+          45
+        ],
+        "Dacelo novaeguineae": [
+          50
+        ],
+        "Strepera graculina": [
+          80
+        ],
+        "Acanthiza pusilla": [
+          75
+        ],
+        "Trichoglossus moluccanus": [
+          78
+        ]
+      }
+    },
+    "442765": {
+      "split": "train",
+      "device": "Xiaomi Redmi Note 4X",
+      "marks": {
+        "Cracticus torquatus": [
+          0
+        ],
+        "Eopsaltria australis": [
+          0
+        ],
+        "Ptilonorhynchus violaceus": [
+          28
+        ],
+        "Acanthiza pusilla": [
+          70
+        ],
+        "Leucosarcia melanoleuca": [
+          80
+        ],
+        "Caligavis chrysops": [
+          100
+        ],
+        "Trichoglossus moluccanus": [
+          180
+        ],
+        "Strepera graculina": [
+          190,
+          290,
+          325
+        ],
+        "Menura novaehollandiae": [
+          195
+        ],
+        "Anthochaera carunculata": [
+          280
+        ]
+      }
+    },
+    "442766": {
+      "split": "train",
+      "device": "Xiaomi Redmi Note 4X",
+      "marks": {
+        "Cracticus torquatus": [
+          78,
+          114
+        ],
+        "Menura novaehollandiae": [
+          115
+        ],
+        "Platycercus elegans": [
+          160
+        ],
+        "Pardalotus punctatus": [
+          190,
+          286
+        ],
+        "Strepera graculina": [
+          310
+        ]
+      }
+    },
+    "442905": {
+      "split": "train",
+      "device": "Xiaomi Redmi Note 4X",
+      "marks": {
+        "Cacatua galerita": [
+          0,
+          24
+        ],
+        "Eopsaltria australis": [
+          0
+        ],
+        "Ptilonorhynchus violaceus": [
+          40
+        ],
+        "Anthochaera carunculata": [
+          68
+        ],
+        "Menura novaehollandiae": [
+          83
+        ],
+        "Pardalotus punctatus": [
+          98
+        ]
+      },
+      "note": "The observer also describes lyrebird mimicry. Only the positively attributed source sounds were transcribed."
+    },
+    "785542": {
+      "split": "test",
+      "device": "iPhone13Pro",
+      "focal": "Colluricincla harmonica",
+      "second": "Trichoglossus moluccanus",
+      "anchor_s": 1,
+      "kind": "marked_background",
+      "marks": {
+        "Trichoglossus moluccanus": [
+          [
+            1,
+            3
+          ]
+        ],
+        "Phylidonyris novaehollandiae": [
+          12
+        ],
+        "Gymnorhina tibicen": [
+          22,
+          [
+            48,
+            49
+          ]
+        ],
+        "Anthochaera carunculata": [
+          [
+            36,
+            38
+          ]
+        ],
+        "Porphyrio melanotus": [
+          64
+        ],
+        "Platycercus elegans": [
+          79
+        ],
+        "Glossopsitta concinna": [
+          87
+        ]
+      }
+    },
+    "884943": {
+      "split": "test",
+      "device": "Samsung Galaxy A34 5G",
+      "focal": "Malurus lamberti",
+      "second": "Acanthiza lineata",
+      "anchor_s": 6,
+      "kind": "explicit_entry",
+      "marks": {
+        "Malurus lamberti": [
+          [
+            0,
+            5
+          ],
+          31
+        ],
+        "Acanthiza lineata": [
+          [
+            6,
+            31
+          ]
+        ]
+      },
+      "note": "Identification of the Striated Thornbill is credited to Marc Anderson in the recording notes."
+    },
+    "978637": {
+      "split": "test",
+      "device": "Phone",
+      "focal": "Setophaga adelaidae",
+      "second": "Zenaida macroura",
+      "anchor_s": 27,
+      "kind": "ordered_points",
+      "marks": {
+        "Setophaga adelaidae": [
+          23
+        ],
+        "Zenaida macroura": [
+          27
+        ]
+      },
+      "note": "Unidentified calls and domestic fowl are omitted from named evaluation targets."
+    },
+    "1064651": {
+      "split": "test",
+      "device": "iPhone",
+      "focal": "Oriolus oriolus",
+      "second": "Jynx torquilla",
+      "anchor_s": 4,
+      "kind": "explicit_entry",
+      "additional_preceding": [
+        "Phoenicurus phoenicurus"
+      ],
+      "marks": {
+        "Jynx torquilla": [
+          4
+        ]
+      }
+    },
+    "1092530": {
+      "split": "test",
+      "device": "Redmi 12",
+      "focal": "Turdus assimilis",
+      "second": "Turdus rufopalliatus",
+      "anchor_s": 47,
+      "kind": "marked_background",
+      "marks": {
+        "Catherpes mexicanus": [
+          53,
+          67
+        ],
+        "Turdus rufopalliatus": [
+          47,
+          55,
+          60,
+          70
+        ]
+      },
+      "note": "White-throated Thrushes called throughout the recording according to the observer."
+    },
+    "1140509": {
+      "split": "test",
+      "device": "iPhone 14",
+      "focal": "Bubo virginianus",
+      "second": "Accipiter cooperii",
+      "anchor_s": 16,
+      "kind": "coincident_point",
+      "marks": {
+        "Accipiter cooperii": [
+          16
+        ],
+        "Bubo virginianus": [
+          16
+        ]
+      },
+      "note": "The observer describes the hawk bark with owl bill snaps at this encounter. The owl signal includes nonvocal sound."
+    },
+    "859306": {
+      "split": "test",
+      "device": "iPhone",
+      "focal": "Gallinula chloropus",
+      "second": "Fulica atra",
+      "anchor_s": 273,
+      "kind": "ordered_points",
+      "marks": {
+        "Gallinula chloropus": [
+          255
+        ],
+        "Fulica atra": [
+          273
+        ]
+      }
+    },
+    "859296": {
+      "split": "test",
+      "device": "iPhone",
+      "focal": "Cuculus canorus",
+      "second": "Poecile montanus",
+      "anchor_s": 560,
+      "kind": "ordered_points",
+      "marks": {
+        "Cuculus canorus": [
+          533
+        ],
+        "Poecile montanus": [
+          560
+        ]
+      }
+    }
+  }
+}

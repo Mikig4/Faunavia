@@ -1,0 +1,91 @@
+{
+  "858248": {
+    "focal": "Cinnyris sovimanga",
+    "second": "Neomixis tenella",
+    "anchor_s": 23,
+    "kind": "ordered_points",
+    "preserve_original_wav": true,
+    "citation_excerpt": "Cinnyris sovimanga (e.g., see between 17-19 seconds), Neomixis tenella (e.g., 23-26)",
+    "events": [
+      {"species": "Cinnyris sovimanga", "start_s": 17, "end_s": 19, "resolution_s": 1, "evidence": "recordist_interval"},
+      {"species": "Neomixis tenella", "start_s": 23, "end_s": 26, "resolution_s": 1, "evidence": "recordist_interval"}
+    ]
+  },
+  "896938": {
+    "focal": "Quiscalus mexicanus",
+    "second": "Lampornis clemenciae",
+    "anchor_s": 3,
+    "kind": "ordered_points",
+    "citation_excerpt": "Blue-throated Mountaingem brief calling heard during seconds 3,7,13,20 and 28. Great-tailed grackle 0:00 - 0:03",
+    "events": [
+      {"species": "Quiscalus mexicanus", "start_s": 0, "end_s": 3, "resolution_s": 1, "evidence": "recordist_interval"},
+      {"species": "Lampornis clemenciae", "start_s": 3, "end_s": null, "resolution_s": 1, "evidence": "recordist_point"},
+      {"species": "Lampornis clemenciae", "start_s": 7, "end_s": null, "resolution_s": 1, "evidence": "recordist_point"},
+      {"species": "Lampornis clemenciae", "start_s": 13, "end_s": null, "resolution_s": 1, "evidence": "recordist_point"},
+      {"species": "Lampornis clemenciae", "start_s": 20, "end_s": null, "resolution_s": 1, "evidence": "recordist_point"},
+      {"species": "Lampornis clemenciae", "start_s": 28, "end_s": null, "resolution_s": 1, "evidence": "recordist_point"}
+    ]
+  },
+  "1041387": {
+    "focal": "Menura novaehollandiae",
+    "second": "Trichoglossus moluccanus",
+    "anchor_s": 20,
+    "kind": "marked_background",
+    "citation_excerpt": "Rainbow lorikeets in the background at 0:20",
+    "events": [
+      {"species": "Trichoglossus moluccanus", "start_s": 20, "end_s": null, "resolution_s": 1, "evidence": "recordist_point"}
+    ]
+  },
+  "982267": {
+    "focal": "Pandion haliaetus",
+    "second": "Leucophaeus atricilla",
+    "anchor_s": 4,
+    "kind": "explicit_entry",
+    "preserve_original_wav": true,
+    "citation_excerpt": "There is a laughing gull starting at 0:04",
+    "events": [
+      {"species": "Leucophaeus atricilla", "start_s": 4, "end_s": null, "resolution_s": 1, "evidence": "recordist_point"}
+    ]
+  },
+  "766468": {
+    "focal": "Onychoprion lunatus",
+    "second": "Gygis alba",
+    "anchor_s": 0,
+    "kind": "marked_background",
+    "preserve_original_wav": true,
+    "citation_excerpt": "white tern call at 0:00",
+    "events": [
+      {"species": "Gygis alba", "start_s": 0, "end_s": null, "resolution_s": 1, "evidence": "recordist_point"}
+    ]
+  },
+  "923422": {
+    "focal": "Icteria virens",
+    "second": "Vireo griseus",
+    "anchor_s": 4,
+    "kind": "ordered_points",
+    "preserve_original_wav": true,
+    "citation_excerpt": "song at 4 seconds is a White-eyed Vireo",
+    "confirmation_author": "Nathan Pieplow",
+    "confirmation_source": "https://xeno-canto.org/forum/topic/62592",
+    "events": [
+      {"species": "Icteria virens", "start_s": 0.5, "end_s": null, "resolution_s": 0.1, "evidence": "recordist_point_confirmed_by_identification"},
+      {"species": "Vireo griseus", "start_s": 4, "end_s": null, "resolution_s": 1, "evidence": "human_confirmed_point"},
+      {"species": "Icteria virens", "start_s": 16, "end_s": null, "resolution_s": 1, "evidence": "recordist_point_confirmed_by_identification"},
+      {"species": "Icteria virens", "start_s": 51, "end_s": null, "resolution_s": 1, "evidence": "recordist_point_confirmed_by_identification"}
+    ]
+  },
+  "1073694": {
+    "focal": "Colluricincla harmonica",
+    "second": "Cacomantis variolosus",
+    "anchor_s": 17,
+    "kind": "explicit_entry",
+    "citation_excerpt": "First call is at 0:17 (after the grey shrike-thrush) and call is repeated at 0:39 and 0:55",
+    "confirmation_author": "Marc Anderson",
+    "confirmation_source": "https://xeno-canto.org/forum/topic/71666",
+    "events": [
+      {"species": "Cacomantis variolosus", "start_s": 17, "end_s": null, "resolution_s": 1, "evidence": "recordist_onset_and_human_identification"},
+      {"species": "Cacomantis variolosus", "start_s": 39, "end_s": null, "resolution_s": 1, "evidence": "recordist_point_confirmed_by_identification"},
+      {"species": "Cacomantis variolosus", "start_s": 55, "end_s": null, "resolution_s": 1, "evidence": "recordist_point_confirmed_by_identification"}
+    ]
+  }
+}

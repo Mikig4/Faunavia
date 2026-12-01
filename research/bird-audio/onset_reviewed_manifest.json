@@ -1,0 +1,1068 @@
+{
+  "created": "2026-12-01",
+  "sources": [
+    {
+      "id": "XC187124",
+      "split": "test",
+      "group": "xc/maudoc",
+      "author": "maudoc",
+      "device": "iPhone",
+      "country": "Italy",
+      "date": "2014-07-15",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "source": "https://xeno-canto.org/187124",
+      "url": "https://xeno-canto.org/sounds/uploaded/OUALYKRAJY/XC187124-cuculo_juv.mp3",
+      "page_sha256": "17bf26811f12a8510d43d7c1f8b88b49f58b6ff9eeb1ab6ecbff827c63fabf3c",
+      "audio": "reviewed/XC187124.mp3",
+      "sha256": "ef2f35a351ea498524ae50b018a62566bddd823450413293fcd3db112d6b1263",
+      "duration_s": 93.75267573696145,
+      "sample_rate": 44100,
+      "channels": 1,
+      "events": [
+        {
+          "species": "Phoenicurus phoenicurus",
+          "start_s": 57,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [],
+      "use_for_fit": false,
+      "declared_duration": "93.8 (s)",
+      "focal": "Cuculus canorus",
+      "second": "Phoenicurus phoenicurus",
+      "anchor_s": 57,
+      "kind": "marked_background"
+    },
+    {
+      "id": "XC441640",
+      "split": "train",
+      "group": "xc/james ray",
+      "author": "James Ray",
+      "device": "Xiaomi Redmi Note 4X",
+      "country": "Australia",
+      "date": "2018-10-08",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://xeno-canto.org/441640",
+      "url": "https://xeno-canto.org/sounds/uploaded/APTNQAFGDQ/XC441640-Soundscape_2776_aus_20181008_072113.mp3",
+      "page_sha256": "f568d944243e6dc7d24694ce9de035cb02e85a16a97aaf96cb2406d0356b69ff",
+      "audio": "reviewed/XC441640.mp3",
+      "sha256": "412ccbd13528f80932ef2f0dc210ec5e703fd5d9d8eebfa93a29e398cf249977",
+      "duration_s": 978.4532708333334,
+      "sample_rate": 48000,
+      "channels": 2,
+      "events": [
+        {
+          "species": "Menura novaehollandiae",
+          "start_s": 0,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Alisterus scapularis",
+          "start_s": 17,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Cracticus torquatus",
+          "start_s": 24,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Acanthorhynchus tenuirostris",
+          "start_s": 38,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Phylidonyris novaehollandiae",
+          "start_s": 42,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Ptilonorhynchus violaceus",
+          "start_s": 128,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Leucosarcia melanoleuca",
+          "start_s": 155,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Acanthorhynchus tenuirostris",
+          "start_s": 180,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Trichoglossus moluccanus",
+          "start_s": 180,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Phylidonyris novaehollandiae",
+          "start_s": 198,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Trichoglossus moluccanus",
+          "start_s": 230,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Phylidonyris novaehollandiae",
+          "start_s": 401,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [],
+      "use_for_fit": true,
+      "declared_duration": "978.5 (s)"
+    },
+    {
+      "id": "XC442272",
+      "split": "train",
+      "group": "xc/james ray",
+      "author": "James Ray",
+      "device": "Xiaomi Redmi Note 4X",
+      "country": "Australia",
+      "date": "2018-10-12",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://xeno-canto.org/442272",
+      "url": "https://xeno-canto.org/sounds/uploaded/APTNQAFGDQ/XC442272-7%20Nov%2C%2006.22_silenced_soundscape_east_spine_caligavis_chrysops_psophodes_olivaceus.mp3",
+      "page_sha256": "4b5f3ee48966d016632ad0362dc363b7c301fdb1920c2011b1e9ac465567b391",
+      "audio": "reviewed/XC442272.mp3",
+      "sha256": "94b507dd74ff34548aedca4a01c177244f762ead5df91b8291a12567a6f9339c",
+      "duration_s": 50.78204081632653,
+      "sample_rate": 44100,
+      "channels": 1,
+      "events": [
+        {
+          "species": "Acanthorhynchus tenuirostris",
+          "start_s": 2,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Caligavis chrysops",
+          "start_s": 2,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Caligavis chrysops",
+          "start_s": 10,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Acanthorhynchus tenuirostris",
+          "start_s": 11,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Psophodes olivaceus",
+          "start_s": 13,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Acanthorhynchus tenuirostris",
+          "start_s": 26,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Caligavis chrysops",
+          "start_s": 26,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Caligavis chrysops",
+          "start_s": 32,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [],
+      "use_for_fit": true,
+      "declared_duration": "50.8 (s)"
+    },
+    {
+      "id": "XC442361",
+      "split": "train",
+      "group": "xc/james ray",
+      "author": "James Ray",
+      "device": "Xiaomi Redmi Note 4X",
+      "country": "Australia",
+      "date": "2018-11-07",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://xeno-canto.org/442361",
+      "url": "https://xeno-canto.org/sounds/uploaded/APTNQAFGDQ/XC442361-7%20Nov%2C%2006.27_eastern_whipbird_red_wattlebird_scarlet_honeyeater_brown_thornbill_silenced.mp3",
+      "page_sha256": "8d12ab245b8c1c4a6634c4331b44476f61c54aa6ae0b3e82227cc5ed85bd0b1b",
+      "audio": "reviewed/XC442361.mp3",
+      "sha256": "76dc5bc72fabfa5b5c010f146f425d121dd0dcee023115e2f0e7aefbd265d385",
+      "duration_s": 134.26938775510203,
+      "sample_rate": 44100,
+      "channels": 1,
+      "events": [
+        {
+          "species": "Anthochaera carunculata",
+          "start_s": 86,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Acanthiza pusilla",
+          "start_s": 114,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [],
+      "use_for_fit": true,
+      "declared_duration": "134.3 (s)"
+    },
+    {
+      "id": "XC442377",
+      "split": "train",
+      "group": "xc/james ray",
+      "author": "James Ray",
+      "device": "Xiaomi Redmi Note 4X",
+      "country": "Australia",
+      "date": "2018-11-07",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://xeno-canto.org/442377",
+      "url": "https://xeno-canto.org/sounds/uploaded/APTNQAFGDQ/XC442377-7%20Nov%2C%2006.36%20eastern%20whipird%20and%20male%20satin%20bower_normalized.mp3",
+      "page_sha256": "5c39dd121aa590744ced02262f60388502c2436dc1ae044540ccc86b8a62ac38",
+      "audio": "reviewed/XC442377.mp3",
+      "sha256": "fae93e76aadf3ba7dc7c44800eb1cc153bbf2ac6bbb0f18d1f51876ecf5d42b8",
+      "duration_s": 182.53043083900226,
+      "sample_rate": 44100,
+      "channels": 1,
+      "events": [
+        {
+          "species": "Psophodes olivaceus",
+          "start_s": 0,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Psophodes olivaceus",
+          "start_s": 12,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Anthochaera carunculata",
+          "start_s": 14,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Psophodes olivaceus",
+          "start_s": 26,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Psophodes olivaceus",
+          "start_s": 36,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Psophodes olivaceus",
+          "start_s": 46,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Psophodes olivaceus",
+          "start_s": 57,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Acanthorhynchus tenuirostris",
+          "start_s": 72,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Acanthorhynchus tenuirostris",
+          "start_s": 78,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Psophodes olivaceus",
+          "start_s": 92,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [],
+      "use_for_fit": true,
+      "declared_duration": "182.6 (s)"
+    },
+    {
+      "id": "XC442762",
+      "split": "train",
+      "group": "xc/james ray",
+      "author": "James Ray",
+      "device": "Xiaomi Redmi Note 4X",
+      "country": "Australia",
+      "date": "2018-11-13",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://xeno-canto.org/442762",
+      "url": "https://xeno-canto.org/sounds/uploaded/APTNQAFGDQ/XC442762-soundscape_2018-11-13_080159083.mp3",
+      "page_sha256": "715de4957e216109cf88850f3cc3a37da70cb804a78b0166b314bfcf25ea57fc",
+      "audio": "reviewed/XC442762.mp3",
+      "sha256": "8a3c42bcf43746f0656082b82bec4ad45b041910d017b863b2dffdaf7a99338e",
+      "duration_s": 93.90065759637189,
+      "sample_rate": 44100,
+      "channels": 1,
+      "events": [
+        {
+          "species": "Eopsaltria australis",
+          "start_s": 0,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Colluricincla harmonica",
+          "start_s": 10,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Gymnorhina tibicen",
+          "start_s": 39,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Menura novaehollandiae",
+          "start_s": 45,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Dacelo novaeguineae",
+          "start_s": 50,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Acanthiza pusilla",
+          "start_s": 75,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Trichoglossus moluccanus",
+          "start_s": 78,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Strepera graculina",
+          "start_s": 80,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [],
+      "use_for_fit": true,
+      "declared_duration": "93.9 (s)"
+    },
+    {
+      "id": "XC442765",
+      "split": "train",
+      "group": "xc/james ray",
+      "author": "James Ray",
+      "device": "Xiaomi Redmi Note 4X",
+      "country": "Australia",
+      "date": "2018-11-13",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://xeno-canto.org/442765",
+      "url": "https://xeno-canto.org/sounds/uploaded/APTNQAFGDQ/XC442765-common_blackbird_2018-11-11_184934357.mp3",
+      "page_sha256": "21959f3209e9223cff34d0370923e011759eda7f8ca4c64b6a23a85002499246",
+      "audio": "reviewed/XC442765.mp3",
+      "sha256": "afea56639699961a3c04e6a2c4b86b9fce82a0e7e54bf5273ed1cc3f68e27130",
+      "duration_s": 73.01632653061225,
+      "sample_rate": 44100,
+      "channels": 1,
+      "events": [
+        {
+          "species": "Cracticus torquatus",
+          "start_s": 0,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Eopsaltria australis",
+          "start_s": 0,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Ptilonorhynchus violaceus",
+          "start_s": 28,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Acanthiza pusilla",
+          "start_s": 70,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [
+        {
+          "species": "Leucosarcia melanoleuca",
+          "mark": 80
+        },
+        {
+          "species": "Caligavis chrysops",
+          "mark": 100
+        },
+        {
+          "species": "Trichoglossus moluccanus",
+          "mark": 180
+        },
+        {
+          "species": "Strepera graculina",
+          "mark": 190
+        },
+        {
+          "species": "Strepera graculina",
+          "mark": 290
+        },
+        {
+          "species": "Strepera graculina",
+          "mark": 325
+        },
+        {
+          "species": "Menura novaehollandiae",
+          "mark": 195
+        },
+        {
+          "species": "Anthochaera carunculata",
+          "mark": 280
+        }
+      ],
+      "use_for_fit": false,
+      "declared_duration": "73 (s)"
+    },
+    {
+      "id": "XC442766",
+      "split": "train",
+      "group": "xc/james ray",
+      "author": "James Ray",
+      "device": "Xiaomi Redmi Note 4X",
+      "country": "Australia",
+      "date": "2018-11-10",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://xeno-canto.org/442766",
+      "url": "https://xeno-canto.org/sounds/uploaded/APTNQAFGDQ/XC442766-soundsc_but_spotp_east_w_2018-11-10_161725794.mp3",
+      "page_sha256": "cddef264a1e7e97f54129f20455860d4e16e4be790f67da9b3823fc6ee16ecad",
+      "audio": "reviewed/XC442766.mp3",
+      "sha256": "bdae8985383dc7d128d6ab58ad0559568a8ac6ded13df8ea763431466c1bdb59",
+      "duration_s": 336.2249433106576,
+      "sample_rate": 44100,
+      "channels": 1,
+      "events": [
+        {
+          "species": "Cracticus torquatus",
+          "start_s": 78,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Cracticus torquatus",
+          "start_s": 114,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Menura novaehollandiae",
+          "start_s": 115,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Platycercus elegans",
+          "start_s": 160,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Pardalotus punctatus",
+          "start_s": 190,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Pardalotus punctatus",
+          "start_s": 286,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Strepera graculina",
+          "start_s": 310,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [],
+      "use_for_fit": true,
+      "declared_duration": "336.2 (s)"
+    },
+    {
+      "id": "XC442905",
+      "split": "train",
+      "group": "xc/james ray",
+      "author": "James Ray",
+      "device": "Xiaomi Redmi Note 4X",
+      "country": "Australia",
+      "date": "2018-11-11",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://xeno-canto.org/442905",
+      "url": "https://xeno-canto.org/sounds/uploaded/APTNQAFGDQ/XC442905-lyrebird_2018-11-11_191548764.mp3",
+      "page_sha256": "78812caa3fff121d37b52dcf9e91da1bbf458d410c5c0004ebebb284a060fdd1",
+      "audio": "reviewed/XC442905.mp3",
+      "sha256": "e71b002d4b07042762f78d1637959dde714e242675edfbd0d2ed154f111e7aa7",
+      "duration_s": 191.42530612244897,
+      "sample_rate": 44100,
+      "channels": 1,
+      "events": [
+        {
+          "species": "Cacatua galerita",
+          "start_s": 0,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Eopsaltria australis",
+          "start_s": 0,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Cacatua galerita",
+          "start_s": 24,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Ptilonorhynchus violaceus",
+          "start_s": 40,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Anthochaera carunculata",
+          "start_s": 68,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Menura novaehollandiae",
+          "start_s": 83,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Pardalotus punctatus",
+          "start_s": 98,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [],
+      "use_for_fit": true,
+      "declared_duration": "191.4 (s)",
+      "note": "The observer also describes lyrebird mimicry. Only the positively attributed source sounds were transcribed."
+    },
+    {
+      "id": "XC785542",
+      "split": "test",
+      "group": "xc/eddy smith",
+      "author": "Eddy Smith",
+      "device": "iPhone13Pro",
+      "country": "Australia",
+      "date": "2023-03-09",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://xeno-canto.org/785542",
+      "url": "https://xeno-canto.org/sounds/uploaded/LXMMYAVJOT/XC785542-20230309_104650-GST_Byards_final.mp3",
+      "page_sha256": "cd5341f0ca4789bbd87c648378eb5b7b59d4af231272e8f68eb041c567b92fda",
+      "audio": "reviewed/XC785542.mp3",
+      "sha256": "ab59f2ede42c09a2b044acda82cd61030e40fe4c4fb87f1052164874fdbf0750",
+      "duration_s": 92.94517006802721,
+      "sample_rate": 44100,
+      "channels": 1,
+      "events": [
+        {
+          "species": "Trichoglossus moluccanus",
+          "start_s": 1,
+          "end_s": 3,
+          "resolution_s": 1,
+          "evidence": "recordist_interval"
+        },
+        {
+          "species": "Phylidonyris novaehollandiae",
+          "start_s": 12,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Gymnorhina tibicen",
+          "start_s": 22,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Anthochaera carunculata",
+          "start_s": 36,
+          "end_s": 38,
+          "resolution_s": 1,
+          "evidence": "recordist_interval"
+        },
+        {
+          "species": "Gymnorhina tibicen",
+          "start_s": 48,
+          "end_s": 49,
+          "resolution_s": 1,
+          "evidence": "recordist_interval"
+        },
+        {
+          "species": "Porphyrio melanotus",
+          "start_s": 64,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Platycercus elegans",
+          "start_s": 79,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Glossopsitta concinna",
+          "start_s": 87,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [],
+      "use_for_fit": false,
+      "declared_duration": "92.8 (s)",
+      "focal": "Colluricincla harmonica",
+      "second": "Trichoglossus moluccanus",
+      "anchor_s": 1,
+      "kind": "marked_background"
+    },
+    {
+      "id": "XC884943",
+      "split": "test",
+      "group": "xc/ruth appleby",
+      "author": "Ruth Appleby",
+      "device": "Samsung Galaxy A34 5G",
+      "country": "Australia",
+      "date": "2023-11-17",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://xeno-canto.org/884943",
+      "url": "https://xeno-canto.org/sounds/uploaded/FVLMQOHGQT/XC884943-qVarFW-20231117_184643-mp3-for-XC.mp3",
+      "page_sha256": "49306ceffa362bf225273a627dfa6a66cf7fa14056a9c99a8503bb662d2e8b0c",
+      "audio": "reviewed/XC884943.mp3",
+      "sha256": "5ceb8e5cf66815329d2d6b4ccdd4a6fcad010fdd405f4c7727aa22b86138ecce",
+      "duration_s": 87.58086167800454,
+      "sample_rate": 44100,
+      "channels": 1,
+      "events": [
+        {
+          "species": "Malurus lamberti",
+          "start_s": 0,
+          "end_s": 5,
+          "resolution_s": 1,
+          "evidence": "recordist_interval"
+        },
+        {
+          "species": "Acanthiza lineata",
+          "start_s": 6,
+          "end_s": 31,
+          "resolution_s": 1,
+          "evidence": "recordist_interval"
+        },
+        {
+          "species": "Malurus lamberti",
+          "start_s": 31,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [],
+      "use_for_fit": false,
+      "declared_duration": "87.6 (s)",
+      "focal": "Malurus lamberti",
+      "second": "Acanthiza lineata",
+      "anchor_s": 6,
+      "kind": "explicit_entry",
+      "note": "Identification of the Striated Thornbill is credited to Marc Anderson in the recording notes."
+    },
+    {
+      "id": "XC978637",
+      "split": "test",
+      "group": "xc/emganin",
+      "author": "emganin",
+      "device": "Phone",
+      "country": "Puerto Rico",
+      "date": "2025-02-22",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://xeno-canto.org/978637",
+      "url": "https://xeno-canto.org/sounds/uploaded/NCBIOAXXDM/XC978637-2025-02-22-1828-Check-Xeno-.mp3",
+      "page_sha256": "fa0172d69616a60ec4b6527961806b08b80372fbf63c1947857fe5449ddd1070",
+      "audio": "reviewed/XC978637.mp3",
+      "sha256": "9662e54b5a735b4c6e816cc5f4ef127e149335217eb377d4d151d5b1f94a331f",
+      "duration_s": 29.883628117913833,
+      "sample_rate": 44100,
+      "channels": 1,
+      "events": [
+        {
+          "species": "Setophaga adelaidae",
+          "start_s": 23,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Zenaida macroura",
+          "start_s": 27,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [],
+      "use_for_fit": false,
+      "declared_duration": "29.8 (s)",
+      "focal": "Setophaga adelaidae",
+      "second": "Zenaida macroura",
+      "anchor_s": 27,
+      "kind": "ordered_points",
+      "note": "Unidentified calls and domestic fowl are omitted from named evaluation targets."
+    },
+    {
+      "id": "XC1064651",
+      "split": "test",
+      "group": "xc/stef van zimmeren",
+      "author": "Stef van Zimmeren",
+      "device": "iPhone",
+      "country": "Italy",
+      "date": "2024-04-24",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://xeno-canto.org/1064651",
+      "url": "https://xeno-canto.org/sounds/uploaded/LJBCGKWVUL/XC1064651-2024-04-24_08h42_Wielewaal_GekraagdeRoodstaart_Draaihals_IlPoggioAlleVille_BorgoSanLorenzo_Toscane_Italie_fragment.mp3",
+      "page_sha256": "2c762ca7b739900516f73dd2c45d6f9bd2624740a2357be4eec9d5f9bac3a3c7",
+      "audio": "reviewed/XC1064651.mp3",
+      "sha256": "170422c178cb93e840ce20dfa88fd7842e5bd91596cc98c1b24eee8d7502de14",
+      "duration_s": 7.791156462585034,
+      "sample_rate": 44100,
+      "channels": 1,
+      "events": [
+        {
+          "species": "Jynx torquilla",
+          "start_s": 4,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [],
+      "use_for_fit": false,
+      "declared_duration": "7.7 (s)",
+      "focal": "Oriolus oriolus",
+      "second": "Jynx torquilla",
+      "anchor_s": 4,
+      "kind": "explicit_entry",
+      "additional_preceding": [
+        "Phoenicurus phoenicurus"
+      ]
+    },
+    {
+      "id": "XC1092530",
+      "split": "test",
+      "group": "xc/ivan gutierrez",
+      "author": "Iván Gutiérrez",
+      "device": "Redmi 12",
+      "country": "Mexico",
+      "date": "2026-03-29",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://xeno-canto.org/1092530",
+      "url": "https://xeno-canto.org/sounds/uploaded/GEHXSEWOOG/XC1092530-WhatsApp-Audio-2026-03-31-at-12.14.09-PM_1.mp3",
+      "page_sha256": "55958e6b9ea67c0fa385bd8b39efd3aa46749a8f76ff569721c3410652b2eea8",
+      "audio": "reviewed/XC1092530.mp3",
+      "sha256": "88114962422e29764b97dfc74fb99ac20d2be1dccce9bad71f3b251875a4d6e7",
+      "duration_s": 72.384,
+      "sample_rate": 16000,
+      "channels": 1,
+      "events": [
+        {
+          "species": "Turdus rufopalliatus",
+          "start_s": 47,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Catherpes mexicanus",
+          "start_s": 53,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Turdus rufopalliatus",
+          "start_s": 55,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Turdus rufopalliatus",
+          "start_s": 60,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Catherpes mexicanus",
+          "start_s": 67,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Turdus rufopalliatus",
+          "start_s": 70,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [],
+      "use_for_fit": false,
+      "declared_duration": "72.5 (s)",
+      "focal": "Turdus assimilis",
+      "second": "Turdus rufopalliatus",
+      "anchor_s": 47,
+      "kind": "marked_background",
+      "note": "White-throated Thrushes called throughout the recording according to the observer."
+    },
+    {
+      "id": "XC1140509",
+      "split": "test",
+      "group": "xc/scott olmstead",
+      "author": "Scott Olmstead",
+      "device": "iPhone 14",
+      "country": "United States",
+      "date": "2026-05-21",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://xeno-canto.org/1140509",
+      "url": "https://xeno-canto.org/sounds/uploaded/DABODLPUPA/XC1140509-2026-05-21-Great-Horned-Owl-family-Tucson-Racquet-Club-AZ-iPhone14-SOlmstead.mp3",
+      "page_sha256": "589483b29856f5fe863b4fd68e675618fee320f8bdc5628989d66167ca73e640",
+      "audio": "reviewed/XC1140509.mp3",
+      "sha256": "435e2218bb257408c4260216842b12e78509eb5054c8ea43e907c19835ad1675",
+      "duration_s": 43.50600907029479,
+      "sample_rate": 44100,
+      "channels": 1,
+      "events": [
+        {
+          "species": "Accipiter cooperii",
+          "start_s": 16,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Bubo virginianus",
+          "start_s": 16,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [],
+      "use_for_fit": false,
+      "declared_duration": "43.5 (s)",
+      "focal": "Bubo virginianus",
+      "second": "Accipiter cooperii",
+      "anchor_s": 16,
+      "kind": "coincident_point",
+      "note": "The observer describes the hawk bark with owl bill snaps at this encounter. The owl signal includes nonvocal sound."
+    },
+    {
+      "id": "XC859306",
+      "split": "test",
+      "group": "xc/rosemary burk",
+      "author": "Rosemary Burk",
+      "device": "iPhone",
+      "country": "Sweden",
+      "date": "2023-07-01",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "source": "https://xeno-canto.org/859306",
+      "url": "https://xeno-canto.org/sounds/uploaded/THALQELWWS/XC859306-2023-07-01-1915.mp3",
+      "page_sha256": "22e402f398e7ddf66efc7fa1ff308c0e963b1443f5735fdecfa80f76059fa94a",
+      "audio": "reviewed/XC859306.mp3",
+      "sha256": "dabb12dcb0690b575519415d0e026dc61df661fa91bccc92f084dd5132fea57b",
+      "duration_s": 1310.357074829932,
+      "sample_rate": 44100,
+      "channels": 1,
+      "events": [
+        {
+          "species": "Gallinula chloropus",
+          "start_s": 255,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Fulica atra",
+          "start_s": 273,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [],
+      "use_for_fit": false,
+      "declared_duration": "1309.2 (s)",
+      "focal": "Gallinula chloropus",
+      "second": "Fulica atra",
+      "anchor_s": 273,
+      "kind": "ordered_points"
+    },
+    {
+      "id": "XC859296",
+      "split": "test",
+      "group": "xc/rosemary burk",
+      "author": "Rosemary Burk",
+      "device": "iPhone",
+      "country": "Sweden",
+      "date": "2023-06-29",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "source": "https://xeno-canto.org/859296",
+      "url": "https://xeno-canto.org/sounds/uploaded/THALQELWWS/XC859296-2023-06-29-0709.mp3",
+      "page_sha256": "0e96a94db0805794d6fba0e3d4565049e943bee529bf804480bd179aeb186392",
+      "audio": "reviewed/XC859296.mp3",
+      "sha256": "865e351bddef2ddfb0ef05f369aecfbfe851801cb27569068f451f2510d772ef",
+      "duration_s": 616.0526530612245,
+      "sample_rate": 44100,
+      "channels": 1,
+      "events": [
+        {
+          "species": "Cuculus canorus",
+          "start_s": 533,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        },
+        {
+          "species": "Poecile montanus",
+          "start_s": 560,
+          "end_s": null,
+          "resolution_s": 1,
+          "evidence": "recordist_point"
+        }
+      ],
+      "outside_release": [],
+      "use_for_fit": false,
+      "declared_duration": "615.5 (s)",
+      "focal": "Cuculus canorus",
+      "second": "Poecile montanus",
+      "anchor_s": 560,
+      "kind": "ordered_points"
+    }
+  ]
+}
