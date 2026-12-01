@@ -1,5 +1,7 @@
 # Riconoscimento di specie su CEB e WABAD
 
+La [replica con 2.099 finestre aggiuntive](TEST-TESTA-DATI-ESTESI.md) confronta BirdNET, la testa precedente e quella riaddestrata su nuovi telefoni. Rispetto a BirdNET la nuova testa embedding recupera due seconde specie in più su 80 file e aggiunge cinque falsi allarmi in 30,04 minuti di audio telefonico senza uccelli.
+
 [Tabelle dei risultati](RISULTATI.md). Esperimento del 18 novembre 2026, eseguito su CPU Windows. [Risultati BirdNET+ 3.0 e Perch 2.0](results-v3.json) · [Predizioni](predictions-v3.jsonl) · [Risultati BirdNET 2.4 e Perch 2.0](results.json) · [Predizioni](predictions.jsonl). Il campo bn identifica la versione BirdNET della relativa esecuzione. Ogni riga identifica un file e un intervallo di cinque secondi, le specie annotate, i primi tre suggerimenti di ogni modello sull'audio originale e sulla copia disturbata, e l'identificatore del rumore utilizzato.
 
 ## Registrazioni
