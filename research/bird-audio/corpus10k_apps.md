@@ -1,6 +1,8 @@
 # Audio da smartphone nelle raccolte pubbliche
 
-Verifica del 1º dicembre 2026. **54 file telefonici scaricati e decodificati con una specie focale attribuita**, pari a 26 min 19 s. Non è emerso un rilascio pubblico utilizzabile per la verifica di sovrapposizioni temporali tra specie su questi telefoni. Il [manifesto](corpus10k_apps-media.json) conserva fonte, licenza, attribuzione, data o periodo, evidenza del telefono, granularità dell’etichetta e SHA-256. I media sono nella cache `%TEMP%/faunavia-corpus10k/apps`.
+Verifica del 1º dicembre 2026. **54 file scaricati e decodificati con una specie focale attribuita**, pari a 26 min 19 s. Non è emerso un rilascio pubblico utilizzabile per la verifica di sovrapposizioni temporali tra specie su questi telefoni. Il [manifesto](corpus10k_apps-media.json) conserva fonte, licenza, attribuzione, data o periodo, evidenza del telefono, granularità dell’etichetta e SHA-256. I media sono nella cache `%TEMP%/faunavia-corpus10k/apps`.
+
+Sette record iNaturalist dichiarano la registrazione con Merlin Sound ID e lasciano ignoto il tipo di apparecchio. Il conteggio rigoroso dei telefoni comprende gli altri 25 file iNaturalist e i 22 originali iPhone X dell'Uganda. Il catalogo degli audio conserva anche i sette file da app.
 
 ## Audio acquisito
 

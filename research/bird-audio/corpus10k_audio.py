@@ -110,7 +110,7 @@ def plan(index, destination, catalogues, archive_path, multi_only=False, populat
     rows={}
     for catalogue in catalogues:
         for r in json_lines(catalogue):
-            eligible=r["phone_family"] if population=="phone" else not r["phone_family"] and r["timed_boxes"]
+            eligible=r["phone_family"] if population!="timed-field" else not r["phone_family"] and r["timed_boxes"]
             if eligible and r["focal_species"].casefold()!="mystery mystery":
                 rows.setdefault(r["id"],r)
     selected={}
@@ -132,17 +132,20 @@ def plan(index, destination, catalogues, archive_path, multi_only=False, populat
             source_name=unquote(urlsplit(r["audio_url"]).path).rsplit("/",1)[-1]
             same_filename=bool(source_name and old_name==source_name and
                                source_name==unquote(rel.rsplit("/",1)[-1]))
-            if population=="phone" and (TABLET.search(r["device"]) or OTHER_CAPTURE.search(notes) or sid in DEVICE_CONFLICTS):
+            playback=r.get("playback_used")=="yes" or bool(re.search(r"playback used:\s*yes",notes,re.I))
+            human_mirror=m["basisOfRecord"].upper()=="HUMAN_OBSERVATION"
+            mirror_conflict=(m["source_version"]=="xc_api_recovery" and m["basisOfRecord"]=="MachineObservation")
+            if population!="timed-field" and (TABLET.search(r["device"]) or OTHER_CAPTURE.search(notes) or sid in DEVICE_CONFLICTS):
                 skipped["conflicting_capture_device"]+=1
             elif not all(urlsplit(url).hostname in {"creativecommons.org","www.creativecommons.org"}
                        for url in (license_url,source_license)):
                 skipped["licence"]+=1
-            elif m["audio_exists"].lower()!="true" or m["class"].lower()!="aves" or (
+            elif m["class"].lower()!="aves" or (
                     r["focal_species"].casefold() not in names and not same_filename):
                 skipped["missing_audio_or_taxonomy_disagreement"]+=1
-            elif (m["basisOfRecord"].upper()!="HUMAN_OBSERVATION" or r.get("playback_used")=="yes"
-                  or re.search(r"playback used:\s*yes",notes,re.I) or MACHINE_ID.search(notes)
-                  or r.get("possible_software_identification_in_remarks")):
+            elif (MACHINE_ID.search(notes) or r.get("possible_software_identification_in_remarks")
+                  or not (human_mirror or mirror_conflict)
+                  or ((mirror_conflict or playback) != (population=="phone-review"))):
                 skipped["playback_or_identification_evidence"]+=1
             elif (not rel or Path(rel).suffix.lower() not in {".mp3",".wav",".flac",".ogg"}
                   or not (re.match(rf"^{sid}(?!\d)",rel.rsplit("/",1)[-1],re.I) or same_filename)):
@@ -156,8 +159,10 @@ def plan(index, destination, catalogues, archive_path, multi_only=False, populat
                     continue
                 selected[sid]=dict(r,background_birds=backgrounds,timed_boxes=boxes,
                     original_only_nd=any("-nd" in url for url in (license_url,source_license)),
+                    mirror_lists_audio=m["audio_exists"].lower()=="true",
                     mirror_species=m["species"],mirror_species_matches=r["focal_species"].casefold() in names,
                     population=population,phone_evidence=r.get("device_evidence") if r["phone_family"] else None,
+                    confirmed_playback_flag=playback,source_type_conflict=mirror_conflict,mirror_basis=m["basisOfRecord"],
                     mirror_url=ORIGINALS+quote(rel,safe="/"),mirror_license=license_url,
                     local_audio="audio/"+sid[-2:]+"/"+sid+Path(rel).suffix.lower(),mirror_index=INDEX,
                     reference_duration_s=nominal_seconds(r))
@@ -221,6 +226,71 @@ def inspect_audio(path, reference_duration):
             return inspect_pcm(wav, reference_duration)
 
 
+def download_part(session,url,temporary,checkpoint,saved,offset):
+    chunked=url.startswith(ORIGINALS)
+    last=offset+2*1024*1024-1
+    headers={"Range":f"bytes={offset}-{last}"} if chunked else {}
+    params={"generation":saved["storage_generation"]} if offset and "generation=" not in urlsplit(url).query else {}
+    with session.get(url,params=params,headers=headers,stream=True,timeout=(15,75)) as response:
+        response.raise_for_status()
+        generation=response.headers.get("x-goog-generation")
+        if response.status_code==206:
+            extent=re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)",response.headers.get("Content-Range",""))
+            if not extent or not chunked or not generation:
+                raise OSError("Unverified byte range from media mirror")
+            begin,end,total=map(int,extent.groups())
+            if begin!=offset or end!=min(last,total-1) or (offset and (
+                    total!=saved["bytes"] or generation!=saved["storage_generation"])):
+                checkpoint.unlink(missing_ok=True)
+                raise OSError("Media range belongs to a different object or offset")
+            expected_size=end+1
+        else:
+            offset=0
+            total=int(response.headers["Content-Length"])
+            expected_size=total
+        if total<=0:
+            raise ValueError("Empty storage object")
+        if not offset:
+            saved=dict(url=url,bytes=total,storage_hash=response.headers.get("x-goog-hash",""),
+                       storage_generation=generation)
+            checkpoint.write_text(json.dumps(saved),encoding="utf-8")
+        with temporary.open("ab" if offset else "wb") as out:
+            for block in response.iter_content(64*1024):
+                out.write(block)
+    if temporary.stat().st_size!=expected_size:
+        raise OSError("Incomplete byte range")
+    return saved
+
+
+def download_original(session, url, temporary):
+    checkpoint=temporary.with_suffix(".transfer")
+    saved={}
+    if checkpoint.exists():
+        try:
+            saved=json.loads(checkpoint.read_text(encoding="utf-8"))
+        except ValueError:
+            pass
+    size=temporary.stat().st_size if temporary.exists() else 0
+    if not (saved.get("url")==url and saved.get("storage_generation") and 0<size<=saved.get("bytes",0)):
+        saved={}
+        size=0
+    while not saved or size<saved["bytes"]:
+        saved=download_part(session,url,temporary,checkpoint,saved,size)
+        size=temporary.stat().st_size
+    md5=hashlib.md5()
+    sha256=hashlib.sha256()
+    with temporary.open("rb") as stream:
+        for block in iter(lambda:stream.read(1024*1024),b""):
+            md5.update(block)
+            sha256.update(block)
+    expected_hash=saved["storage_hash"]
+    if "md5=" in expected_hash and "md5="+base64.b64encode(md5.digest()).decode() not in expected_hash:
+        checkpoint.unlink(missing_ok=True)
+        raise OSError("Original media hash differs from the storage object")
+    return dict(bytes=saved["bytes"],sha256=sha256.hexdigest(),storage_hash=expected_hash,
+                storage_generation=saved["storage_generation"])
+
+
 def fetch_one(task):
     root,r=task
     sid=r["id"]
@@ -235,52 +305,68 @@ def fetch_one(task):
     if not hasattr(LOCAL,"session"):
         LOCAL.session=requests.Session()
         LOCAL.session.headers.update({"User-Agent":"Faunavia-Bioacoustics/1.0","Accept-Encoding":"identity"})
-    for attempt in range(3):
+    no_progress=0
+    while no_progress<4:
+        initial_size=tmp.stat().st_size if tmp.exists() else 0
         try:
-            with LOCAL.session.get(r["mirror_url"],stream=True,timeout=(15,75)) as resp:
-                resp.raise_for_status()
-                length=int(resp.headers["Content-Length"])
-                if length<=0:
-                    raise ValueError(f"Unexpected object size {length}")
-                storage_hash=resp.headers.get("x-goog-hash","")
-                md5=hashlib.md5()
-                sha256=hashlib.sha256()
-                with tmp.open("wb") as out:
-                    for chunk in resp.iter_content(128*1024):
-                        out.write(chunk)
-                        md5.update(chunk)
-                        sha256.update(chunk)
-                md5_b64=base64.b64encode(md5.digest()).decode()
-                if tmp.stat().st_size!=length or ("md5=" in storage_hash and "md5="+md5_b64 not in storage_hash):
-                    raise ValueError("Transferred bytes differ from object metadata")
-                info=inspect_audio(tmp,r["reference_duration_s"])
-                proof=dict(id=sid,mirror_url=r["mirror_url"],bytes=length,sha256=sha256.hexdigest(),
-                           storage_hash=storage_hash,storage_generation=resp.headers.get("x-goog-generation"),**info)
+            object_proof=download_original(LOCAL.session,r["mirror_url"],tmp)
+            if r.get("listed_generation") and (object_proof["storage_generation"]!=r["listed_generation"] or
+                    object_proof["bytes"]!=r["listed_size"] or
+                    (r.get("listed_md5") and "md5="+r["listed_md5"] not in object_proof["storage_hash"])):
+                raise ValueError("Object does not match the independent media inventory")
+            info=inspect_audio(tmp,r["reference_duration_s"])
+            proof=dict(id=sid,mirror_url=r["mirror_url"],**object_proof,**info)
             os.replace(tmp,path)
             receipt_tmp=receipt.with_suffix(".receipt-partial")
             receipt_tmp.write_text(json.dumps(proof),encoding="utf-8")
             os.replace(receipt_tmp,receipt)
+            tmp.with_suffix(".transfer").unlink(missing_ok=True)
             return sid,proof,None
         except (OSError,ValueError,RuntimeError,requests.RequestException,KeyError) as error:
             reason=str(error)
             if isinstance(error,requests.HTTPError) and error.response.status_code in {400,403,404,410}:
                 break
-            if isinstance(error,(ValueError,sf.LibsndfileError)) and "Transferred bytes" not in reason:
+            if isinstance(error,(ValueError,sf.LibsndfileError)):
+                tmp.unlink(missing_ok=True)
+                tmp.with_suffix(".transfer").unlink(missing_ok=True)
                 break
-            time.sleep(2**attempt)
-    tmp.unlink(missing_ok=True)
+            size=tmp.stat().st_size if tmp.exists() else 0
+            no_progress=0 if size-initial_size>=65536 and tmp.with_suffix(".transfer").is_file() else no_progress+1
+            time.sleep(2**no_progress)
     return sid,None,reason
 
 
-def collect(plan_path,root,target,workers,all_candidates=False):
+def transfer_order(rows):
+    """Interleave shorter and longer transfers while preserving the original order in each band."""
+    queues=[deque() for _ in range(3)]
+    for index,row in enumerate(rows):
+        size=row.get("listed_size")
+        if size is None:
+            bytes_per_second=100_000 if row["local_audio"].lower().endswith(".wav") else 20_000
+            size=(row.get("reference_duration_s") or 60)*bytes_per_second
+        band=0 if size<=512_000 else 1 if size<=4_000_000 else 2
+        queues[band].append(index)
+    while any(queues):
+        for queue,share in zip(queues,(5,2,1)):
+            for _ in range(min(share,len(queue))):
+                yield queue.popleft()
+
+
+def collect(plan_path,root,target,workers,all_candidates=False,exclude_plan=None,state_root=None,interleave=False):
     rows=list(json_lines(plan_path))
+    if exclude_plan:
+        previously_scheduled={r["id"] for r in json_lines(exclude_plan)}
+        rows=[r for r in rows if r["id"] not in previously_scheduled]
+    state_root=state_root or root
+    state_root.mkdir(exist_ok=True,parents=True)
     goal=len(rows) if all_candidates else target
+    order=list(transfer_order(rows)) if interleave else range(len(rows))
     root.mkdir(exist_ok=True,parents=True)
     unique=set()
     success=[]
     failures={}
     previous=0
-    with ThreadPoolExecutor(workers) as executor, (root/"in-corso.jsonl").open("w",encoding="utf-8") as journal:
+    with ThreadPoolExecutor(workers) as executor, (state_root/"in-corso.jsonl").open("w",encoding="utf-8") as journal:
         cursor=0
         dispatched=0
         pending={}
@@ -288,8 +374,9 @@ def collect(plan_path,root,target,workers,all_candidates=False):
         while cursor<len(rows) and len(unique)<goal:
             limit=len(rows) if all_candidates else min(len(rows),cursor+workers*12,cursor+goal-len(unique))
             while len(pending)<workers and dispatched<limit:
-                task=executor.submit(fetch_one,(root,rows[dispatched]))
-                pending[task]=dispatched
+                index=order[dispatched]
+                task=executor.submit(fetch_one,(root,rows[index]))
+                pending[task]=index
                 dispatched+=1
             if pending:
                 finished,_=wait(pending,return_when=FIRST_COMPLETED)
@@ -305,26 +392,54 @@ def collect(plan_path,root,target,workers,all_candidates=False):
                     failures[sid]="duplicate decoded PCM"
                 else:
                     unique.add(proof["pcm_sha256"])
-                    usable=[e for e in r["timed_boxes"] if 0<=e["start_time"]<e["end_time"]<=proof["duration_s"]+1/proof["sample_rate"]]
-                    verified=dict(r,usable_timed_boxes=usable,**{k:v for k,v in proof.items() if k not in r})
+                    verified=verified_row(r,proof)
                     success.append(verified)
                     journal.write(json.dumps(verified,ensure_ascii=False,separators=(",",":"))+"\n")
             if len(success)//250!=previous or len(unique)>=goal:
                 previous=len(success)//250
                 journal.flush()
                 print(len(success),"distinct recordings,",len(failures),"skipped",flush=True)
-    write_rows(root/"recordings.jsonl.gz",success)
-    (root/"in-corso.jsonl").unlink(missing_ok=True)
-    (root/"exclusions.json").write_text(json.dumps(failures,ensure_ascii=False,indent=2),encoding="utf-8")
+    write_rows(state_root/"recordings.jsonl.gz",success)
+    (state_root/"in-corso.jsonl").unlink(missing_ok=True)
+    (state_root/"exclusions.json").write_text(json.dumps(failures,ensure_ascii=False,indent=2),encoding="utf-8")
     print("Materialized",len(success),"distinct full recordings",flush=True)
     if len(success)<target:
         raise SystemExit("Available verified files below target; the manifest is retained")
 
 
-def audit(root,minimum,plan_path,population,release,summary,archive_path):
+def verified_row(record, proof):
+    boxes=[b for b in record["timed_boxes"] if
+           0<=b["start_time"]<b["end_time"]<=proof["duration_s"]+1/proof["sample_rate"]]
+    return dict(record,usable_timed_boxes=boxes,**{k:v for k,v in proof.items() if k not in record})
+
+
+def receipt_rows(root,planned):
+    rows=[]
+    counts=Counter()
+    seen=set()
+    for r in planned:
+        path=root/r["local_audio"]
+        receipt=path.with_suffix(".json")
+        if not receipt.is_file() or not path.is_file():
+            counts["without_completed_receipt"]+=1
+            continue
+        proof=json.loads(receipt.read_text(encoding="utf-8"))
+        if proof["id"]!=r["id"] or proof["mirror_url"]!=r["mirror_url"] or proof["bytes"]!=path.stat().st_size:
+            raise ValueError("Receipt differs from media identity: "+r["id"])
+        if proof["pcm_sha256"] in seen:
+            counts["duplicate_pcm"]+=1
+            continue
+        seen.add(proof["pcm_sha256"])
+        rows.append(verified_row(r,proof))
+    return rows,dict(counts)
+
+
+def audit(root,minimum,plan_path,population,release,summary,archive_path,from_receipts=False,output=None):
     from corpus10k_xc import historical_ids
-    rows=list(json_lines(root/"recordings.jsonl.gz"))
     planned={r["id"]:r for r in json_lines(plan_path)}
+    rows,pending=receipt_rows(root,planned.values()) if from_receipts else (list(json_lines(root/"recordings.jsonl.gz")),{})
+    output=output or root
+    output.mkdir(parents=True,exist_ok=True)
     by_id=defaultdict(list)
     note_file=HERE/"corpus10k_xc_note_times.json"
     if note_file.exists():
@@ -351,7 +466,7 @@ def audit(root,minimum,plan_path,population,release,summary,archive_path):
         if population=="timed-field" and not r["usable_timed_boxes"]:
             removed_taxa["field_without_usable_bird_boxes"]+=1
             continue
-        if (not r["recordist"] or (population=="phone" and not r["device"])
+        if (not r["recordist"] or (population!="timed-field" and not r["device"])
                 or not r["mirror_url"].startswith(ORIGINALS) or r["population"]!=population):
             raise ValueError("Missing attribution, device or mirror evidence: "+r["id"])
         path=root/r["local_audio"]
@@ -371,12 +486,12 @@ def audit(root,minimum,plan_path,population,release,summary,archive_path):
     if len(rows)<minimum:
         raise ValueError("Fewer than the required distinct recordings")
     write_rows(release,rows)
-    shutil.copyfile(release,root/"catalogo.jsonl.gz")
-    with (root/"catalogo.csv").open("w",encoding="utf-8-sig",newline="") as output:
+    shutil.copyfile(release,output/"catalogo.jsonl.gz")
+    with (output/"catalogo.csv").open("w",encoding="utf-8-sig",newline="") as stream:
         fields=("id","local_audio","focal_species","background_birds","device","phone_evidence","country","recordist",
                 "date","duration_s","quality_rating","audio_license_url","mirror_license","original_only_nd",
                 "observation_url","usable_timed_boxes","recordist_time_marks","sha256")
-        writer=csv.DictWriter(output,fieldnames=fields,extrasaction="ignore")
+        writer=csv.DictWriter(stream,fieldnames=fields,extrasaction="ignore")
         writer.writeheader()
         for r in rows:
             writer.writerow(dict(r,background_birds=" | ".join(r["background_birds"]),
@@ -400,9 +515,9 @@ def audit(root,minimum,plan_path,population,release,summary,archive_path):
         verify="Full decode, nonconstant PCM, sample count, source-duration tolerance, file and PCM SHA-256, unique XC IDs",
         phone_evidence=dict(Counter(s["phone_evidence"] for s in rows if s["phone_evidence"])),excluded_historical_ids=len(historic),
         population=population,eligible_candidates=len(planned),original_only_nd=sum(s["original_only_nd"] for s in rows),
-        source=acquisition,removed_by_species_check=dict(removed_taxa),manifest_sha256=digest(release))
+        source=acquisition,receipt_counts=pending,removed_by_species_check=dict(removed_taxa),manifest_sha256=digest(release))
     summary.write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (root/"verifica.json").write_bytes(summary.read_bytes())
+    (output/"verifica.json").write_bytes(summary.read_bytes())
     print(json.dumps(stats,ensure_ascii=False),flush=True)
 
 
@@ -414,19 +529,26 @@ if __name__=="__main__":
     cli.add_argument("--catalogues",type=Path,nargs="+",default=[CATALOGUE])
     cli.add_argument("--plan",type=Path,default=WORK/"audio-plan.jsonl.gz")
     cli.add_argument("--root",type=Path,required=True)
-    cli.add_argument("--population",choices=("phone","timed-field"),default="phone")
+    cli.add_argument("--population",choices=("phone","timed-field","phone-review"),default="phone")
     cli.add_argument("--release",type=Path,default=RELEASE)
     cli.add_argument("--summary",type=Path,default=SUMMARY)
     cli.add_argument("--target",type=int,default=TARGET)
     cli.add_argument("--workers",type=int,default=12)
     cli.add_argument("--multi-only",action="store_true",help="Select named distinct background birds only")
     cli.add_argument("--all",action="store_true",help="Try every eligible source even after reaching the minimum target")
+    cli.add_argument("--exclude-plan",type=Path,help="Acquire only the IDs newly added to a revised plan")
+    cli.add_argument("--state-root",type=Path,help="Separate journal directory for a disjoint acquisition")
+    cli.add_argument("--from-receipts",action="store_true",help="Audit all available receipts against a combined plan")
+    cli.add_argument("--audit-dir",type=Path,help="Write the local catalogue in a separate checkpoint directory")
+    cli.add_argument("--interleave",action="store_true",help="Give short and long WAV/MP3 transfers separate shares of the queue")
     args=cli.parse_args()
     if args.target<=0 or args.workers<=0:
         cli.error("A positive target and worker count are required")
+    if args.interleave and not args.all:
+        cli.error("Transfer interleaving requires --all")
     if args.stage=="plan":
         plan(args.index,args.plan,args.catalogues,args.archive,args.multi_only,args.population)
     elif args.stage=="collect":
-        collect(args.plan,args.root,args.target,args.workers,args.all)
+        collect(args.plan,args.root,args.target,args.workers,args.all,args.exclude_plan,args.state_root,args.interleave)
     else:
-        audit(args.root,args.target,args.plan,args.population,args.release,args.summary,args.archive)
+        audit(args.root,args.target,args.plan,args.population,args.release,args.summary,args.archive,args.from_receipts,args.audit_dir)

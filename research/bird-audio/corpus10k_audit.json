@@ -1,0 +1,76 @@
+{
+  "recordings": 1102,
+  "seconds": 39718.23898767007,
+  "bytes": 2260399009,
+  "focal_species": 962,
+  "recordists": 277,
+  "countries": 84,
+  "multispecies": 1041,
+  "timed_recordings": 0,
+  "timed_boxes": 0,
+  "recordings_with_note_times": 11,
+  "note_time_marks": 22,
+  "file_level_and_note_species": 1462,
+  "phone_families": {
+    "Apple iPhone": 602,
+    "Samsung Galaxy": 170,
+    "Generic phone": 212,
+    "Xiaomi": 50,
+    "Motorola": 12,
+    "LG": 6,
+    "Google Pixel": 31,
+    "Nokia": 4,
+    "Huawei": 4,
+    "Samsung phone": 5,
+    "OPPO": 2,
+    "Sony Xperia": 2,
+    "Other named phone": 1,
+    "realme": 1
+  },
+  "licences": {
+    "CC BY-NC-SA 4.0": 1074,
+    "CC0": 6,
+    "CC BY-SA 4.0": 9,
+    "CC BY-NC-SA 3.0": 4,
+    "CC BY 4.0": 8,
+    "CC BY-NC 4.0": 1
+  },
+  "verified_storage_md5": 1102,
+  "verify": "Full decode, nonconstant PCM, sample count, source-duration tolerance, file and PCM SHA-256, unique XC IDs",
+  "phone_evidence": {
+    "device_field": 1035,
+    "recordist_capture_note": 67
+  },
+  "excluded_historical_ids": 1951,
+  "population": "phone",
+  "eligible_candidates": 15913,
+  "original_only_nd": 0,
+  "source": {
+    "population": "phone",
+    "metadata_candidates": 23589,
+    "eligible": 15913,
+    "index": "https://storage.googleapis.com/esp-data-274503/xeno-canto/v0.1.0/raw/all_20260622_v1.csv",
+    "index_sha256": "3de00ab6c754ea1bce4bc4f6f8d24561f556509417b71576164a11e448311199",
+    "archive_sha256": "a06de454e5f097d73b0f21591ee468bf692d1c0f410de19f25ff516088ed97fa",
+    "input_catalogues": {
+      "corpus10k_xc_catalogue.jsonl.gz": "e13d2a86ee69275146b3fafaf5db508ac0a94fceb07ae9d1a7b5759823b13931",
+      "corpus10k_xc_remarks.jsonl.gz": "747e3485799a99d1acda1966b24624456db02fc0d909c389c63af43a9e226514",
+      "corpus10k_xc_device_extra.jsonl.gz": "7361d62d8d6c56accaf5cf3e97dfe354a6b8301c787362ff9c693c767b6843e7"
+    },
+    "exclusions": {
+      "playback_or_identification_evidence": 1963,
+      "missing_audio_or_taxonomy_disagreement": 4,
+      "media_identity": 6,
+      "conflicting_capture_device": 4
+    },
+    "plan_sha256": "273678449221ad3e712a52aba7b52b7c8e7659922a82fbb6f54f73f3de4b6bab"
+  },
+  "receipt_counts": {
+    "without_completed_receipt": 14810,
+    "duplicate_pcm": 1
+  },
+  "removed_by_species_check": {
+    "background_tags": 0
+  },
+  "manifest_sha256": "170cf2e2cae58b5a2746b0b8a7d25d76d131595e98f5f087317126e91e7ecefa"
+}

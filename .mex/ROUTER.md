@@ -47,6 +47,8 @@ Then read this file fully before doing anything else in this session.
 
 ## Current Project State
 
+The [bird-audio collection](../research/bird-audio/RACCOLTA-TELEFONI-10K.md) links species references to individually verified phone recordings and their media licences. File-level background tags, recordists' timing notes and overlapping expert intervals have separate fields for training and held-out evaluation.
+
 The [one-pass phone benchmark](../research/bird-audio/TEST-TESTA-TELEFONI.md) keeps native BirdNET+ 3.0. All fitted heads tied its 50/67 focal and 29/44 file-level background detections, and its 2/4 secondary detections during verified overlap. The embedding head raised false events from 81 to 100 on 60.05 minutes of UK phone audio labelled bird-absent. The frozen test is consumed.
 
 The [expanded phone benchmark](../research/bird-audio/TEST-TESTA-DATI-ESTESI.md) added 2,099 development windows and extended the fitted head from 38 to 110 species. On its fresh test, the embedding head detected 60/80 file-level secondary species against BirdNET’s 58/80, with 39 versus 34 false events in 30.04 minutes of UK phone audio. Native BirdNET remains the default. This second test has also been used.
