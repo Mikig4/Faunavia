@@ -1,0 +1,24 @@
+{
+  "source_ids": 566241,
+  "source_content_md5s": 565669,
+  "focal_names": 9881,
+  "with_named_background": 172981,
+  "with_annotator_intervals": 72,
+  "media_bytes": 1302751286565,
+  "reserved_for_existing_cohorts": 21158,
+  "inputs_sha256": {
+    "naturalis.dwca.zip": "a06de454e5f097d73b0f21591ee468bf692d1c0f410de19f25ff516088ed97fa",
+    "esp-oggetti.jsonl.gz": "9d282cd290f4e17e11c29aa8a10ace81f11225367e37d1e6679d83a1031db685",
+    "esp-all-20260622.csv": "3de00ab6c754ea1bce4bc4f6f8d24561f556509417b71576164a11e448311199"
+  },
+  "source_exclusions": {
+    "absent_or_ambiguous_source_object": 240386,
+    "without_human_species_identity": 88711,
+    "source_timed_boxes": 1068,
+    "unusable_timed_boxes": 379,
+    "declared_playback_or_software_identification": 41449,
+    "no_licensed_media": 33
+  },
+  "local_catalogue": "xc-tutti-annotati.jsonl.gz",
+  "catalogue_sha256": "8ec810dc6d2a19fdc72996bc74b65018a47c101c63c6b5af49fe02f9aa868318"
+}

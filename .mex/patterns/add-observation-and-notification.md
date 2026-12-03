@@ -14,7 +14,7 @@ edges:
     condition: when implementing Room, Photo Picker, WorkManager, alarms, or Android permissions
   - target: context/data-and-provenance.md
     condition: when distinguishing manual records from provider evidence
-last_updated: 2026-11-10
+last_updated: 2026-11-28
 ---
 
 # Add an observation or daily notification
@@ -27,6 +27,10 @@ last_updated: 2026-11-10
 4. Resolve the local date using the device timezone and test midnight/DST boundaries.
 5. Schedule or update one idempotent daily local check; do not add FCM or a server for local data.
 6. Show the summary only when at least one manual observation exists.
+
+## Native camera imports
+
+For native camera shots, retain the open memory and let the user select the image after returning. A document provider can label DNG as binary, and AndroidX ExifInterface can read orientation while omitting DNGVersion from its exposed attributes. Check the TIFF IFD0 version tag before applying the larger RAW input limit. Exercise both attachment and backup with a DNG larger than 32 MiB.
 
 ## Species-first diary navigation
 

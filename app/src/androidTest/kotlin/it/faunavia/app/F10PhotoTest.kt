@@ -14,6 +14,8 @@ import it.faunavia.testing.FakeClock
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.InputStream
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.security.MessageDigest
 import java.time.ZoneId
 import kotlinx.coroutines.runBlocking
@@ -163,6 +165,26 @@ class F10PhotoTest {
             assertTrue(local.diary.photos("o").isEmpty())
             assertTrue(File(root, "photos").listFiles().orEmpty().isEmpty())
         }
+    }
+
+    @Test fun unreadableRawWithEitherTiffByteOrderOffersJpegAndLeavesTheMemoryIntact() = runBlocking<Unit> {
+        for (order in listOf(ByteOrder.LITTLE_ENDIAN, ByteOrder.BIG_ENDIAN)) {
+            // A DNGVersion entry in IFD0, with neither sensor pixels nor a preview.
+            val header = ByteBuffer.allocate(26).order(order).apply {
+                putShort(if (order == ByteOrder.LITTLE_ENDIAN) 0x4949 else 0x4d4d)
+                putShort(42); putInt(8); putShort(1)
+                putShort(0xc612.toShort()); putShort(1); putInt(4); put(byteArrayOf(1, 4, 0, 0))
+                putInt(0)
+            }.array()
+            source.writeBytes(header)
+            val failure = assertThrows(PhotoFailure::class.java) { store.import(uri, "o") }
+            assertTrue(failure.message.orEmpty().contains("DNG"))
+            assertTrue(failure.message.orEmpty().contains("JPEG"))
+            assertArrayEquals(header, source.readBytes())
+            assertTrue(File(root, "photos").listFiles().orEmpty().isEmpty())
+        }
+        assertTrue(manager.list("o").isEmpty())
+        assertEquals("ricordo", local.diary.get("o")!!.notes)
     }
 
     @Test fun missingCorruptAndMissingThumbnailFilesDegradeWithoutDeletingMetadata() = runBlocking<Unit> {

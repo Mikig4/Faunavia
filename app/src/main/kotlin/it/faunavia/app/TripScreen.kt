@@ -114,7 +114,7 @@ internal fun TripsScreen(
     var stageEditor by rememberSaveable { mutableStateOf(false) }
     var tripEditor by rememberSaveable { mutableStateOf<String?>(null) }
     var outingEditor by rememberSaveable { mutableStateOf<String?>(null) }
-    var memories by remember { mutableStateOf(false) }
+    var memories by rememberSaveable { mutableStateOf(false) }
     var prefill by remember { mutableStateOf<DiaryPrefill?>(null) }
     val analysisState = viewModel<AnalysisViewModel>(key = "trip-analysis")
     val outingSearchState = viewModel<OutingSearchViewModel>(key = "outing-search")
@@ -167,7 +167,7 @@ internal fun TripsScreen(
         Column(Modifier.fillMaxSize()) {
             TextButton(onClick = { memories = false; prefill = null; refresh++ }, modifier = Modifier.testTag("trip-back")) { Text("Torna al viaggio") }
             DiaryScreen(diary, catalogue, taxonomy, unidentifiedRepository = unidentified, tripRepository = repository,
-                fixedTripId = trip?.id, fixedOutingId = outing?.id, prefill = prefill,
+                fixedTripId = selectedId.ifEmpty { null }, fixedOutingId = outingId.ifEmpty { null }, prefill = prefill,
                 now = now, idFactory = idFactory,
                 onExitEditor = { if (prefill != null) { prefill = null; refresh++ } })
         }
@@ -214,6 +214,7 @@ internal fun TripsScreen(
             else -> LazyColumn(Modifier.fillMaxWidth().weight(1f).testTag("trip-content"), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 item {
                     Button(onClick = { tripEditor = "new" }, enabled = !busy, modifier = Modifier.testTag("trip-new")) { Text("Nuovo viaggio") }
+                    ProCameraButton()
                     Text("Scegli destinazione e date; partenza e percorso sono facoltativi. Ritrovi qui animali documentati e ricordi del viaggio.", color = TripMuted)
                     onExplore?.let { TextButton(onClick = it, modifier = Modifier.testTag("trip-explore")) { Text("Esplora senza salvare un viaggio") } }
                 }

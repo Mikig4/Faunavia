@@ -18,7 +18,7 @@ edges:
     condition: when implementing Room, Photo Picker, alarms, or notification permission
   - target: context/offline-first.md
     condition: when storing photos and diary data without network access
-last_updated: 2026-11-10
+last_updated: 2026-11-28
 ---
 
 # Observations and notifications
@@ -71,7 +71,7 @@ Notification tap preserves date and zone, showing local catalogue names, count, 
 
 Video extension 2026-10-26: **Foto e video** also accepts one private video per identified or unidentified memory. The editor selects start/end and previews only that interval before saving; replacement keeps the previous attachment until the new complete MP4 and metadata commit. Identification retains video atomically; deleting a memory cascades metadata and attempts private-file cleanup. Video copies are independent from image normalization, included in format-3 backup and never treated as taxonomy/evidence input. Original staging is limited to 2 GiB; final MP4 to 100 MiB, export to five minutes, orphan recovery to unreferenced files older than 24 hours. See `GUIDA-VIDEO.md`.
 
-F10 uses Android Photo Picker through Activity 1.12.3, with document-picker fallback and no broad storage permission. Save the text memory first, then open its gallery. AndroidX ExifInterface 1.4.2 reads the input orientation; sampled decoding and fresh JPEG encoding apply all eight orientations and omit original EXIF/GPS. Private copies have a maximum 2048-pixel edge and 320-pixel thumbnail. Input is bounded to 32 MiB/100 MP with 48 MiB storage reserve.
+The Trips shortcut and each saved memory gallery open the system still camera. Lens, RAW and the public original belong to the camera app. Returning to the gallery lets the user select shots with Photo Picker or choose a DNG through Files. Faunavia stores a newly encoded JPEG up to 2048 pixels and a 320-pixel thumbnail. The import applies orientation and discards original EXIF/GPS. Ordinary inputs are limited to 32 MiB and DNG to 128 MiB. Both use sampled decoding with a 100 MP pixel limit. If the device decoder cannot read a DNG, the importer tries its embedded JPEG. Backup format 3 includes the private copies.
 
 Room 8 stores normalized dimensions, orientation 1, hash/byte size/MIME/private paths and draft-photo relationships; original picker URIs are not retained. File pairs precede metadata, failed attachment cleans the pair, and deletion removes metadata before private files. Recovery under a shared mutex removes only unreferenced files older than 24 hours. Conversion captures draft photos before cascade deletion, then reinserts them under the same identified memory ID atomically; rollback preserves the draft and its files.
 

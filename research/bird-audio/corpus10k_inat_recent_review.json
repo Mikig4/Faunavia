@@ -1,0 +1,54 @@
+{
+  "timing": {
+    "414618401": ["presence_at", [12], "At around 12 seconds"],
+    "414691029": ["onset", [21], "First eurasian nuthatch sound at 21 seconds"],
+    "414691917": ["onset", [3], "First eurasian nuthatch sound at 3 seconds"],
+    "414692730": ["onset", [161], "First Great spotted woodpecker sound at 2 minutes 41 seconds"],
+    "414699061": ["presence_at", [10], "Audible at 0:10 secs."],
+    "414853219": ["onset", [15], "At around 15 seconds in the bird starts calling"],
+    "414880595": ["presence_at", [35], "the bird that repeats a lot (like a 35 seconds)"],
+    "414883100": ["onset", [1], "First Rook sound at 1 second"],
+    "414883284": ["onset", [2], "First eurasian Jackdaw sound at 2 seconds"],
+    "414883622": ["onset", [264], "First goldfinch sound at 4 minutes 24 seconds"],
+    "414958098": ["presence_at", [40], "loudest from 40 seconds"],
+    "414961945": ["presence_at", [11,15], "Call at 00:11 and 00:15"],
+    "414962551": ["presence_at", [4], "Call at 00:04"],
+    "414974379": ["presence_at", [2], "Call at 00:02"],
+    "414974961": ["presence_at", [9], "Call at 00:09"],
+    "414977639": ["presence_at", [9,14], "Call at 00:09 and 00:14"],
+    "415275302": ["presence_at", [17], "Sounds towards the end of recording (00:17)"],
+    "415441656": ["interval", [50,57], "50 to 57 seconds"],
+    "415796290": ["presence_at", [5,7,13], "Call at 5, 7 and 13 seconds"],
+    "415829344": ["presence_at", [0,4,6,10,12], "call audible 0:00, 0:04, 0:06, 0:10, 0:12"],
+    "415887135": ["presence_at", [2,8], "again around 2 and 8 seconds"],
+    "416020172": ["presence_at", [9,28], "song at 0:09 and 0:28"],
+    "416234103": ["presence_at", [16], "≈ 16 seconds"],
+    "416692563": ["presence_at", [3,6], "Ganz leise bei ca 0:03 und 0:06"],
+    "416716174": ["presence_at", [21], "segundo 0:21"],
+    "417058800": ["presence_at", [3], "Red-headed woodpecker 0:03"]
+  },
+  "other_species": {
+    "414794590": [["Manorina melanocephala"], "Not the noisy miners, the other bird that calls second"],
+    "414880595": [["Cyanocitta cristata"], "I heard a blue jay"],
+    "415223897": [["Manorina melanophrys"], "Bell Miners in the background"],
+    "415796415": [["Psaltriparus minimus","Sayornis nigricans","Sitta carolinensis"], "Background includes Bushtit, Black Phoebe, and White-breasted Nuthatch."],
+    "416430080": [["Dryobates pubescens"], "In the background of a record for Downy Woodpecker"],
+    "416445702": [["Manorina melanophrys","Cacomantis flabelliformis"], "with Bell Miners, and Fan-tailed Cuckoo in the background"],
+    "416712816": [["Rhipidura leucophrys"], "Willie Wagtail also heard"],
+    "416892088": [["Haemorhous purpureus"], "Purple Finch also in background"],
+    "416996373": [["Manorina melanocephala","Trichoglossus moluccanus"], "Also heard Noisy Miner, Rainbow Lorikeet"],
+    "417105289": [["Manorina melanophrys"], "Bell Miners in the background"],
+    "417281608": [["Melospiza melodia"], "Song sparrow calls too"],
+    "417282812": [["Cardinalis cardinalis"], "Northern Cardinal calls also"],
+    "417738701": [["Passer domesticus"], "A House Sparrow is also calling."]
+  },
+  "order_only": {
+    "414794590": ["Manorina melanocephala","Eudynamys orientalis","the other bird that calls second"]
+  },
+  "capture": {
+    "415602565": ["phone, unspecified","My phone microphone is not the best"]
+  },
+  "re_recorded": {
+    "415132265": "grabé el audio de ese video desde otro teléfono"
+  }
+}

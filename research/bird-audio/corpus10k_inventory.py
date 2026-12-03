@@ -2,7 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
-from datetime import date
+from datetime import date, datetime
 import gzip
 import hashlib
 import json
@@ -90,12 +90,16 @@ def entry(iterator, audio_path, source, phone=False, member=None):
                    pcm_sha256=r.get("pcm_sha256"),pcm_reader_version=r.get("pcm_reader_version"),
                    license=r.get("audio_license") or r.get("license"),author=r.get("attribution") or r.get("recordist"),
                    date=r.get("recording_date") or r.get("date") or r.get("observed_on") or r.get("recording_period"),
+                   date_evidence=r.get("date_evidence"),media_creation_date=next(
+                       (v[:10] for k,v in (r.get("media_capture_tags") or {}).items() if k.lower() in
+                        {"creation_time","com.apple.quicktime.creationdate"} and v[:4].isdigit()),None),
                    country=r.get("country") or r.get("recording_country"),
                    device=r.get("device") or r.get("recorder"),group=r.get("group") or r.get("recordist") or r.get("recordist_username"),
                    device_evidence=r.get("recorder_evidence") or r.get("device_evidence_fragment") or r.get("phone_evidence_text") or r.get("recording_device_evidence"),
                    bird_seen=r.get("animal_seen"),playback=r.get("playback_used",r.get("playback_reported")),
                    identification_assisted=r.get("automated_identification_assisted"),
                    observation_photo_count=r.get("observation_photo_count"),observation_sound_count=r.get("observation_sound_count"),
+                   recordist_reported_order=" | ".join((r.get("recordist_reported_order") or [])[:2]) or None,
                    annotation_scope=r.get("annotation_scope") or r.get("label_scope"),
                    url=r.get("observation_url") or r.get("original") or r.get("source_url"),
                    events=events)
@@ -150,6 +154,9 @@ def collect_entries(root,phone_manifest=None):
     inat=Path("telefoni-inaturalist")
     if (root/inat/"verified.jsonl").is_file():
         yield from entry(records(root/inat/"verified.jsonl"),lambda r:(inat/r["audio"]).as_posix(),"iNaturalist")
+    recent=Path("inat-recenti")
+    if (root/recent/"verified.jsonl.gz").is_file():
+        yield from entry(records(root/recent/"verified.jsonl.gz"),lambda r:(recent/r["audio"]).as_posix(),"iNaturalist-audio-only")
     scapes=Path("telefoni-paesaggi-sonori")
     if (root/scapes/"verified.jsonl.gz").is_file():
         yield from entry(records(root/scapes/"verified.jsonl.gz"),lambda r:(scapes/r["audio"]).as_posix(),"xc-soundscapes",True)
@@ -157,6 +164,33 @@ def collect_entries(root,phone_manifest=None):
     if (root/hardware/"catalogo.jsonl.gz").is_file():
         for r in entry(records(root/hardware/"catalogo.jsonl.gz"),lambda r:(hardware/r["local_audio"]).as_posix(),"xc-hardware",True):
             yield dict(r,source="xc-hardware")
+    global_xc=Path("xc-tutti")
+    if (root/global_xc/"verified.jsonl.gz").is_file():
+        yield from entry(records(root/global_xc/"verified.jsonl.gz"),lambda r:(global_xc/r["local_audio"]).as_posix(),"xc-global")
+    jeantet=Path("ambientali/jeantet")
+    manifest=root/jeantet/"corpus10k_jeantet.jsonl.gz"
+    if manifest.is_file():
+        for r in records(manifest):
+            if r["status"]!="materialized" or not r.get("original_audio_license"):
+                continue
+            boxes=[]
+            marks=[]
+            for label in r["annotations"]:
+                if not label["within_media"]:
+                    continue
+                if label["positive_duration"] and not label["single_sample_mark"]:
+                    boxes.append(dict(label,start_s=label["onset_s"],end_s=label["offset_s"],annotator=r["annotator"]))
+                else:
+                    marks.append(dict(species=label["species"],at_s=label["onset_s"],kind="annotator_point",
+                                      recordist=r["annotator"],evidence=label["evidence"]))
+            try:
+                recorded=datetime.strptime(r["recorded_date"],"%d/%m/%Y").date().isoformat()
+            except (TypeError,ValueError):
+                recorded=None
+            row=dict(r,species=[r["species"]],focal_species=r["species"],boxes=boxes,time_marks=marks,
+                     recording_date=recorded,license=r["original_audio_license"],
+                     sha256=r.get("sha256") or r["wav_sha256"],bytes=r.get("bytes") or r["alp_wav_bytes"])
+            yield from entry([row],lambda item:(jeantet/item["audio"]).as_posix(),"jeantet",r["phone_confirmed"])
 
 
 def verify_asset(root, row, archives, rehash, complete_pcm):
@@ -206,13 +240,17 @@ def verify_asset(root, row, archives, rehash, complete_pcm):
 def second_annotated_species(events):
     """Return a unique second species onset on this release's time axis, with direct overlap evidence."""
     intervals=defaultdict(list)
+    labels={}
     unresolved=[]
     for event in events:
         if event["kind"] not in {"interval","unresolved_bird_interval"}:
             continue
         span=(float(event["start_s"]),float(event["end_s"]))
         if event["species"]:
-            intervals[" ".join(event["species"].split()[:2])].append(span)
+            name=" ".join(event["species"].split()[:2])
+            taxon=event.get("ebird_species_code") or name
+            intervals[taxon].append(span)
+            labels[taxon]=min(labels.get(taxon,(span[0],name)),(span[0],name))
         else:
             unresolved.append(span)
     if len(intervals)<2:
@@ -225,7 +263,9 @@ def second_annotated_species(events):
     entrant_end=max(end for start,end in intervals[entrant] if start==second)
     lead_end=max((end for start,end in intervals[lead] if start<second<end),default=second)
     overlap=max(0,min(lead_end,entrant_end)-second)
-    return dict(first_species=lead,first_annotated_s=first,second_species=entrant,second_annotated_s=second,
+    return dict(first_species=labels[lead][1],first_annotated_s=first,second_species=labels[entrant][1],second_annotated_s=second,
+                first_ebird_species_code=lead if " " not in lead else None,
+                second_ebird_species_code=entrant if " " not in entrant else None,
                 first_call_of_second_ends_s=entrant_end,overlap_from_entry_s=round(overlap,6),
                 overlaps_first_at_entry_100ms=overlap>=.1-1e-9,
                 unresolved_intervals_before_or_at_entry=sum(start<=second for start,end in unresolved))
@@ -264,7 +304,7 @@ def build(root, rehash, phone_manifest=None, complete_pcm=False):
         original=phone_evidence.get(row["parent"])
         row["device_source"]=None
         # A note about ambient sound on a full original cannot identify noise in a shortened release.
-        original_sound=row["source"] in {"xc-phones","xc-phone-timed","xc-hardware","xc-soundscapes"}
+        original_sound=row["source"] in {"xc-phones","xc-phone-timed","xc-hardware","xeno-canto-soundscapes"}
         row["recordist_reported_noises"]=" | ".join(sorted(noises.get(row["id"],()))) if original_sound else ""
         if original and row["source"] in {"nbm","ceb-xc"}:
             row.update(phone=True,device=original["device"],device_source=original["observation_url"],
@@ -276,17 +316,37 @@ def build(root, rehash, phone_manifest=None, complete_pcm=False):
             captured=date.fromisoformat((row["date"] or "")[:10])
         except ValueError:
             captured=None
+        try:
+            media_created=date.fromisoformat(row["media_creation_date"] or "")
+        except ValueError:
+            media_created=None
+        row["media_predates_observation"]=bool(media_created and captured and (captured-media_created).days>1) if media_created else None
         cutoff=(date(2026,1,6) if row["parent"].startswith("XC") else
                 date(2026,1,12) if row["parent"].startswith("inat:") else None)
-        row["after_reported_source_cutoff"]=captured>cutoff if captured and cutoff else None
-        row["after_model_release"]=captured>date(2026,11,13) if captured else None
+        date_for_cutoff=min(captured,media_created) if captured and row["media_predates_observation"] else captured
+        row["after_reported_source_cutoff"]=date_for_cutoff>cutoff if date_for_cutoff and cutoff else None
+        row["after_model_release"]=date_for_cutoff>date(2026,11,13) if date_for_cutoff else None
     birds=known_birds(root/"fonti/naturalis.dwca.zip",verify_order=True)
     checklist=root/"fonti/ebird-taxonomy.csv"
     source=json.loads((HERE/"inputs.json").read_text(encoding="utf-8"))["taxonomy.csv"]
     if digest(checklist)!=source["sha256"]:
         raise ValueError("eBird taxonomic reference differs from inputs.json")
     with checklist.open(encoding="utf-8-sig",newline="") as file:
-        ebird={r["scientific_name"] for r in csv.DictReader(file) if r["category"]=="species"}
+        current={r["scientific_name"]:r["species_code"] for r in csv.DictReader(file) if r["category"]=="species"}
+    ebird=dict(current)
+    with (HERE/"corpus10k_taxonomy_aliases.csv").open(newline="",encoding="utf-8") as file:
+        for alias in csv.DictReader(file):
+            if alias["source_name"] in ebird or current[alias["scientific_name"]]!=alias["species_code"]:
+                raise ValueError(f"Inconsistent eBird species crosswalk: {alias['source_name']}")
+            ebird[alias["source_name"]]=alias["species_code"]
+    for r in rows:
+        r["ebird_species_codes"]=" | ".join(sorted({ebird[n] for n in r["species"] if n in ebird}))
+        r["names_without_ebird_match"]=" | ".join(n for n in r["species"] if n not in ebird)
+        focal=ebird.get(" ".join((r["focal_species"] or "").split()[:2]))
+        for e in r["events"]:
+            e["ebird_species_code"]=ebird.get(" ".join((e["species"] or "").split()[:2]))
+            if focal and e["ebird_species_code"]==focal and e["role_relative_to_focal"]=="different_named_species":
+                e["role_relative_to_focal"]="focal"
     genera={n.split()[0] for n in birds if n.strip()}
     unresolved_names=sorted({n for r in rows for n in r["species"] if n not in birds})
     unexpected=[n for n in unresolved_names if n not in ebird and n.split()[0] not in genera]
@@ -320,7 +380,7 @@ def build(root, rehash, phone_manifest=None, complete_pcm=False):
         writer=csv.DictWriter(stream,fieldnames=("original_group",*(k for k in rows[0] if k!="events")),extrasaction="ignore")
         time_writer=csv.DictWriter(timed,fieldnames=("original_group","source","id","file","member","species","kind","start_s",
                                                      "end_s","low_hz","high_hz","annotator","note","annotation_license",
-                                                     "taxon_status","source_confidence","source_label","role_relative_to_focal"))
+                                                     "taxon_status","source_confidence","source_label","role_relative_to_focal","ebird_species_code"))
         writer.writeheader()
         time_writer.writeheader()
         for key in sorted(groups):
@@ -340,7 +400,8 @@ def build(root, rehash, phone_manifest=None, complete_pcm=False):
     entrance_tmp=root/"ingressi-annotati.partial"
     fields=("original_group","source","id","file","member","sha256","phone","first_species",
             "first_annotated_s","second_species","second_annotated_s","first_call_of_second_ends_s",
-            "overlap_from_entry_s","overlaps_first_at_entry_100ms","unresolved_intervals_before_or_at_entry")
+            "overlap_from_entry_s","overlaps_first_at_entry_100ms","unresolved_intervals_before_or_at_entry",
+            "first_ebird_species_code","second_ebird_species_code")
     with entrance_tmp.open("w",encoding="utf-8-sig",newline="") as stream:
         writer=csv.DictWriter(stream,fieldnames=fields)
         writer.writeheader()
@@ -362,6 +423,10 @@ def build(root, rehash, phone_manifest=None, complete_pcm=False):
                multispecies_originals=sum(any(len(r["species"])>1 for r in group) for group in groups.values()),
                phone_multispecies_originals=sum(any(r["phone"] and len(r["species"])>1 for r in group)
                                                 for group in groups.values()),
+               originals_with_two_resolved_ebird_species=sum(
+                   any(" | " in r["ebird_species_codes"] for r in group) for group in groups.values()),
+               phones_with_two_resolved_ebird_species=sum(
+                   any(r["phone"] and " | " in r["ebird_species_codes"] for r in group) for group in groups.values()),
                interval_originals=sum(any(r["boxes"] for r in group) for group in groups.values()),
                overlap_originals=sum(any(r["overlap_100ms"] for r in group) for group in groups.values()),
                phone_originals_with_timestamps=sum(any(r["phone"] and r["events"] for r in group) for group in groups.values()),
@@ -373,6 +438,8 @@ def build(root, rehash, phone_manifest=None, complete_pcm=False):
                phone_originals_with_timed_overlap=sum(any(r["phone"] and r["overlap_100ms"] for r in group) for group in groups.values()),
                phone_originals_after_reported_source_cutoff=sum(any(r["phone"] and r["after_reported_source_cutoff"] for r in group) for group in groups.values()),
                phone_originals_after_model_release=sum(any(r["phone"] and r["after_model_release"] for r in group) for group in groups.values()),
+               originals_after_model_release=sum(any(r["after_model_release"] for r in group) for group in groups.values()),
+               originals_with_recordist_reported_species_order=sum(any(r["recordist_reported_order"] for r in group) for group in groups.values()),
                ordered_second_species_originals=len({e["original_group"] for e in entrances}),
                second_entries_during_first_without_prior_unresolved=len({e["original_group"] for e in clear_entries}),
                phone_second_entries_during_first_without_prior_unresolved=len({e["original_group"] for e in clear_entries if e["phone"]}),
@@ -382,6 +449,8 @@ def build(root, rehash, phone_manifest=None, complete_pcm=False):
                temporal_references_by_kind=dict(Counter(e["kind"] for r in rows for e in r["events"])),
                source_names_without_exact_naturalis_match=unresolved_names,
                unique_scientific_names=len({n for r in rows for n in r["species"]}),
+               unique_resolved_ebird_species=len({ebird[n] for r in rows for n in r["species"] if n in ebird}),
+               names_without_ebird_match=sorted({n for r in rows for n in r["species"] if n not in ebird}),
                bytes_unique_files=sum(dict((r["sha256"],r["bytes"]) for r in rows).values()),
                seconds_unique_files=sum(dict((r["sha256"],r["seconds"]) for r in rows).values()),
                catalogues_sha256=publish_tables(root))

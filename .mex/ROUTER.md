@@ -36,7 +36,7 @@ edges:
     condition: when changing saved trips, outings, result snapshots, diary links or unidentified drafts
   - target: patterns/discover-naturalist-outings.md
     condition: when changing F17 outing discovery, public catalogue or saved proposal details
-last_updated: 2026-12-01
+last_updated: 2026-12-03
 ---
 
 # Session Bootstrap
@@ -46,6 +46,20 @@ If you haven't already read `AGENTS.md`, read it now — it contains the project
 Then read this file fully before doing anything else in this session.
 
 ## Current Project State
+
+The [bioacoustics reading list](../research/bird-audio/papers/README.md) indexes 30 papers with local PDFs and primary sources. The [critical review of overlapping calls](../research/bird-audio/papers/SECONDA-SPECIE.md) prioritizes event-level detection and classification of individual calls with their acoustic context. The new methods still need a held-out phone comparison.
+
+The [BirdCODE phone comparison](../research/bird-audio/BIRDCODE-39.md) replays 39 historical phone recordings. At 0.50 BirdCODE recovers 2 of 9 BirdNET misses during the annotated overlap and retains 15 of 30 historical detections. In the shared 5-second window it detects 23/39 versus 30/39 for BirdNET and both local heads. On 400 bird-absent phone recordings it gives 185 false events versus 96 for BirdNET and 95 for the guarded head on the same grid. Native BirdNET remains the reference.
+
+The [BirdBox phone comparison](../research/bird-audio/BIRDBOX-39.md) uses the same 39 recordings and 400 negatives. Of the 9 BirdNET misses, Just-Bird localizes 4 at time–frequency IoU ≥ 0.50 and Birds-With-Labels correctly localizes and names 1 (Garden Warbler). On the negatives Birds-With-Labels produces 355 false species events versus 96 for BirdNET. Accepting either model produces 435. Retain BirdNET for species alerts.
+
+The [segmented BirdNET head](../research/bird-audio/TESTA-SEGMENTATA.md) used 138,157 windows from 14,958 development originals and five author/site-grouped folds. The sealed one-pass test on 2,064 other originals found the secondary in 95/151 annotated overlaps versus 93/151 for native BirdNET, with 5 gains and 3 losses. False species events fell from 42 to 33 on 606 bird-absent files. The 151 timed overlaps had no documented phone. The 604 phone recordings supported file-level comparison. This holdout is consumed.
+
+On the [39 historical phone recordings](../research/bird-audio/TESTA-SEGMENTATA-39.md), the segmented head retains all 30 BirdNET detections and adds Garden Warbler on the intact window. That species remains detectable outside the overlap alone. Coal Tit is recovered only with the annotated overlap isolated. None of the nine misses passes both checks. Warblr false events change from 96 to 95 across the same 400 files, with 82 versus 80 files flagged.
+
+The [deterministic spectrogram map trial](../research/bird-audio/MAPPE-ACUSTICHE-39.md) scanned those 39 whole originals with 419 templates from 210 different reference recordings. The maps recover 0 of 9 misses and lose all 30 detections. On the same 400 Warblr controls they produce 106 false events versus 96 for BirdNET. The Coal Tit maximum at 4.99 s falls outside the annotated overlap.
+
+The [DRASDIC query-by-example trial](../research/bird-audio/DRASDIC-39.md) scanned the same 39 whole recordings and 400 Warblr controls with three external recordings for each of 25 species. At 0.50 it recovered 0 of 9 misses during overlap and retained 6 of 30 historical detections. Warblr false events reached 828 versus 96 for BirdNET, or 29 for BirdNET restricted to the same 25 species. The Coal Tit exceeded threshold for 40 ms during overlap, below the 500 ms minimum for its prompt.
 
 The [bird-audio collection](../research/bird-audio/RACCOLTA-TELEFONI-10K.md) links species references to individually verified phone recordings and their media licences. File-level background tags, recordists' timing notes and overlapping expert intervals have separate fields for training and held-out evaluation.
 
@@ -58,6 +72,8 @@ The [phone onset benchmark](../research/bird-audio/TEST-INGRESSI-TELEFONI.md) co
 The offline [species recognition experiment](../research/bird-audio/README.md) compares BirdNET and Perch on paired CEB and WABAD clips. Its [follow-up](../research/bird-audio/ADATTAMENTO.md) tests filtering and supervised adaptation on earlier WABAD dates. The [preprocessing experiment](../research/bird-audio/SOLO-VERSO.md) tests separated sources. The [phone study](../research/bird-audio/TELEFONI.md) checks recovery of a second, simultaneously vocalizing species on documented phones, including Italian recordings.
 
 **Working:**
+
+- Trips and the diary now open the phone’s native still camera for lens and RAW selection. After returning to a saved memory, the user can select an image or DNG for a private JPEG copy. Originals stay in the phone gallery. On 2026-11-28 unfiltered `verifyAll` passed on an isolated source copy with software rendering, with 13 F0, 152 JVM and 181 Android tests and four visual checks. Physical realme controls still require a device check. [Photo guide](../GUIDA-FASE-10.md) · [Installable APK](../artifacts/Faunavia-fotocamera-debug.apk).
 
 - The [cross-domain recognition review](../research/bird-audio/METODI-TRASVERSALI.md) identifies six of the 16 missed phone targets with an annotated BirdNET detection elsewhere in the same recording. It proposes local acoustic verification and an independent test on new phones.
 - The [same-recording motif test](../research/bird-audio/RICHIAMI-RIPETUTI.md) gains one secondary species with two extra unmatched suggestions on the 48 historical phone recordings. On 34 new sessions it ties the original on both metrics. BirdNET on the mixture remains the baseline.

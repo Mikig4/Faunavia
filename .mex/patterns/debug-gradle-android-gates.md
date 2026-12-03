@@ -16,7 +16,7 @@ edges:
   - target: context/conventions.md
     condition: before accepting a verification result
 grounds_to: []
-last_updated: 2026-11-10
+last_updated: 2026-11-28
 ---
 
 # Debug Gradle and Android gates
@@ -38,6 +38,8 @@ Source `scripts/android-env.ps1` before every Gradle command. Generated output b
 9. Re-run the focused class if useful, then finish with a full canonical gate. `verifyDevice` also checks that every declared instrumented test ran; `verifyVisual` requires the golden test result.
 
 ## Gotchas
+
+- On the 2026-11-28 headless run, Espresso lost window focus while WindowManager showed the target Activity. InputDispatcher reported `FocusedWindows: <none>` and the device reported no ANR. The original tests passed using a dedicated `ANDROID_AVD_HOME` and `-Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect` for the focused run and unfiltered `verifyAll`. An isolated copy of tracked sources plus feature files kept an unrelated XML in ignored research scratch outside the format scan.
 
 - A managed-device boot snapshot can restore a Launcher3 ANR dialog and steal Activity focus before the first UI tests. On 2026-11-10, two `AnalysisLifecycleTest` cases repeatedly failed in `closeSoftKeyboard`; `adb shell dumpsys window` identified `Application Not Responding: com.android.launcher3`, and `dumpsys activity processes` confirmed `mNotResponding=true`. After the run finished and `adb devices` showed no emulator, only the exact AVD's `snapshots/default_boot` was moved to a recoverable sibling backup. `:app:pixel2Api36Setup --rerun-tasks` regenerated it, and all three focused tests passed unchanged. Preserve a recovery audit, verify paths remain within the intended disposable AVD, and finish with unfiltered `verifyAll`. Do not dismiss or suppress application failures as a workaround. See `artifacts/pending-emulator-recovery.json`.
 - If Gradle cannot delete an old generated output, use a fresh `FAUNAVIA_BUILD_ROOT` outside OneDrive and rerun the canonical gate; preserve the prior output for diagnosis. The 2026-11-10 run used `builds/Faunavia-pending-20261110` after deletion of a generated manifest report failed in the previous build root.

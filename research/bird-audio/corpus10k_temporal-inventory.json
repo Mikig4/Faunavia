@@ -393,7 +393,7 @@
           }
         },
         "manifest": "corpus10k_temporal-ena-20038954-annotations.jsonl.gz",
-        "manifest_sha256": "55b94d9c28fbfdd53b0af5b4e0ea5f1063d480450a11dfb95fd3cd833186c5f7",
+        "manifest_sha256": "660f805437bb42116af39ef8b0c2f16ea7e36474f1607b2f8c5172766bed6bc4",
         "revised_curated_scope": {
           "positive_parents": 1267,
           "multispecies": 1241,
@@ -401,7 +401,7 @@
           "species": 95,
           "timing_rows": 181879,
           "resolved_species_timing_rows": 180311,
-          "currently_verified_local_media_cross_checked": 110,
+          "currently_verified_local_media_cross_checked": 134,
           "background_indicators": 5838
         },
         "annotator_workflow": {
@@ -414,13 +414,14 @@
           "third_round_annotator_in_first_or_second_for_count": 0
         },
         "publication_scope": {
-          "recordings": 110,
-          "multispecies": 110,
-          "overlap_100ms": 110,
-          "background_indicators": 418,
+          "recordings": 134,
+          "multispecies": 134,
+          "overlap_100ms": 134,
+          "background_indicators": 614,
           "audio_join": "id and basename and member CRC-32 and uncompressed bytes verified against local audio"
         },
-        "annotation_plan_sha256": "4c2ad6e5cba850ab5b576dc70be715bdd560636ef00d7a6e4e575abfcc8fabfd"
+        "annotation_plan_sha256": "4c2ad6e5cba850ab5b576dc70be715bdd560636ef00d7a6e4e575abfcc8fabfd",
+        "annotation_plan_local_path": "%LOCALAPPDATA%/Faunavia/datasets/uccelli-10k/ambientali/ena/annotation-plan-20038954.jsonl.gz"
       }
     },
     "jeantet_et_dufourq": {

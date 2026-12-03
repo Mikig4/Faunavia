@@ -14,10 +14,15 @@ import android.os.StatFs
 import it.faunavia.domain.DiaryRepository
 import it.faunavia.domain.ObservationPhoto
 import it.faunavia.domain.UnidentifiedRepository
+import java.io.DataInputStream
+import java.io.EOFException
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
+import java.io.RandomAccessFile
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.security.MessageDigest
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
@@ -39,9 +44,10 @@ internal class PrivatePhotoStore(
 ) {
     companion object {
         const val MAX_INPUT_BYTES = 32L * 1024 * 1024
+        private const val MAX_DNG_BYTES = 128L * 1024 * 1024
         const val MAX_EDGE = 2048
         const val THUMB_EDGE = 320
-        private const val RESERVE_BYTES = 48L * 1024 * 1024
+        private const val OUTPUT_RESERVE_BYTES = 16L * 1024 * 1024
         private const val ORPHAN_GRACE_MILLIS = 24L * 60 * 60 * 1000
     }
 
@@ -61,7 +67,8 @@ internal class PrivatePhotoStore(
         val id = UUID.randomUUID().toString()
         val directory = File(root, "photos")
         if (!directory.exists() && !directory.mkdirs()) throw PhotoFailure("Non riesco a creare lo spazio per le foto.")
-        if (availableBytes() < RESERVE_BYTES) throw PhotoFailure("Spazio insufficiente. Libera spazio e riprova; il ricordo è conservato.")
+        val freeBytes = availableBytes()
+        if (freeBytes < MAX_INPUT_BYTES + OUTPUT_RESERVE_BYTES) throw PhotoFailure("Spazio insufficiente. Libera spazio e riprova; il ricordo è conservato.")
         val staging = File(directory, "$id.source.tmp")
         val image = file("photos/$id.jpg")
         val thumbnail = file("photos/$id-thumb.jpg")
@@ -70,7 +77,13 @@ internal class PrivatePhotoStore(
         var flattened: Bitmap? = null
         var preview: Bitmap? = null
         try {
-            openInput(uri).use { input ->
+            // Recognize the TIFF container from bytes: Files can supply a generic MIME type for DNG.
+            val tiff = openInput(uri).buffered().use { input ->
+                input.mark(4)
+                val header = try { DataInputStream(input).readInt() } catch (_: EOFException) { 0 }
+                input.reset()
+                val isTiff = header == 0x49492A00 || header == 0x4D4D002A
+                val limit = if (isTiff) MAX_DNG_BYTES else MAX_INPUT_BYTES
                 FileOutputStream(staging).use { output ->
                     val buffer = ByteArray(8192)
                     var total = 0L
@@ -78,24 +91,28 @@ internal class PrivatePhotoStore(
                         val count = input.read(buffer)
                         if (count < 0) break
                         total += count
-                        if (total > MAX_INPUT_BYTES) throw PhotoFailure("Foto troppo grande: scegli un file fino a 32 MB.")
+                        if (total > limit) throw PhotoFailure(if (isTiff) "RAW troppo grande. Scegli un JPEG o un DNG fino a 128 MB."
+                            else "Foto troppo grande: scegli un file fino a 32 MB.")
+                        if (total > freeBytes - OUTPUT_RESERVE_BYTES) throw PhotoFailure("Spazio insufficiente per preparare la foto.")
                         output.write(buffer, 0, count)
                     }
                     output.fd.sync()
                 }
+                isTiff
             }
-            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            BitmapFactory.decodeFile(staging.absolutePath, bounds)
-            if (bounds.outWidth <= 0 || bounds.outHeight <= 0 || bounds.outWidth.toLong() * bounds.outHeight > 100_000_000L) {
-                throw PhotoFailure("Immagine non leggibile o troppo grande. Scegli un’altra foto.")
+            val dng = tiff && hasDngVersion(staging)
+            if (!dng && staging.length() > MAX_INPUT_BYTES) throw PhotoFailure("Foto troppo grande: scegli un file fino a 32 MB.")
+            val exif = try { ExifInterface(staging.absolutePath) } catch (failure: IOException) {
+                if (!dng) throw failure
+                null
             }
-            var sample = 1
-            while ((maxOf(bounds.outWidth, bounds.outHeight).toLong() + sample - 1) / sample > MAX_EDGE) sample *= 2
-            val options = BitmapFactory.Options().apply { inSampleSize = sample; inPreferredConfig = Bitmap.Config.ARGB_8888 }
-            decoded = BitmapFactory.decodeFile(staging.absolutePath, options)
-                ?: throw PhotoFailure("Immagine corrotta o formato non supportato.")
-            val orientation = ExifInterface(staging.absolutePath)
-                .getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL).coerceIn(1, 8)
+            decoded = decodePhoto { options -> BitmapFactory.decodeFile(staging.absolutePath, options) }
+                ?: if (dng) {
+                    exif?.thumbnail?.let { jpeg -> decodePhoto { BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size, it) } }
+                        ?: throw PhotoFailure("Il DNG non contiene un’immagine leggibile sul telefono. Scegli una versione JPEG.")
+                } else throw PhotoFailure("Immagine non leggibile o troppo grande. Scegli un’altra foto o una versione JPEG.")
+            val orientation = exif?.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)?.coerceIn(1, 8)
+                ?: ExifInterface.ORIENTATION_NORMAL
             rotated = Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, orientationMatrix(orientation), true)
             flattened = createBitmap(rotated.width, rotated.height)
             Canvas(flattened).apply { drawColor(Color.WHITE); drawBitmap(rotated, 0f, 0f, null) }
@@ -120,6 +137,41 @@ internal class PrivatePhotoStore(
             listOfNotNull(preview, flattened, rotated, decoded).distinct().forEach { it.recycle() }
             if (!removeFile(staging)) throw PhotoFailure("Non riesco a rimuovere la copia temporanea. Riprova dopo aver liberato spazio.")
         }
+    }
+
+    // DNGVersion is required in the first TIFF directory (IFD0). ExifInterface can omit it
+    // from its public attributes even when it has successfully read the image orientation.
+    private fun hasDngVersion(source: File): Boolean = RandomAccessFile(source, "r").use { input ->
+        val length = input.length()
+        if (length < 8) return false
+        val order = if (input.readByte().toInt() == 0x49) ByteOrder.LITTLE_ENDIAN else ByteOrder.BIG_ENDIAN
+        fun readBuffer(size: Int): ByteBuffer {
+            val bytes = ByteArray(size)
+            input.readFully(bytes)
+            return ByteBuffer.wrap(bytes).order(order)
+        }
+        input.seek(4)
+        val directory = readBuffer(4).int.toLong()
+        if (directory !in 8L..(length - 2)) return false
+        input.seek(directory)
+        val entries = readBuffer(2).short.toInt() and 0xffff
+        val size = entries * 12
+        if (size > length - input.filePointer) return false
+        val tags = readBuffer(size)
+        (0 until entries).any { index ->
+            val offset = index * 12
+            tags.getShort(offset) == 0xc612.toShort() && tags.getShort(offset + 2).toInt() == 1 &&
+                tags.getInt(offset + 4) == 4 && tags.get(offset + 8).toInt() > 0
+        }
+    }
+
+    private fun decodePhoto(decode: (BitmapFactory.Options) -> Bitmap?): Bitmap? {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        decode(bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0 || bounds.outWidth.toLong() * bounds.outHeight > 100_000_000L) return null
+        var sample = 1
+        while ((maxOf(bounds.outWidth, bounds.outHeight).toLong() + sample - 1) / sample > MAX_EDGE) sample *= 2
+        return decode(BitmapFactory.Options().apply { inSampleSize = sample; inPreferredConfig = Bitmap.Config.ARGB_8888 })
     }
 
     private fun encode(bitmap: Bitmap, destination: File, quality: Int) {

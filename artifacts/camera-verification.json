@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-28",
+  "apk": "Faunavia-fotocamera-debug.apk",
+  "sha256": "13155a3e7b498af569f01db306f3a28647d606476cff80d60453533950570033",
+  "sameSignerAs": "Faunavia-specie-debug.apk",
+  "gate": "verifyAll",
+  "result": "passed",
+  "environment": "Clean copy of the working sources, API 36 managed Pixel 2, swiftshader_indirect",
+  "tests": { "f0": 13, "jvm": 152, "android": 181, "failures": 0, "errors": 0, "skipped": 0, "visualChecks": 4 },
+  "featureCoverage": [
+    "Trips camera intent, missing handler and retry",
+    "Draft gallery restored after Activity recreation, file picker cancellation and DNG selection",
+    "DNG above 32 MiB imported as an oriented JPEG, backup and restore of private copies, original retained",
+    "Unreadable DNG in either TIFF byte order offers JPEG and leaves the memory intact"
+  ],
+  "conventionChecks": {
+    "uiProviderBoundary": "Passed architectural boundary checks",
+    "importedDataProvenance": "Public data import unchanged. Private photo copies preserve the existing metadata-removal policy",
+    "providerFailureRecovery": "Passed provider fallback tests and camera-unavailable retry test",
+    "observedAndPlausible": "Passed F0 and domain classification tests",
+    "assetSourceAndLicense": "Original synthetic DNG with CC0 provenance and SHA-256 documented beside the test fixture",
+    "geometryAndRanking": "Passed existing deterministic route and plausibility tests"
+  },
+  "physicalDevice": "No realme connected over ADB. Native lens selection and optical 3.5x RAW capture remain unverified."
+}

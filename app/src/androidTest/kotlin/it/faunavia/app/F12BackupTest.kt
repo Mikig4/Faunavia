@@ -146,6 +146,31 @@ class F12BackupTest {
         assertFalse(context.databaseList().any { it.startsWith("backup-stage-") })
     }
 
+    @Test fun rawImportAboveRegularPhotoLimitBacksUpOnlyOrientedPrivateJpegs() = runBlocking<Unit> {
+        val original = InstrumentationRegistry.getInstrumentation().context.assets.open("camera/synthetic.dng").use { it.readBytes() }
+        image.writeBytes(original)
+        java.io.RandomAccessFile(image, "rw").use { it.setLength(PrivatePhotoStore.MAX_INPUT_BYTES + 1) }
+        source.unidentified.save(UnidentifiedInput("raw", f8bNow, zone))
+        val manager = MemoryPhotos(sourcePhotos, source.diary, source.unidentified)
+        val photo = manager.attach("raw", android.net.Uri.fromFile(image))
+        assertEquals("image/jpeg", photo.mimeType)
+        assertTrue(photo.height > photo.width)
+        val stored = sourcePhotos.file(photo.relativePath)
+        assertNull(androidx.exifinterface.media.ExifInterface(stored).getAttribute(androidx.exifinterface.media.ExifInterface.TAG_MAKE))
+        val archive = exported()
+        val files = entries(archive)
+        assertEquals(2, files.keys.count { it.startsWith("photos/") })
+        assertTrue(files.filterKeys { it.startsWith("photos/") }.values.all { it[0] == 0xff.toByte() && it[1] == 0xd8.toByte() })
+        assertFalse(files.keys.any { it.endsWith(".dng", ignoreCase = true) })
+        targetArchive.restore(targetArchive.prepare(ByteArrayInputStream(archive)))
+        val restored = target.unidentified.photos("raw").single()
+        assertArrayEquals(stored.readBytes(), targetPhotos.file(restored.relativePath).readBytes())
+        assertNotNull(targetPhotos.load(restored, true)?.also { it.recycle() })
+        assertTrue(manager.delete("raw", photo.id))
+        assertEquals(PrivatePhotoStore.MAX_INPUT_BYTES + 1, image.length())
+        assertArrayEquals(original, image.inputStream().use { input -> ByteArray(original.size).also { java.io.DataInputStream(input).readFully(it) } })
+    }
+
     @Test fun emptyArchiveRestoresAnEmptyFreshInstallation() = runBlocking<Unit> {
         val archive = exported()
         val prepared = targetArchive.prepare(ByteArrayInputStream(archive))

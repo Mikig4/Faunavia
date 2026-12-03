@@ -160,6 +160,29 @@ class TripScreenUiTest {
         assertEquals(trip.destination, saved.destination)
     }
 
+    @Test fun quickCameraOpensStillPhotoModeWithoutCreatingAMemoryAndHandlesUnavailableCamera() {
+        val attempts = mutableListOf<Intent>()
+        val cameraContext = object : ContextWrapper(composeRule.activity) {
+            override fun startActivity(intent: Intent) {
+                attempts.add(intent)
+                if (attempts.size == 1) throw ActivityNotFoundException("fixture")
+            }
+        }
+        composeRule.setContent {
+            CompositionLocalProvider(LocalContext provides cameraContext) {
+                FaunaviaTheme { TripsScreen(local.trips, local.diary, local.unidentified, local.catalogue,
+                    F8BOfflineTaxonomy(), PlaceSearch { PlaceSearchResult.Unavailable() }, f8bExplorer(provider), local.routes, fakeMap) }
+            }
+        }
+        composeRule.onNodeWithTag("pro-camera").performClick()
+        composeRule.onNodeWithTag("pro-camera-error").assertIsDisplayed()
+        composeRule.onNodeWithTag("pro-camera").performClick()
+        composeRule.onNodeWithTag("pro-camera-error").assertDoesNotExist()
+        assertEquals(List(2) { android.provider.MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA }, attempts.map { it.action })
+        assertTrue(attempts.all { it.data == null && it.extras == null })
+        assertTrue(runBlocking { local.diary.list().isEmpty() && local.unidentified.list().isEmpty() })
+    }
+
     @Test fun mapsButtonSendsOnlyTheConfirmedPointThroughAndroidAndShowsMissingHandler() {
         var opened: Intent? = null
         val failingContext = object : ContextWrapper(context) {

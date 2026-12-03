@@ -6,6 +6,8 @@ Le parole chiave hanno prodotto una coda di candidati. La revisione ha accettato
 
 `core_plan` riporta i piani che includono l'ID. `materialized` indica la disponibilità verificata tramite inventario e percorso locale. Le righe materializzate riportano anche `audio_file`, `audio_member` per eventuali ZIP e `audio_sha256`. I testi selezionati restano disponibili per gli ID in attesa di audio. Il lotto appartiene ai positivi con un rumore riportato.
 
+La scansione ha esaminato 22.608 telefoni idonei e ha prodotto 1.369 frammenti candidati su 1.284 ID. L'export comprende 84 etichette riportate su 77 ID, di cui 66 nel piano `telefoni-completo`. I 16 file disponibili nell'inventario al momento della verifica corrispondono tutti ai loro SHA-256. In 14 file il catalogo nomina almeno una specie di sfondo. Il registratore dichiara il filtraggio in 27 righe e l'assenza di editing in una riga.
+
 Per aggiornare il join con una versione successiva dell'inventario, lo script rilegge l'archivio e verifica che gli estratti esportati corrispondano ancora alle note del registratore.
 
 ```powershell

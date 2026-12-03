@@ -1,0 +1,1974 @@
+{
+	"version":	1,
+	"nodes":	[{
+			"id":	"app",
+			"title":	"Applicazione Android e navigazione",
+			"parent":	"",
+			"description":	"Punto di ingresso e composizione delle dipendenze. Viaggi è la schermata iniziale. Diario, Catalogo e Impostazioni sono destinazioni principali, mentre Risultati e Percorsi si raggiungono da Viaggi. Il manifest e il modulo app identificano la build 0.17.5-species-diary (27).",
+			"x":	0,
+			"y":	0,
+			"requirements":	[{
+					"id":	"4bac94eb-c63e-46b6-8a8c-634534807eb7",
+					"title":	"Avviare da Viaggi e raggiungere le destinazioni secondarie",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/FaunaviaApp.kt",
+					"evidence":	"Osservato. Il NavHost parte da Viaggi, ripristina lo stato delle destinazioni principali e collega Risultati e Percorsi al flusso del viaggio.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"5ef0a0c8-c120-4173-97ae-a13df922216d",
+					"title":	"Comporre servizi e repository all'avvio",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/FaunaviaApplication.kt",
+					"evidence":	"Osservato. L'Application costruisce su richiesta repository, gateway, servizi e gestori di file privati.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"e64edac1-be8f-4e5d-945c-d47b3f5f17b1",
+					"title":	"Aprire il riepilogo direttamente dalla notifica",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/MainActivity.kt",
+					"evidence":	"Osservato. L'Activity legge la destinazione della notifica sia al primo avvio sia quando riceve un nuovo intent.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["trips", "explore", "route", "geo", "maps", "diary", "taxonomy", "profiles", "occ", "store", "media", "remind", "backup"],
+			"stack":	[{
+					"name":	"Kotlin 2.3.21",
+					"category":	"Linguaggio",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/MainActivity.kt",
+							"reason":	"Implementa l'Activity principale."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Android SDK",
+					"category":	"Piattaforma",
+					"evidence":	[{
+							"path":	"app/build.gradle.kts",
+							"reason":	"Configura minSdk 26, targetSdk 37, compileSdk 37.2 e Build Tools 36.0.0."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Jetpack Compose / Material 3",
+					"category":	"Framework UI",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/FaunaviaApp.kt",
+							"reason":	"Compone tema, scaffold, barra e destinazioni."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Navigation Compose 2.9.6",
+					"category":	"Libreria",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/FaunaviaApp.kt",
+							"reason":	"Gestisce NavHost e back stack."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"AndroidX Activity Compose",
+					"category":	"Libreria",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/MainActivity.kt",
+							"reason":	"Monta la UI Compose nell'Activity tramite setContent."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"domain",
+			"title":	"Modelli e contratti di dominio",
+			"parent":	"",
+			"description":	"Tipi e invarianti condivisi per coordinate, taxa, provenienza, evidenze, viaggi, osservazioni, bozze, media e preferenze. Le interfacce dei repository costituiscono il confine usato dai casi d'uso.",
+			"x":	252,
+			"y":	0,
+			"requirements":	[{
+					"id":	"e9e6b2d7-f0aa-4c3a-a0c0-880b09aae8db",
+					"title":	"Validare identità tassonomica, provenienza e osservazioni",
+					"state":	"complete",
+					"file":	"core/domain/src/main/kotlin/it/faunavia/domain/local-models.kt",
+					"evidence":	"Osservato. I modelli tipizzano fonte, data, licenza e qualità. L'osservazione conserva un riferimento al taxon e vincoli sui dati del singolo incontro.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"9b6ac5e8-c83a-4b55-8e3e-d5cacfef2fde",
+					"title":	"Validare date, tappe e ambito del viaggio",
+					"state":	"complete",
+					"file":	"core/domain/src/main/kotlin/it/faunavia/domain/trip-models.kt",
+					"evidence":	"Osservato. I tipi distinguono viaggio, tappa e uscita e verificano coerenza di giorni e tracciati.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"d728b9aa-dbdc-49bd-8c04-78226de7778f",
+					"title":	"Esporre contratti locali indipendenti da Android",
+					"state":	"complete",
+					"file":	"core/domain/build.gradle.kts",
+					"evidence":	"Osservato. Il modulo è JVM e il manifest Gradle non dichiara dipendenze applicative Android.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	[],
+			"stack":	[{
+					"name":	"Kotlin/JVM",
+					"category":	"Linguaggio",
+					"evidence":	[{
+							"path":	"core/domain/build.gradle.kts",
+							"reason":	"Compila il modulo di dominio come Kotlin JVM."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"JDK 17",
+					"category":	"Toolchain",
+					"evidence":	[{
+							"path":	"core/domain/build.gradle.kts",
+							"reason":	"Imposta la toolchain JVM del dominio a 17."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"net",
+			"title":	"Trasporto HTTP condiviso",
+			"parent":	"",
+			"description":	"Trasporto sincrono per gli adapter dei provider. Ogni adapter sceglie politiche di richiesta e di errore per il proprio servizio.",
+			"x":	504,
+			"y":	0,
+			"requirements":	[{
+					"id":	"1fc49b90-944f-4c6a-ab6f-0e6f6fbdc9c8",
+					"title":	"Trasportare risposte JSON con limiti configurabili",
+					"state":	"complete",
+					"file":	"core/network/src/main/kotlin/it/faunavia/network/json-http.kt",
+					"evidence":	"Osservato. Espone GET e POST con timeout, limiti in byte o caratteri, stato HTTP, Retry-After e rilascio della connessione.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"13182ca6-306d-4491-9d8a-a4ec389b2fb7",
+					"title":	"Verificare il trasporto con connessioni sostituibili",
+					"state":	"complete",
+					"file":	"core/network/src/test/kotlin/it/faunavia/network/JsonHttpTransportTest.kt",
+					"evidence":	"Osservato. La suite usa connessioni controllate per esercitare il contratto senza dipendere dai provider reali.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	[],
+			"stack":	[{
+					"name":	"Kotlin/JVM",
+					"category":	"Linguaggio",
+					"evidence":	[{
+							"path":	"core/network/build.gradle.kts",
+							"reason":	"Configura il modulo JVM del trasporto."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"HttpURLConnection",
+					"category":	"API JDK",
+					"evidence":	[{
+							"path":	"core/network/src/main/kotlin/it/faunavia/network/json-http.kt",
+							"reason":	"Apre la connessione, configura GET o POST e legge il corpo in modo limitato."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"store",
+			"title":	"Persistenza locale e migrazioni",
+			"parent":	"",
+			"description":	"Fonte locale per catalogo selezionato, diario, viaggi, uscite, desideri e impostazioni. Room conserva anche riferimenti ai file privati e una cache separata per le occorrenze dei provider.",
+			"x":	0,
+			"y":	137,
+			"requirements":	[{
+					"id":	"f60f0d36-9758-4444-88c8-8b52f6589f0b",
+					"title":	"Aprire e migrare il database fino allo schema 12",
+					"state":	"complete",
+					"file":	"core/local/src/main/kotlin/it/faunavia/local/faunavia-database.kt",
+					"evidence":	"Osservato. Il database esporta lo schema e registra migrazioni esplicite da 1 a 12.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"5eaf7585-1190-40e3-899b-b77a0048aea1",
+					"title":	"Preservare incontri esistenti e allegati nella migrazione del nome personale",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/PersonalCommonNameMigrationTest.kt",
+					"evidence":	"Osservato nel test sorgente. Una base schema 11 popolata conserva ricordi e media e il nuovo campo inizia vuoto.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"521d5c9f-6207-435b-a47f-262d8ef45803",
+					"title":	"Mantenere riferimenti e scritture coerenti",
+					"state":	"complete",
+					"file":	"core/local/src/main/kotlin/it/faunavia/local/repositories.kt",
+					"evidence":	"Osservato. I repository centralizzano mapping e scritture transazionali, inclusa la conversione delle bozze.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["domain", "occ"],
+			"stack":	[{
+					"name":	"Kotlin",
+					"category":	"Linguaggio",
+					"evidence":	[{
+							"path":	"core/local/src/main/kotlin/it/faunavia/local/repositories.kt",
+							"reason":	"Implementa i repository Android e i mapper invocati nelle operazioni locali."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Room 2.8.4 / SQLite",
+					"category":	"Database",
+					"evidence":	[{
+							"path":	"core/local/src/main/kotlin/it/faunavia/local/faunavia-database.kt",
+							"reason":	"Definisce il database Room, le migrazioni e i vincoli SQLite."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"KSP 2.3.6",
+					"category":	"Strumento",
+					"evidence":	[{
+							"path":	"core/local/build.gradle.kts",
+							"reason":	"Esegue il compilatore Room per il modulo di persistenza."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Kotlin Coroutines 1.10.2",
+					"category":	"Libreria",
+					"evidence":	[{
+							"path":	"core/local/src/main/kotlin/it/faunavia/local/repositories.kt",
+							"reason":	"Sposta le operazioni dei repository sul dispatcher di I/O."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"geo",
+			"title":	"Ricerca geografica e conferma del luogo",
+			"parent":	"",
+			"description":	"Risoluzione per nome e inserimento manuale di coordinate. Un luogo confermato può alimentare il viaggio o l'esplorazione. Per regioni e paesi l'analisi naturalistica usa un campione spaziale dichiarato.",
+			"x":	252,
+			"y":	137,
+			"requirements":	[{
+					"id":	"1f5e0726-c383-42c0-950d-298974d4b7bf",
+					"title":	"Cercare un luogo solo su invio esplicito e richiedere conferma",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/ExplorationScreenUiTest.kt",
+					"evidence":	"Osservato nel test sorgente. Un nome ambiguo richiede conferma e la ricerca presenta esplicitamente la copertura campionata.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"1afd68e6-aa69-40c9-ab4d-1fcf00da3486",
+					"title":	"Riutilizzare i risultati geografici recenti e mantenere le coordinate manuali",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/PlaceCachePreferences.kt",
+					"evidence":	"Osservato. La cache privata rilegge candidati pubblici già acquisiti per 30 giorni. I test dell'esplorazione prevedono l'inserimento di coordinate quando il geocoder fallisce.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["domain", "route", "net"],
+			"stack":	[{
+					"name":	"Kotlin / kotlinx.serialization JSON",
+					"category":	"Linguaggio e libreria",
+					"evidence":	[{
+							"path":	"core/exploration/src/main/kotlin/it/faunavia/exploration/PlaceSearch.kt",
+							"reason":	"Normalizza punto, riquadro e tipologia dei candidati JSON."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Nominatim",
+					"category":	"Servizio",
+					"evidence":	[{
+							"path":	"core/exploration/src/main/kotlin/it/faunavia/exploration/PlaceSearch.kt",
+							"reason":	"Configura la ricerca nominativa con limite di risultati e richieste distanziate."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Android SharedPreferences",
+					"category":	"API piattaforma",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/PlaceCachePreferences.kt",
+							"reason":	"Conserva i candidati geografici e la data della cache."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"gps",
+			"title":	"Posizione corrente del dispositivo",
+			"parent":	"geo",
+			"description":	"Ingresso facoltativo previsto per ottenere un punto dal dispositivo e passarlo allo stesso flusso che accetta coordinate manuali.",
+			"x":	0,
+			"y":	0,
+			"requirements":	[{
+					"id":	"84526ab5-d2ea-492e-a365-b7ddc2db3ffc",
+					"title":	"Acquisire la posizione corrente con permesso Android",
+					"state":	"absent",
+					"file":	"01 - Obiettivo e requisiti.md",
+					"evidence":	"Documentato come estensione da completare. Il manifest attuale e gli ingressi esaminati confermano la disponibilità di coordinate manuali e l'assenza dell'adapter di posizione.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	[],
+			"stack":	[]
+		}, {
+			"id":	"route",
+			"title":	"Percorsi e geometria di analisi",
+			"parent":	"",
+			"description":	"Trasforma un punto o una traccia segmentata in un'area interrogabile. Il flusso Percorsi può anche salvare una geometria riusabile.",
+			"x":	504,
+			"y":	137,
+			"requirements":	[{
+					"id":	"db9ca61b-d594-4504-ba3a-57e985c79127",
+					"title":	"Analizzare prima del salvataggio e deduplicare la geometria",
+					"state":	"complete",
+					"file":	"core/route/src/main/kotlin/it/faunavia/route/route-import-service.kt",
+					"evidence":	"Osservato. Il servizio valida e analizza prima di scrivere e riapre un percorso esistente se ha la stessa impronta geometrica.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["domain"],
+			"stack":	[{
+					"name":	"Kotlin/JVM",
+					"category":	"Linguaggio",
+					"evidence":	[{
+							"path":	"core/route/build.gradle.kts",
+							"reason":	"Configura il modulo del motore e del servizio di importazione su JVM."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"route-input",
+			"title":	"Acquisizione e parsing di punti e tracce",
+			"parent":	"route",
+			"description":	"Acquisisce coordinate o un documento Android. Normalizza la geometria in WGS84 e conserva la separazione dei segmenti.",
+			"x":	0,
+			"y":	0,
+			"requirements":	[{
+					"id":	"e4f28b73-6064-42a3-82f7-640cf4fccccd",
+					"title":	"Importare GPX e GeoJSON con validazione esplicita",
+					"state":	"complete",
+					"file":	"core/route/src/main/kotlin/it/faunavia/route/route-parser.kt",
+					"evidence":	"Osservato. Il parser legge segmenti GPX e linee GeoJSON, controlla coordinate e sistema di riferimento e rifiuta documenti non validi.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"b60b791e-eb2c-40df-8567-453a57f1c696",
+					"title":	"Aprire i documenti mediante il selettore Android",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/RouteScreen.kt",
+					"evidence":	"Osservato. La schermata usa OpenDocument e legge il contenuto tramite il resolver Android.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["domain"],
+			"stack":	[{
+					"name":	"Kotlin",
+					"category":	"Linguaggio",
+					"evidence":	[{
+							"path":	"core/route/src/main/kotlin/it/faunavia/route/route-parser.kt",
+							"reason":	"Implementa i parser e i controlli di normalizzazione."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"JAXP / DOM",
+					"category":	"API JDK",
+					"evidence":	[{
+							"path":	"core/route/src/main/kotlin/it/faunavia/route/route-parser.kt",
+							"reason":	"Legge l'XML dei documenti GPX."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"kotlinx.serialization JSON 1.8.1",
+					"category":	"Libreria",
+					"evidence":	[{
+							"path":	"core/route/src/main/kotlin/it/faunavia/route/route-parser.kt",
+							"reason":	"Decodifica strutture e coordinate GeoJSON."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Android Storage Access Framework",
+					"category":	"API piattaforma",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/RouteScreen.kt",
+							"reason":	"Seleziona e legge il documento alla richiesta dell'utente."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"corridor",
+			"title":	"Campionamento, corridoio e griglia",
+			"parent":	"route",
+			"description":	"Campiona la traccia per distanza, elabora il corridoio in EPSG:3035 e restituisce porzioni, celle, blocchi interrogabili e impronte deterministiche.",
+			"x":	252,
+			"y":	0,
+			"requirements":	[{
+					"id":	"08f9a085-13c5-4410-aa9b-6dedf8781654",
+					"title":	"Costruire copertura metrica senza unire segmenti discontinui",
+					"state":	"complete",
+					"file":	"core/route/src/test/kotlin/it/faunavia/route/RouteEngineTest.kt",
+					"evidence":	"Osservato nel test sorgente. Sono coperti tracce disgiunte, cerchio attorno a un punto, celle, blocchi e variazioni dell'impronta al cambio di configurazione.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"02a04124-d025-4f23-a3f4-499c63b55ae5",
+					"title":	"Rifiutare esplicitamente geometrie fuori dal perimetro europeo",
+					"state":	"complete",
+					"file":	"core/route/src/main/kotlin/it/faunavia/route/route-engine.kt",
+					"evidence":	"Osservato. Il motore segnala le tracce fuori dall'area EPSG:3035 e quelle che attraversano l'antimeridiano.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["route-input", "domain"],
+			"stack":	[{
+					"name":	"Kotlin/JVM",
+					"category":	"Linguaggio",
+					"evidence":	[{
+							"path":	"core/route/src/main/kotlin/it/faunavia/route/route-engine.kt",
+							"reason":	"Implementa in Kotlin proiezione, campionamento e aggregazione metrica."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"EPSG:3035",
+					"category":	"Standard geospaziale",
+					"evidence":	[{
+							"path":	"core/route/src/main/kotlin/it/faunavia/route/route-engine.kt",
+							"reason":	"È il sistema metrico usato dal motore per corridoio e griglia."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"occ",
+			"title":	"Gateway delle segnalazioni faunistiche",
+			"parent":	"",
+			"description":	"Converge sui record normalizzati di GBIF e NNB. Riceve porzioni e riquadri aggregati del corridoio e restituisce origine della risposta, record e fallimenti dei provider.",
+			"x":	0,
+			"y":	274,
+			"requirements":	[{
+					"id":	"5a9cc79a-fdf9-48e7-aace-4ac987e5bd67",
+					"title":	"Deduplicare i risultati per provider e identificativo",
+					"state":	"complete",
+					"file":	"core/occurrence/src/main/kotlin/it/faunavia/occurrence/occurrence-gateway.kt",
+					"evidence":	"Osservato. Il gateway accorpa risposte spaziali sovrapposte mantenendo separata l'identità dei record di provider diversi.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"610113c8-d928-439c-b68a-ce0ba4926244",
+					"title":	"Gestire cache, tentativi limitati e risultati parziali",
+					"state":	"complete",
+					"file":	"core/occurrence/src/test/kotlin/it/faunavia/occurrence/OccurrenceGatewayTest.kt",
+					"evidence":	"Osservato nel test sorgente. Cache fresca, recupero dopo rate limit e ripiego esplicito su cache scaduta sono casi distinti. Il gateway imposta sei ore di validità predefinita.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["route", "domain"],
+			"stack":	[{
+					"name":	"Kotlin/JVM",
+					"category":	"Linguaggio",
+					"evidence":	[{
+							"path":	"core/occurrence/build.gradle.kts",
+							"reason":	"Compila il gateway nel modulo JVM delle occorrenze."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Kotlin Coroutines",
+					"category":	"Libreria",
+					"evidence":	[{
+							"path":	"core/occurrence/src/main/kotlin/it/faunavia/occurrence/occurrence-gateway.kt",
+							"reason":	"Gestisce l'attesa sospendibile tra i tentativi."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"gbif-occ",
+			"title":	"Adapter GBIF Occurrence",
+			"parent":	"occ",
+			"description":	"Interroga le segnalazioni storiche GBIF in unità spaziali limitate e ne conserva l'identità e la provenienza.",
+			"x":	0,
+			"y":	0,
+			"requirements":	[{
+					"id":	"7ea9f761-b957-48ac-a745-cb64d594c23b",
+					"title":	"Usare poligoni o riquadri con paginazione limitata",
+					"state":	"complete",
+					"file":	"core/occurrence/src/main/kotlin/it/faunavia/occurrence/gbif-occurrence-provider.kt",
+					"evidence":	"Osservato. Oltre la soglia configurata di vertici passa ai riquadri dei blocchi e normalizza data, licenza e qualità del dato disponibile.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["corridor", "net", "domain"],
+			"stack":	[{
+					"name":	"Kotlin / kotlinx.serialization JSON",
+					"category":	"Linguaggio e libreria",
+					"evidence":	[{
+							"path":	"core/occurrence/src/main/kotlin/it/faunavia/occurrence/gbif-occurrence-provider.kt",
+							"reason":	"Decodifica i record e costruisce il modello normalizzato."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"GBIF Occurrence API v1",
+					"category":	"Servizio",
+					"evidence":	[{
+							"path":	"core/occurrence/src/main/kotlin/it/faunavia/occurrence/gbif-occurrence-provider.kt",
+							"reason":	"Configura l'endpoint di ricerca e il parametro geometry."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"nnb-occ",
+			"title":	"Adapter NNB ISPRA",
+			"parent":	"occ",
+			"description":	"Interroga il WFS di Network Nazionale della Biodiversità con riquadri aggregati. La disponibilità di una licenza di riuso resta verificabile per dataset.",
+			"x":	252,
+			"y":	0,
+			"requirements":	[{
+					"id":	"24ccd712-7fad-477b-bb0d-09f9dc7aa4a7",
+					"title":	"Normalizzare i record WFS e dichiarare le informazioni mancanti",
+					"state":	"complete",
+					"file":	"core/occurrence/src/main/kotlin/it/faunavia/occurrence/nnb-occurrence-provider.kt",
+					"evidence":	"Osservato. Richiede GeoJSON per riquadro e registra esplicitamente l'assenza di una licenza per record e dell'incertezza sulle coordinate.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"0d0e668e-de7f-46b0-a7ac-689e64d5b767",
+					"title":	"Accertare condizioni di riuso specifiche per dataset",
+					"state":	"unknown",
+					"file":	".mex/ROUTER.md",
+					"evidence":	"Documentato in MEX come punto aperto. I record conservano l'avviso e non provano che il riuso del singolo dataset sia autorizzato.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["corridor", "net", "domain"],
+			"stack":	[{
+					"name":	"Kotlin / kotlinx.serialization JSON",
+					"category":	"Linguaggio e libreria",
+					"evidence":	[{
+							"path":	"core/occurrence/src/main/kotlin/it/faunavia/occurrence/nnb-occurrence-provider.kt",
+							"reason":	"Decodifica risposte geografiche e costruisce record con provenienza."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"NNB ISPRA / GeoServer WFS 2.0.0",
+					"category":	"Servizio",
+					"evidence":	[{
+							"path":	"core/occurrence/src/main/kotlin/it/faunavia/occurrence/nnb-occurrence-provider.kt",
+							"reason":	"Configura il servizio WFS e i parametri geografici di ricerca."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"evidence",
+			"title":	"Valutazione delle evidenze e plausibilità",
+			"parent":	"",
+			"description":	"Valuta le segnalazioni utilizzabili e le eventuali prove di areale e habitat. Produce un livello spiegabile con fonti, stagionalità e disponibilità dei dati di osservabilità.",
+			"x":	252,
+			"y":	274,
+			"requirements":	[{
+					"id":	"9030ae7f-a6a5-4027-840f-477c2aa07f27",
+					"title":	"Distinguere documentato, plausibile e insufficiente",
+					"state":	"complete",
+					"file":	"core/plausibility/src/main/kotlin/it/faunavia/plausibility/plausibility-engine.kt",
+					"evidence":	"Osservato. Una segnalazione utilizzabile può documentare il taxon. La plausibilità richiede contemporaneamente areale e habitat compatibili.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"48bbeca1-6589-41ad-846e-b34e3c036fc0",
+					"title":	"Trattare età, stagione e Natura 2000 con ruoli distinti",
+					"state":	"complete",
+					"file":	"core/plausibility/src/test/kotlin/it/faunavia/plausibility/PlausibilityEngineTest.kt",
+					"evidence":	"Osservato nel test sorgente. Una segnalazione troppo vecchia rimane storica, la stagione modifica la confidenza e il contesto Natura 2000 non cambia il livello di evidenza.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"9a65da40-e64b-4f1c-bce1-63aa458964a7",
+					"title":	"Ordinare i risultati con un punteggio multifattoriale",
+					"state":	"partial",
+					"file":	"core/exploration/src/main/kotlin/it/faunavia/exploration/ExplorationService.kt",
+					"evidence":	"Documentato in 01 - Obiettivo e requisiti.md. Il motore applica criteri espliciti di recenza e qualità, mentre il servizio ordina i taxa per livello e nome scientifico. Il punteggio composto previsto non governa l'ordinamento osservato.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["domain", "occ"],
+			"stack":	[{
+					"name":	"Kotlin/JVM",
+					"category":	"Linguaggio",
+					"evidence":	[{
+							"path":	"core/plausibility/src/main/kotlin/it/faunavia/plausibility/plausibility-engine.kt",
+							"reason":	"Implementa le regole di valutazione e le spiegazioni deterministiche."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"institutional",
+			"title":	"Adapter istituzionali per areale e habitat",
+			"parent":	"evidence",
+			"description":	"Prepara dati di distribuzione EEA, associazioni specie–ecosistema MAES e campioni grezzi CLCplus per il motore. Il contesto MEX documenta che endpoint e corrispondenza ecologica per la copertura del suolo sono ancora aperti.",
+			"x":	0,
+			"y":	0,
+			"requirements":	[{
+					"id":	"a74f931c-6fce-4289-992e-88704415cb4c",
+					"title":	"Normalizzare areali istituzionali e associazioni di habitat",
+					"state":	"complete",
+					"file":	"core/plausibility/src/test/kotlin/it/faunavia/plausibility/InstitutionalAdaptersTest.kt",
+					"evidence":	"Osservato nel test sorgente. Le fixture articolo 12, articolo 17 e MAES verificano versioni, query limitate e distinzione tra areali, associazioni e occorrenze.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"948a7e12-5f0a-4eab-b97b-8543b91a4e1b",
+					"title":	"Usare una copertura del suolo equivalente con corrispondenza ecologica curata",
+					"state":	"partial",
+					"file":	"core/plausibility/src/main/kotlin/it/faunavia/plausibility/institutional-adapters.kt",
+					"evidence":	"Osservato. L'adapter legge campioni grezzi da un endpoint configurabile. MEX registra come aperti l'endpoint operativo e la corrispondenza CLCplus–MAES. La fixture 2021 non prova la compatibilità di habitat.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["net", "domain"],
+			"stack":	[{
+					"name":	"Kotlin / kotlinx.serialization JSON",
+					"category":	"Linguaggio e libreria",
+					"evidence":	[{
+							"path":	"core/plausibility/src/main/kotlin/it/faunavia/plausibility/institutional-adapters.kt",
+							"reason":	"Decodifica risposte e fixture istituzionali."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"EEA Article 12/17 / ArcGIS REST",
+					"category":	"Servizio",
+					"evidence":	[{
+							"path":	"core/plausibility/src/main/kotlin/it/faunavia/plausibility/institutional-adapters.kt",
+							"reason":	"Dichiara le configurazioni dei due endpoint di areale."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"MAES / CLCplus Backbone",
+					"category":	"Fonte dati",
+					"evidence":	[{
+							"path":	"core/plausibility/src/test/kotlin/it/faunavia/plausibility/InstitutionalAdaptersTest.kt",
+							"reason":	"Le fixture verificano i contratti per matrice specie–ecosistemi e classi grezze di copertura."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"explore",
+			"title":	"Esplorazione naturalistica e risultati",
+			"parent":	"",
+			"description":	"Flusso da luogo confermato, manuale, percorso importato o percorso salvato a periodo e raggio, ricerca, valutazione e risultati. Lo stesso servizio alimenta il viaggio.",
+			"x":	504,
+			"y":	274,
+			"requirements":	[{
+					"id":	"d0b37cda-f5fc-4852-983e-ef2791f06d96",
+					"title":	"Analizzare un punto o una traccia e distinguere le condizioni di risposta",
+					"state":	"complete",
+					"file":	"core/exploration/src/main/kotlin/it/faunavia/exploration/ExplorationService.kt",
+					"evidence":	"Osservato. Il servizio calcola l'area, interroga il gateway e restituisce esito indisponibile oppure taxa raggruppati con origine, parzialità e numero di record non classificati.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"88324507-5909-49d0-86b8-2c8e6c919612",
+					"title":	"Mostrare risultati spiegabili con filtri di evidenza e ripiego testuale",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/ExplorationScreen.kt",
+					"evidence":	"Osservato. La schermata valida periodo e raggio, espone vista tipica e completa e mostra livello, fonti e spiegazioni.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"f4582a6a-0c46-46e0-b07b-77cd0c5e80c3",
+					"title":	"Completare i filtri per gruppo animale e habitat",
+					"state":	"partial",
+					"file":	"app/src/main/kotlin/it/faunavia/app/ExplorationScreen.kt",
+					"evidence":	"Documentato nei requisiti di prodotto. Nel sorgente sono disponibili il periodo di analisi, il filtro per evidenza e la vista tipica. I filtri espliciti per gruppo e habitat restano da completare.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"1a43835a-419b-43ab-ab89-53dbca639c7b",
+					"title":	"Applicare areale e habitat istituzionali nella ricerca Android",
+					"state":	"partial",
+					"file":	"core/exploration/src/main/kotlin/it/faunavia/exploration/ExplorationService.kt",
+					"evidence":	"Osservato. Il servizio invoca il motore con periodo e occorrenze. Gli adapter istituzionali esistono, ma questa chiamata non fornisce areale né habitat all'analisi corrente.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"e751376f-c885-47fe-b446-331068f729f5",
+					"title":	"Mantenere analisi e risultati durante la ricreazione dell'Activity",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/AnalysisViewModel.kt",
+					"evidence":	"Osservato. Il ViewModel conserva il lavoro e gli esiti del caso d'uso durante un cambio di configurazione.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["geo", "route", "occ", "evidence", "maps", "profiles", "store"],
+			"stack":	[{
+					"name":	"Kotlin / Jetpack Compose",
+					"category":	"Linguaggio e framework UI",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/ExplorationScreen.kt",
+							"reason":	"Implementa l'ingresso di ricerca e la presentazione degli esiti."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"AndroidX Lifecycle ViewModel / Coroutines",
+					"category":	"Libreria",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/AnalysisViewModel.kt",
+							"reason":	"Mantiene job ed esiti nello scope del ViewModel."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"maps",
+			"title":	"Mappe e rappresentazione geografica",
+			"parent":	"",
+			"description":	"Adapter cartografici Android per corridoio, itinerari scelti, incontri personali e densità storica delle segnalazioni. La disponibilità delle tile è separata da quella dei dati e della lista.",
+			"x":	0,
+			"y":	411,
+			"requirements":	[{
+					"id":	"f9569360-8be1-458b-9ee9-2eef31ba97d3",
+					"title":	"Rendere i diversi livelli geografici con attribuzione",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/ExplorationMapAdapter.kt",
+					"evidence":	"Osservato. Adapter distinti compongono stili per corridoio, tracciato, incontri personali e densità GBIF.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"45e45d8a-ce53-42de-a24e-46e4f0faafa3",
+					"title":	"Preservare i risultati quando mancano le tile",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/ExplorationScreenUiTest.kt",
+					"evidence":	"Osservato nel test sorgente. La mancanza di tile lascia disponibili i risultati testuali.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["route", "domain"],
+			"stack":	[{
+					"name":	"Kotlin / Compose AndroidView",
+					"category":	"Linguaggio e framework UI",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/ExplorationMapAdapter.kt",
+							"reason":	"Integra la vista nativa della mappa e il suo ciclo di vita nella UI."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"MapLibre Native Android OpenGL 13.6.1",
+					"category":	"SDK",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/ExplorationMapAdapter.kt",
+							"reason":	"Crea MapView e gestisce stili, camera e limiti geografici."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"OkHttp 4.12.0",
+					"category":	"Libreria",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/ExplorationMapAdapter.kt",
+							"reason":	"Configura cache HTTP da 64 MiB e User-Agent delle richieste di tile."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"OpenStreetMap raster",
+					"category":	"Servizio",
+					"evidence":	[{
+							"path":	"app/src/main/assets/osm-raster-style.json",
+							"reason":	"Configura tile raster e attribuzione della base cartografica."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"trips",
+			"title":	"Pianificazione di viaggi e tappe",
+			"parent":	"",
+			"description":	"Ingresso principale del prodotto. Un viaggio salva una destinazione confermata e date valide, con partenza, traccia, raggio e interessi facoltativi. Può contenere tappe datate e uscite.",
+			"x":	252,
+			"y":	411,
+			"requirements":	[{
+					"id":	"4c9453ba-1193-4c64-bb69-9f68e98642e2",
+					"title":	"Salvare un viaggio anche senza partenza o itinerario",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/TripScreenUiTest.kt",
+					"evidence":	"Osservato nel test sorgente. Destinazione e date bastano per salvare e riaprire. Fallimento del routing e alternative non selezionate non impediscono il salvataggio.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"e9911391-709d-451e-bb91-79066bc4ccf7",
+					"title":	"Gestire tappe ordinate con più tratti nello stesso giorno",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/TripStagesForm.kt",
+					"evidence":	"Osservato. Il form supporta modifica e riordino delle tappe e scelta del tracciato per tratta. I test UI coprono l'invalidazione al cambio dell'ordine.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["geo", "domain", "store", "maps", "explore"],
+			"stack":	[{
+					"name":	"Kotlin / Jetpack Compose",
+					"category":	"Linguaggio e framework UI",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/TripScreen.kt",
+							"reason":	"Implementa le schermate di creazione, modifica e consultazione del viaggio."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"routing",
+			"title":	"Calcolo e scelta del tracciato",
+			"parent":	"trips",
+			"description":	"Calcolo stradale su azione esplicita. L'utente può scegliere una geometria fra le alternative o aprire le indicazioni in un'app esterna.",
+			"x":	0,
+			"y":	0,
+			"requirements":	[{
+					"id":	"a545fb53-3c8c-42ff-8102-f63487bb8b4e",
+					"title":	"Richiedere alternative con i soli estremi confermati",
+					"state":	"complete",
+					"file":	"core/exploration/src/main/kotlin/it/faunavia/exploration/OsrmTripRouting.kt",
+					"evidence":	"Osservato. Il client invia due coordinate, richiede alternative complete in GeoJSON e memorizza temporaneamente le opzioni.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"99974c62-114a-406e-a5f0-2a7f60e248a8",
+					"title":	"Aprire indicazioni esterne su azione esplicita",
+					"state":	"complete",
+					"file":	"core/exploration/src/main/kotlin/it/faunavia/exploration/MapsLinks.kt",
+					"evidence":	"Osservato. Compone link distinti per ricerca di un punto e indicazioni fra due estremi. Il percorso scelto rimane conservato da Faunavia.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["geo", "domain", "net", "maps"],
+			"stack":	[{
+					"name":	"Kotlin / kotlinx.serialization JSON",
+					"category":	"Linguaggio e libreria",
+					"evidence":	[{
+							"path":	"core/exploration/src/main/kotlin/it/faunavia/exploration/OsrmTripRouting.kt",
+							"reason":	"Decodifica alternative, geometrie e metriche di percorso."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"OSRM Route API v1",
+					"category":	"Servizio",
+					"evidence":	[{
+							"path":	"core/exploration/src/main/kotlin/it/faunavia/exploration/OsrmTripRouting.kt",
+							"reason":	"Configura il servizio di routing in auto e la risposta GeoJSON."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Google Maps URLs",
+					"category":	"Integrazione esterna",
+					"evidence":	[{
+							"path":	"core/exploration/src/main/kotlin/it/faunavia/exploration/MapsLinks.kt",
+							"reason":	"Genera link per ricerche puntuali e indicazioni."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"trip-results",
+			"title":	"Analisi del viaggio e istantanee salvate",
+			"parent":	"trips",
+			"description":	"Sceglie l'ambito di analisi fra viaggio, tappa e uscita. Usa la geometria selezionata quando c'è e in alternativa il luogo confermato. I risultati scelti restano consultabili nel viaggio.",
+			"x":	252,
+			"y":	0,
+			"requirements":	[{
+					"id":	"73ac9694-0255-4768-aa73-8b22ead2ef65",
+					"title":	"Analizzare la traccia scelta, il giorno della tappa o l'area della destinazione",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/TripScreen.kt",
+					"evidence":	"Osservato. Il ramo di analisi usa la geometria disponibile oppure costruisce un punto effimero dalla località confermata.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"cc5852a8-9bda-4657-bedb-8a5786be2dc6",
+					"title":	"Conservare le evidenze scelte con periodo, fonti e stato",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/TripPersistenceTest.kt",
+					"evidence":	"Osservato nel test sorgente. Risultati, luoghi, tappe e fonti sopravvivono alla riapertura del database e alla rimozione di una tappa.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["routing", "explore", "store", "domain"],
+			"stack":	[{
+					"name":	"Kotlin / Jetpack Compose",
+					"category":	"Linguaggio e framework UI",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/TripScreen.kt",
+							"reason":	"Avvia l'analisi dallo scope selezionato e costruisce le istantanee dai risultati."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"SHA-256",
+					"category":	"Standard",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/TripScreen.kt",
+							"reason":	"Ricava l'identificativo dell'ambito dai parametri di pianificazione."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"outings",
+			"title":	"Scoperta e salvataggio delle uscite",
+			"parent":	"",
+			"description":	"F17 cerca luoghi visitabili e sentieri attorno al viaggio o alla tappa selezionata. Le proposte sono transitorie fino al salvataggio esplicito.",
+			"x":	504,
+			"y":	411,
+			"requirements":	[{
+					"id":	"f21fd5a3-3262-4ad1-8910-044d5783fba7",
+					"title":	"Cercare solo dopo Richiedi aiuto",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/F17DiscoveryUiTest.kt",
+					"evidence":	"Osservato nel test sorgente. Selezione, rotazione e filtri non duplicano la ricerca. Cambiare tappa richiede un nuovo invio.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"41caa9a4-90e8-427d-b750-10c6664183f1",
+					"title":	"Mantenere consultabili le uscite salvate durante un disservizio",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/F17DiscoveryUiTest.kt",
+					"evidence":	"Osservato nel test sorgente. Il servizio indisponibile lascia consultabili fonti salvate e collegamenti al diario.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["trips", "route", "store", "domain"],
+			"stack":	[{
+					"name":	"Kotlin / Jetpack Compose",
+					"category":	"Linguaggio e framework UI",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/OutingDiscoveryDialog.kt",
+							"reason":	"Mostra proposte, controlli, fonti e stato di ricerca."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"AndroidX Lifecycle ViewModel",
+					"category":	"Libreria",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/OutingSearchViewModel.kt",
+							"reason":	"Mantiene i job e i risultati della ricerca durante la ricreazione."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"outing-search",
+			"title":	"Query Overpass e normalizzazione OSM",
+			"parent":	"outings",
+			"description":	"Converte lo scope scelto in riquadri aggregati e normalizza riserve, parchi, osservatori e relazioni di itinerari pedonali.",
+			"x":	0,
+			"y":	0,
+			"requirements":	[{
+					"id":	"f882ab2d-5b12-4ba7-829e-4391c6470692",
+					"title":	"Interrogare aree aggregate e dichiarare copertura e accesso",
+					"state":	"complete",
+					"file":	"core/exploration/src/main/kotlin/it/faunavia/exploration/overpass-outing-search.kt",
+					"evidence":	"Osservato. Il POST usa al massimo 12 riquadri. Il parser conserva identità, fonte e accesso, e segnala risposte parziali e sospensione dopo HTTP 429.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["corridor", "net", "domain"],
+			"stack":	[{
+					"name":	"Kotlin / kotlinx.serialization JSON",
+					"category":	"Linguaggio e libreria",
+					"evidence":	[{
+							"path":	"core/exploration/src/main/kotlin/it/faunavia/exploration/overpass-outing-search.kt",
+							"reason":	"Genera i filtri di richiesta e interpreta gli elementi della risposta."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Overpass API / OpenStreetMap",
+					"category":	"Servizio",
+					"evidence":	[{
+							"path":	"core/exploration/src/main/kotlin/it/faunavia/exploration/overpass-outing-search.kt",
+							"reason":	"Esegue una query Overpass QL e attribuisce i record OSM."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"outing-rank",
+			"title":	"Pertinenza e istantanea dell'uscita",
+			"parent":	"outings",
+			"description":	"Filtra e ordina le proposte localmente e materializza l'uscita confermata con la propria provenienza.",
+			"x":	252,
+			"y":	0,
+			"requirements":	[{
+					"id":	"46f3c9eb-c4bd-45c3-990e-c15cd35873a3",
+					"title":	"Usare distanza e informazioni documentate senza escludere a priori la fauna ignota",
+					"state":	"complete",
+					"file":	"core/exploration/src/main/kotlin/it/faunavia/exploration/outing-discovery.kt",
+					"evidence":	"Osservato. Il motore usa la distanza dai segmenti originali e verifica i filtri solo con dati disponibili. La proposta produce un'uscita da salvare per giorno e viaggio.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"2f619dd7-e791-4de7-8158-9189fbb0177a",
+					"title":	"Offrire approfondimento esterno con sole etichette pubbliche",
+					"state":	"complete",
+					"file":	"core/exploration/src/test/kotlin/it/faunavia/exploration/OverpassOutingSearchTest.kt",
+					"evidence":	"Osservato nel test sorgente. Il link di ricerca Google usa le etichette pubbliche previste.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["outing-search", "store", "domain"],
+			"stack":	[{
+					"name":	"Kotlin/JVM",
+					"category":	"Linguaggio",
+					"evidence":	[{
+							"path":	"core/exploration/src/main/kotlin/it/faunavia/exploration/outing-discovery.kt",
+							"reason":	"Implementa distanza, filtri, ordinamento e creazione dell'istantanea."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Google Search",
+					"category":	"Integrazione esterna",
+					"evidence":	[{
+							"path":	"core/exploration/src/main/kotlin/it/faunavia/exploration/overpass-outing-search.kt",
+							"reason":	"Costruisce il link di approfondimento aperto su azione esplicita."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"taxonomy",
+			"title":	"Catalogo e selezione tassonomica",
+			"parent":	"",
+			"description":	"Ricerca comune e scientifica condivisa fra Catalogo e Diario. La selezione esplicita conserva il taxon Animalia accettato e le sue varianti ricercabili offline.",
+			"x":	0,
+			"y":	548,
+			"requirements":	[{
+					"id":	"f488ca74-b9dc-4821-9ea0-844989c1246d",
+					"title":	"Risolvere sinonimi e conservare l'identità accettata",
+					"state":	"complete",
+					"file":	"core/taxonomy/src/main/kotlin/it/faunavia/taxonomy/gbif-taxonomy-provider.kt",
+					"evidence":	"Osservato. L'adapter usa GBIF Species, filtra Animalia e risolve il riferimento accettato con provenienza.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"10f6601f-40f4-46ec-a43c-8283a2389913",
+					"title":	"Cercare fra le selezioni locali quando il provider è indisponibile",
+					"state":	"complete",
+					"file":	"core/taxonomy/src/main/kotlin/it/faunavia/taxonomy/taxonomy-search.kt",
+					"evidence":	"Osservato. Il servizio separa candidati, selezione e recupero dei taxa già conservati.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"312e4872-3295-4eeb-9217-f0bcf98ed8d4",
+					"title":	"Mostrare una miniatura con diritti prima della conferma quando disponibile",
+					"state":	"partial",
+					"file":	"app/src/main/kotlin/it/faunavia/app/FaunaviaApp.kt",
+					"evidence":	"Documentato nei requisiti. La lista dei candidati mostra l'alternativa testuale per l'anteprima indisponibile e permette comunque di scegliere. La risoluzione fotografica osservata appartiene alla scheda specie.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["net", "domain", "store"],
+			"stack":	[{
+					"name":	"Kotlin / kotlinx.serialization JSON",
+					"category":	"Linguaggio e libreria",
+					"evidence":	[{
+							"path":	"core/taxonomy/src/main/kotlin/it/faunavia/taxonomy/gbif-taxonomy-provider.kt",
+							"reason":	"Decodifica il catalogo remoto e ne normalizza i taxa."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"GBIF Species API v1",
+					"category":	"Servizio",
+					"evidence":	[{
+							"path":	"core/taxonomy/src/main/kotlin/it/faunavia/taxonomy/gbif-taxonomy-provider.kt",
+							"reason":	"Fornisce identità, sinonimi e nomi comuni."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Jetpack Compose",
+					"category":	"Framework UI",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/TaxonomyLookup.kt",
+							"reason":	"Condivide stato, debounce e tentativi della ricerca fra schermate."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"profiles",
+			"title":	"Schede specie e distribuzione",
+			"parent":	"",
+			"description":	"Consultazione condivisa da Catalogo, Diario e risultati, con storia naturale, immagini attribuite e distribuzione. La consultazione è distinta dalla selezione tassonomica e dal livello di evidenza del viaggio.",
+			"x":	252,
+			"y":	548,
+			"requirements":	[{
+					"id":	"86ca8f80-7d0d-41a1-8212-01b7d1bd50af",
+					"title":	"Aprire curiosità e fonti senza modificare la selezione o l'analisi",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/F13ProfileUiTest.kt",
+					"evidence":	"Osservato nel test sorgente. Copre curiosità e fonti, consultazione senza selezionare il taxon e ritorno alla stessa analisi dopo la distribuzione.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"323ee40a-7ef3-419c-8038-8c1fd086d8e4",
+					"title":	"Offrire un'illustrazione 2D offline e dichiarare le informazioni mancanti",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/SpeciesProfileDialog.kt",
+					"evidence":	"Osservato. Il dialogo espone i dettagli disponibili e un'alternativa 2D locale. Il rapporto 36 documenta la rimozione del visualizzatore 3D.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["store", "maps", "domain"],
+			"stack":	[{
+					"name":	"Kotlin / Jetpack Compose",
+					"category":	"Linguaggio e framework UI",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/SpeciesProfileDialog.kt",
+							"reason":	"Renderizza la scheda, le fonti e il fallback accessibile."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"profile-local",
+			"title":	"Profili curati e cache di consultazione",
+			"parent":	"profiles",
+			"description":	"Combina schede di storia naturale versionate, informazioni locali disponibili e cache limitata di presentazione.",
+			"x":	0,
+			"y":	0,
+			"requirements":	[{
+					"id":	"695c57fd-7d4d-4f26-b1f2-f9889de2dcc2",
+					"title":	"Fornire i profili pilota con provenienza per fatto",
+					"state":	"complete",
+					"file":	"core/exploration/src/main/kotlin/it/faunavia/exploration/pilot-natural-history.kt",
+					"evidence":	"Osservato. La raccolta pilota di dodici specie include fatti e curiosità con fonte e ricerca per identità scientifica.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"87640d2d-1229-4197-8c90-a5f5bff3be22",
+					"title":	"Ampliare la copertura dei profili revisionati oltre il pilota",
+					"state":	"partial",
+					"file":	"core/exploration/src/main/kotlin/it/faunavia/exploration/species-profile.kt",
+					"evidence":	"Documentato in MEX come aperto. Il servizio dispone del nucleo curato, usa dati locali quando disponibili e gestisce esplicitamente i taxa senza profilo revisionato.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["store", "domain"],
+			"stack":	[{
+					"name":	"Kotlin / kotlinx.serialization JSON",
+					"category":	"Linguaggio e libreria",
+					"evidence":	[{
+							"path":	"core/exploration/src/main/kotlin/it/faunavia/exploration/species-profile.kt",
+							"reason":	"Implementa modello, versioni e serializzazione limitata della scheda."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Android SharedPreferences",
+					"category":	"API piattaforma",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/SpeciesProfileCachePreferences.kt",
+							"reason":	"Conserva la cache privata dei profili di presentazione."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"profile-remote",
+			"title":	"Nomi, foto e distribuzione da fonti esterne",
+			"parent":	"profiles",
+			"description":	"Risolve identità scientifiche esatte per nomi, foto attribuite e illustrazioni di areale. La mappa delle segnalazioni GBIF è presentata separatamente dall'areale illustrato.",
+			"x":	252,
+			"y":	0,
+			"requirements":	[{
+					"id":	"c5365b3a-12cb-4698-98c4-5c3d7742dffa",
+					"title":	"Mostrare foto riutilizzabili con autore, licenza e ripiego",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/WikipediaPhotoUiTest.kt",
+					"evidence":	"Osservato nel test sorgente. Crediti, link all'articolo, stato della fonte, fallback e riprova sono espliciti.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"387067ce-a589-4f59-99a8-e72744f65c95",
+					"title":	"Separare areale illustrato e densità storica delle segnalazioni",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/SpeciesDistributionDialog.kt",
+					"evidence":	"Osservato. Usa presentazioni distinte per l'illustrazione e per la mappa nativa di densità.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["net", "maps", "domain"],
+			"stack":	[{
+					"name":	"Kotlin / kotlinx.serialization JSON",
+					"category":	"Linguaggio e libreria",
+					"evidence":	[{
+							"path":	"core/exploration/src/main/kotlin/it/faunavia/exploration/species-metadata.kt",
+							"reason":	"Verifica identità, licenze e metadati normalizzati delle fonti."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Wikidata / Wikipedia MediaWiki / Wikimedia Commons",
+					"category":	"Servizio",
+					"evidence":	[{
+							"path":	"core/exploration/src/main/kotlin/it/faunavia/exploration/species-metadata.kt",
+							"reason":	"Usa identità P225, sitelink, PageImages e imageinfo Commons per verificare la risorsa e i diritti."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"GBIF Species API / GBIF Maps v2",
+					"category":	"Servizio",
+					"evidence":	[{
+							"path":	"core/exploration/src/main/kotlin/it/faunavia/exploration/species-metadata.kt",
+							"reason":	"Cerca metadati tassonomici esatti e costruisce l'URL delle tile di distribuzione storica."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"OkHttp / Android SharedPreferences",
+					"category":	"Libreria e API piattaforma",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/SpeciesMetadataAdapters.kt",
+							"reason":	"Limita e mette in cache le immagini Commons e memorizza i metadati normalizzati."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"suggest",
+			"title":	"Suggerimenti, specie tipiche e desideri",
+			"parent":	"",
+			"description":	"Trasforma risultati ed evidenze del contesto in viste personali. Separa curatela territoriale, osservazioni già fatte e desideri.",
+			"x":	504,
+			"y":	548,
+			"requirements":	[{
+					"id":	"3ed70894-88cb-4ce4-9285-46b8a7a80801",
+					"title":	"Selezionare specie tipiche e applicare la curatela urbana",
+					"state":	"complete",
+					"file":	"core/exploration/src/main/kotlin/it/faunavia/exploration/personal-suggestions.kt",
+					"evidence":	"Osservato. Il motore applica perimetro, punteggio di distintività ed esclusione delle specie urbane comuni nella vista tipica.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"be94843b-9401-4bff-bb2d-5b729d5f2ff5",
+					"title":	"Gestire specie mai osservate e desideri personali",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/PersonalSuggestionsScreen.kt",
+					"evidence":	"Osservato. La presentazione seleziona le viste del motore e usa il repository locale dei desideri.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"31923222-f7a0-40bf-b76e-02bc997037d7",
+					"title":	"Estendere la curatela e offrire stime confrontabili di osservabilità",
+					"state":	"partial",
+					"file":	"core/exploration/src/main/kotlin/it/faunavia/exploration/personal-suggestions.kt",
+					"evidence":	"Documentato in MEX come aperto. La curatela è pilota e la vista Più facili dichiara l'indisponibilità di stime, usando un ordine alfabetico.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["explore", "store", "domain"],
+			"stack":	[{
+					"name":	"Kotlin",
+					"category":	"Linguaggio",
+					"evidence":	[{
+							"path":	"core/exploration/src/main/kotlin/it/faunavia/exploration/personal-suggestions.kt",
+							"reason":	"Implementa regole e dati pilota per le viste."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Jetpack Compose",
+					"category":	"Framework UI",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/PersonalSuggestionsScreen.kt",
+							"reason":	"Rende navigabili viste e motivazioni dei suggerimenti."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"diary",
+			"title":	"Diario per specie e incontri personali",
+			"parent":	"",
+			"description":	"Raggruppa gli avvistamenti per identità del taxon. I dati e gli allegati restano per singolo incontro. Il diario è utilizzabile direttamente e può collegare un ricordo a viaggio e uscita.",
+			"x":	0,
+			"y":	685,
+			"requirements":	[{
+					"id":	"87804d90-c47b-4e67-acb0-3af443fb3d6d",
+					"title":	"Raggruppare per specie e aggiungere un incontro indipendente",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/DiaryScreenUiTest.kt",
+					"evidence":	"Osservato nel test sorgente. La card apre la cronologia e un nuovo incontro eredita il taxon selezionato, con i propri dati.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"b9697d83-d462-4b55-8548-c4eea18430f6",
+					"title":	"Creare, modificare e cancellare incontri identificati offline",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/DiaryScreenUiTest.kt",
+					"evidence":	"Osservato nel test sorgente. Una specie salvata permette CRUD offline e una ricerca incompleta non crea un incontro identificato.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"5691e701-763f-44b8-8f3f-d38bc48127c5",
+					"title":	"Gestire nome personale, filtri, calendario e mappa",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/DiaryScreen.kt",
+					"evidence":	"Osservato. Il nome personale è associato al singolo incontro e partecipa alla consultazione. Le viste e i filtri distinguono pianificazione, date, specie e collocazione.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["taxonomy", "store", "media", "maps", "profiles", "domain"],
+			"stack":	[{
+					"name":	"Kotlin / Jetpack Compose",
+					"category":	"Linguaggio e framework UI",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/DiaryScreen.kt",
+							"reason":	"Implementa lista per specie, editor degli incontri e viste del diario."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"drafts",
+			"title":	"Bozze da identificare",
+			"parent":	"diary",
+			"description":	"Conserva ricordi senza taxon e li trasforma in incontri identificati dopo conferma. Allegati e collegamenti rimangono associati alla memoria durante la conversione.",
+			"x":	0,
+			"y":	0,
+			"requirements":	[{
+					"id":	"a00b6c20-c4d1-48ed-ac19-cc4f54e4324a",
+					"title":	"Salvare bozze persistenti separate dagli incontri identificati",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/DiaryScreen.kt",
+					"evidence":	"Osservato. Le bozze hanno un editor e una sezione distinti, con note, quantità, luogo facoltativo e collegamenti.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"1a46834a-a05b-494a-b732-6f74b0ee63c5",
+					"title":	"Identificare la bozza in modo atomico e senza duplicare il ricordo",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/TripPersistenceTest.kt",
+					"evidence":	"Osservato nel test sorgente. La conversione con taxon non valido viene annullata e due conversioni concorrenti non duplicano l'incontro.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["taxonomy", "store", "media", "domain"],
+			"stack":	[{
+					"name":	"Kotlin / Jetpack Compose",
+					"category":	"Linguaggio e framework UI",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/DiaryScreen.kt",
+							"reason":	"Presenta l'editor per le bozze e l'azione di identificazione."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Room / SQLite",
+					"category":	"Database",
+					"evidence":	[{
+							"path":	"core/local/src/main/kotlin/it/faunavia/local/repositories.kt",
+							"reason":	"Esegue la conversione con i riferimenti persistenti in una transazione."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"media",
+			"title":	"Media privati dei ricordi",
+			"parent":	"",
+			"description":	"Gestisce galleria, copie controllate e copertine locali per foto e video degli incontri e delle bozze. I byte sono conservati in file privati con metadati nei repository locali.",
+			"x":	252,
+			"y":	685,
+			"requirements":	[{
+					"id":	"55d58d78-02e8-4553-95ab-b30bb9d81c78",
+					"title":	"Mostrare una copertina locale con ripiego se il file manca",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/MemoryMediaPreview.kt",
+					"evidence":	"Osservato. La copertina usa una foto oppure un fotogramma del video, con caricamento locale e gestione dell'indisponibilità.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["store", "domain"],
+			"stack":	[{
+					"name":	"Kotlin / Jetpack Compose",
+					"category":	"Linguaggio e framework UI",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/MemoryMediaPreview.kt",
+							"reason":	"Carica e visualizza l'anteprima nei flussi del diario."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"photos",
+			"title":	"Importazione e galleria fotografica",
+			"parent":	"media",
+			"description":	"Crea copie JPEG controllate e miniature private. Consente di aggiungere più foto allo stesso incontro e di rimuoverle singolarmente.",
+			"x":	0,
+			"y":	0,
+			"requirements":	[{
+					"id":	"0f2bc3b3-bf6a-459f-bd56-ac221eb7f72c",
+					"title":	"Correggere l'orientamento e limitare le copie eliminando i metadati originali",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/PrivatePhotoStore.kt",
+					"evidence":	"Osservato. Applica l'orientamento ai pixel, limita la copia a 2048 pixel sul lato lungo, genera miniature e registra hash e dimensione.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"22239cb6-1713-4e9b-aa2f-28a713ee5c96",
+					"title":	"Riaprire le foto senza URI originale e rimuoverle indipendentemente",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/F10PhotoTest.kt",
+					"evidence":	"Osservato nel test sorgente. Sono previsti riapertura, rimozione, input corrotti e conservazione del ricordo testuale.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["store", "domain"],
+			"stack":	[{
+					"name":	"Kotlin / Android Photo Picker",
+					"category":	"Linguaggio e API piattaforma",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/PhotoGallery.kt",
+							"reason":	"Apre il selettore Android per le immagini e gestisce la galleria."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"AndroidX ExifInterface 1.4.2 / Android Bitmap",
+					"category":	"Libreria e API piattaforma",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/PrivatePhotoStore.kt",
+							"reason":	"Legge l'orientamento e ricodifica i pixel JPEG."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"videos",
+			"title":	"Anteprima, taglio e salvataggio video",
+			"parent":	"media",
+			"description":	"Un video privato per ricordo. Il flusso seleziona un intervallo, riproduce l'anteprima e salva un MP4 locale sostituibile o cancellabile.",
+			"x":	252,
+			"y":	0,
+			"requirements":	[{
+					"id":	"239a4c6a-ebc1-4e1d-9c7a-4015ff9cfc24",
+					"title":	"Scegliere e riprodurre uno spezzone prima dell'esportazione",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/MemoryVideoSection.kt",
+					"evidence":	"Osservato. Selettore, stato della selezione, limiti temporali e anteprima compongono il flusso video.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"7b5d4ede-172a-418c-a5e3-a979ccf90c2d",
+					"title":	"Salvare un MP4 entro 100 MiB e preservare il ricordo in caso di errore",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/MemoryVideoTest.kt",
+					"evidence":	"Osservato nel test sorgente. Copre il taglio tra fotogrammi chiave, l'eliminazione dei metadati di posizione, la sostituzione, l'annullamento e il mantenimento del file precedente dopo un errore.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["photos", "store", "domain"],
+			"stack":	[{
+					"name":	"Kotlin / Android Photo Picker",
+					"category":	"Linguaggio e API piattaforma",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/MemoryVideoSection.kt",
+							"reason":	"Seleziona il video all'interno del flusso di modifica del ricordo."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"AndroidX Media3 Transformer 1.10.1",
+					"category":	"Libreria",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/PrivateVideoStore.kt",
+							"reason":	"Esporta l'intervallo selezionato in MP4 con encoder e muxer configurati."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"remind",
+			"title":	"Promemoria e riepilogo giornaliero",
+			"parent":	"",
+			"description":	"Pianifica lavoro locale flessibile, conta gli incontri identificati della giornata nel fuso corrente e apre il riepilogo dalla notifica.",
+			"x":	504,
+			"y":	685,
+			"requirements":	[{
+					"id":	"9ca4d546-9e12-4b9f-a016-a57b81d45847",
+					"title":	"Pubblicare al massimo una notifica utile per giorno",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/F11ReminderTest.kt",
+					"evidence":	"Osservato nel test sorgente. Sono coperti giorno vuoto, bozze, permesso negato, worker concorrenti, cambio di fuso e ripetizione dopo errore.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"ed150077-a604-4caf-a460-340528825e01",
+					"title":	"Riconciliare preferenze e fuso con la pianificazione",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/DailyReminder.kt",
+					"evidence":	"Osservato. Worker, scheduler e receiver gestiscono il lavoro periodico, gli errori e i cambi di orario.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["domain", "store", "media"],
+			"stack":	[{
+					"name":	"Kotlin / AndroidX WorkManager 2.12.0",
+					"category":	"Linguaggio e libreria",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/DailyReminder.kt",
+							"reason":	"Implementa il lavoro periodico univoco con CoroutineWorker."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Notifiche Android / PendingIntent",
+					"category":	"API piattaforma",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/DailyReminder.kt",
+							"reason":	"Gestisce autorizzazione, pubblicazione e apertura del riepilogo per giorno."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"backup",
+			"title":	"Backup e ripristino locale",
+			"parent":	"",
+			"description":	"Archivio ZIP scelto dall'utente. Il flusso distingue esportazione, preparazione dell'import e sostituzione confermata. Il formato corrente è 3 con schema dati 12.",
+			"x":	0,
+			"y":	822,
+			"requirements":	[{
+					"id":	"7a399371-1736-4c66-bc09-03f4dbfb20eb",
+					"title":	"Esportare e ripristinare dati, collegamenti e allegati",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/F12BackupTest.kt",
+					"evidence":	"Osservato nel test sorgente. Il round trip conserva tabelle, foto, fonti e registro delle notifiche. La suite video verifica anche entrambi i tipi di proprietario.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"00f6899c-5360-4778-ab6d-c22f11739e87",
+					"title":	"Scegliere un documento e confermare il ripristino dopo l'anteprima",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/BackupSection.kt",
+					"evidence":	"Osservato. Comandi distinti per esportare, aprire, preparare e confermare l'archivio.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["store", "media", "remind"],
+			"stack":	[{
+					"name":	"Kotlin / Jetpack Compose",
+					"category":	"Linguaggio e framework UI",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/BackupSection.kt",
+							"reason":	"Governa azioni, stato e conferma del backup."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Android Storage Access Framework",
+					"category":	"API piattaforma",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/BackupSection.kt",
+							"reason":	"Usa CreateDocument e OpenDocument per lo ZIP scelto dall'utente."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"backup-archive",
+			"title":	"Esportazione e validazione dell'archivio",
+			"parent":	"backup",
+			"description":	"Costruisce manifest e inventario, controlla dimensioni, integrità e compatibilità e prepara i file prima di presentare l'anteprima.",
+			"x":	0,
+			"y":	0,
+			"requirements":	[{
+					"id":	"31cc7bf3-c5de-45ac-b9f1-c740217d1607",
+					"title":	"Verificare hash, schema, limiti e relazioni prima della sostituzione",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/LocalBackupArchive.kt",
+					"evidence":	"Osservato. Archivio versionato, inventario SHA-256 e file per l'import sono convalidati in staging.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"7130cf83-fe11-4741-9b82-be0e07f6bd16",
+					"title":	"Leggere gli archivi precedenti e gestire gli allegati storici",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/F12BackupTest.kt",
+					"evidence":	"Osservato nel test sorgente. I casi di compatibilità comprendono archivi precedenti e file storici mancanti o danneggiati. Il rapporto 36 documenta gli allegati integri mantenuti come file opachi.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["store", "photos", "videos"],
+			"stack":	[{
+					"name":	"Kotlin / ZIP JDK / SHA-256",
+					"category":	"Linguaggio e API JDK",
+					"evidence":	[{
+							"path":	"app/src/main/kotlin/it/faunavia/app/LocalBackupArchive.kt",
+							"reason":	"Legge e scrive lo ZIP e calcola gli hash del manifest."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"backup-restore",
+			"title":	"Sostituzione transazionale e recupero",
+			"parent":	"backup",
+			"description":	"Applica lo snapshot preparato dopo la conferma, coordina pubblicazione dei file, ripristino dei riferimenti e nuova pianificazione del riepilogo.",
+			"x":	252,
+			"y":	0,
+			"requirements":	[{
+					"id":	"87ac1fbf-3ac6-4f96-9520-a8a517d02169",
+					"title":	"Conservare lo stato precedente se l'import fallisce prima del commit",
+					"state":	"complete",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/F12BackupTest.kt",
+					"evidence":	"Osservato nel test sorgente. Un errore indotto dopo l'inserimento delle righe annulla la scrittura e rimuove solo le nuove copie.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"0fd6b9a1-d6a2-4490-8818-cf37d5a31d72",
+					"title":	"Riconciliare il riepilogo dopo il ripristino",
+					"state":	"complete",
+					"file":	"app/src/main/kotlin/it/faunavia/app/FaunaviaApplication.kt",
+					"evidence":	"Osservato. Il coordinatore annulla la vecchia notifica, tenta la riconciliazione e conserva un avviso visibile se necessario.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["backup-archive", "store", "media", "remind"],
+			"stack":	[{
+					"name":	"Kotlin / Room / Coroutines",
+					"category":	"Linguaggio e librerie",
+					"evidence":	[{
+							"path":	"core/local/src/main/kotlin/it/faunavia/local/local-backup.kt",
+							"reason":	"Gestisce sostituzione e validazione del database nel flusso locale di I/O."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"offline",
+			"title":	"Pacchetti regionali e viaggio offline",
+			"parent":	"",
+			"description":	"F15 documentata nella roadmap. Prevede un pacchetto regionale autorizzato con mappe, ricerca locale per nome e materiali di un viaggio preparato in anticipo.",
+			"x":	252,
+			"y":	822,
+			"requirements":	[{
+					"id":	"e49163f4-aee1-4dbd-9e75-455a3d08d828",
+					"title":	"Installare, aggiornare e rimuovere un pacchetto cartografico autorizzato",
+					"state":	"absent",
+					"file":	"09 - Piano di sviluppo dettagliato.md",
+					"evidence":	"Documentato per F15. Sono previsti copertura e zoom limitati, manifest, licenza, hash e recupero dopo errori. MEX conferma che l'attuale cache delle tile non costituisce un pacchetto.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"c2f64723-14a4-4fae-84bf-4c49abbfbc46",
+					"title":	"Cercare luoghi per nome con un gazetteer regionale offline",
+					"state":	"absent",
+					"file":	"05 - Roadmap.md",
+					"evidence":	"Documentato per F15. La ricerca implementata usa il geocoder online e candidati già acquisiti.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"0df142aa-a169-40c2-8d33-7d429dbe1758",
+					"title":	"Preparare e consultare il materiale di viaggio in modalità aereo",
+					"state":	"partial",
+					"file":	"app/src/androidTest/kotlin/it/faunavia/app/TripPersistenceTest.kt",
+					"evidence":	"Osservato nel test sorgente. Viaggi e risultati scelti si riaprono localmente. Il piano F15 prevede inoltre preparazione unitaria, copertura, avanzamento e fallback per dati mancanti.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["geo", "maps", "trips", "explore", "profiles", "outings"],
+			"stack":	[]
+		}, {
+			"id":	"sync",
+			"title":	"Valutazione della sincronizzazione opzionale",
+			"parent":	"",
+			"description":	"F16 prevede una decisione architetturale. Eventuali implementazioni dipendono da un bisogno documentato e dalla tutela del funzionamento locale.",
+			"x":	504,
+			"y":	822,
+			"requirements":	[{
+					"id":	"f197743d-f9c5-4a25-9273-552aceb7d85d",
+					"title":	"Decidere con un ADR se il backup manuale va affiancato da sincronizzazione",
+					"state":	"absent",
+					"file":	"09 - Piano di sviluppo dettagliato.md",
+					"evidence":	"Documentato per F16 e indicato come aperto dalla roadmap. La fase può concludersi con una decisione motivata di mantenere solo il flusso locale.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"f53ac61d-9132-45fb-a288-973e08453d9d",
+					"title":	"Definire un adapter e la gestione dei conflitti se la sincronizzazione sarà approvata",
+					"state":	"unknown",
+					"file":	"09 - Piano di sviluppo dettagliato.md",
+					"evidence":	"Requisito condizionale documentato. Restano da decidere casi d'uso, costi, privacy, conflitti e recuperabilità prima di scegliere una tecnologia.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["backup"],
+			"stack":	[]
+		}, {
+			"id":	"quality",
+			"title":	"Toolchain, compilazione e verifiche",
+			"parent":	"",
+			"description":	"Comandi Gradle e script PowerShell per build, controlli statici, test JVM e Android, firme visive, report e smoke test separati. Le prove riportate nella mappa provengono da lettura statica e report già presenti.",
+			"x":	0,
+			"y":	959,
+			"requirements":	[{
+					"id":	"cb678a4e-0835-4efc-bbcd-2014905c972e",
+					"title":	"Comporre i gate di compilazione, lint e regressione",
+					"state":	"complete",
+					"file":	"build.gradle.kts",
+					"evidence":	"Osservato. verifyFast, verifyDevice, verifyVisual e verifyAll compongono build, test, confronto fra casi dichiarati ed eseguiti sul dispositivo, firme visive e report F0.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"b5ba1be8-1628-4d6c-b06b-fbc13705007f",
+					"title":	"Preparare un ambiente Android Windows riproducibile",
+					"state":	"complete",
+					"file":	"scripts/bootstrap-android.ps1",
+					"evidence":	"Osservato. Lo script configura la versione di Temurin, l'SDK e gli strumenti Android richiesti.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"461b9c65-e2b9-4c74-b4b6-d64f62b59ce5",
+					"title":	"Confermare la build corrente su telefono fisico",
+					"state":	"unknown",
+					"file":	"39 - Diario per specie.md",
+					"evidence":	"Il report della build corrente documenta prove su emulatore API 36 e indica che il controllo su telefono fisico non è stato effettuato.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["app", "store", "domain", "net", "geo", "taxonomy", "route", "occ", "evidence", "explore", "f0"],
+			"stack":	[{
+					"name":	"Gradle Wrapper 9.6.0 / Android Gradle Plugin 9.4.0",
+					"category":	"Build",
+					"evidence":	[{
+							"path":	"gradle/wrapper/gradle-wrapper.properties",
+							"reason":	"Fissa la distribuzione Gradle."
+						}, {
+							"path":	"gradle/libs.versions.toml",
+							"reason":	"Fissa AGP e gli alias dei plugin Android."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"PowerShell 7 / Temurin JDK 17",
+					"category":	"Toolchain",
+					"evidence":	[{
+							"path":	"scripts/bootstrap-android.ps1",
+							"reason":	"Prepara l'ambiente Windows e installa la versione di JDK richiesta."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"JUnit 4 / AndroidX Test / Compose UI Test / Espresso / UI Automator",
+					"category":	"Verifica",
+					"evidence":	[{
+							"path":	"app/build.gradle.kts",
+							"reason":	"Dichiara le librerie di test, il runner e l'Orchestrator."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Gradle Managed Devices",
+					"category":	"Verifica",
+					"evidence":	[{
+							"path":	"app/build.gradle.kts",
+							"reason":	"Configura Pixel 2, AOSP API 36 e ABI x86_64 per le prove strumentate."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"test-fakes",
+			"title":	"Supporto deterministico ai test",
+			"parent":	"quality",
+			"description":	"Il modulo core:testing fornisce un orologio controllabile e viene usato dalle suite applicative.",
+			"x":	0,
+			"y":	0,
+			"requirements":	[{
+					"id":	"83849b62-22a7-4b9f-bda4-a32f585f2c8d",
+					"title":	"Controllare il tempo nei test tramite il contratto di dominio",
+					"state":	"complete",
+					"file":	"core/testing/src/main/kotlin/it/faunavia/testing/Fakes.kt",
+					"evidence":	"Osservato. FakeClock implementa AppClock con tempo impostabile. L'app dichiara il modulo sia per i test JVM sia per quelli strumentati.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["domain"],
+			"stack":	[{
+					"name":	"Kotlin/JVM / JUnit 4",
+					"category":	"Linguaggio e verifica",
+					"evidence":	[{
+							"path":	"core/testing/build.gradle.kts",
+							"reason":	"Configura il modulo JVM e la suite di verifica del supporto."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"f0",
+			"title":	"Fattibilità dati e contratti F0",
+			"parent":	"",
+			"description":	"Pilota lombardo riproducibile con cinque itinerari sintetici, contratti di normalizzazione, fixture dei provider e decisioni su copertura e licenze. Il gate Android aggregato richiama F0 come verifica.",
+			"x":	252,
+			"y":	959,
+			"requirements":	[{
+					"id":	"371de1fb-9a22-4f16-87fd-e92e75e397ea",
+					"title":	"Validare schemi e fixture versionate offline",
+					"state":	"complete",
+					"file":	"f0/scripts/verify-f0.ps1",
+					"evidence":	"Osservato. Valida gli involucri, i record normalizzati e la geometria dei percorsi mediante gli schemi prima di avviare i test Node.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"70414507-a2fb-4d26-9f71-31df25207ea9",
+					"title":	"Controllare normalizzazione, provenienza e determinismo della griglia pilota",
+					"state":	"complete",
+					"file":	"f0/tests/f0.test.mjs",
+					"evidence":	"Osservato nel test sorgente. Copre hash delle fixture, query limitate, impronte, percorsi WGS84 e normalizzazione GBIF/NNB. La griglia F0 è un contratto dello spike.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	[],
+			"stack":	[{
+					"name":	"JavaScript ESM / Node.js / npm",
+					"category":	"Linguaggio e runtime",
+					"evidence":	[{
+							"path":	"f0/package.json",
+							"reason":	"Configura ESM e i comandi Node per test e ispezione."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"PowerShell 7 / JSON Schema",
+					"category":	"Strumento e standard",
+					"evidence":	[{
+							"path":	"f0/scripts/verify-f0.ps1",
+							"reason":	"Usa Test-Json con schemi versionati per controllare fixture e percorsi."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"audio",
+			"title":	"Ricerca bioacustica offline",
+			"parent":	"",
+			"description":	"Laboratorio Python per confrontare classificatori di canto, filtri, adattamento e separazione. Conserva protocolli, manifesti, predizioni e risultati sperimentali. La ricerca è esterna al runtime Android.",
+			"x":	504,
+			"y":	959,
+			"requirements":	[{
+					"id":	"43b419a3-c47d-43a0-9207-36302b317473",
+					"title":	"Documentare input, metriche e limiti di riproduzione",
+					"state":	"complete",
+					"file":	"research/bird-audio/README.md",
+					"evidence":	"Documentato. Il protocollo specifica corpus, modelli, confronto appaiato, input verificabili e file delle predizioni.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"d5e936f7-65c7-4e5a-b725-a780405efeba",
+					"title":	"Registrare gli esiti senza generalizzare oltre il campione",
+					"state":	"complete",
+					"file":	"research/bird-audio/ESTRATTORE-TEMPORALE.md",
+					"evidence":	"Documentato. Separa gli esiti a soglia fissa da quelli a budget di errori calibrato e distingue il campione LG dal controllo iPhone.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	[],
+			"stack":	[],
+			"stackPartial":	true
+		}, {
+			"id":	"audio-base",
+			"title":	"Benchmark di riferimento BirdNET e Perch",
+			"parent":	"audio",
+			"description":	"Confronto su finestre appaiate CEB e WABAD, con audio originale e disturbato e metriche separate per vocabolario nativo e comune.",
+			"x":	0,
+			"y":	0,
+			"requirements":	[{
+					"id":	"e5ceed9c-7e1e-46c8-80de-47f3c73c9151",
+					"title":	"Produrre predizioni comparabili e metriche riproducibili",
+					"state":	"complete",
+					"file":	"research/bird-audio/evaluate.py",
+					"evidence":	"Osservato. Prepara campioni audio, inizializza sessioni CPU, genera predizioni per finestre e conserva le condizioni per il confronto.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	[],
+			"stack":	[{
+					"name":	"Python / NumPy / SciPy / SoundFile",
+					"category":	"Linguaggio e librerie",
+					"evidence":	[{
+							"path":	"research/bird-audio/evaluate.py",
+							"reason":	"Legge, riscampiona e trasforma finestre audio negli array di inferenza."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"ONNX Runtime / BirdNET / Perch",
+					"category":	"Runtime e modelli",
+					"evidence":	[{
+							"path":	"research/bird-audio/evaluate.py",
+							"reason":	"Carica ed esegue i classificatori ONNX per il confronto locale."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"audio-phone",
+			"title":	"Filtraggio, adattamento e prove su telefoni",
+			"parent":	"audio",
+			"description":	"Confronta originale, attenuazione del fondo, adattamento degli embedding e separazione preliminare. Verifica il recupero delle specie sovrapposte anche su registrazioni reali da telefono.",
+			"x":	252,
+			"y":	0,
+			"requirements":	[{
+					"id":	"222bd903-f68d-4330-ab91-c5f38fe5d607",
+					"title":	"Confrontare filtro, adattamento e originale con partizioni esplicite",
+					"state":	"complete",
+					"file":	"research/bird-audio/adapt.py",
+					"evidence":	"Osservato. Applica filtraggio, adatta le uscite su partizioni temporali e riusa i classificatori del benchmark.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"6fc61293-2319-4094-b627-d655cd449f44",
+					"title":	"Misurare il recupero della seconda specie su telefoni annotati",
+					"state":	"complete",
+					"file":	"research/bird-audio/phone.py",
+					"evidence":	"Osservato. Verifica gli input tramite hash e valuta finestre sovrapposte con predizioni per variante.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["audio-base"],
+			"stack":	[{
+					"name":	"Python / NumPy / SciPy / threadpoolctl",
+					"category":	"Linguaggio e librerie",
+					"evidence":	[{
+							"path":	"research/bird-audio/adapt.py",
+							"reason":	"Usa filtri, ottimizzazione numerica e controllo del parallelismo per l'adattamento."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"PyTorch / Bird-MixIT / SoundFile",
+					"category":	"Libreria e modello",
+					"evidence":	[{
+							"path":	"research/bird-audio/separate.py",
+							"reason":	"Elabora registrazioni con il separatore e prepara le tracce di confronto."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"audio-target",
+			"title":	"Estrazione guidata dalla specie",
+			"parent":	"audio",
+			"description":	"Usa un banco di riferimenti per estrarre una specie candidata da una miscela e confrontarne il riconoscimento rispetto all'originale.",
+			"x":	504,
+			"y":	0,
+			"requirements":	[{
+					"id":	"d676beeb-831e-4388-9a29-45ca553ea35c",
+					"title":	"Costruire il banco e valutare miscele, telefoni e registrazioni ambientali",
+					"state":	"complete",
+					"file":	"research/bird-audio/target_extract.py",
+					"evidence":	"Osservato. Costruisce profili spettrali, separa le tracce e rivaluta le candidate. Il report documenta copertura del banco e condizioni dei controlli.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["audio-base", "audio-phone"],
+			"stack":	[{
+					"name":	"Python / NumPy / SciPy / scikit-learn / SoundFile / threadpoolctl",
+					"category":	"Linguaggio e librerie",
+					"evidence":	[{
+							"path":	"research/bird-audio/target_extract.py",
+							"reason":	"Usa STFT, MiniBatchKMeans, controllo dei thread e lettura audio per il banco e la separazione."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"audio-temporal",
+			"title":	"Estrattore temporale e valutazione a errori comparabili",
+			"parent":	"audio",
+			"description":	"Apprende due maschere temporali e confronta le tracce stimate con l'audio originale dopo una calibrazione separata dal test.",
+			"x":	0,
+			"y":	137,
+			"requirements":	[{
+					"id":	"50d80909-548e-415e-9547-a553eee6690e",
+					"title":	"Calibrare e misurare il separatore su dispositivi distinti",
+					"state":	"complete",
+					"file":	"research/bird-audio/temporal_phones.py",
+					"evidence":	"Osservato. Lo script elabora pannelli separati e confronta il rilevamento delle specie con BirdNET sull'originale. Il rapporto registra 31 contro 32 seconde specie con le soglie calibrate.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["audio-base", "audio-phone"],
+			"stack":	[{
+					"name":	"Python / PyTorch / NumPy / SoundFile",
+					"category":	"Linguaggio e librerie",
+					"evidence":	[{
+							"path":	"research/bird-audio/temporal_extract.py",
+							"reason":	"Definisce la rete convoluzionale temporale, addestra le maschere e ricostruisce le tracce."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"audio-tune",
+			"title":	"Fine-tuning della testa BirdNET+ 12K",
+			"parent":	"audio",
+			"description":	"Raccoglie registrazioni successive al rilascio dei pesi, adatta la testa nativa del modello e valuta originali e varianti su registrazioni da installazioni distinte.",
+			"x":	252,
+			"y":	137,
+			"requirements":	[{
+					"id":	"f7605724-fc58-45bd-8851-ea9ae1abcffb",
+					"title":	"Conservare provenienza e deduplicare gli input di addestramento",
+					"state":	"complete",
+					"file":	"research/bird-audio/finetune_sources.py",
+					"evidence":	"Osservato. Raccoglie fonti da iNaturalist e Xeno-canto e verifica i file. Il fine-tuning confronta impronte dei campioni audio per identificare duplicati.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"e337f09c-a449-4181-a1ad-ae5d5c57a57f",
+					"title":	"Esportare il modello adattato e confrontarlo sul pannello aggiuntivo",
+					"state":	"complete",
+					"file":	"research/bird-audio/finetune_birdnet.py",
+					"evidence":	"Osservato. Aggiorna la testa e carica l'ONNX risultante per confronto. Il rapporto dei 41 file aggiuntivi registra 22 seconde specie recuperate per entrambi e 235 contro 237 suggerimenti senza riscontro.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	["audio-base", "audio-phone"],
+			"stack":	[{
+					"name":	"Python / PyTorch / NumPy / SciPy / PyAV / SoundFile",
+					"category":	"Linguaggio e librerie",
+					"evidence":	[{
+							"path":	"research/bird-audio/finetune_birdnet.py",
+							"reason":	"Decodifica audio e ottimizza i parametri della testa sul corpus."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"ONNX / ONNX Runtime",
+					"category":	"Formato e runtime",
+					"evidence":	[{
+							"path":	"research/bird-audio/finetune_birdnet.py",
+							"reason":	"Aggiorna i parametri della rete serializzata ed esegue il confronto."
+						}],
+					"source":	"ai"
+				}, {
+					"name":	"Requests / iNaturalist / Xeno-canto",
+					"category":	"Libreria e fonti",
+					"evidence":	[{
+							"path":	"research/bird-audio/finetune_sources.py",
+							"reason":	"Acquisisce i metadati e i file delle fonti dello studio."
+						}],
+					"source":	"ai"
+				}]
+		}, {
+			"id":	"mex",
+			"title":	"Documentazione e memoria tecnica MEX",
+			"parent":	"",
+			"description":	"Contesto operativo della repo con decisioni, stato delle fasi, pattern ricorrenti e indice del codice. Il contesto MEX ha aiutato a delimitare F15 e F16 e a interpretare la rimozione del 3D preservando la compatibilità degli archivi.",
+			"x":	0,
+			"y":	1096,
+			"requirements":	[{
+					"id":	"0aa92842-461e-4c05-96cf-bf368efc4f35",
+					"title":	"Orientare la consultazione verso i documenti pertinenti",
+					"state":	"complete",
+					"file":	".mex/ROUTER.md",
+					"evidence":	"Osservato. Il router collega architettura, stack, stato e procedure per responsabilità e distingue lo stato corrente dai rapporti storici.",
+					"assessedBy":	"ai"
+				}, {
+					"id":	"fa4e1189-d506-40ef-8650-4d0bfaf19b5f",
+					"title":	"Fornire modalità di logging leggibile per checkout",
+					"state":	"complete",
+					"file":	".mex/AGENTS.md",
+					"evidence":	"Osservato. Il launcher mex.cmd ha restituito la modalità significant. La consultazione del grafo MEX ha segnalato una variazione dell'indice durante la lettura. Le dipendenze della mappa sono state verificate sui file.",
+					"assessedBy":	"ai"
+				}],
+			"tests":	[],
+			"dependencies":	[],
+			"stack":	[],
+			"stackPartial":	true
+		}]
+}

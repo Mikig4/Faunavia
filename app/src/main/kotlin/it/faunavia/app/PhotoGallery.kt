@@ -5,10 +5,12 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts.PickMultipleVisualMedia
+import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
 import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -24,6 +26,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -41,21 +44,27 @@ import it.faunavia.domain.ObservationPhoto
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /** IO continues across Activity recreation; committed albums always reload from Room. */
 internal class PhotoGalleryModel : ViewModel() {
     var photos by mutableStateOf<List<ObservationPhoto>>(emptyList())
         private set
-    var busy by mutableStateOf(false)
-        private set
+    private val operations = Mutex()
+    private var pending by mutableIntStateOf(0)
+    val busy: Boolean get() = pending > 0
     var error by mutableStateOf<String?>(null)
         private set
 
-    fun load(id: String, manager: MemoryPhotos) = runOperation {
-        val recovered = manager.recover()
-        photos = manager.list(id)
-        if (!recovered) error = "Alcuni file temporanei non sono stati rimossi. Riprova; i ricordi sono conservati."
+    fun load(id: String, manager: MemoryPhotos) {
+        if (busy) return
+        runOperation {
+            val recovered = manager.recover()
+            photos = manager.list(id)
+            if (!recovered) error = "Alcuni file temporanei non sono stati rimossi. Riprova; i ricordi sono conservati."
+        }
     }
 
     fun import(id: String, uris: List<Uri>, manager: MemoryPhotos) = runOperation {
@@ -80,14 +89,13 @@ internal class PhotoGalleryModel : ViewModel() {
     fun pickerFailed() { error = "Il selettore foto non è disponibile. Riprova; il ricordo è conservato." }
 
     private fun runOperation(block: suspend () -> Unit) {
-        if (busy) return
-        busy = true
-        error = null
+        // A restored picker result can arrive while the recreated gallery is still loading.
+        pending++
         viewModelScope.launch {
-            try { block() }
+            try { operations.withLock { error = null; block() } }
             catch (cancelled: CancellationException) { throw cancelled }
             catch (failure: Exception) { error = (failure as? PhotoFailure)?.message ?: "Non riesco a gestire le foto locali. Riprova; il ricordo è conservato." }
-            finally { busy = false }
+            finally { pending-- }
         }
     }
 }
@@ -97,8 +105,18 @@ internal fun PhotoGallery(memoryId: String, manager: MemoryPhotos, onClose: () -
     val model = viewModel<PhotoGalleryModel>(key = "photos-$memoryId")
     var fullPhotoId by rememberSaveable(memoryId) { mutableStateOf<String?>(null) }
     var removingId by rememberSaveable(memoryId) { mutableStateOf<String?>(null) }
+    var choosingShot by rememberSaveable(memoryId) { mutableStateOf(false) }
     val picker = rememberLauncherForActivityResult(PickMultipleVisualMedia(5)) { uris ->
-        if (uris.isNotEmpty()) model.import(memoryId, uris, manager)
+        if (uris.isNotEmpty()) {
+            choosingShot = false
+            model.import(memoryId, uris, manager)
+        }
+    }
+    val files = rememberLauncherForActivityResult(OpenDocument()) { uri ->
+        if (uri != null) {
+            choosingShot = false
+            model.import(memoryId, listOf(uri), manager)
+        }
     }
     LaunchedEffect(memoryId) { model.load(memoryId, manager) }
     Dialog(onDismissRequest = { if (!model.busy) onClose() }) {
@@ -110,10 +128,22 @@ internal fun PhotoGallery(memoryId: String, manager: MemoryPhotos, onClose: () -
                     Text("Copie private su questo dispositivo. Le foto vengono salvate senza posizione GPS e metadati EXIF.",
                         style = MaterialTheme.typography.bodySmall)
                     Text("${model.photos.size} foto", modifier = Modifier.testTag("photo-count"))
-                    Button(onClick = {
-                        try { picker.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) }
+                    if (choosingShot) Text("Scegli gli scatti da aggiungere al ricordo. Gli originali restano nella galleria del telefono.",
+                        style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("photo-camera-return"))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = {
+                            try { picker.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) }
+                            catch (_: Exception) { model.pickerFailed() }
+                        }, enabled = !model.busy, modifier = Modifier.testTag("photo-add")) {
+                            Text(if (choosingShot) "Scegli gli scatti" else "Aggiungi foto")
+                        }
+                        ProCameraButton(enabled = !model.busy, onOpened = { choosingShot = true })
+                    }
+                    TextButton(onClick = {
+                        // Some file providers report a DNG as a generic binary file.
+                        try { files.launch(arrayOf("*/*")) }
                         catch (_: Exception) { model.pickerFailed() }
-                    }, enabled = !model.busy, modifier = Modifier.testTag("photo-add")) { Text("Aggiungi foto") }
+                    }, enabled = !model.busy, modifier = Modifier.testTag("photo-files")) { Text("Scegli RAW da File") }
                     if (model.busy) Text("Preparazione foto…", modifier = Modifier.testTag("photo-busy"))
                     model.error?.let {
                         Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("photo-error"))

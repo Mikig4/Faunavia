@@ -1,6 +1,10 @@
 package it.faunavia.app
 
 import android.content.ContentValues
+import android.app.Activity
+import android.app.Instrumentation
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.MediaStore
@@ -82,10 +86,10 @@ class F10PhotoUiTest {
             compose.onAllNodesWithTag("photo-image-${runBlocking { manager.list(id).firstOrNull()?.id }}").fetchSemanticsNodes().isNotEmpty() }
     }
 
-    private fun publishPhoto(): Uri {
+    private fun publishPhoto(name: String = "faunavia-f10-synthetic.jpg", mime: String = "image/jpeg"): Uri {
         val values = ContentValues().apply {
-            put(MediaStore.Images.Media.DISPLAY_NAME, "faunavia-f10-synthetic.jpg")
-            put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+            put(MediaStore.Images.Media.DISPLAY_NAME, name)
+            put(MediaStore.Images.Media.MIME_TYPE, mime)
             put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/FaunaviaTest")
             put(MediaStore.Images.Media.IS_PENDING, 1)
         }
@@ -95,6 +99,46 @@ class F10PhotoUiTest {
         context.contentResolver.update(uri, values, null, null)
         published = uri
         return uri
+    }
+
+    @Test fun cameraReturnRestoresDraftAndFilesImportsOnlyTheSelectedRaw() {
+        runBlocking { local.unidentified.save(UnidentifiedInput("d", f8bNow, zone, notes = "solo bozza")) }
+        val original = instrumentation.context.assets.open("camera/synthetic.dng").use { it.readBytes() }
+        source.writeBytes(original)
+        val rawUri = publishPhoto("faunavia-raw.dng", "image/x-adobe-dng")
+        val camera = instrumentation.addMonitor(IntentFilter(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA), null, true)
+        val documents = IntentFilter(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            addDataType("*/*")
+        }
+        try {
+            show(openSpecies = false); open("d")
+            compose.onNodeWithTag("pro-camera").performClick()
+            assertEquals(1, camera.hits)
+            compose.activityRule.scenario.recreate()
+            compose.onNodeWithTag("photo-camera-return").assertIsDisplayed()
+            for (result in listOf(Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null),
+                Instrumentation.ActivityResult(Activity.RESULT_OK, Intent().setData(rawUri)))) {
+                val files = instrumentation.addMonitor(documents, result, true)
+                try {
+                    compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("photo-files") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
+                    compose.onNodeWithTag("photo-files").performClick()
+                    compose.waitForIdle()
+                    assertEquals(1, files.hits)
+                    if (result.resultCode == Activity.RESULT_CANCELED) {
+                        compose.onNodeWithTag("photo-count").assertTextEquals("0 foto")
+                        compose.onNodeWithTag("photo-camera-return").assertIsDisplayed()
+                    }
+                } finally { instrumentation.removeMonitor(files) }
+            }
+            compose.waitUntil(10_000) { runBlocking { manager.list("d").size == 1 } }
+            assertTrue(runBlocking { manager.list("o").isEmpty() })
+            val photo = runBlocking { manager.list("d").single() }
+            assertEquals("image/jpeg", photo.mimeType)
+            assertTrue(photo.height > photo.width)
+            assertTrue(runBlocking { manager.delete("d", photo.id) })
+            assertArrayEquals(original, context.contentResolver.openInputStream(rawUri)!!.use { it.readBytes() })
+        } finally { instrumentation.removeMonitor(camera) }
     }
 
     @Test fun realPhotoPickerImportsAPrivateImageWithoutBroadStoragePermissions() {

@@ -1,0 +1,67 @@
+{
+  "recordings": 300,
+  "seconds": 9142.110144557822,
+  "bytes": 326567016,
+  "focal_species": 144,
+  "recordists": 32,
+  "countries": 22,
+  "multispecies": 122,
+  "timed_recordings": 0,
+  "timed_boxes": 0,
+  "recordings_with_note_times": 0,
+  "note_time_marks": 0,
+  "file_level_and_note_species": 183,
+  "phone_families": {
+    "Motorola": 26,
+    "Xiaomi": 171,
+    "Apple iPhone": 10,
+    "Generic phone": 41,
+    "Other named phone": 2,
+    "Samsung Galaxy": 50
+  },
+  "licences": {
+    "CC BY-NC-SA 4.0": 293,
+    "CC BY-SA 4.0": 3,
+    "CC BY 4.0": 2,
+    "CC0": 2
+  },
+  "verified_storage_md5": 300,
+  "verify": "Full decode, nonconstant PCM, sample count, source-duration tolerance, file and PCM SHA-256, unique XC IDs",
+  "phone_evidence": {
+    "device_named_in_microphone_field": 247,
+    "device_field": 53
+  },
+  "excluded_historical_ids": 1951,
+  "population": "phone",
+  "eligible_candidates": 300,
+  "original_only_nd": 0,
+  "no_nc_or_nd_in_media_licences": 7,
+  "since_birdnet_xc_cutoff": 4,
+  "since_cutoff_seen_no_playback": 2,
+  "source": {
+    "population": "phone",
+    "metadata_candidates": 330,
+    "eligible": 300,
+    "index": "https://storage.googleapis.com/esp-data-274503/xeno-canto/v0.1.0/raw/all_20260622_v1.csv",
+    "index_sha256": "3de00ab6c754ea1bce4bc4f6f8d24561f556509417b71576164a11e448311199",
+    "archive_sha256": "a06de454e5f097d73b0f21591ee468bf692d1c0f410de19f25ff516088ed97fa",
+    "input_catalogues": {
+      "corpus10k_xc_hardware.jsonl.gz": "54f7e9977d80a939d8872d53a5e8c3c9366ed2a871970c8d87feecb2fbd3d6bc"
+    },
+    "exclusions": {
+      "playback_or_identification_evidence": 15
+    },
+    "plan_sha256": "5b7b62e161e747e7247ace221b05c6467409e5184b151ea5a7ae4fc00651694c",
+    "base_plan_sha256": "bb8172a97c0f009dc8f0996caa8052119cc79eb774ad7a25bafd1cf104f6c7d7",
+    "object_inventory_sha256": "9d282cd290f4e17e11c29aa8a10ace81f11225367e37d1e6679d83a1031db685",
+    "additional_phone_ids": 5,
+    "recovery_exclusions": {}
+  },
+  "receipt_counts": {},
+  "removed_by_species_check": {
+    "background_tags": 0
+  },
+  "legacy_decodes_recomputed": [],
+  "media_exclusions": {},
+  "manifest_sha256": "f0b4e03af965a5225adf7cceec5bb6b3f52f8b9706e4ca26aa0cd41e0f645a70"
+}

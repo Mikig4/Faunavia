@@ -10,6 +10,7 @@ import math
 import os
 import struct
 import tempfile
+import time
 import wave
 import zipfile
 import zlib
@@ -370,7 +371,17 @@ def write_manifest(path, rows):
     with tmp.open("wb") as stream, gzip.GzipFile(filename="", fileobj=stream, mode="wb", mtime=0) as zipped:
         for row in sorted(rows, key=lambda item: item["id"]):
             zipped.write((json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8"))
-    tmp.replace(path)
+    for attempt in range(7):
+        try:
+            if path.is_file() and path.read_bytes() == tmp.read_bytes():
+                tmp.unlink()
+            else:
+                tmp.replace(path)
+            return
+        except PermissionError:
+            if attempt == 6:
+                raise
+            time.sleep(0.2 * (attempt + 1))
 
 
 def order_for_new_sites(queue, all_rows, root):
@@ -432,7 +443,10 @@ def main():
                 results.pop(identifier, None)
                 failures[identifier] = error
             if index % 20 == 0:
-                write_manifest(args.output, results.values())
+                try:
+                    write_manifest(args.output, results.values())
+                except PermissionError as error:
+                    print("Checkpoint temporarily unavailable", error, flush=True)
                 print(index, "finished", len(results), "eligible media verified", len(failures), "failed", flush=True)
     write_manifest(args.output, results.values())
     report = {"source": RELEASE, "zip_size": ZIP_SIZE, "zip_tail_sha256": TAIL_SHA256,

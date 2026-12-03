@@ -8,9 +8,13 @@ Le bozze hanno la stessa galleria. Dopo la scelta di una specie accettata e **Co
 
 ## Copie e privacy
 
+**Fotocamera Pro** apre la fotocamera del telefono. In **Viaggi** puoi scattare subito. Da **Foto e video del ricordo** puoi scattare, tornare con Indietro e premere **Scegli gli scatti**. Scegli l’obiettivo e il formato RAW nell’app realme. Il DNG originale resta nella galleria del telefono.
+
+Se il selettore foto non mostra il RAW, tocca **Scegli RAW da File** e seleziona il DNG. Faunavia ricava un JPEG per il diario dall’immagine o dalla sua anteprima incorporata. Il backup di Faunavia contiene questa copia privata e la sua miniatura. Se il telefono non riesce a leggere il DNG, puoi selezionare una versione JPEG.
+
 L’app importa solo le immagini scelte dalla persona. Gli originali rimangono invariati nel selettore; non sono caricati su servizi esterni. La copia nell’area privata `noBackupFilesDir/photos` è un JPEG con lato massimo 2048 pixel, orientamento applicato ai pixel, qualità 85 e miniatura fino a 320 pixel. I metadati originali, inclusi GPS, data/camera ed EXIF, non vengono ricopiati. Sono registrati percorso relativo privato, SHA-256 della copia, byte, tipo, larghezza/altezza, orientamento normalizzato e percorso della miniatura. Nessun URI originale resta in Room.
 
-Un’importazione accetta file fino a 32 MiB e immagini fino a 100 milioni di pixel, con decodifica campionata e una riserva di spazio di 48 MiB. I file originali temporanei restano privati e sono rimossi al termine; residui di un arresto improvviso vengono rimossi alla successiva apertura di una galleria dopo 24 ore, soltanto se nessun riferimento Room li usa. Copie valide e file recenti non sono cancellati dalla recovery. Nessuna richiesta ai provider naturalistici o permesso fotocamera/galleria è introdotto dal flusso foto.
+L’importazione accetta DNG fino a 128 MiB e altre immagini fino a 32 MiB. La decodifica campionata accetta immagini fino a 100 milioni di pixel. Servono almeno 48 MiB liberi all’avvio e spazio per il file in ingresso più 16 MiB per generare le copie. I file originali temporanei restano privati e sono rimossi al termine. I residui di un arresto improvviso vengono rimossi alla successiva apertura di una galleria dopo 24 ore, soltanto se nessun riferimento Room li usa.
 
 ## Errori e recupero
 
@@ -20,7 +24,7 @@ Un’importazione accetta file fino a 32 MiB e immagini fino a 100 milioni di pi
 - **Copia mancante o hash diverso:** la galleria mostra un messaggio esplicito. Puoi rimuovere il riferimento o aggiungere di nuovo l’immagine. Una miniatura mancante usa la copia principale valida.
 - **Errore di cancellazione dei file:** il riferimento viene rimosso prima dei file; un messaggio segnala la pulizia incompleta. La recovery successiva ritenta i residui vecchi e non collegati.
 
-La ricreazione dell’Activity conserva la galleria aperta e il lavoro foto in corso tramite ViewModel. Dopo una nuova apertura del processo, metadati e copie completate si rileggono dal database e dall’area privata. Un’importazione interrotta dalla terminazione del processo va ripetuta; il ricordo e le foto già collegate restano salvati. F10 non conserva gli originali ad alta risoluzione, non acquisisce direttamente dalla fotocamera e non introduce export/import o backup: recupero su altro dispositivo in F12. La disinstallazione rimuove l’archivio privato dell’app.
+La ricreazione dell’Activity conserva la galleria aperta e il lavoro foto in corso tramite ViewModel. Dopo una nuova apertura del processo, metadati e copie completate si rileggono dal database e dall’area privata. Se il processo termina durante l’importazione, ripeti la selezione. Per recuperare i ricordi e le copie private su un altro dispositivo usa il backup di Faunavia. La disinstallazione rimuove l’archivio privato dell’app.
 
 ## Verifica ripetibile
 

@@ -2,6 +2,12 @@
 
 La [raccolta di registrazioni da telefono](RACCOLTA-TELEFONI-10K.md) documenta gli originali per lo sviluppo, la provenienza delle identificazioni e i richiami con tempi annotati.
 
+Il [confronto della testa segmentata sui 39 telefoni storici](TESTA-SEGMENTATA-39.md) riporta i recuperi sulla finestra integra e sul solo tratto di sovrapposizione, con i falsi eventi sugli stessi 400 controlli Warblr.
+
+La [prova delle mappe acustiche senza rete neurale](MAPPE-ACUSTICHE-39.md) cerca 70 specie nei 39 originali interi e negli stessi 400 controlli, con picchi temporali verificabili e il grafico della cincia mora.
+
+La [prova DRASDIC con esempi da altre registrazioni](DRASDIC-39.md) usa 75 riferimenti sugli stessi 439 originali e verifica quali rilevamenti cadono durante la sovrapposizione.
+
 Il [test degli ingressi su altri telefoni](TEST-INGRESSI-TELEFONI.md) raccoglie 171 originali telefonici con riferimenti di specie, 1.101 annotazioni temporali e 1.115 clip annotati senza uccelli. Alla soglia 0,25 BirdNET e la testa riaddestrata riconoscono le stesse 8 seconde specie su 19 al tempo annotato. I falsi scendono da 96 a 95 in 67,06 minuti. [Catalogo degli audio](onset_catalogue.jsonl) · [Riconoscimento su un nuovo file](recognize_phone.py)
 
 La [replica con 2.099 finestre aggiuntive](TEST-TESTA-DATI-ESTESI.md) confronta BirdNET, la testa precedente e quella riaddestrata su nuovi telefoni. Rispetto a BirdNET la nuova testa embedding recupera due seconde specie in più su 80 file e aggiunge cinque falsi allarmi in 30,04 minuti di audio telefonico senza uccelli.
