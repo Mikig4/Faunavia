@@ -36,7 +36,7 @@ edges:
     condition: when changing saved trips, outings, result snapshots, diary links or unidentified drafts
   - target: patterns/discover-naturalist-outings.md
     condition: when changing F17 outing discovery, public catalogue or saved proposal details
-last_updated: 2026-12-03
+last_updated: 2026-12-04
 ---
 
 # Session Bootstrap
@@ -46,6 +46,8 @@ If you haven't already read `AGENTS.md`, read it now — it contains the project
 Then read this file fully before doing anything else in this session.
 
 ## Current Project State
+
+- Trips and saved memory galleries open Faunavia’s Digiscoping camera directly. Build 30 (0.17.8-digiscoping) has a one-tap lens strip and round shutter. On the API 36 emulator the native preview fills one axis in portrait and landscape after switching lenses. Hardware lenses retain per-camera DNG support. Optional JPEG zoom choices use the Camera2 zoom range. See the [APK](../artifacts/Faunavia-fotocamera-compatta-debug.apk), [camera and diary contract](context/observations-notifications.md) and [photo guide](../GUIDA-FASE-10.md).
 
 The [bioacoustics reading list](../research/bird-audio/papers/README.md) indexes 30 papers with local PDFs and primary sources. The [critical review of overlapping calls](../research/bird-audio/papers/SECONDA-SPECIE.md) prioritizes event-level detection and classification of individual calls with their acoustic context. The new methods still need a held-out phone comparison.
 
@@ -73,7 +75,7 @@ The offline [species recognition experiment](../research/bird-audio/README.md) c
 
 **Working:**
 
-- Trips and the diary now open the phone’s native still camera for lens and RAW selection. After returning to a saved memory, the user can select an image or DNG for a private JPEG copy. Originals stay in the phone gallery. On 2026-11-28 unfiltered `verifyAll` passed on an isolated source copy with software rendering, with 13 F0, 152 JVM and 181 Android tests and four visual checks. Physical realme controls still require a device check. [Photo guide](../GUIDA-FASE-10.md) · [Installable APK](../artifacts/Faunavia-fotocamera-debug.apk).
+- Historical camera verification: build 27 used an external camera shortcut. Build 28 introduced in-app Digiscoping and passed `verifyAll` with 156 JVM and 183 Android tests, including JPEG and DNG capture on the emulator.
 
 - The [cross-domain recognition review](../research/bird-audio/METODI-TRASVERSALI.md) identifies six of the 16 missed phone targets with an annotated BirdNET detection elsewhere in the same recording. It proposes local acoustic verification and an independent test on new phones.
 - The [same-recording motif test](../research/bird-audio/RICHIAMI-RIPETUTI.md) gains one secondary species with two extra unmatched suggestions on the 48 historical phone recordings. On 34 new sessions it ties the original on both metrics. BirdNET on the mixture remains the baseline.

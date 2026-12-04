@@ -243,7 +243,7 @@ class DiaryScreenUiTest {
         scrollEditorTo("diary-save")
         composeRule.onNodeWithTag("diary-save").performClick()
         waitFor { local.diary.get("saved")?.personalCommonName == "Merlo del giardino" }
-        composeRule.onNodeWithTag("diary-list").performScrollToNode(hasTestTag("diary-common-name-saved"))
+        scrollDiaryTo("diary-common-name-saved")
         composeRule.onNodeWithTag("diary-common-name-saved").assertTextContains("Merlo del giardino · nome personale", substring = true)
         assertEquals(unnamed, runBlocking { local.catalogue.taxon(unnamed.id) })
         assertNull(runBlocking { local.diary.get("other")!!.personalCommonName })
@@ -264,7 +264,7 @@ class DiaryScreenUiTest {
         scrollEditorTo("diary-save")
         composeRule.onNodeWithTag("diary-save").performClick()
         waitFor { local.diary.get("saved")?.personalCommonName == null }
-        composeRule.onNodeWithTag("diary-list").performScrollToNode(hasTestTag("diary-entry-saved"))
+        scrollDiaryTo("diary-entry-saved")
         composeRule.onNodeWithTag("diary-common-name-saved").assertDoesNotExist()
     }
 

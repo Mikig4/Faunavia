@@ -85,6 +85,9 @@ class MemoryVideoUiTest {
         values.clear(); values.put(MediaStore.Video.Media.IS_PENDING, 0)
         context.contentResolver.update(published!!, values, null, null)
         show()
+        compose.waitUntil(10_000) {
+            model().loaded && compose.onAllNodes(hasTestTag("video-add") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithTag("video-add").performClick()
         val device = UiDevice.getInstance(instrumentation)
         val video = device.wait(Until.findObject(By.desc(Pattern.compile("(?i).*video.*"))), 10_000)

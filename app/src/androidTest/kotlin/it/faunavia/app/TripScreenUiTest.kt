@@ -160,12 +160,11 @@ class TripScreenUiTest {
         assertEquals(trip.destination, saved.destination)
     }
 
-    @Test fun quickCameraOpensStillPhotoModeWithoutCreatingAMemoryAndHandlesUnavailableCamera() {
+    @Test fun quickCameraOpensFaunaviaWithoutCreatingAMemory() {
         val attempts = mutableListOf<Intent>()
         val cameraContext = object : ContextWrapper(composeRule.activity) {
             override fun startActivity(intent: Intent) {
                 attempts.add(intent)
-                if (attempts.size == 1) throw ActivityNotFoundException("fixture")
             }
         }
         composeRule.setContent {
@@ -174,11 +173,8 @@ class TripScreenUiTest {
                     F8BOfflineTaxonomy(), PlaceSearch { PlaceSearchResult.Unavailable() }, f8bExplorer(provider), local.routes, fakeMap) }
             }
         }
-        composeRule.onNodeWithTag("pro-camera").performClick()
-        composeRule.onNodeWithTag("pro-camera-error").assertIsDisplayed()
-        composeRule.onNodeWithTag("pro-camera").performClick()
-        composeRule.onNodeWithTag("pro-camera-error").assertDoesNotExist()
-        assertEquals(List(2) { android.provider.MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA }, attempts.map { it.action })
+        composeRule.onNodeWithTag("digiscoping").performClick()
+        assertEquals(DigiscopingActivity::class.java.name, attempts.single().component?.className)
         assertTrue(attempts.all { it.data == null && it.extras == null })
         assertTrue(runBlocking { local.diary.list().isEmpty() && local.unidentified.list().isEmpty() })
     }

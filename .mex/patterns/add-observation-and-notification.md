@@ -14,12 +14,14 @@ edges:
     condition: when implementing Room, Photo Picker, WorkManager, alarms, or Android permissions
   - target: context/data-and-provenance.md
     condition: when distinguishing manual records from provider evidence
-last_updated: 2026-11-28
+last_updated: 2026-12-04
 ---
 
 # Add an observation or daily notification
 
 ## Steps
+
+For Digiscoping, measure motion on the uncompensated camera texture. Keep the display transform outside that texture, ignore the dark ocular rim and require matching physical capture metadata when writing DNG. Exercise lost detail, a moving scene behind a stationary rim, timeout, retry and real JPEG publication. Verify third-party access to the telephoto and RAW on the target handset.
 
 1. Keep the manual observation path independent from the suggestion list.
 2. Resolve the animal through the catalogue by common/scientific name or synonym; save an accepted taxon ID.
@@ -28,9 +30,11 @@ last_updated: 2026-11-28
 5. Schedule or update one idempotent daily local check; do not add FCM or a server for local data.
 6. Show the summary only when at least one manual observation exists.
 
-## Native camera imports
+## Returning from the in-app camera
 
-For native camera shots, retain the open memory and let the user select the image after returning. A document provider can label DNG as binary, and AndroidX ExifInterface can read orientation while omitting DNGVersion from its exposed attributes. Check the TIFF IFD0 version tag before applying the larger RAW input limit. Exercise both attachment and backup with a DNG larger than 32 MiB.
+Open DigiscopingActivity explicitly from Trips and the saved gallery. Retain the open memory and let the user select the image after returning. Size the native preview children before FrameLayout measures them. Check the visible TextureView dimensions in portrait and landscape after switching lenses. A full-size Compose container can still contain a one-pixel camera surface. A document provider can label DNG as binary, and AndroidX ExifInterface can read orientation while omitting DNGVersion from its exposed attributes. Check the TIFF IFD0 version tag before applying the larger RAW input limit. Exercise both attachment and backup with a DNG larger than 32 MiB.
+
+In device tests, wait for the diary row after a Room write and for the media action to be enabled after gallery loading. A stored row can precede its rendered entry, and tapping the video button during loading leaves the system picker closed.
 
 ## Species-first diary navigation
 

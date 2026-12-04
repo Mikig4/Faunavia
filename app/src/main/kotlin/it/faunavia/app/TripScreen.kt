@@ -214,7 +214,7 @@ internal fun TripsScreen(
             else -> LazyColumn(Modifier.fillMaxWidth().weight(1f).testTag("trip-content"), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 item {
                     Button(onClick = { tripEditor = "new" }, enabled = !busy, modifier = Modifier.testTag("trip-new")) { Text("Nuovo viaggio") }
-                    ProCameraButton()
+                    DigiscopingButton()
                     Text("Scegli destinazione e date; partenza e percorso sono facoltativi. Ritrovi qui animali documentati e ricordi del viaggio.", color = TripMuted)
                     onExplore?.let { TextButton(onClick = it, modifier = Modifier.testTag("trip-explore")) { Text("Esplora senza salvare un viaggio") } }
                 }

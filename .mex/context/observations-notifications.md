@@ -18,12 +18,14 @@ edges:
     condition: when implementing Room, Photo Picker, alarms, or notification permission
   - target: context/offline-first.md
     condition: when storing photos and diary data without network access
-last_updated: 2026-11-28
+last_updated: 2026-12-04
 ---
 
 # Observations and notifications
 
 ## Observation contract
+
+Digiscoping is an optional Camera2 activity in Trips and each saved memory gallery. CAMERA is requested inside that mode. The viewfinder tracks several textured patches in the central image and applies a bounded translation with a 1.12× preview crop. The shutter uses the uncompensated displacement and measured exposure, requires 200 ms of agreement and offers retry or immediate capture at two seconds. Camera2 output capabilities govern lens and DNG choices. Originals are published under Pictures/Faunavia on Android 10 and later or in a user-selected folder on Android 8–9. The existing diary picker imports only explicitly selected shots.
 
 The diary opens on species cards grouped by stored accepted taxon ID, not by common/personal names or individual-animal identity. Opening a card shows its encounters newest first and an add action that prefills only the taxon and current planning scope. New date/time uses the current clock; quantity starts at one, location/notes/personal name start empty. Existing observation IDs and media ownership stay unchanged (Room 12/backup 3). The cover uses the newest encounter with a photo or video; opening it navigates to the species history, where each encounter retains its own gallery and edit/delete actions. Drafts stay separate. Filters/calendar/map are disclosed on demand and apply to the selected species when its card is open. Selected species survives saved-state restoration; deleting the last encounter returns to the species list.
 
@@ -71,8 +73,19 @@ Notification tap preserves date and zone, showing local catalogue names, count, 
 
 Video extension 2026-10-26: **Foto e video** also accepts one private video per identified or unidentified memory. The editor selects start/end and previews only that interval before saving; replacement keeps the previous attachment until the new complete MP4 and metadata commit. Identification retains video atomically; deleting a memory cascades metadata and attempts private-file cleanup. Video copies are independent from image normalization, included in format-3 backup and never treated as taxonomy/evidence input. Original staging is limited to 2 GiB; final MP4 to 100 MiB, export to five minutes, orphan recovery to unreferenced files older than 24 hours. See `GUIDA-VIDEO.md`.
 
-The Trips shortcut and each saved memory gallery open the system still camera. Lens, RAW and the public original belong to the camera app. Returning to the gallery lets the user select shots with Photo Picker or choose a DNG through Files. Faunavia stores a newly encoded JPEG up to 2048 pixels and a 320-pixel thumbnail. The import applies orientation and discards original EXIF/GPS. Ordinary inputs are limited to 32 MiB and DNG to 128 MiB. Both use sampled decoding with a 100 MP pixel limit. If the device decoder cannot read a DNG, the importer tries its embedded JPEG. Backup format 3 includes the private copies.
+The Trips shortcut and each saved memory gallery open Faunavia’s full-screen camera. Its lens strip directly selects exposed rear cameras. Supported Camera2 zoom presets are labelled as zoom and saved in JPEG. The round shutter arms the stability gate. Returning to the gallery lets the user select shots with Photo Picker or choose a DNG through Files. Faunavia stores a newly encoded JPEG up to 2048 pixels and a 320-pixel thumbnail. The import applies orientation and discards original EXIF/GPS. Ordinary inputs are limited to 32 MiB and DNG to 128 MiB. Both use sampled decoding with a 100 MP pixel limit. If the device decoder cannot read a DNG, the importer tries its embedded JPEG. Backup format 3 includes the private copies.
 
 Room 8 stores normalized dimensions, orientation 1, hash/byte size/MIME/private paths and draft-photo relationships; original picker URIs are not retained. File pairs precede metadata, failed attachment cleans the pair, and deletion removes metadata before private files. Recovery under a shared mutex removes only unreferenced files older than 24 hours. Conversion captures draft photos before cascade deletion, then reinserts them under the same identified memory ID atomically; rollback preserves the draft and its files.
 
-The saveable gallery ID and ViewModel survive Activity recreation. Completed images reopen after process death without the original. A terminated unfinished import requires re-selection. Missing/corrupt images are visible fallback states; their text and metadata remain until explicit removal. Export/import remains F12, camera capture is deferred. See `GUIDA-FASE-10.md`.
+The saveable gallery ID and ViewModel survive Activity recreation. Completed images reopen after process death without the original. A terminated unfinished import requires re-selection. Missing/corrupt images are visible fallback states; their text and metadata remain until explicit removal. See `GUIDA-FASE-10.md` for capture and attachment.
+
+### Compact camera verification
+
+Build 30 passed `verifyAll` with 156 JVM tests, 184 Android tests and four visual signatures. The API 36 emulator published both JPEG and DNG. The available physical lenses on the realme 16 Pro+ still require a handset check.
+
+1. Provider boundary passed. Both camera buttons launch a local activity.
+2. Imported data provenance passed the existing import and backup tests.
+3. Failure handling passed. A failed image write discards the partial original, and camera errors offer a retry.
+4. The distinction between observed and plausible species passed the existing domain tests.
+5. Asset licensing check passed. The new camera controls use text and drawn shapes.
+6. Geometry passed the motion tests and native preview size checks in both orientations after lens selection.

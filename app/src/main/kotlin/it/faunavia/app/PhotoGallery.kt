@@ -137,7 +137,7 @@ internal fun PhotoGallery(memoryId: String, manager: MemoryPhotos, onClose: () -
                         }, enabled = !model.busy, modifier = Modifier.testTag("photo-add")) {
                             Text(if (choosingShot) "Scegli gli scatti" else "Aggiungi foto")
                         }
-                        ProCameraButton(enabled = !model.busy, onOpened = { choosingShot = true })
+                        DigiscopingButton(enabled = !model.busy, onOpened = { choosingShot = true })
                     }
                     TextButton(onClick = {
                         // Some file providers report a DNG as a generic binary file.

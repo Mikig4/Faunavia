@@ -106,14 +106,14 @@ class F10PhotoUiTest {
         val original = instrumentation.context.assets.open("camera/synthetic.dng").use { it.readBytes() }
         source.writeBytes(original)
         val rawUri = publishPhoto("faunavia-raw.dng", "image/x-adobe-dng")
-        val camera = instrumentation.addMonitor(IntentFilter(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA), null, true)
+        val camera = instrumentation.addMonitor(DigiscopingActivity::class.java.name, null, true)
         val documents = IntentFilter(Intent.ACTION_OPEN_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
             addDataType("*/*")
         }
         try {
             show(openSpecies = false); open("d")
-            compose.onNodeWithTag("pro-camera").performClick()
+            compose.onNodeWithTag("digiscoping").performClick()
             assertEquals(1, camera.hits)
             compose.activityRule.scenario.recreate()
             compose.onNodeWithTag("photo-camera-return").assertIsDisplayed()
@@ -178,7 +178,8 @@ class F10PhotoUiTest {
         assertEquals(1, photo.orientation)
         assertTrue(photo.height > photo.width)
         val declared = context.packageManager.getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS).requestedPermissions.orEmpty()
-        assertFalse(declared.any { it.contains("READ_MEDIA") || it.contains("EXTERNAL_STORAGE") || it.contains("CAMERA") })
+        assertFalse(declared.any { it.contains("READ_MEDIA") || it.contains("EXTERNAL_STORAGE") })
+        assertEquals(PackageManager.PERMISSION_DENIED, context.checkSelfPermission(android.Manifest.permission.CAMERA))
         context.contentResolver.delete(published!!, null, null); published = null
         assertNotNull(store.load(photo, false))
         assertEquals("senza perdere testo", runBlocking { local.diary.get("o")!!.notes })
