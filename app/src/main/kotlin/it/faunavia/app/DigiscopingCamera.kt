@@ -23,13 +23,13 @@ internal class DigiscopingCamera(
     private val lens: DigiscopingLens,
     private val raw: Boolean,
     private val zoom: Float,
+    private val unsupported: () -> Unit,
     private val event: (CameraEvent) -> Unit,
 ) {
     private val manager = context.getSystemService(CameraManager::class.java)
     private val resolver = context.contentResolver
     private val main = Handler(Looper.getMainLooper())
     private val still = requireNotNull(if (raw) lens.raw else lens.jpeg)
-    val previewSize = lens.preview(still)
     @Volatile var exposureMs = 16f
         private set
     @Volatile private var closed = false
@@ -57,7 +57,7 @@ internal class DigiscopingCamera(
                         if (closed || failed) { camera.close(); return }
                         device = camera
                         try { configure(camera, surface) }
-                        catch (_: Exception) { fail("Impossibile avviare questa combinazione di obiettivo e formato.") }
+                        catch (_: Exception) { configurationFailed() }
                     }
                     override fun onDisconnected(camera: CameraDevice) {
                         camera.close()
@@ -104,10 +104,10 @@ internal class DigiscopingCamera(
                         }
                     }, worker)
                     report(CameraEvent.Ready)
-                } catch (_: Exception) { fail("Avvio del mirino non riuscito.") }
+                } catch (_: Exception) { configurationFailed() }
             }
             override fun onConfigureFailed(s: CameraCaptureSession) {
-                fail("Configurazione non disponibile. Riprova con un altro obiettivo o formato.")
+                configurationFailed()
             }
         }
         val outputs = listOf(surface, images.surface)
@@ -118,6 +118,13 @@ internal class DigiscopingCamera(
             camera.createCaptureSession(SessionConfiguration(SessionConfiguration.SESSION_REGULAR, configurations,
                 { command -> worker.post(command) }, callbacks))
         } else camera.createCaptureSession(outputs, callbacks, worker)
+    }
+
+    private fun configurationFailed() {
+        if (failed || closed) return
+        failed = true
+        releaseResources()
+        main.post { if (!closed) unsupported() }
     }
 
     private fun CaptureRequest.Builder.applyControls() {

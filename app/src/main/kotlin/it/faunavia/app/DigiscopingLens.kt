@@ -31,12 +31,9 @@ internal class DigiscopingLens(
         streams.getOutputSizes(ImageFormat.RAW_SENSOR)?.maxByOrNull { area(it) } else null
     private val previewSizes = streams.getOutputSizes(SurfaceTexture::class.java).orEmpty().toList()
 
-    fun preview(still: Size): Size {
-        val bounded = previewSizes.filter { it.width <= 1920 && it.height <= 1080 }
-        return (bounded.ifEmpty { previewSizes }).minBy {
-            abs(ln((it.width.toDouble() / it.height) / (still.width.toDouble() / still.height))) * 10 +
-                abs(ln(it.width / 1280.0))
-        }
+    fun preview(still: Size, conservative: Boolean = false) = selectPreviewSize(previewSizes, still, conservative) {
+        try { streams.getOutputMinFrameDuration(SurfaceTexture::class.java, it) }
+        catch (_: IllegalArgumentException) { Long.MAX_VALUE }
     }
 
     companion object {
@@ -68,6 +65,21 @@ internal class DigiscopingLens(
                 .thenBy { abs(ln((it.equivalent ?: 200.0) / 24.0)) })
         }
     }
+}
+
+internal fun selectPreviewSize(sizes: List<Size>, still: Size, conservative: Boolean, duration: (Size) -> Long): Size {
+    val bounded = sizes.filter { it.width <= 1920 && it.height <= 1080 }
+    val baseline = (bounded.ifEmpty { sizes }).minBy {
+        abs(ln((it.width.toDouble() / it.height) / (still.width.toDouble() / still.height))) * 10 +
+            abs(ln(it.width / 1280.0))
+    }
+    if (conservative) return baseline
+    val aspect = baseline.width.toDouble() / baseline.height
+    return sizes.filter {
+        it.width <= 1920 && it.height <= 1440 && it.width >= baseline.width &&
+            abs(it.width.toDouble() / it.height / aspect - 1) < 0.02 &&
+            duration(it) <= 35_000_000L
+    }.maxByOrNull { it.width.toLong() * it.height } ?: baseline
 }
 
 internal class LensChoice(

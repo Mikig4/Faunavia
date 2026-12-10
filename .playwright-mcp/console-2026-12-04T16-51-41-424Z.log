@@ -1,0 +1,9 @@
+[    1167ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ https://www.forestitalia.com/pages/configuratore-ollin:2802
+[    2523ms] [VERBOSE] Rendering was performed in a subtree hidden by content-visibility. @ https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.colors_CaG6LKvC.esm.js:0
+[    2532ms] [VERBOSE] Rendering was performed in a subtree hidden by content-visibility. @ https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.colors_CaG6LKvC.esm.js:0
+[    2544ms] [VERBOSE] Rendering was performed in a subtree hidden by content-visibility. @ https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.ShopLogin_hObWxdP3.esm.js:0
+[    2555ms] [VERBOSE] Rendering was performed in a subtree hidden by content-visibility. @ https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.ShopLogin_hObWxdP3.esm.js:0
+[    8196ms] [VERBOSE] Rendering was performed in a subtree hidden by content-visibility. @ https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.ShopLogin_hObWxdP3.esm.js:0
+[    8206ms] [VERBOSE] Rendering was performed in a subtree hidden by content-visibility. @ https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.ShopLogin_hObWxdP3.esm.js:0
+[    8359ms] [VERBOSE] Rendering was performed in a subtree hidden by content-visibility. @ :3566
+[    8372ms] [VERBOSE] Rendering was performed in a subtree hidden by content-visibility. @ :3566

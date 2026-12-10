@@ -1,0 +1,190 @@
+- generic [ref=e2]:
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+  - generic [ref=e3]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e7]: "#OGInTheWild — The Photos and Clips You've Sent Us"
+        - link "See The Feature" [ref=e8] [cursor=pointer]:
+          - /url: /field-journal/og-in-the-wild-fall-2026
+      - generic [ref=e11]:
+        - generic [ref=e12]: Customer Content, Told Through Their Own Glass
+        - link "Watch Now" [ref=e13] [cursor=pointer]:
+          - /url: /field-journal/og-in-the-wild-fall-2026
+      - generic [ref=e16]:
+        - generic [ref=e17]: Got Footage Through Your Adapter? Get Featured
+        - link "Here's How" [ref=e18] [cursor=pointer]:
+          - /url: /field-journal/og-in-the-wild-fall-2026
+      - generic [aria-hidden] [ref=e21]:
+        - generic [ref=e22]: "#OGInTheWild — The Photos and Clips You've Sent Us"
+        - link [ref=e23] [cursor=pointer]:
+          - /url: /field-journal/og-in-the-wild-fall-2026
+          - text: See The Feature
+      - generic [aria-hidden] [ref=e26]:
+        - generic [ref=e27]: Customer Content, Told Through Their Own Glass
+        - link [ref=e28] [cursor=pointer]:
+          - /url: /field-journal/og-in-the-wild-fall-2026
+          - text: Watch Now
+      - generic [aria-hidden] [ref=e31]:
+        - generic [ref=e32]: Got Footage Through Your Adapter? Get Featured
+        - link [ref=e33] [cursor=pointer]:
+          - /url: /field-journal/og-in-the-wild-fall-2026
+          - text: Here's How
+    - banner [ref=e36]:
+      - generic [ref=e37]:
+        - link "On Glass Adapter - Home" [ref=e38] [cursor=pointer]:
+          - /url: /
+          - img "On Glass Adapter" [ref=e39]
+        - navigation [ref=e40]:
+          - link "Digiscope Kits" [ref=e42] [cursor=pointer]:
+            - /url: /shop?category=kits
+          - link "Products" [ref=e46] [cursor=pointer]:
+            - /url: /shop
+          - link "Optic Compatibility" [ref=e49] [cursor=pointer]:
+            - /url: /sizing
+          - button "Resources" [ref=e51] [cursor=pointer]
+          - link "Company" [ref=e54] [cursor=pointer]:
+            - /url: /about
+        - button "Cart" [ref=e56] [cursor=pointer]
+    - main [ref=e60]:
+      - generic [ref=e61]:
+        - img "Phone mounted to a spotting scope in the field" [ref=e62]
+        - generic [ref=e64]:
+          - paragraph [ref=e65]: Kit Finder
+          - heading "Find Your Kit" [level=1] [ref=e66]
+          - paragraph [ref=e67]: Three quick questions - your optic, your phone, and your exact model. We'll match you to the right kit and size the spacer to your glass.
+          - link [ref=e69] [cursor=pointer]:
+            - /url: "#kit-finder"
+            - button "Start the Kit Finder" [ref=e70]
+      - generic [ref=e72]:
+        - generic [ref=e73]:
+          - heading "1 · Your optics" [level=2] [ref=e76]
+          - paragraph [ref=e77]: Tell us whether you're shooting through a spotting scope, binoculars, or both.
+        - generic [ref=e78]:
+          - heading "2 · Your phone" [level=2] [ref=e82]
+          - paragraph [ref=e83]: MagSafe or not, there's a kit built for the way your phone mounts.
+        - generic [ref=e84]:
+          - heading "3 · Your exact model" [level=2] [ref=e91]
+          - paragraph [ref=e92]: Pick your brand and model and we size the spacer to your eyepiece for you.
+      - generic [ref=e94]:
+        - paragraph [ref=e97]: Step 1 of 3
+        - generic [ref=e98]:
+          - heading "Which type of optics do you want to digiscope through?" [level=3] [ref=e100]
+          - generic [ref=e101]:
+            - button "Spotting Scope" [ref=e102] [cursor=pointer]
+            - button "Binoculars" [ref=e106] [cursor=pointer]
+            - button "Both" [ref=e110] [cursor=pointer]
+      - generic [ref=e115]:
+        - paragraph [ref=e116]: The line-up
+        - heading "Compare The Kits" [level=2] [ref=e117]
+        - generic [ref=e118]:
+          - link "MagSafe Digiscope Kit MagSafe Digiscope Kit Snap your phone on and off in a second. Best for MagSafe phones on a spotting scope. View kit →" [ref=e119] [cursor=pointer]:
+            - /url: /product/all-inclusive-magsafe-digiscope
+            - img "MagSafe Digiscope Kit" [ref=e121]
+            - generic [ref=e122]:
+              - heading "MagSafe Digiscope Kit" [level=3] [ref=e123]
+              - paragraph [ref=e124]: Snap your phone on and off in a second. Best for MagSafe phones on a spotting scope.
+              - generic [ref=e125]: View kit →
+          - link "Base Digiscope Kit 3.0 Base Digiscope Kit 3.0 The proven direct-to-case system. Works with any phone and any hard, flat case. View kit →" [ref=e126] [cursor=pointer]:
+            - /url: /product/on-glass-digiscope-3-1
+            - img "Base Digiscope Kit 3.0" [ref=e128]
+            - generic [ref=e129]:
+              - heading "Base Digiscope Kit 3.0" [level=3] [ref=e130]
+              - paragraph [ref=e131]: The proven direct-to-case system. Works with any phone and any hard, flat case.
+              - generic [ref=e132]: View kit →
+          - link "OG Mini Digiscope Kit OG Mini Digiscope Kit Compact and purpose-built for binoculars, for when your glass lives around your neck. View kit →" [ref=e133] [cursor=pointer]:
+            - /url: /product/og-mini-1
+            - img "OG Mini Digiscope Kit" [ref=e135]
+            - generic [ref=e136]:
+              - heading "OG Mini Digiscope Kit" [level=3] [ref=e137]
+              - paragraph [ref=e138]: Compact and purpose-built for binoculars, for when your glass lives around your neck.
+              - generic [ref=e139]: View kit →
+        - generic [ref=e140]:
+          - heading "Just need your spacer size?" [level=2] [ref=e141]
+          - paragraph [ref=e142]: If you already know which kit you want, look up your optic and we'll tell you exactly which spacer fits.
+          - link [ref=e143] [cursor=pointer]:
+            - /url: /sizing
+            - button "Check Optic Compatibility" [ref=e144]
+    - contentinfo [ref=e145]:
+      - generic [ref=e147]:
+        - generic [ref=e148]:
+          - generic [ref=e149]:
+            - link "On Glass Adapter - Home" [ref=e150] [cursor=pointer]:
+              - /url: /
+              - img "On Glass Adapter" [ref=e151]
+            - paragraph [ref=e152]: Field-tested gear for wildlife experts, birders, and backcountry photographers. Digiscoping is where we started, precision optics gear is where we're going.
+            - generic [ref=e153]:
+              - textbox "Email address" [ref=e154]
+              - button "Join" [ref=e155] [cursor=pointer]
+            - paragraph [ref=e156]: Field tips, drops, and stories. No noise.
+          - generic [ref=e157]:
+            - generic [ref=e158]:
+              - heading "Shop" [level=4] [ref=e159]
+              - list [ref=e160]:
+                - listitem [ref=e161]:
+                  - link "All We Offer" [ref=e162] [cursor=pointer]:
+                    - /url: /shop
+                - listitem [ref=e163]:
+                  - link "Adapter Kits" [ref=e164] [cursor=pointer]:
+                    - /url: /shop?category=kits
+                - listitem [ref=e165]:
+                  - link "Accessories" [ref=e166] [cursor=pointer]:
+                    - /url: /shop?category=accessories
+                - listitem [ref=e167]:
+                  - link "OG Brand" [ref=e168] [cursor=pointer]:
+                    - /url: /shop?category=og-wear
+            - generic [ref=e169]:
+              - heading "Help" [level=4] [ref=e170]
+              - list [ref=e171]:
+                - listitem [ref=e172]:
+                  - link "Find Your Kit" [ref=e173] [cursor=pointer]:
+                    - /url: /find-your-kit
+                - listitem [ref=e174]:
+                  - link "Sizing" [ref=e175] [cursor=pointer]:
+                    - /url: /sizing
+                - listitem [ref=e176]:
+                  - link "Instructions" [ref=e177] [cursor=pointer]:
+                    - /url: /instructions
+                - listitem [ref=e178]:
+                  - link "FAQ" [ref=e179] [cursor=pointer]:
+                    - /url: /faq
+            - generic [ref=e180]:
+              - heading "Support" [level=4] [ref=e181]
+              - list [ref=e182]:
+                - listitem [ref=e183]:
+                  - link "Returns & Exchanges" [ref=e184] [cursor=pointer]:
+                    - /url: /support
+                - listitem [ref=e185]:
+                  - link "Contact" [ref=e186] [cursor=pointer]:
+                    - /url: /contact
+                - listitem [ref=e187]:
+                  - link "Privacy Policy" [ref=e188] [cursor=pointer]:
+                    - /url: /privacy-policy
+                - listitem [ref=e189]:
+                  - link "Terms of Service" [ref=e190] [cursor=pointer]:
+                    - /url: /terms-of-service
+            - generic [ref=e191]:
+              - heading "Brand" [level=4] [ref=e192]
+              - list [ref=e193]:
+                - listitem [ref=e194]:
+                  - link "About" [ref=e195] [cursor=pointer]:
+                    - /url: /about
+                - listitem [ref=e196]:
+                  - link "Field Journal" [ref=e197] [cursor=pointer]:
+                    - /url: /field-journal
+                - listitem [ref=e198]:
+                  - link "OG Vision App" [ref=e199] [cursor=pointer]:
+                    - /url: /og-vision
+                - listitem [ref=e200]:
+                  - link "Careers" [ref=e201] [cursor=pointer]:
+                    - /url: /careers
+        - generic [ref=e202]:
+          - paragraph [ref=e203]: © 2026 On Glass Adapter. All rights reserved.
+          - generic [ref=e204]:
+            - link "Instagram" [ref=e205] [cursor=pointer]:
+              - /url: https://www.instagram.com/onglass_adapter/
+            - link "YouTube" [ref=e209] [cursor=pointer]:
+              - /url: https://youtube.com/@onglassadapter
+            - link "Facebook" [ref=e213] [cursor=pointer]:
+              - /url: https://www.facebook.com/people/On-Glass/100089004325334/

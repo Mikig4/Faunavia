@@ -10,7 +10,15 @@ Le bozze hanno la stessa galleria. Dopo la scelta di una specie accettata e **Co
 
 Apri **Viaggi → Digiscoping**, oppure **Digiscoping** dalla galleria di un ricordo. Centra l’oculare e tocca l’ingrandimento desiderato nella striscia degli obiettivi. Puoi scorrerla se contiene più opzioni. La scelta evidenziata è quella attiva. Le voci con **zoom** affidano l’ingrandimento ad Android e salvano in JPEG. Sugli obiettivi compatibili, tocca **JPEG** in alto a destra per passare a **RAW**.
 
-Il mirino compensa i piccoli tremolii già mentre inquadri. Tocca il pulsante rotondo per scattare alla prima pausa del tremolio. Durante l’attesa diventa un quadratino che puoi toccare per annullare. Se dopo due secondi la scena si muove ancora, puoi toccare di nuovo il pulsante per riprovare oppure scegliere **Scatta subito**. Sul realme trovi gli originali in **Immagini/Faunavia**. Su Android 8 e 9 scegli la cartella al primo scatto.
+Lo schermo resta acceso mentre usi il mirino. Sposta il telefono per cercare l’uccello. Il mirino segue il cambio d’inquadratura e attenua i piccoli tremolii. Se vuoi tenere l’uccello nella stessa posizione sullo schermo, tocca un dettaglio ben visibile del piumaggio. Compare una cornice sottile che diventa verde chiaro quando Faunavia riesce a seguirlo.
+
+Per osservare attraverso l’oculare basta inquadrare. Faunavia sceglie una risoluzione di anteprima compatibile con l’obiettivo e il formato, fino a 1920 × 1440. Quando la scena resta abbastanza ferma e mostra dettagli riconoscibili, il mirino allinea e combina fotogrammi successivi per ridurre la grana. Le zone che cambiano usano il dettaglio più recente. Quando ruoti il telefono per seguire l’uccello, il mirino interrompe la fusione e la riprende automaticamente alla sosta successiva. Puoi provare l’effetto guardando la corteccia vicino a un uccello posato, poi seguendolo mentre si sposta.
+
+Premi e rilascia **Volume +** o **Volume −**, oppure tocca il pulsante rotondo. Con la cornice attiva, Faunavia aspetta che il dettaglio resti abbastanza fermo per almeno un quinto di secondo e scatta nel formato selezionato. L’attesa può durare più di due secondi. Se Faunavia perde il soggetto, annulla lo scatto e torna all’inquadratura libera. Puoi toccare un altro dettaglio per cambiare soggetto o ritoccare la cornice per sganciarlo. Il quadratino al posto del pulsante di scatto annulla solo l’attesa.
+
+In inquadratura libera Faunavia misura il tremolio della scena. Se dopo due secondi compare **Scatta subito**, un’altra pressione del volume scatta immediatamente. Il ritaglio che stabilizza il mirino e la cornice riguardano solo l’anteprima. La foto conserva il campo dell’obiettivo e dello zoom scelti.
+
+Sul realme trovi gli originali in **Immagini/Faunavia**. Su Android 8 e 9 scegli la cartella prima di scattare.
 
 ## Copie e privacy
 

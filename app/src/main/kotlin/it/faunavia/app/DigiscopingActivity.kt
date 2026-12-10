@@ -8,6 +8,7 @@ import android.hardware.camera2.CameraManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -37,6 +38,8 @@ class DigiscopingActivity : ComponentActivity() {
     private var allowed by mutableStateOf(false)
     private var generation by mutableIntStateOf(0)
     private var live: DigiscopingPreview? = null
+    private var volumeShutter: (() -> Unit)? = null
+    private var heldVolumeKey: Int? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -49,7 +52,8 @@ class DigiscopingActivity : ComponentActivity() {
                 var asked by rememberSaveable { mutableStateOf(false) }
                 val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed = it }
                 Surface(Modifier.fillMaxSize()) {
-                    if (allowed) DigiscopingScreen(foreground, generation, onPreview = { live = it }, onClose = ::finish)
+                    if (allowed) DigiscopingScreen(foreground, generation, onPreview = { live = it },
+                        onVolumeAction = { volumeShutter = it; heldVolumeKey = null }, onClose = ::finish)
                     else Column(Modifier.safeDrawingPadding().padding(20.dp),
                         verticalArrangement = Arrangement.Center) {
                         Text("Digiscoping", style = MaterialTheme.typography.headlineSmall)
@@ -72,11 +76,31 @@ class DigiscopingActivity : ComponentActivity() {
         foreground = true
     }
     override fun onPause() {
+        volumeShutter = null
+        heldVolumeKey = null
         live?.dispose()
         live = null
         generation++
         foreground = false
         super.onPause()
+    }
+
+    private fun isVolumeShutterKey(keyCode: Int) = foreground && volumeShutter != null &&
+        (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        if (!isVolumeShutterKey(keyCode)) return super.onKeyDown(keyCode, event)
+        if (event.repeatCount == 0 && heldVolumeKey == null) heldVolumeKey = keyCode
+        return true
+    }
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
+        if (!isVolumeShutterKey(keyCode)) return super.onKeyUp(keyCode, event)
+        if (heldVolumeKey == keyCode) {
+            heldVolumeKey = null
+            if (!event.isCanceled) volumeShutter?.invoke()
+        }
+        return true
     }
 }
 
@@ -90,7 +114,8 @@ internal fun DigiscopingButton(enabled: Boolean = true, onOpened: () -> Unit = {
 }
 
 @Composable
-private fun DigiscopingScreen(foreground: Boolean, generation: Int, onPreview: (DigiscopingPreview) -> Unit, onClose: () -> Unit) {
+private fun DigiscopingScreen(foreground: Boolean, generation: Int, onPreview: (DigiscopingPreview) -> Unit,
+    onVolumeAction: ((() -> Unit)?) -> Unit, onClose: () -> Unit) {
     val context = LocalContext.current
     var attempt by remember { mutableIntStateOf(0) }
     var selected by rememberSaveable { mutableStateOf("") }
@@ -122,10 +147,11 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, onPreview: (
             var tracking by remember { mutableStateOf(false) }
             var failure by remember { mutableStateOf<String?>(null) }
             var note by remember { mutableStateOf<String?>(null) }
+            var subjectNotice by remember { mutableStateOf<String?>(null) }
             var saved by remember { mutableStateOf(false) }
 
             AndroidView(factory = { ctx ->
-                DigiscopingPreview(ctx, choice.lens, raw, choice.zoom, { event ->
+                DigiscopingPreview(ctx, choice, raw, { event ->
                     when (event) {
                         CameraEvent.Ready -> ready = true
                         is CameraEvent.Tracking -> tracking = event.reliable
@@ -136,22 +162,43 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, onPreview: (
                         CameraEvent.SaveError -> { saved = false; note = "Salvataggio non riuscito. Controlla lo spazio e riprova." }
                         is CameraEvent.Failed -> { failure = event.message; ready = false }
                     }
-                }, { shutter = it }).also { preview = it; onPreview(it) }
+                }, { shutter = it }, { subjectNotice = it }).also { preview = it; onPreview(it) }
             }, modifier = Modifier.fillMaxSize().testTag("digiscoping-preview"), onRelease = { it.dispose() })
 
             LaunchedEffect(saved) {
                 if (saved) { delay(3000); saved = false; note = null }
             }
+            LaunchedEffect(subjectNotice) {
+                if (subjectNotice != null) { delay(1800); subjectNotice = null }
+            }
+            val needsFolder = Build.VERSION.SDK_INT < 29 && folder == null
+            val arm = {
+                note = null
+                saved = false
+                preview?.arm(folder?.toUri())
+                Unit
+            }
+            val volumeAction by rememberUpdatedState {
+                if (ready && !needsFolder && failure == null) {
+                    when (shutter) {
+                        ShutterState.READY -> arm()
+                        ShutterState.TIMED_OUT -> preview?.force()
+                        else -> Unit
+                    }
+                }
+            }
+            DisposableEffect(Unit) {
+                onVolumeAction { volumeAction() }
+                onDispose { onVolumeAction(null) }
+            }
             CameraControls(
                 choices = choices, selected = choice, raw = raw, ready = ready, tracking = tracking, shutter = shutter,
-                failure = failure, note = note, needsFolder = Build.VERSION.SDK_INT < 29 && folder == null,
+                failure = failure, note = subjectNotice ?: note, needsFolder = needsFolder,
                 onClose = onClose, onFormat = { wantRaw = !raw }, onLens = { selected = it.key },
                 onFolder = { pickFolder.launch(null) }, onRetry = { attempt++ },
                 onShutter = {
-                    note = null
-                    saved = false
                     if (shutter == ShutterState.WAITING) preview?.stopWaiting()
-                    else preview?.arm(folder?.toUri())
+                    else arm()
                 }, onForce = { preview?.force() },
             )
         }

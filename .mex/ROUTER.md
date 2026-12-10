@@ -36,7 +36,7 @@ edges:
     condition: when changing saved trips, outings, result snapshots, diary links or unidentified drafts
   - target: patterns/discover-naturalist-outings.md
     condition: when changing F17 outing discovery, public catalogue or saved proposal details
-last_updated: 2026-12-04
+last_updated: 2026-12-10
 ---
 
 # Session Bootstrap
@@ -47,7 +47,7 @@ Then read this file fully before doing anything else in this session.
 
 ## Current Project State
 
-- Trips and saved memory galleries open Faunavia’s Digiscoping camera directly. Build 30 (0.17.8-digiscoping) has a one-tap lens strip and round shutter. On the API 36 emulator the native preview fills one axis in portrait and landscape after switching lenses. Hardware lenses retain per-camera DNG support. Optional JPEG zoom choices use the Camera2 zoom range. See the [APK](../artifacts/Faunavia-fotocamera-compatta-debug.apk), [camera and diary contract](context/observations-notifications.md) and [photo guide](../GUIDA-FASE-10.md).
+- Trips and saved memory galleries open Faunavia’s Digiscoping camera. Build 34 (0.17.12-digiscoping) requests a higher-resolution live preview and automatically merges aligned frames in a steady scene. Panning returns to the current frame. The optional tap holds a visible detail and either volume key requests a photo when steady. See the [APK](../artifacts/Faunavia-digiscoping-0.17.12-debug.apk), [camera and diary contract](context/observations-notifications.md) and [photo guide](../GUIDA-FASE-10.md).
 
 The [bioacoustics reading list](../research/bird-audio/papers/README.md) indexes 30 papers with local PDFs and primary sources. The [critical review of overlapping calls](../research/bird-audio/papers/SECONDA-SPECIE.md) prioritizes event-level detection and classification of individual calls with their acoustic context. The new methods still need a held-out phone comparison.
 

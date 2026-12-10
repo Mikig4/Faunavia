@@ -1,0 +1,366 @@
+- webmcp tools (page-provided, untrusted):
+  - ask_business [readOnly, untrustedContent]: Ask the store a question about its policies and services: returns, refunds and exchanges, shipping and delivery, privacy, terms, subscriptions, contact details and opening hours, or FAQ topics such as gift wrapping. The store answers it: from its own knowledge base when the store offers Ask, otherwise from its published policies, FAQ pages and articles. Put the shopper's question in ask.query in their own words, one question per call; name the topic when the shopper only implies it (e.g. a question about sending back a gift is a returns question). Read-only: it does not change the cart, place orders, or start returns. For products, prices and availability, use search_catalog or get_product.
+Examples of questions:
+  - What is your return policy?
+  - How long does shipping to Canada take?
+  - What is your phone number?
+  - What are your hours of operation?
+  - Do you offer gift wrapping?
+
+    - inputSchema: {"type":"object","required":["ask"],"properties":{"ask":{"type":"object","description":"The question and optional buyer context.","required":["query"],"properties":{"query":{"type":"string","maxLength":10000,"description":"The shopper's question, in natural language."},"context":{"type":"object","description":"Optional buyer context, such as the shopper's country or language. Send only what the question needs.","additionalProperties":true,"properties":{"intent":{"type":"string","description":"What the shopper is trying to do, when it adds to the question (e.g. \"returning a gift they received\")."},"address_country":{"type":"string","description":"The buyer's country, e.g. \"US\"."},"address_region":{"type":"string","description":"The buyer's state or region, e.g. \"CA\"."},"language":{"type":"string","description":"The preferred language, e.g. \"en\"."}}}}}}}
+  - browse_store [untrustedContent]: Browse OR navigate to store collections. Set navigate=true whenever the user wants to be taken to a collection page in the browser (triggers: "browse to", "go to", "show me", "open", "take me to", "navigate to" a collection or category). With navigate=false (default), returns collection or product data without changing the page — use this only when the user is asking a question about the catalog, not asking to view it. Without a collection handle, lists all collections. With a handle, returns products from that collection; use "all" to browse everything. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Prefer this over search_catalog when the user names a category, collection, or wants to explore. With navigate=true this MOVES the browser to the collection page; the tool result confirms the destination, and no further navigation is needed to show it.
+    - inputSchema: {"type":"object","properties":{"collection":{"type":"string","description":"Collection handle to browse (e.g. \"best-sellers\", \"new-arrivals\"). Omit to list all collections. Use \"all\" to browse every product."},"navigate":{"type":"boolean","description":"When true, navigate the browser to the collection page after loading data. Set true for user intents like \"browse to\", \"go to\", \"show me\", \"open\", \"take me to\" a collection. Requires a collection handle. Defaults to false."},"sort_by":{"type":"string","description":"Sort order. Options: best-selling (default), price-ascending, price-descending, title-ascending, title-descending, created-descending, created-ascending."},"page":{"type":"number","description":"Page number for pagination (starts at 1). Each page returns up to 30 products."}}}
+  - cancel_cart: Remove all items from the cart in one step. Use when the user wants to empty their cart or start over.
+    - inputSchema: {"type":"object","properties":{}}
+  - create_cart [untrustedContent]: Create the shopper's cart with the given items, for a shopper whose cart has no items yet. It is the tool for a shopper asking to add or buy something when the cart is empty, and that request is all the authorization it needs. Each line item names a ProductVariant GID in item.id (variant_id from search_catalog or browse_store, or variants[].id from get_product for specific options) and a quantity; every item from one request fits in one call. When the cart already has items, nothing is created or changed: the result is that existing cart with an error message, and update_cart can extend it with its current lines plus the new ones. Returns the whole resulting cart, including its id and line ids. Repeating a call with the same items leaves the cart as it is.
+    - inputSchema: {"type":"object","required":["cart"],"properties":{"cart":{"type":"object","required":["line_items"],"properties":{"line_items":{"type":"array","description":"The items the new cart holds.","minItems":1,"maxItems":100,"items":{"type":"object","required":["item","quantity"],"properties":{"item":{"type":"object","required":["id"],"properties":{"id":{"type":"string","description":"ProductVariant GID, e.g. \"gid://shopify/ProductVariant/123\": variant_id from search_catalog or browse_store, variants[].id from get_product, or line_items[].item.id from a cart result."}}},"quantity":{"type":"integer","description":"How many of this item the line holds.","minimum":1}}}}}}}}
+  - get_cart [readOnly, untrustedContent]: Get the shopper's current cart: its id, every line (line id, product and variant titles, variant id, handle, URL, image, unit price, quantity, line price) and the totals. Everything needed to describe the cart to the user in natural language, without a follow-up get_product call per line. It is also where a change to an existing cart starts from: update_cart takes the cart's id and the complete set of lines the cart should hold, and create_cart applies only to a cart with no items. Works from any page.
+    - inputSchema: {"type":"object","properties":{}}
+  - get_product [untrustedContent]: Get product details, OR navigate the browser to the product page. Set catalog.navigate=true whenever the user wants to see/view the product in the browser (triggers: "show me", "open", "view", "go to", "take me to", "navigate to" a product). Set catalog.navigate=false (default) only when you need data (description, options, variants, prices, availability) to answer a question or to prepare a cart change — the browser stays on the current page. Defaults to the current page's product if no catalog.id is provided. Does NOT add anything to the cart; use create_cart or update_cart for that. To view a specific variant (color/size/etc.) in the browser, use show_variant instead — it accepts partial option selections like "purple" without needing every option. To add a specific variant to the cart, call get_product with catalog.selected_options to get its variant id. With catalog.navigate=true this MOVES the browser to the product page; the tool result confirms the destination, and no further navigation is needed to show it.
+    - inputSchema: {"type":"object","properties":{"catalog":{"type":"object","description":"Product detail parameters.","properties":{"id":{"type":"string","description":"Storefront API Product GID, product handle, or product URL path. Custom app product paths and Shopify standard /products/<handle> paths are supported. The id field from search_catalog or browse_store can be passed directly. If omitted, uses the current page's product."},"navigate":{"type":"boolean","description":"When true, navigate the browser to the product page after fetching details. Set true for user intents like \"show me\", \"open\", \"view\", \"go to\", \"take me to\" a product. Defaults to false. If the user specified partial options (e.g. only a color), prefer show_variant with selected_options instead."},"selected_options":{"type":"array","description":"Known product option selections to filter available_options. Use exact option names and values from search_catalog options or a prior get_product available_options entry.","items":{"type":"object","properties":{"name":{"type":"string","description":"Option name, e.g. \"Size\" or \"Color\"."},"value":{"type":"string","description":"Option value, e.g. \"160cm\" or \"Fiberglass\"."}},"required":["name","value"]}}}}}}
+  - get_ucp_profile [readOnly, untrustedContent]: Get this store's Universal Commerce Protocol (UCP) profile, as served at /.well-known/ucp: the UCP version, the services the store offers with their endpoints (e.g. the store's UCP MCP server), its capabilities, and its payment handlers. Use it to discover how to continue a purchase with this store over UCP, or to check which platform operates the store. Read-only; works from any page.
+    - inputSchema: {"type":"object","properties":{}}
+  - manage_orders: Navigate to the customer's order history page. Use when the user asks about past orders, order status, tracking, or returns. The user will be prompted to log in if not already authenticated. This MOVES the browser to the order history page; the tool result confirms the destination, and no further navigation is needed to show it.
+    - inputSchema: {"type":"object","properties":{}}
+  - proceed_to_checkout: Proceed to checkout. Verifies the cart is not empty, then MOVES the browser to the checkout page. The tool result confirms the destination, and no further navigation is needed to show it.
+    - inputSchema: {"type":"object","properties":{}}
+  - search_catalog [readOnly, untrustedContent]: Search the store catalog for products, collections, articles, and pages. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. Each product carries variant_id, its selected or first available variant. If the user asks for a specific product variant, call get_product after search_catalog to get that variant's id, or use show_variant to display it.
+    - inputSchema: {"type":"object","required":["catalog"],"properties":{"catalog":{"type":"object","required":["query"],"properties":{"query":{"type":"string","description":"Search query string."},"pagination":{"type":"object","properties":{"limit":{"type":"integer","description":"Max results per type (1-10). Defaults to 5.","default":5,"minimum":1,"maximum":10}}}}}}}
+  - show_variant [untrustedContent]: Navigate the browser to a product page, with a specific variant OR a partial option filter selected. Use for view intents: "show me", "open", "view", "go to", "take me to" a specific product configuration. Accepts EITHER variant_id (fully specified variant) OR selected_options (partial, e.g. only Color=Purple) — with partial options the first matching available variant is picked automatically, so DO NOT ask the user for missing options when their intent is to view. Does NOT add anything to the cart; use create_cart or update_cart for cart changes. For cart operations you still need a full variant_id — call get_product with the full option combination first. This MOVES the browser to the exact variant page with the variant pre-selected; the tool result confirms the destination, and no further navigation is needed to show it.
+    - inputSchema: {"type":"object","required":["catalog"],"properties":{"catalog":{"type":"object","description":"Provide EITHER variant_id OR selected_options. Handle is required unless the user is already on the product page.","properties":{"handle":{"type":"string","description":"Product handle. If omitted, uses the current product page's handle."},"variant_id":{"type":["string","number"],"description":"ProductVariant ID from get_product variants[].id, e.g. \"gid://shopify/ProductVariant/123\", or the numeric variant ID. Use when the user picked a specific fully-specified variant. Omit when using selected_options."},"selected_options":{"type":"array","description":"Partial (or full) option selections, e.g. [{\"name\":\"Color\",\"value\":\"Purple\"}]. Use when the user names some options but not all (e.g. \"show me the purple shoe\" — pass only Color). The first matching available variant will be selected automatically. Use exact option names and values from get_product available_options or search_catalog options.","items":{"type":"object","properties":{"name":{"type":"string"},"value":{"type":"string"}}}}}}}}
+  - update_cart [untrustedContent]: Set the shopper's cart to exactly the given line items. This is a full replacement, not a patch: afterwards the cart holds these lines and only these.
+- A listed line with its line_items[].id keeps its place and is set to the given quantity, which is absolute (2 means 2, not 2 more).
+- A listed item without a line id is added, or, when that variant is already on one line of the cart, sets that line's quantity.
+- A line in the cart that is not listed is removed.
+It takes the cart's lines as most recently returned by get_cart, create_cart or update_cart. When the cart has changed since then (for example, the shopper edited it on the page, or a new cart replaced it), or an id is given that is not the shopper's current cart, nothing changes and the result is the current cart with an error message. Since the outcome depends only on the lines sent, repeating a call leaves the cart as it is. An empty line_items list empties the cart; leaving line_items out leaves the lines as they are. Returns the whole resulting cart, including its line ids, and messages about the call.
+    - inputSchema: {"type":"object","required":["cart"],"properties":{"id":{"type":"string","description":"Optional: the page has one cart, the shopper's, and update_cart always acts on it. When given (the id from a cart result), it is compared with the current cart, and a mismatch changes nothing."},"cart":{"type":"object","properties":{"line_items":{"type":"array","description":"The complete set of lines the cart holds afterwards. Empty empties the cart; absent leaves the lines as they are.","maxItems":100,"items":{"type":"object","required":["item","quantity"],"properties":{"id":{"type":"string","description":"Existing cart line id (line_items[].id from a cart result). Absent for an item that is not in the cart yet."},"item":{"type":"object","required":["id"],"properties":{"id":{"type":"string","description":"ProductVariant GID, e.g. \"gid://shopify/ProductVariant/123\": variant_id from search_catalog or browse_store, variants[].id from get_product, or line_items[].item.id from a cart result."}}},"quantity":{"type":"integer","description":"How many of this item the line holds.","minimum":1}}}}}}}}
+
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#MainContent"
+  - banner [ref=e5]:
+    - link "Impact Digiscoping" [ref=e6] [cursor=pointer]:
+      - /url: /
+    - navigation [ref=e7]:
+      - list [ref=e8]:
+        - listitem [ref=e9]:
+          - link "Shop" [ref=e10] [cursor=pointer]:
+            - /url: /pages/v2-shop
+        - listitem [ref=e12]:
+          - link "About" [ref=e13] [cursor=pointer]:
+            - /url: /pages/about-us
+        - listitem [ref=e15]:
+          - link "FAQ" [ref=e16] [cursor=pointer]:
+            - /url: /pages/v2-faq
+        - listitem [ref=e18]:
+          - link "Contact Us" [ref=e19] [cursor=pointer]:
+            - /url: /pages/contact-us
+    - generic [ref=e21]:
+      - group [ref=e23]:
+        - button "Search" [ref=e24] [cursor=pointer]
+      - link "Log in" [ref=e29] [cursor=pointer]:
+        - /url: https://impactdigiscoping.com/customer_authentication/redirect?locale=en&region_country=US
+      - link "Cart" [ref=e35] [cursor=pointer]:
+        - /url: /cart
+  - main [ref=e40]:
+    - generic [ref=e43]:
+      - generic [ref=e45]:
+        - heading "Find Your Adapter Size" [level=3] [ref=e46]
+        - paragraph [ref=e48]: Select your optic type, brand, and model.
+        - generic [ref=e49]:
+          - generic [ref=e50]:
+            - generic [ref=e51]: Optic type
+            - combobox [ref=e52]:
+              - option "Select type" [selected]
+          - generic [ref=e53]:
+            - generic [ref=e54]: Brand
+            - combobox [disabled] [ref=e55]:
+              - option "Select brand" [selected]
+          - generic [ref=e56]:
+            - generic [ref=e57]: Model
+            - combobox [disabled] [ref=e58]:
+              - option "Select model" [selected]
+      - generic [ref=e60]:
+        - heading "Find Your Phone Block" [level=3] [ref=e61]
+        - paragraph [ref=e63]: Select your phone type, attachment style, and model.
+        - generic [ref=e64]:
+          - generic [ref=e65]:
+            - generic [ref=e66]: Phone
+            - generic [ref=e67]:
+              - button "iPhone" [ref=e68] [cursor=pointer]
+              - button "Android" [ref=e69] [cursor=pointer]
+          - generic [ref=e70]:
+            - generic [ref=e71]: Attachment
+            - generic [ref=e72]:
+              - button "Adhesive" [ref=e73] [cursor=pointer]
+              - button "MagSafe" [ref=e74] [cursor=pointer]
+          - generic [ref=e75]:
+            - generic [ref=e76]: Model
+            - combobox [disabled] [ref=e77]:
+              - option "Select above first" [selected]
+    - generic [ref=e79]:
+      - generic [ref=e80]:
+        - generic [ref=e81]:
+          - link [ref=e82] [cursor=pointer]:
+            - /url: /products/v3-eyepiece-adapter
+            - img "Eyepiece Adapter" [ref=e83]
+          - generic [ref=e84]:
+            - link "Eyepiece Adapter" [ref=e85] [cursor=pointer]:
+              - /url: /products/v3-eyepiece-adapter
+            - generic [ref=e86]: $20.00
+            - generic [ref=e87]:
+              - generic [ref=e88]: Select variant
+              - combobox "Select variant" [ref=e89] [cursor=pointer]:
+                - option "A00" [selected]
+                - option "A01"
+                - option "A02"
+                - option "A03"
+                - option "A04"
+                - option "A05"
+                - option "A06"
+                - option "A07"
+                - option "A08"
+                - option "A09"
+                - option "A10"
+                - option "A11"
+                - option "A12"
+                - option "A13"
+                - option "A14"
+                - option "A15"
+                - option "A16"
+                - option "A17"
+                - option "A18"
+                - option "A19"
+                - option "A20"
+                - option "A21"
+                - option "A22"
+                - option "A23"
+                - option "A24"
+                - option "A25"
+                - option "B00"
+                - option "B01"
+                - option "B02"
+                - option "B03"
+                - option "B04"
+                - option "B05"
+                - option "B06"
+                - option "B07"
+                - option "B08"
+                - option "B09"
+                - option "B10"
+                - option "B11"
+                - option "B12"
+                - option "B13"
+                - option "B14"
+                - option "B15"
+                - option "B16"
+                - option "B17"
+                - option "B18"
+                - option "B19"
+                - option "C00"
+                - option "C01"
+                - option "C02"
+                - option "C03"
+                - option "C04"
+                - option "C05"
+                - option "C06"
+                - option "C07"
+                - option "C08"
+                - option "C09"
+                - option "C10"
+                - option "C11"
+                - option "C12"
+                - option "C13"
+                - option "C14"
+                - option "C15"
+                - option "C16"
+                - option "C17"
+                - option "C18"
+                - option "C19"
+                - option "SC03"
+                - option "SC04"
+                - option "SC05"
+                - option "SC06"
+                - option "SC07"
+                - option "SC08"
+                - option "SC09"
+                - option "SC10"
+                - option "SC11"
+                - option "SC12"
+                - option "SC13"
+                - option "SC14"
+                - option "SC15"
+                - option "SC16"
+                - option "SC17"
+                - option "SC18"
+                - option "SC19"
+                - option "SB00"
+                - option "SB01"
+                - option "SB02"
+                - option "SB03"
+                - option "SB04"
+                - option "SB05"
+                - option "SB06"
+                - option "SP01"
+                - option "SB07"
+                - option "SB08"
+                - option "SB09"
+                - option "SB10"
+                - option "SB11"
+                - option "SB12"
+                - option "SB13"
+                - option "SB14"
+                - option "SB15"
+            - button "Add to cart" [ref=e90] [cursor=pointer]
+        - generic [ref=e91]:
+          - link [ref=e92] [cursor=pointer]:
+            - /url: /products/v3-phone-block
+            - img "Phone Block" [ref=e93]
+          - generic [ref=e94]:
+            - link "Phone Block" [ref=e95] [cursor=pointer]:
+              - /url: /products/v3-phone-block
+            - generic [ref=e96]: $5.00
+            - generic [ref=e97]:
+              - generic [ref=e98]: Select variant
+              - combobox "Select variant" [ref=e99] [cursor=pointer]:
+                - option "Single Lens - Universal" [selected]
+                - option "iPhone 18 Pro/Pro Max"
+                - option "iPhone 17 Pro/Pro Max"
+                - option "iPhone 16 Pro/Pro Max"
+                - option "iPhone 15 Pro/Pro Max"
+                - option "iPhone 14 Pro/Pro Max"
+                - option "iPhone 13 Pro/Pro Max"
+                - option "iPhone 12 Pro"
+                - option "iPhone 12 Pro Max"
+                - option "iPhone 11 Pro/Pro Max"
+                - option "Samsung Galaxy S25 Ultra"
+                - option "Pixel 9 Pro"
+                - option "Oneplus 11"
+                - option "MagSafe iPhone 18 Pro"
+                - option "MagSafe iPhone 18 Pro Max"
+                - option "MagSafe iPhone 17 Pro"
+                - option "MagSafe iPhone 17 Pro Max"
+                - option "MagSafe iPhone 17e"
+                - option "MagSafe iPhone 17"
+                - option "MagSafe iPhone Air"
+                - option "MagSafe iPhone 16"
+                - option "MagSafe iPhone 16 Plus"
+                - option "MagSafe iPhone iPhone 16 Pro"
+                - option "MagSafe iPhone 16 Pro Max"
+                - option "MagSafe iPhone 15"
+                - option "MagSafe iPhone 15 Plus"
+                - option "MagSafe iPhone 15 Pro"
+                - option "MagSafe iPhone 15 Pro Max"
+                - option "MagSafe iPhone 14"
+                - option "MagSafe iPhone 14 Plus"
+                - option "MagSafe iPhone 14 Pro"
+                - option "MagSafe iPhone 14 Pro Max"
+                - option "MagSafe iPhone 13"
+                - option "MagSafe iPhone 13 Mini"
+                - option "MagSafe iPhone 13 Pro"
+                - option "MagSafe iPhone 13 Pro Max"
+                - option "MagSafe iPhone 12"
+                - option "MagSafe iPhone 12 Mini"
+                - option "MagSafe iPhone 12 Pro"
+                - option "MagSafe iPhone 12 Pro Max"
+            - button "Add to cart" [ref=e100] [cursor=pointer]
+        - generic [ref=e101]:
+          - link [ref=e102] [cursor=pointer]:
+            - /url: /products/v3-phone-adapter
+            - img "Phone Adapter" [ref=e103]
+          - generic [ref=e104]:
+            - link "Phone Adapter" [ref=e105] [cursor=pointer]:
+              - /url: /products/v3-phone-adapter
+            - generic [ref=e106]: $35.00
+            - generic [ref=e107]:
+              - generic [ref=e108]: Select variant
+              - combobox "Select variant" [ref=e109] [cursor=pointer]:
+                - option "Black" [selected]
+                - option "Dark Green"
+                - option "Neon Green"
+                - option "Blue"
+                - option "Gray"
+                - option "Orange"
+            - button "Add to cart" [ref=e110] [cursor=pointer]
+        - generic [ref=e111]:
+          - link [ref=e112] [cursor=pointer]:
+            - /url: /products/v3-lens-cover
+            - img "Lens Cover" [ref=e113]
+          - generic [ref=e114]:
+            - link "Lens Cover" [ref=e115] [cursor=pointer]:
+              - /url: /products/v3-lens-cover
+            - generic [ref=e116]: $8.00
+            - generic [ref=e117]:
+              - generic [ref=e118]: Select variant
+              - combobox "Select variant" [ref=e119] [cursor=pointer]:
+                - option "Small / Neon Green" [selected]
+                - option "Small / Blue"
+                - option "Small / Orange"
+                - option "Small / Black"
+                - option "Small / Gray"
+                - option "Small / Dark Green"
+                - option "Wide / Neon Green"
+                - option "Wide / Blue"
+                - option "Wide / Orange"
+                - option "Wide / Black"
+                - option "Wide / Gray"
+                - option "Wide / Dark Green"
+            - button "Add to cart" [ref=e120] [cursor=pointer]
+      - generic [ref=e121]:
+        - heading "Add the full kit" [level=3] [ref=e122]
+        - list [ref=e123]:
+          - listitem [ref=e124]:
+            - generic [ref=e125]: "Eyepiece Adapter: A00"
+            - generic [ref=e126]: $20.00
+          - listitem [ref=e127]:
+            - generic [ref=e128]: "Phone Block: Single Lens - Universal"
+            - generic [ref=e129]: $5.00
+          - listitem [ref=e130]:
+            - generic [ref=e131]: "Phone Adapter: Black"
+            - generic [ref=e132]: $35.00
+          - listitem [ref=e133]:
+            - generic [ref=e134]: "Lens Cover (optional, matches your adapter): Wide / Black"
+            - generic [ref=e135]: $8.00
+        - generic [ref=e136]:
+          - button "Add kit to cart · $60.00" [ref=e137] [cursor=pointer]
+          - button "Add kit + matching lens cover · $68.00" [ref=e138] [cursor=pointer]
+    - generic [ref=e141]:
+      - heading [level=2] [ref=e143]:
+        - strong [ref=e144]: Build Your Adapter
+      - list [ref=e146]:
+        - listitem [ref=e147]:
+          - generic [ref=e149]:
+            - heading [level=3] [ref=e150]:
+              - strong [ref=e151]: 1. Find Your Eyepiece Size
+            - paragraph [ref=e153]: Use our adapter size tool to find your optic, select that size from the dropdown. Additional optics will typically require a different sized eyepiece adapter.
+        - listitem [ref=e154]:
+          - generic [ref=e156]:
+            - heading [level=3] [ref=e157]:
+              - strong [ref=e158]: 2. Pick Your Phone Block
+            - generic [ref=e159]:
+              - paragraph [ref=e160]: If your phone has a telephoto lens in addition to the 1x lens, you have the option of selecting a block specific to your phone that will allow use of both lenses.
+              - paragraph [ref=e161]: If your phone isn't listed, select the "Single Lens- Universal" option.
+            - link [ref=e162] [cursor=pointer]:
+              - /url: /products/v3-phone-block
+        - listitem [ref=e167]:
+          - generic [ref=e169]:
+            - heading [level=3] [ref=e170]:
+              - strong [ref=e171]: 3. Grab a Phone Adapter
+            - generic [ref=e172]:
+              - paragraph [ref=e173]: The phone adapter works with all eyepiece sizes, simply select a color and add it to your cart.
+              - paragraph [ref=e174]: Note that the phone adapter is universal, the phone block is the piece that can be custom to the phone.
+        - listitem [ref=e175]:
+          - generic [ref=e177]:
+            - heading [level=3] [ref=e178]:
+              - strong [ref=e179]: 4. Pick or Decline a Lens Cover
+            - generic [ref=e180]:
+              - paragraph [ref=e181]: Decide if you need the lens cover and add it to your cart, or not.
+              - paragraph [ref=e182]: The wide cover fits all adapters with the "A" prefix as well as sizes B17-B19. All other sizes need the small diameter cover.
+  - contentinfo [ref=e184]:
+    - generic [ref=e187]:
+      - generic [ref=e188]:
+        - text: © 2026,
+        - link "Impact Digiscoping" [ref=e189] [cursor=pointer]:
+          - /url: /
+      - link "Powered by Shopify" [ref=e191] [cursor=pointer]:
+        - /url: https://www.shopify.com?utm_campaign=poweredby&utm_medium=shopify&utm_source=onlinestore

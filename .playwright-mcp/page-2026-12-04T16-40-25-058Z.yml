@@ -1,0 +1,1710 @@
+- generic [ref=e2]:
+  - navigation "Menu tasti di scelta rapida" [ref=e3]:
+    - heading "Passa a" [level=2] [ref=e4]
+    - list "Passa a" [ref=e5]:
+      - listitem [ref=e6]:
+        - link "contenuto principale" [ref=e7] [cursor=pointer]:
+          - /url: "#skippedLink"
+          - text: Contenuti principali
+      - listitem [ref=e8]:
+        - link "Informazioni sull’articolo" [ref=e9] [cursor=pointer]:
+          - /url: "#featurebullets_feature_div"
+      - listitem [ref=e10]:
+        - link "Vai alle opzioni di acquisto" [ref=e11] [cursor=pointer]:
+          - /url: "#buybox"
+          - text: Opzioni di acquisto
+      - listitem [ref=e12]:
+        - link "Recensioni" [ref=e13] [cursor=pointer]:
+          - /url: "#customerReviews"
+    - separator [aria-hidden] [ref=e14]
+    - heading "Tasti di scelta rapida" [level=2] [ref=e15]
+    - list "Tasti di scelta rapida" [ref=e16]:
+      - listitem [ref=e17]:
+        - link "Cerca, alt, slash" [ref=e18] [cursor=pointer]:
+          - /url: javascript:void(0)
+          - generic [aria-hidden] [ref=e19]:
+            - generic [ref=e20]: Cerca
+            - generic [ref=e21]:
+              - generic [ref=e22]: alt
+              - generic [ref=e23]: +
+              - generic [ref=e24]: /
+      - listitem [ref=e25]:
+        - link "Carrello, Maiusc, alt, c" [ref=e26] [cursor=pointer]:
+          - /url: javascript:void(0)
+          - generic [aria-hidden] [ref=e27]:
+            - generic [ref=e28]: Carrello
+            - generic [ref=e29]:
+              - generic [ref=e30]: maiusc
+              - generic [ref=e31]: +
+              - generic [ref=e32]: alt
+              - generic [ref=e33]: +
+              - generic [ref=e34]: C
+      - listitem [ref=e35]:
+        - link "Home, Maiusc, alt, h" [ref=e36] [cursor=pointer]:
+          - /url: javascript:void(0)
+          - generic [aria-hidden] [ref=e37]:
+            - generic [ref=e38]: Home page
+            - generic [ref=e39]:
+              - generic [ref=e40]: maiusc
+              - generic [ref=e41]: +
+              - generic [ref=e42]: alt
+              - generic [ref=e43]: +
+              - generic [ref=e44]: H
+      - listitem [ref=e45]:
+        - link "I tuoi ordini, Maiusc, alt, o" [ref=e46] [cursor=pointer]:
+          - /url: javascript:void(0)
+          - generic [aria-hidden] [ref=e47]:
+            - generic [ref=e48]: Ordini
+            - generic [ref=e49]:
+              - generic [ref=e50]: maiusc
+              - generic [ref=e51]: +
+              - generic [ref=e52]: alt
+              - generic [ref=e53]: +
+              - generic [ref=e54]: O
+      - listitem [ref=e55]:
+        - button "Aggiungi al carrello, Maiusc, alt, K" [ref=e56] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e57]:
+            - generic [ref=e58]: Aggiungi al carrello
+            - generic [ref=e59]:
+              - generic [ref=e60]: maiusc
+              - generic [ref=e61]: +
+              - generic [ref=e62]: alt
+              - generic [ref=e63]: +
+              - generic [ref=e64]: K
+      - listitem [ref=e65]:
+        - button "Mostra/nascondi scorciatoie, Maiusc, alt, z" [ref=e66] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e67]:
+            - generic [ref=e68]: Mostra/nascondi scorciatoie
+            - generic [ref=e69]:
+              - generic [ref=e70]: maiusc
+              - generic [ref=e71]: +
+              - generic [ref=e72]: alt
+              - generic [ref=e73]: +
+              - generic [ref=e74]: Z
+    - generic [ref=e77]:
+      - generic [ref=e78] [cursor=pointer]
+      - generic [ref=e80]: Per spostarti tra gli elementi, usa le frecce su o giù della tastiera.
+  - banner [ref=e81]:
+    - navigation "Principale" [ref=e82]:
+      - generic [ref=e83]:
+        - generic [ref=e84]:
+          - link "Amazon.it" [ref=e86] [cursor=pointer]:
+            - /url: /ref=nav_logo
+            - generic: .it
+          - button "In consegna a Milan 20141 Aggiorna posizione" [ref=e89] [cursor=pointer]:
+            - generic [ref=e91]:
+              - generic [ref=e92]: In consegna a Milan 20141
+              - generic [ref=e93]: Aggiorna posizione
+        - search [ref=e96]:
+          - generic [ref=e99]:
+            - generic [ref=e100]: Elettronica
+            - combobox "Seleziona la categoria in cui desideri effettuare la ricerca" [ref=e103] [cursor=pointer]:
+              - option "Tutte le categorie"
+              - option "Alexa Skill"
+              - option "Alimentari e cura della casa"
+              - option "Amazon Fresh"
+              - option "Amazon Global Store"
+              - option "Amazon Haul"
+              - option "Amazon Seconda mano"
+              - option "App e Giochi"
+              - option "Audiolibri Audible"
+              - option "Auto e Moto - Parti e Accessori"
+              - option "Bellezza"
+              - option "Buoni Regalo"
+              - option "Cancelleria e prodotti per ufficio"
+              - option "Casa e cucina"
+              - option "CD e Vinili"
+              - option "Cortilia"
+              - option "Dispositivi Amazon"
+              - option "Elettronica" [selected]
+              - option "Fai da te"
+              - option "Film e TV"
+              - option "Giardino e giardinaggio"
+              - option "Giochi e giocattoli"
+              - option "Grandi elettrodomestici"
+              - option "Handmade"
+              - option "Illuminazione"
+              - option "Industria e Scienza"
+              - option "Informatica"
+              - option "Iscriviti e Risparmia"
+              - option "Kindle Store"
+              - option "Libri"
+              - option "Luxury Stores"
+              - option "Meno di 10€"
+              - option "Moda"
+              - option "Abbigliamento, scarpe e gioielli da donna"
+              - option "Abbigliamento, scarpe e gioielli da uomo"
+              - option "Abbigliamento, scarpe e gioielli da ragazza"
+              - option "Abbigliamento, scarpe e gioielli da ragazzo"
+              - option "Abbigliamento, scarpe e gioielli per bambini"
+              - option "Musica Digitale"
+              - option "Prima infanzia"
+              - option "Prime Video"
+              - option "Prodotti per animali domestici"
+              - option "Salute e cura della persona"
+              - option "Software"
+              - option "Sport e tempo libero"
+              - option "Strumenti musicali e DJ"
+              - option "Valigie e accessori da viaggio"
+              - option "Videogiochi"
+          - searchbox "Cerca Amazon.it" [ref=e106]
+          - generic "VAI" [ref=e109] [cursor=pointer]:
+            - button "VAI" [ref=e110]
+        - generic [ref=e112]:
+          - generic [ref=e113]:
+            - link "Scegli una lingua per fare acquisti su Amazon Italia. La selezione attuale è Italiano (IT)." [ref=e114] [cursor=pointer]:
+              - /url: /customer-preferences/edit?ie=UTF8&preferencesReturnUrl=%2F&ref_=topnav_lang
+              - generic [ref=e117]:
+                - img "Italia" [ref=e118]
+                - generic [ref=e119]: IT
+            - button "Espandi per cambiare lingua o Paese" [ref=e120] [cursor=pointer]
+          - generic [ref=e121]:
+            - link "Ciao, accedi Account e liste" [ref=e122] [cursor=pointer]:
+              - /url: https://www.amazon.it/ap/signin?openid.return_to=https%3A%2F%2Fwww.amazon.it%2Fdp%2FB0FQJC5CKZ%3Fref_%3Dnav_ya_signin&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.assoc_handle=itflex&openid.mode=checkid_setup&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0
+              - generic [ref=e123]: Ciao, accedi
+              - generic [ref=e125]: Account e liste
+            - button "Espandi account e liste" [ref=e126] [cursor=pointer]
+          - link "Ordini" [ref=e127] [cursor=pointer]:
+            - /url: /gp/css/order-history?ref_=nav_orders_first
+          - link "0 articoli nel carrello" [ref=e130] [cursor=pointer]:
+            - /url: /gp/cart/view.html?ref_=nav_cart
+            - generic [aria-hidden] [ref=e132]: "0"
+            - generic [aria-hidden] [ref=e135]: Carrello
+      - generic [ref=e136]:
+        - button "Apri il menu Tutte le categorie" [ref=e138] [cursor=pointer]:
+          - generic [ref=e140]: Tutte
+        - list [ref=e144]:
+          - listitem [ref=e145]:
+            - link "Offerte" [ref=e147] [cursor=pointer]:
+              - /url: /deals?ref_=nav_cs_gb
+          - listitem [ref=e148]:
+            - link "Wishlist" [ref=e150] [cursor=pointer]:
+              - /url: /gp/browse.html?node=22784658031&ref_=nav_cs_registry
+          - listitem [ref=e151]:
+            - link "Prime Video" [ref=e153] [cursor=pointer]:
+              - /url: /gp/browse.html?node=98207986031&ref_=nav_cs_sadIT1
+          - listitem [ref=e154]:
+            - link "Videogiochi" [ref=e156] [cursor=pointer]:
+              - /url: /videogiochi/b/?ie=UTF8&node=412603031&ref_=nav_cs_video_games
+          - listitem [ref=e157]:
+            - link "Servizio Clienti" [ref=e159] [cursor=pointer]:
+              - /url: /gp/help/customer/display.html?nodeId=508510&ref_=nav_cs_help
+          - listitem [ref=e160]:
+            - link "Musica" [ref=e162] [cursor=pointer]:
+              - /url: /music/player?ref_=nav_cs_music
+          - listitem [ref=e163]:
+            - link "Informatica" [ref=e165] [cursor=pointer]:
+              - /url: /computer/b/?ie=UTF8&node=425916031&ref_=nav_cs_pc
+          - listitem [ref=e166]:
+            - link "Novità" [ref=e168] [cursor=pointer]:
+              - /url: /gp/new-releases/?ref_=nav_cs_newreleases
+          - listitem [ref=e169]:
+            - link "Giochi e Giocattoli" [ref=e171] [cursor=pointer]:
+              - /url: /Giochi-Giocattoli/b/?ie=UTF8&node=523997031&ref_=nav_cs_toys
+          - listitem [ref=e172]:
+            - link "Bestseller" [ref=e174] [cursor=pointer]:
+              - /url: /gp/bestsellers/?ref_=nav_cs_bestsellers
+          - listitem [ref=e175]:
+            - link "Prima infanzia" [ref=e177] [cursor=pointer]:
+              - /url: /Prima-Infanzia/b/?ie=UTF8&node=1571286031&ref_=nav_cs_baby
+          - listitem [ref=e178]:
+            - link "Bellezza" [ref=e180] [cursor=pointer]:
+              - /url: /Bellezza/b/?ie=UTF8&node=6198082031&ref_=nav_cs_beauty
+          - listitem [ref=e181]:
+            - link "Auto e moto" [ref=e183] [cursor=pointer]:
+              - /url: /Auto-e-Moto/b/?ie=UTF8&node=1571280031&ref_=nav_cs_automotive
+          - listitem [ref=e184]:
+            - link "Salute e cura della casa" [ref=e186] [cursor=pointer]:
+              - /url: /Salute-Cura-Persona/b/?ie=UTF8&node=1571289031&ref_=nav_cs_hpc
+          - listitem [ref=e187]:
+            - link "Toolkit Acquirente" [ref=e189] [cursor=pointer]:
+              - /url: /b/?node=15419505031&ref_=nav_cs_shoppertoolkit
+          - listitem [ref=e190]:
+            - link "Prodotti per tutti i giorni" [ref=e192] [cursor=pointer]:
+              - /url: /fmc/everyday-essentials?ref_=nav_cs_ee
+          - listitem [ref=e193]:
+            - link "Sport e Attività all'aperto" [ref=e195] [cursor=pointer]:
+              - /url: /Sports-and-Leisure/b/?ie=UTF8&node=524012031&ref_=nav_cs_sports
+          - listitem [ref=e196]:
+            - link "Spedizione Gratuita" [ref=e198] [cursor=pointer]:
+              - /url: /b/?node=27173187031&ref_=nav_cs_freeshipping
+          - listitem [ref=e199]:
+            - link "Moda" [ref=e201] [cursor=pointer]:
+              - /url: /Moda/b/?ie=UTF8&node=5512286031&ref_=nav_cs_fashion
+          - listitem [ref=e202]:
+            - link "Marchi Premium" [ref=e204] [cursor=pointer]:
+              - /url: /gp/browse.html?node=206534235031&ref_=nav_cs_pb
+          - listitem [ref=e205]:
+            - generic [ref=e206]:
+              - link "Prime" [ref=e207] [cursor=pointer]:
+                - /url: /prime?ref_=nav_cs_primelink_nonmember
+              - button "Dettagli su Prime" [ref=e208] [cursor=pointer]
+          - listitem [ref=e209]:
+            - link "Iscriviti e Risparmia" [ref=e211] [cursor=pointer]:
+              - /url: /auto-deliveries/landing?ref_=nav_cs_sns
+          - listitem [ref=e212]:
+            - link "Elettronica" [ref=e214] [cursor=pointer]:
+              - /url: /elettronica/b/?ie=UTF8&node=412609031&ref_=nav_cs_electronics
+          - listitem [ref=e215]:
+            - link "Prodotti personalizzati" [ref=e217] [cursor=pointer]:
+              - /url: /Amazon-Custom/b/?ie=UTF8&node=14578061031&ref_=nav_cs_custom
+          - listitem [ref=e218]:
+            - link "Amazon Haul" [ref=e220] [cursor=pointer]:
+              - /url: /haul/store?ref_=nav_cs_hul_disb
+          - listitem [ref=e221]:
+            - link "Prodotti per animali domestici" [ref=e223] [cursor=pointer]:
+              - /url: /gp/browse.html?node=12472499031&ref_=nav_cs_pets
+          - listitem [ref=e224]:
+            - generic [ref=e225]:
+              - link "Buoni Regalo" [ref=e226] [cursor=pointer]:
+                - /url: /buoni-regalo/b/?ie=UTF8&node=3557017031&ref_=nav_cs_gc
+              - button "Dettagli su Buoni Regalo" [ref=e227] [cursor=pointer]
+          - listitem [ref=e228]:
+            - link "Libri" [ref=e230] [cursor=pointer]:
+              - /url: /libri-italiano/b/?ie=UTF8&node=411663031&ref_=nav_cs_books
+          - listitem [ref=e231]:
+            - link "eBook in italiano" [ref=e233] [cursor=pointer]:
+              - /url: /ebooks-kindle/b/?ie=UTF8&node=827182031&ref_=nav_cs_kindle_books
+          - listitem [ref=e234]:
+            - link "Casa e cucina" [ref=e236] [cursor=pointer]:
+              - /url: /Casa-Cucina/b/?ie=UTF8&node=524015031&ref_=nav_cs_home
+        - link "Prime" [ref=e240] [cursor=pointer]:
+          - /url: /gp/video/ssoredirect/?ie=UTF8&pvp=%2Fdetail%2Famzn1.dv.gti.67f9dbb8-4667-4040-8fec-3b786be5c60b%2Fref%3Ddvm_crs_nav_it_s_dt_swm_l_al_bldr1_tp&ref_=nav_swm_dvm_crs_nav_it_s_dt_swm_l_al_bldr1_tp&pf_rd_p=95ee90b2-a64a-4c72-9f78-242f7c79b5b9&pf_rd_s=nav-sitewide-msg&pf_rd_t=4201&pf_rd_i=navbar-4201&pf_rd_m=APJ6JRA9NG5V4&pf_rd_r=TZ38F1DF15NKK5JGH3EW
+          - img "Prime" [ref=e241]
+      - list [ref=e244]:
+        - listitem [ref=e245]:
+          - link "Elettronica" [ref=e247] [cursor=pointer]:
+            - /url: /elettronica/b/?ie=UTF8&node=412609031&ref_=topnav_storetab_ce
+        - listitem [ref=e248]:
+          - link "Bestseller" [ref=e250] [cursor=pointer]:
+            - /url: http://www.amazon.it/gp/bestsellers/electronics/?ie=UTF8&ref_=sv_ce_1
+        - listitem [ref=e251]:
+          - generic [ref=e252]:
+            - link "Telefonia" [ref=e253] [cursor=pointer]:
+              - /url: /telefonia-mobile/b/?ie=UTF8&node=435507031&ref_=sv_ce_2
+            - button "Telefonia, Al momento ti trovi sopra un menu a tendina. Per aprire questo menu a tendina, premi Invio." [ref=e254] [cursor=pointer]
+        - listitem [ref=e255]:
+          - generic [ref=e256]:
+            - link "Foto e videocamere" [ref=e257] [cursor=pointer]:
+              - /url: /foto-videocamere/b/?ie=UTF8&node=435505031&ref_=sv_ce_3
+            - button "Foto e videocamere, Al momento ti trovi sopra un menu a tendina. Per aprire questo menu a tendina, premi Invio." [ref=e258] [cursor=pointer]
+        - listitem [ref=e259]:
+          - generic [ref=e260]:
+            - link "Audio e Hi-Fi" [ref=e261] [cursor=pointer]:
+              - /url: /audio-lettori-mp3/b/?ie=UTF8&node=435506031&ref_=sv_ce_4
+            - button "Audio e Hi-Fi, Al momento ti trovi sopra un menu a tendina. Per aprire questo menu a tendina, premi Invio." [ref=e262] [cursor=pointer]
+        - listitem [ref=e263]:
+          - generic [ref=e264]:
+            - link "TV e Home Cinema" [ref=e265] [cursor=pointer]:
+              - /url: /tv-home-cinema/b/?ie=UTF8&node=435504031&ref_=sv_ce_5
+            - button "TV e Home Cinema, Al momento ti trovi sopra un menu a tendina. Per aprire questo menu a tendina, premi Invio." [ref=e266] [cursor=pointer]
+        - listitem [ref=e267]:
+          - generic [ref=e268]:
+            - link "GPS ed elettronica per veicoli" [ref=e269] [cursor=pointer]:
+              - /url: /GPS-Accessori/b/?ie=UTF8&node=435508031&ref_=sv_ce_6
+            - button "GPS ed elettronica per veicoli, Al momento ti trovi sopra un menu a tendina. Per aprire questo menu a tendina, premi Invio." [ref=e270] [cursor=pointer]
+        - listitem [ref=e271]:
+          - generic [ref=e272]:
+            - link "Tecnologia indossabile" [ref=e273] [cursor=pointer]:
+              - /url: /Tecnologia-Indossabile/b/?ie=UTF8&node=5381278031&ref_=sv_ce_7
+            - button "Tecnologia indossabile, Al momento ti trovi sopra un menu a tendina. Per aprire questo menu a tendina, premi Invio." [ref=e274] [cursor=pointer]
+        - listitem [ref=e275]:
+          - generic [ref=e276]:
+            - link "Strumenti musicali e DJ" [ref=e277] [cursor=pointer]:
+              - /url: /Strumenti-Musicali-DJ/b/?ie=UTF8&node=3628629031&ref_=sv_ce_8
+            - button "Strumenti musicali e DJ, Al momento ti trovi sopra un menu a tendina. Per aprire questo menu a tendina, premi Invio." [ref=e278] [cursor=pointer]
+        - listitem [ref=e279]:
+          - generic [ref=e280]:
+            - link "Informatica" [ref=e281] [cursor=pointer]:
+              - /url: /computer/b/?ie=UTF8&node=425916031&ref_=sv_ce_9
+            - button "Informatica, Al momento ti trovi sopra un menu a tendina. Per aprire questo menu a tendina, premi Invio." [ref=e282] [cursor=pointer]
+        - listitem [ref=e283]:
+          - link "Amazon Business" [ref=e285] [cursor=pointer]:
+            - /url: /business/register/org/landing/?_encoding=UTF8&ref=ab_reg_it_subnav_elec_d_0623_T1&ref_=sv_ce_10
+        - listitem [ref=e286]:
+          - generic [ref=e287]:
+            - link "Cellulari e Smartphone" [ref=e288] [cursor=pointer]:
+              - /url: /Cellulari-Smartphone/b/?ie=UTF8&node=473246031&ref_=sv_ce_11
+            - button "Cellulari e Smartphone, Al momento ti trovi sopra un menu a tendina. Per aprire questo menu a tendina, premi Invio." [ref=e289] [cursor=pointer]
+      - dialog [ref=e290]
+  - main [ref=e293]:
+    - generic [ref=e294]:
+      - link [ref=e298] [cursor=pointer]:
+        - /url: /gp/product//dp/B0H8MWDQW6/ref=dvm_crs_gat_it_s_dmt_ilm_l_al_bldr1_tp/?ie=UTF8&pd_rd_w=LCSQS&content-id=amzn1.sym.15a78182-341b-4c9e-ae4b-ff4061e60876&pf_rd_p=15a78182-341b-4c9e-ae4b-ff4061e60876&pf_rd_r=TZ38F1DF15NKK5JGH3EW&pd_rd_wg=Hqhsd&pd_rd_r=d34ca3bc-563b-4fc4-be68-d0e9d564a50e
+        - img "Blade Runner 2099 - Stagione 1" [ref=e299]
+      - list [ref=e304]:
+        - listitem [ref=e305]:
+          - link "Elettronica" [ref=e307] [cursor=pointer]:
+            - /url: /elettronica/b/ref=dp_bc_1?ie=UTF8&node=412609031
+        - listitem [aria-hidden] [ref=e308]: ›
+        - listitem [ref=e309]:
+          - link "Cellulari e accessori" [ref=e311] [cursor=pointer]:
+            - /url: /Cellulari-Accessori/b/ref=dp_bc_2?ie=UTF8&node=1497228031
+        - listitem [aria-hidden] [ref=e312]: ›
+        - listitem [ref=e313]:
+          - link "Accessori" [ref=e315] [cursor=pointer]:
+            - /url: /Accessori-Cellulari/b/ref=dp_bc_3?ie=UTF8&node=473257031
+        - listitem [aria-hidden] [ref=e316]: ›
+        - listitem [ref=e317]:
+          - link "Sostegni" [ref=e319] [cursor=pointer]:
+            - /url: /Sostegni-per-telefoni-cellulari/b/ref=dp_bc_4?ie=UTF8&node=27295612031
+        - listitem [aria-hidden] [ref=e320]: ›
+        - listitem [ref=e321]:
+          - link "Sostegni per fotocamera" [ref=e323] [cursor=pointer]:
+            - /url: /Sostegni-per-telefoni-cellulari-con-videocamera/b/ref=dp_bc_5?ie=UTF8&node=27295616031
+    - generic [ref=e324]:
+      - generic [ref=e336]:
+        - generic [ref=e343]:
+          - generic [ref=e344]: 25,90€
+          - generic [aria-hidden] [ref=e345]:
+            - generic [ref=e346]:
+              - text: "25"
+              - generic [ref=e347]: ","
+            - text: 90€
+        - generic [ref=e349]:
+          - generic [ref=e350]:
+            - button "Resi GRATUITI" [ref=e357] [cursor=pointer]
+            - generic [ref=e359]:
+              - generic [ref=e362]:
+                - generic [ref=e363]: Consegna GRATUITA 19 - 25 gennaio sul tuo primo ordine
+                - generic [ref=e365]:
+                  - generic [ref=e366]: Il prodotto sarà consegnato dopo Natale.
+                  - text: Hai bisogno di fare un regalo subito? Invia un buono regalo Amazon oggi stesso tramite
+                  - link "e-mail" [ref=e367] [cursor=pointer]:
+                    - /url: /dp/B0DL9X78FX?ref_=gc_detail_dexarafcmas
+                  - text: o
+                  - link "SMS" [ref=e368] [cursor=pointer]:
+                    - /url: /dp/B0DL9X78FX?ref_=gc_detail_dexarafcmas&deliveryMechanism=MobileSMS
+                  - text: .
+              - 'button "Consegna a Milan 20141: aggiorna luogo" [ref=e371] [cursor=pointer]':
+                - generic [ref=e373]: "Consegna a Milan 20141: aggiorna luogo"
+          - generic [ref=e387]:
+            - generic [aria-hidden] [ref=e388]: "Quantità:"
+            - combobox "Quantità:" [ref=e389]:
+              - option "1" [selected]
+              - option "2"
+              - option "3"
+              - option "4"
+              - option "5"
+              - option "6"
+              - option "7"
+              - option "8"
+              - option "9"
+              - option "10"
+              - option "11"
+              - option "12"
+              - option "13"
+              - option "14"
+              - option "15"
+              - option "16"
+              - option "17"
+              - option "18"
+              - option "19"
+              - option "20"
+              - option "21"
+              - option "22"
+              - option "23"
+              - option "24"
+              - option "25"
+              - option "26"
+              - option "27"
+              - option "28"
+              - option "29"
+              - option "30"
+            - generic [aria-hidden] [ref=e392] [cursor=pointer]: Quantità:1
+          - generic [ref=e394]:
+            - generic [ref=e399] [cursor=pointer]:
+              - button "Aggiungi al carrello" [ref=e400]
+              - generic [aria-hidden] [ref=e401]: Aggiungi al carrello
+            - generic [ref=e406] [cursor=pointer]:
+              - button "Acquista ora" [ref=e407]
+              - generic [aria-hidden] [ref=e408]: Acquista ora
+          - generic [ref=e411]:
+            - group "Dettagli su venditore, spedizione e opzione di acquisto" [ref=e413]:
+              - generic [ref=e414]:
+                - heading "Spedizione" [level=4] [ref=e415]
+                - generic [ref=e417]: Amazon
+              - generic [ref=e420]:
+                - heading "Venditore" [level=4] [ref=e421]
+                - link "SUNWAYFOTO UK" [ref=e425] [cursor=pointer]:
+                  - /url: /gp/help/seller/at-a-glance.html/ref=dp_merchant_link?ie=UTF8&seller=AWCCZ1B8QG73S&asin=B0FQJC5CKZ&ref_=dp_merchant_link&isAmazonFulfilled=1
+              - generic [ref=e426]:
+                - heading "Resi" [level=4] [ref=e427]
+                - button "Restituibile fino al 15 gennaio 2027" [ref=e431] [cursor=pointer]
+              - generic [ref=e434]:
+                - generic [ref=e435]:
+                  - heading "Garanzia legale" [level=4] [ref=e436]
+                  - button "Disponibile" [ref=e440] [cursor=pointer]
+                - generic [ref=e442]:
+                  - heading "Opzioni regalo" [level=4] [ref=e443]
+                  - button "Disponibile al checkout" [ref=e447] [cursor=pointer]
+            - button "Scopri di più" [ref=e451] [cursor=pointer]
+        - generic [ref=e453]:
+          - separator [aria-hidden] [ref=e454]
+          - link "Aggiungi alla Lista" [ref=e459] [cursor=pointer]:
+            - /url: https://www.amazon.it/ap/signin?openid.return_to=https%3A%2F%2Fwww.amazon.it%2Fgp%2Faw%2Fd%2FB0FQJC5CKZ&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.assoc_handle=itamazon&openid.mode=checkid_setup&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&
+      - generic [ref=e463]:
+        - button [ref=e464]:
+          - button "Condividi" [ref=e465] [cursor=pointer]
+        - generic [ref=e468]:
+          - radiogroup [ref=e470]:
+            - listitem [ref=e471]:
+              - radio [ref=e476] [cursor=pointer]
+            - listitem [ref=e478]:
+              - radio [ref=e483] [cursor=pointer]
+            - listitem [ref=e485]:
+              - radio [ref=e490] [cursor=pointer]
+            - listitem [ref=e492]:
+              - radio [ref=e497] [cursor=pointer]
+            - listitem [ref=e499]:
+              - radio [ref=e504] [cursor=pointer]
+            - listitem [ref=e506]:
+              - radio [ref=e511] [cursor=pointer]
+            - listitem [ref=e513]:
+              - generic [ref=e517] [cursor=pointer]:
+                - radio "3+" [ref=e518]
+                - generic [ref=e520]: 3+
+          - generic [ref=e521]:
+            - generic [ref=e523]:
+              - list
+              - list [ref=e524]:
+                - listitem [ref=e525] [cursor=pointer]:
+                  - button [ref=e528]:
+                    - img "SUNWAYFOTO SPA-3060 Adattatore magnetico universale per smartphone per binocoli, monocoli, cannocchiali e microscopi biologici, funziona con telefono cellulare e diametro esterno dell&#39;oculare 30-60mm" [ref=e529]
+            - link "Fai clic per visualizzare la vista completa" [ref=e533] [cursor=pointer]:
+              - /url: "#"
+      - generic [ref=e534]:
+        - generic [ref=e535]:
+          - heading "SUNWAYFOTO SPA-3060 Adattatore magnetico universale per smartphone per binocoli, monocoli, cannocchiali e microscopi biologici, funziona con telefono cellulare e diametro esterno dell'oculare 30-60mm" [level=1] [ref=e538]
+          - 'link "Marca: Sunwayfoto" [ref=e541] [cursor=pointer]':
+            - /url: /Sunwayfoto/b/ref=bl_dp_s_web_18963888031?ie=UTF8&node=18963888031&field-lbr_brands_browse-bin=Sunwayfoto
+          - generic [ref=e543]:
+            - generic "4,3 su 5 stelle" [ref=e545]:
+              - button "4,3 su 5 stelle" [ref=e547] [cursor=pointer]: 4,3
+            - link "11 Recensioni" [ref=e552] [cursor=pointer]:
+              - /url: "#averageCustomerReviewsAnchor"
+              - text: (11)
+          - separator [ref=e553]
+        - generic [ref=e556]:
+          - generic [ref=e559]:
+            - generic [ref=e560]: 25,90 €
+            - generic [aria-hidden] [ref=e562]:
+              - generic [ref=e563]:
+                - text: "25"
+                - generic [ref=e564]: ","
+              - text: 90€
+          - generic "Resi GRATUITI" [ref=e569]:
+            - button "Resi GRATUITI" [ref=e570] [cursor=pointer]
+          - generic [ref=e573]:
+            - text: I prezzi degli articoli in vendita su Amazon includono l’IVA. In base all’indirizzo di spedizione, l’IVA potrebbe variare durante il processo di acquisto. Per maggiori informazioni clicca
+            - link "qui" [ref=e574] [cursor=pointer]:
+              - /url: https://www.amazon.it/gp/help/customer/display.html/ref=hp_gt_w_ot_ief?nodeId=201895740
+            - text: .
+          - generic:
+            - table
+        - generic [ref=e577]:
+          - list [ref=e580]:
+            - rowgroup [ref=e581]:
+              - listitem [ref=e582]: Colore argento o grigio
+              - listitem [ref=e583]: Marchio Sunwayfoto
+              - listitem [ref=e584]: Dispositivi compatibili Binocolo, Smartphone
+              - listitem [ref=e585]: Dimensioni del prodotto 3,2P x 9l x 3,2H cm
+              - listitem [ref=e586]: Peso articolo 183 Grammi
+              - listitem [ref=e587]: Dimensioni se ripiegato 153 mm x 90 mm x 32 mm
+              - listitem [ref=e588]: Numero di confezioni 1
+              - listitem [ref=e589]: Numero di articoli 1
+          - button "Mostra altro" [ref=e592] [cursor=pointer]
+        - generic [ref=e595]:
+          - separator [aria-hidden] [ref=e596]
+          - heading "Informazioni su questo articolo" [level=1] [ref=e597]
+          - list [ref=e598]:
+            - listitem [ref=e599]: "Ottiche compatibili: si adatta a dispositivi ottici con diametro esterno dell'oculare da 30 a 60 mm, inclusi binocoli, monoculari, cannocchiali e telescopi stellari."
+            - listitem [ref=e600]: "Telefoni compatibili: funziona con tutti gli smartphone più larghi di 55 mm; viene fornito con anelli magnetici adesivi (nastro 3M incluso) per telefoni senza magneti integrati, basta attaccare e montare."
+            - listitem [ref=e601]: "Allineamento ottico senza sforzo: i tre punti di fissaggio dell'oculare adottano una struttura ad incastro, consentendo un facile allineamento dell'oculare con il foro centrale in modo efficiente senza ripetuti controlli."
+            - listitem [ref=e602]: "Tenuta sicura senza oscillazioni: la stabilizzazione a tre punti garantisce una forza equilibrata, quindi offre una perfetta aderenza all'adattatore telescopico e foto nitide e senza spostamenti."
+            - listitem [ref=e603]: "Facile supporto per telefono: i telefoni saranno attaccati facilmente tramite forza magnetica; l'anello magnetico ad alta resistenza N52 integrato nel disco magnetico fornisce una potente forza magnetica per mantenere il telefono saldamente in posizione."
+            - listitem [ref=e604]: "Estremamente Durevole: Scrupolosamente lavorato a CNC da materiale in alluminio con anodizzazione a rivestimento duro che garantisce resistenza all'abrasione e alla corrosione, offrendo quindi una lunga durata."
+            - listitem [ref=e605]: Con SPA-3060, puoi facilmente registrare astronomia, sentieri stellari, fauna selvatica, uccelli, eventi sportivi, concerti e mondi microscopici in tempo reale.
+          - generic [ref=e606]:
+            - text: ›
+            - link "Visualizza altri dettagli prodotto" [ref=e607] [cursor=pointer]:
+              - /url: "#productDetails"
+        - link "Segnala un problema con questo prodotto" [ref=e613] [cursor=pointer]:
+          - /url: javascript:void(0)
+      - generic [ref=e615]:
+        - separator [aria-hidden] [ref=e616]
+        - generic [ref=e622]:
+          - link [aria-hidden] [ref=e624] [cursor=pointer]:
+            - /url: /b/?_encoding=UTF8&node=1597585031&pf_rd_p=bac23265-f9d8-4db4-b8a6-d3ec594ba65e&pf_rd_r=TZ38F1DF15NKK5JGH3EW
+          - generic [ref=e625]:
+            - generic [ref=e626]: Outlet Elettronica
+            - generic [ref=e629]:
+              - text: Centinaia di prodotti a prezzo speciale.
+              - link "Outlet Elettronica" [ref=e630] [cursor=pointer]:
+                - /url: /b/?_encoding=UTF8&node=1597585031&pf_rd_p=bac23265-f9d8-4db4-b8a6-d3ec594ba65e&pf_rd_r=TZ38F1DF15NKK5JGH3EW
+                - text: Scopri
+    - generic [ref=e634]:
+      - separator [aria-hidden] [ref=e635]
+      - region "Prodotti correlati a questo articolo" [ref=e636]:
+        - generic [ref=e638]:
+          - heading "Prodotti correlati a questo articolo" [level=2] [ref=e639]
+          - link "Sponsorizzato" [ref=e643] [cursor=pointer]:
+            - /url: "#sp_detail_feedbackForm"
+        - list [ref=e653]:
+          - listitem [ref=e654]:
+            - generic [ref=e655]:
+              - link "Seben DKA5 adattatore per smartphone per telescopi, cannocchiali, binocoli, monocoli o microscopi digiscoping con supporto flessibile" [ref=e656] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDE1MDIwMzc2NDkzMjo6Ojo&url=%2Fdp%2FB01EJHLZNA%2Fref%3Dsspa_dk_detail_0%3Fpsc%3D1%26pd_rd_i%3DB01EJHLZNA%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dy9at6E0Pl0%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=y9at6E0Pl0&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e660]: Seben DKA5 adattatore per smartphone per telescopi, cannocchiali, binocoli, monocol...
+              - link "4,1 su 5 stelle 1.409 valutazioni" [ref=e662] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDE1MDIwMzc2NDkzMjo6Ojo&url=%2Fdp%2FB01EJHLZNA%2Fref%3Dsspa_dk_detail_0%3Fpsc%3D1%26pd_rd_i%3DB01EJHLZNA%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dy9at6E0Pl0%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=y9at6E0Pl0&sp_cr=ZAZ#customerReviews
+                - text: "1.409"
+              - link "22,90 €" [ref=e665] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDE1MDIwMzc2NDkzMjo6Ojo&url=%2Fdp%2FB01EJHLZNA%2Fref%3Dsspa_dk_detail_0%3Fpsc%3D1%26pd_rd_i%3DB01EJHLZNA%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dy9at6E0Pl0%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=y9at6E0Pl0&sp_cr=ZAZ
+                - generic [ref=e666]:
+                  - generic [ref=e667]: 22,90 €
+                  - generic [aria-hidden] [ref=e668]:
+                    - generic [ref=e669]:
+                      - text: "22"
+                      - generic [ref=e670]: ","
+                    - text: 90€
+              - link "Consegna GRATUITA 11 - 14 dic sul tuo primo ordine idoneo" [ref=e672] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDE1MDIwMzc2NDkzMjo6Ojo&url=%2Fdp%2FB01EJHLZNA%2Fref%3Dsspa_dk_detail_0%3Fpsc%3D1%26pd_rd_i%3DB01EJHLZNA%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dy9at6E0Pl0%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=y9at6E0Pl0&sp_cr=ZAZ
+          - listitem [ref=e678]:
+            - generic [ref=e679]:
+              - link "HERCHR Adattatore per Telescopio per Cellulare, Supporto Adattatore Universale per Smartphone da 2,28-3,94 Pollici per Cannocchiale Microscopio Binoculare Monoculare" [ref=e680] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDE0MTA4OTc3ODIzMjo6Ojo&url=%2Fdp%2FB0CWP917N1%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0CWP917N1%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DnBI8eDMGN8%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=nBI8eDMGN8&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e684]: HERCHR Adattatore per Telescopio per Cellulare, Supporto Adattatore Universale per ...
+              - link "3,0 su 5 stelle 1 valutazione" [ref=e686] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDE0MTA4OTc3ODIzMjo6Ojo&url=%2Fdp%2FB0CWP917N1%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0CWP917N1%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DnBI8eDMGN8%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=nBI8eDMGN8&sp_cr=ZAZ#customerReviews
+                - text: "1"
+              - link "23,79 €" [ref=e689] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDE0MTA4OTc3ODIzMjo6Ojo&url=%2Fdp%2FB0CWP917N1%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0CWP917N1%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DnBI8eDMGN8%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=nBI8eDMGN8&sp_cr=ZAZ
+                - generic [ref=e690]:
+                  - generic [ref=e691]: 23,79 €
+                  - generic [aria-hidden] [ref=e692]:
+                    - generic [ref=e693]:
+                      - text: "23"
+                      - generic [ref=e694]: ","
+                    - text: 79€
+              - link "Consegna GRATUITA gio, 24 dic sul tuo primo ordine idoneo" [ref=e696] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDE0MTA4OTc3ODIzMjo6Ojo&url=%2Fdp%2FB0CWP917N1%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0CWP917N1%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DnBI8eDMGN8%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=nBI8eDMGN8&sp_cr=ZAZ
+          - listitem [ref=e702]:
+            - generic [ref=e703]:
+              - link "APEXEL 3-Assi Adapter Telescopico in Metallo per Smartphone Alta Precisione Adapter Compatibile con Binocolo,Monocolo e Microscopio,Adattatore per Telescopio Telescopico" [ref=e704] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDU2MzQ5NjIyNDczMjo6Ojo&url=%2Fdp%2FB0DJXM9SJ4%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB0DJXM9SJ4%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dc0WMZcMSfM%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=c0WMZcMSfM&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e708]: APEXEL 3-Assi Adapter Telescopico in Metallo per Smartphone Alta Precisione Adapter...
+              - link "4,0 su 5 stelle 80 valutazioni" [ref=e710] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDU2MzQ5NjIyNDczMjo6Ojo&url=%2Fdp%2FB0DJXM9SJ4%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB0DJXM9SJ4%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dc0WMZcMSfM%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=c0WMZcMSfM&sp_cr=ZAZ#customerReviews
+                - text: "80"
+              - link "59,99 €" [ref=e713] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDU2MzQ5NjIyNDczMjo6Ojo&url=%2Fdp%2FB0DJXM9SJ4%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB0DJXM9SJ4%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dc0WMZcMSfM%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=c0WMZcMSfM&sp_cr=ZAZ
+                - generic [ref=e714]:
+                  - generic [ref=e715]: 59,99 €
+                  - generic [aria-hidden] [ref=e716]:
+                    - generic [ref=e717]:
+                      - text: "59"
+                      - generic [ref=e718]: ","
+                    - text: 99€
+              - link "Consegna GRATUITA lun, 14 dic" [ref=e720] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDU2MzQ5NjIyNDczMjo6Ojo&url=%2Fdp%2FB0DJXM9SJ4%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB0DJXM9SJ4%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dc0WMZcMSfM%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=c0WMZcMSfM&sp_cr=ZAZ
+              - link "Paghi 50,99 € con coupon" [ref=e727] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDU2MzQ5NjIyNDczMjo6Ojo&url=%2Fdp%2FB0DJXM9SJ4%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB0DJXM9SJ4%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dc0WMZcMSfM%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=c0WMZcMSfM&sp_cr=ZAZ
+                - generic [ref=e728]:
+                  - generic [ref=e729]: Paghi 50,99 €
+                  - text: con coupon
+          - listitem [ref=e730]:
+            - generic [ref=e731]:
+              - link "Soonpho M6 Testa motorizzata Supporto Elettrico a 360°,con morsetto per Telefono e Telecomando wireless AI Face Tracking, riconoscimento dei gesti AB a due punti per DSLR, treppiede, telefono" [ref=e732] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDAyNDUwMjgzODkzMjo6Ojo&url=%2Fdp%2FB0BRQCFJR9%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB0BRQCFJR9%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DyTFLeN28Er%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=yTFLeN28Er&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e736]: Soonpho M6 Testa motorizzata Supporto Elettrico a 360°,con morsetto per Telefono…
+              - link "4,2 su 5 stelle 286 valutazioni" [ref=e738] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDAyNDUwMjgzODkzMjo6Ojo&url=%2Fdp%2FB0BRQCFJR9%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB0BRQCFJR9%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DyTFLeN28Er%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=yTFLeN28Er&sp_cr=ZAZ#customerReviews
+                - text: "286"
+              - link "115,00 €" [ref=e741] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDAyNDUwMjgzODkzMjo6Ojo&url=%2Fdp%2FB0BRQCFJR9%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB0BRQCFJR9%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DyTFLeN28Er%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=yTFLeN28Er&sp_cr=ZAZ
+                - generic [ref=e742]:
+                  - generic [ref=e743]: 115,00 €
+                  - generic [aria-hidden] [ref=e744]:
+                    - generic [ref=e745]:
+                      - text: "115"
+                      - generic [ref=e746]: ","
+                    - text: 00€
+              - link "Consegna GRATUITA mar, 15 dic" [ref=e748] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDAyNDUwMjgzODkzMjo6Ojo&url=%2Fdp%2FB0BRQCFJR9%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB0BRQCFJR9%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DyTFLeN28Er%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=yTFLeN28Er&sp_cr=ZAZ
+          - listitem [ref=e754]:
+            - generic [ref=e755]:
+              - link "Soonpho M4 Treppiede Fotocamera Panorama Head Telecomando Pan Tilt testa motorizzata 360 gradi Erectable elettrico con morsetto del telefono e telecomando per fotocamere DSLR,Smartphone" [ref=e756] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDAyNDU1NjA0ODgzMjo6Ojo&url=%2Fdp%2FB0C4CTQ3JJ%2Fref%3Dsspa_dk_detail_4%3Fpsc%3D1%26pd_rd_i%3DB0C4CTQ3JJ%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DGAlBhRZfWD%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=GAlBhRZfWD&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e760]: Soonpho M4 Treppiede Fotocamera Panorama Head Telecomando Pan Tilt testa motorizzat...
+              - link "4,1 su 5 stelle 38 valutazioni" [ref=e762] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDAyNDU1NjA0ODgzMjo6Ojo&url=%2Fdp%2FB0C4CTQ3JJ%2Fref%3Dsspa_dk_detail_4%3Fpsc%3D1%26pd_rd_i%3DB0C4CTQ3JJ%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DGAlBhRZfWD%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=GAlBhRZfWD&sp_cr=ZAZ#customerReviews
+                - text: "38"
+              - link "92,99 €" [ref=e765] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDAyNDU1NjA0ODgzMjo6Ojo&url=%2Fdp%2FB0C4CTQ3JJ%2Fref%3Dsspa_dk_detail_4%3Fpsc%3D1%26pd_rd_i%3DB0C4CTQ3JJ%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DGAlBhRZfWD%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=GAlBhRZfWD&sp_cr=ZAZ
+                - generic [ref=e766]:
+                  - generic [ref=e767]: 92,99 €
+                  - generic [aria-hidden] [ref=e768]:
+                    - generic [ref=e769]:
+                      - text: "92"
+                      - generic [ref=e770]: ","
+                    - text: 99€
+              - link "Consegna GRATUITA mar, 15 dic" [ref=e772] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDAyNDU1NjA0ODgzMjo6Ojo&url=%2Fdp%2FB0C4CTQ3JJ%2Fref%3Dsspa_dk_detail_4%3Fpsc%3D1%26pd_rd_i%3DB0C4CTQ3JJ%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DGAlBhRZfWD%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=GAlBhRZfWD&sp_cr=ZAZ
+          - listitem [ref=e778]:
+            - generic [ref=e779]:
+              - link "Adattatore C-Mount 0.5X con Anelli 30/30.5/23.2 mm | Espansione Campo Visivo, ABS, Compatibile Binoculari e Trinoculari, per Microscopia Biologica" [ref=e780] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMTM5NTI2MTAwOTkzMjo6Ojo&url=%2Fdp%2FB08M6D5BR1%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB08M6D5BR1%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DmwaQSb9H1f%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=mwaQSb9H1f&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e784]: Adattatore C-Mount 0.5X con Anelli 30/30.5/23.2 mm | Espansione Campo Visivo, ABS, ...
+              - link "4,4 su 5 stelle 9 valutazioni" [ref=e786] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMTM5NTI2MTAwOTkzMjo6Ojo&url=%2Fdp%2FB08M6D5BR1%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB08M6D5BR1%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DmwaQSb9H1f%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=mwaQSb9H1f&sp_cr=ZAZ#customerReviews
+                - text: "9"
+              - link "49,09 €" [ref=e789] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMTM5NTI2MTAwOTkzMjo6Ojo&url=%2Fdp%2FB08M6D5BR1%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB08M6D5BR1%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DmwaQSb9H1f%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=mwaQSb9H1f&sp_cr=ZAZ
+                - generic [ref=e790]:
+                  - generic [ref=e791]: 49,09 €
+                  - generic [aria-hidden] [ref=e792]:
+                    - generic [ref=e793]:
+                      - text: "49"
+                      - generic [ref=e794]: ","
+                    - text: 09€
+              - link "Consegna GRATUITA 9 - 14 dic" [ref=e796] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMTM5NTI2MTAwOTkzMjo6Ojo&url=%2Fdp%2FB08M6D5BR1%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB08M6D5BR1%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DmwaQSb9H1f%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=mwaQSb9H1f&sp_cr=ZAZ
+          - listitem [ref=e802]:
+            - generic [ref=e803]:
+              - link "zalati Supporto per Filtro Magnetico per Obiettivo Adattatore Universale per Clip per Filtro Magnetico Compatibile con telefoni da 6,7\" 12-16 PRO Max" [ref=e804] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDY2MjE3MjQ1MzIzMjo6Ojo&url=%2Fdp%2FB0F4CKQRK3%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB0F4CKQRK3%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DbWwCMEAeh5%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=bWwCMEAeh5&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e808]: zalati Supporto per Filtro Magnetico per Obiettivo Adattatore Universale per Clip p...
+              - link "5,0 su 5 stelle 1 valutazione" [ref=e810] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDY2MjE3MjQ1MzIzMjo6Ojo&url=%2Fdp%2FB0F4CKQRK3%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB0F4CKQRK3%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DbWwCMEAeh5%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=bWwCMEAeh5&sp_cr=ZAZ#customerReviews
+                - text: "1"
+              - link "26,99 €" [ref=e813] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDY2MjE3MjQ1MzIzMjo6Ojo&url=%2Fdp%2FB0F4CKQRK3%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB0F4CKQRK3%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DbWwCMEAeh5%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=bWwCMEAeh5&sp_cr=ZAZ
+                - generic [ref=e814]:
+                  - generic [ref=e815]: 26,99 €
+                  - generic [aria-hidden] [ref=e816]:
+                    - generic [ref=e817]:
+                      - text: "26"
+                      - generic [ref=e818]: ","
+                    - text: 99€
+              - link "Consegna GRATUITA lun, 14 dic sul tuo primo ordine idoneo" [ref=e820] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo3MDM1NTY2MDYyNDMzMDczOjE3OTY0MDI0MjE6c3BfZGV0YWlsOjMwMDY2MjE3MjQ1MzIzMjo6Ojo&url=%2Fdp%2FB0F4CKQRK3%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB0F4CKQRK3%26pd_rd_w%3DD93cn%26content-id%3Damzn1.sym.1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_p%3D1eb9f79a-a1f0-4047-9d3a-2c918f58aed5%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DbWwCMEAeh5%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWw&aref=bWwCMEAeh5&sp_cr=ZAZ
+    - generic [ref=e828]:
+      - separator [aria-hidden] [ref=e829]
+      - region "Consegna senza costi aggiuntivi per gli ordini idonei" [ref=e830]:
+        - generic [ref=e832]:
+          - heading "Consegna senza costi aggiuntivi per gli ordini idonei" [level=2] [ref=e833]
+          - link "Sponsorizzato" [ref=e837] [cursor=pointer]:
+            - /url: "#sp_detail_thematic-prime_theme_for_non_prime_members_feedbackForm"
+        - list [ref=e847]:
+          - listitem [ref=e848]:
+            - generic [ref=e849]:
+              - link "zalati Supporto per Filtro Magnetico per Obiettivo Adattatore Universale per Clip per Filtro Magnetico Compatibile con telefoni da 6,7\" 12-16 PRO Max" [ref=e850] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDY2MjE3MjQ1MzIzMjo6Ojo&url=%2Fdp%2FB0F4CKQRK3%2Fref%3Dsspa_dk_detail_0%3Fpsc%3D1%26pd_rd_i%3DB0F4CKQRK3%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DbWwCMEAeh5%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=bWwCMEAeh5&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e854]: zalati Supporto per Filtro Magnetico per Obiettivo Adattatore Universale per Clip p...
+              - link "5,0 su 5 stelle 1 valutazione" [ref=e856] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDY2MjE3MjQ1MzIzMjo6Ojo&url=%2Fdp%2FB0F4CKQRK3%2Fref%3Dsspa_dk_detail_0%3Fpsc%3D1%26pd_rd_i%3DB0F4CKQRK3%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DbWwCMEAeh5%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=bWwCMEAeh5&sp_cr=ZAZ#customerReviews
+                - text: "1"
+              - link "26,99 €" [ref=e859] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDY2MjE3MjQ1MzIzMjo6Ojo&url=%2Fdp%2FB0F4CKQRK3%2Fref%3Dsspa_dk_detail_0%3Fpsc%3D1%26pd_rd_i%3DB0F4CKQRK3%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DbWwCMEAeh5%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=bWwCMEAeh5&sp_cr=ZAZ
+                - generic [ref=e860]:
+                  - generic [ref=e861]: 26,99 €
+                  - generic [aria-hidden] [ref=e862]:
+                    - generic [ref=e863]:
+                      - text: "26"
+                      - generic [ref=e864]: ","
+                    - text: 99€
+              - link "Consegna GRATUITA lun, 14 dic sul tuo primo ordine idoneo" [ref=e866] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDY2MjE3MjQ1MzIzMjo6Ojo&url=%2Fdp%2FB0F4CKQRK3%2Fref%3Dsspa_dk_detail_0%3Fpsc%3D1%26pd_rd_i%3DB0F4CKQRK3%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DbWwCMEAeh5%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=bWwCMEAeh5&sp_cr=ZAZ
+          - listitem [ref=e872]:
+            - generic [ref=e873]:
+              - link "APEXEL Adattatore magnetico universale per smartphone per binocoli, telescopi, cannocchiali e microscopi. Adattatore oculare 45-55mm, compatibile con la maggior parte dei cellulari" [ref=e874] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDcyMDM5NDMxNTkzMjo6Ojo&url=%2Fdp%2FB0H1CVFZWT%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0H1CVFZWT%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dn06jkCMY9O%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=n06jkCMY9O&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e878]: APEXEL Adattatore magnetico universale per smartphone per binocoli, telescopi, cann...
+              - link "1,0 su 5 stelle 1 valutazione" [ref=e880] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDcyMDM5NDMxNTkzMjo6Ojo&url=%2Fdp%2FB0H1CVFZWT%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0H1CVFZWT%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dn06jkCMY9O%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=n06jkCMY9O&sp_cr=ZAZ#customerReviews
+                - text: "1"
+              - link "39,99 €" [ref=e883] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDcyMDM5NDMxNTkzMjo6Ojo&url=%2Fdp%2FB0H1CVFZWT%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0H1CVFZWT%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dn06jkCMY9O%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=n06jkCMY9O&sp_cr=ZAZ
+                - generic [ref=e884]:
+                  - generic [ref=e885]: 39,99 €
+                  - generic [aria-hidden] [ref=e886]:
+                    - generic [ref=e887]:
+                      - text: "39"
+                      - generic [ref=e888]: ","
+                    - text: 99€
+              - link "Consegna GRATUITA lun, 14 dic" [ref=e890] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDcyMDM5NDMxNTkzMjo6Ojo&url=%2Fdp%2FB0H1CVFZWT%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0H1CVFZWT%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dn06jkCMY9O%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=n06jkCMY9O&sp_cr=ZAZ
+              - link "Paghi 33,99 € con coupon" [ref=e897] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDcyMDM5NDMxNTkzMjo6Ojo&url=%2Fdp%2FB0H1CVFZWT%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0H1CVFZWT%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dn06jkCMY9O%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=n06jkCMY9O&sp_cr=ZAZ
+                - generic [ref=e898]:
+                  - generic [ref=e899]: Paghi 33,99 €
+                  - text: con coupon
+          - listitem [ref=e900]:
+            - generic [ref=e901]:
+              - link "Teron Adattatore universale per treppiede in metallo a forma di L, adattatore di montaggio da 50 mm con connettore da 1/4\" per binocoli e telecamere telescopiche" [ref=e902] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMTE2NDgxMDc2NzgzMjo6Ojo&url=%2Fdp%2FB0GV45TK2D%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB0GV45TK2D%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DN6lNIfScix%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=N6lNIfScix&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e906]: Teron Adattatore universale per treppiede in metallo a forma di L, adattatore di mo...
+              - link "5,0 su 5 stelle 1 valutazione" [ref=e908] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMTE2NDgxMDc2NzgzMjo6Ojo&url=%2Fdp%2FB0GV45TK2D%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB0GV45TK2D%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DN6lNIfScix%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=N6lNIfScix&sp_cr=ZAZ#customerReviews
+                - text: "1"
+              - link "13,99 €" [ref=e911] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMTE2NDgxMDc2NzgzMjo6Ojo&url=%2Fdp%2FB0GV45TK2D%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB0GV45TK2D%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DN6lNIfScix%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=N6lNIfScix&sp_cr=ZAZ
+                - generic [ref=e912]:
+                  - generic [ref=e913]: 13,99 €
+                  - generic [aria-hidden] [ref=e914]:
+                    - generic [ref=e915]:
+                      - text: "13"
+                      - generic [ref=e916]: ","
+                    - text: 99€
+              - link "Consegna GRATUITA lun, 14 dic sul tuo primo ordine idoneo" [ref=e918] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMTE2NDgxMDc2NzgzMjo6Ojo&url=%2Fdp%2FB0GV45TK2D%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB0GV45TK2D%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DN6lNIfScix%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=N6lNIfScix&sp_cr=ZAZ
+          - listitem [ref=e924]:
+            - generic [ref=e925]:
+              - link "Bewinner Porta Telefono per telescopi, binocoli/microscopi universali Porta Cellulare per Foto Staffa di Montaggio per Occhiali per Uccelli, Monocoli, Binocoli, Telescopi astronomici" [ref=e926] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMTU4ODMxOTY0MzQzMjo6Ojo&url=%2Fdp%2FB083DQ6315%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB083DQ6315%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DwTVLb6yUVF%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=wTVLb6yUVF&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e930]: Bewinner Porta Telefono per telescopi, binocoli/microscopi universali Porta Cellula...
+              - link "3,6 su 5 stelle 25 valutazioni" [ref=e932] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMTU4ODMxOTY0MzQzMjo6Ojo&url=%2Fdp%2FB083DQ6315%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB083DQ6315%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DwTVLb6yUVF%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=wTVLb6yUVF&sp_cr=ZAZ#customerReviews
+                - text: "25"
+              - link "23,69 €" [ref=e935] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMTU4ODMxOTY0MzQzMjo6Ojo&url=%2Fdp%2FB083DQ6315%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB083DQ6315%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DwTVLb6yUVF%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=wTVLb6yUVF&sp_cr=ZAZ
+                - generic [ref=e936]:
+                  - generic [ref=e937]: 23,69 €
+                  - generic [aria-hidden] [ref=e938]:
+                    - generic [ref=e939]:
+                      - text: "23"
+                      - generic [ref=e940]: ","
+                    - text: 69€
+              - link "Consegna GRATUITA lun, 14 dic sul tuo primo ordine idoneo" [ref=e942] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMTU4ODMxOTY0MzQzMjo6Ojo&url=%2Fdp%2FB083DQ6315%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB083DQ6315%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DwTVLb6yUVF%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=wTVLb6yUVF&sp_cr=ZAZ
+          - listitem [ref=e948]:
+            - generic [ref=e949]:
+              - link "Adattatore C-Mount 0.5X con Anelli 30/30.5/23.2 mm | Espansione Campo Visivo, ABS, Compatibile Binoculari e Trinoculari, per Microscopia Biologica" [ref=e950] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMTM5NTI2MTAwOTkzMjo6Ojo&url=%2Fdp%2FB08M6D5BR1%2Fref%3Dsspa_dk_detail_4%3Fpsc%3D1%26pd_rd_i%3DB08M6D5BR1%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DmwaQSb9H1f%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=mwaQSb9H1f&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e954]: Adattatore C-Mount 0.5X con Anelli 30/30.5/23.2 mm | Espansione Campo Visivo, ABS, ...
+              - link "4,4 su 5 stelle 9 valutazioni" [ref=e956] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMTM5NTI2MTAwOTkzMjo6Ojo&url=%2Fdp%2FB08M6D5BR1%2Fref%3Dsspa_dk_detail_4%3Fpsc%3D1%26pd_rd_i%3DB08M6D5BR1%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DmwaQSb9H1f%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=mwaQSb9H1f&sp_cr=ZAZ#customerReviews
+                - text: "9"
+              - link "49,09 €" [ref=e959] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMTM5NTI2MTAwOTkzMjo6Ojo&url=%2Fdp%2FB08M6D5BR1%2Fref%3Dsspa_dk_detail_4%3Fpsc%3D1%26pd_rd_i%3DB08M6D5BR1%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DmwaQSb9H1f%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=mwaQSb9H1f&sp_cr=ZAZ
+                - generic [ref=e960]:
+                  - generic [ref=e961]: 49,09 €
+                  - generic [aria-hidden] [ref=e962]:
+                    - generic [ref=e963]:
+                      - text: "49"
+                      - generic [ref=e964]: ","
+                    - text: 09€
+              - link "Consegna GRATUITA 9 - 14 dic" [ref=e966] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMTM5NTI2MTAwOTkzMjo6Ojo&url=%2Fdp%2FB08M6D5BR1%2Fref%3Dsspa_dk_detail_4%3Fpsc%3D1%26pd_rd_i%3DB08M6D5BR1%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DmwaQSb9H1f%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=mwaQSb9H1f&sp_cr=ZAZ
+          - listitem [ref=e972]:
+            - generic [ref=e973]:
+              - link "Soonpho M6 Testa motorizzata Supporto Elettrico a 360°,con morsetto per Telefono e Telecomando wireless AI Face Tracking, riconoscimento dei gesti AB a due punti per DSLR, treppiede, telefono" [ref=e974] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDAyNDUwMjgzODkzMjo6Ojo&url=%2Fdp%2FB0BRQCFJR9%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB0BRQCFJR9%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DyTFLeN28Er%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=yTFLeN28Er&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e978]: Soonpho M6 Testa motorizzata Supporto Elettrico a 360°,con morsetto per Telefono…
+              - link "4,2 su 5 stelle 286 valutazioni" [ref=e980] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDAyNDUwMjgzODkzMjo6Ojo&url=%2Fdp%2FB0BRQCFJR9%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB0BRQCFJR9%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DyTFLeN28Er%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=yTFLeN28Er&sp_cr=ZAZ#customerReviews
+                - text: "286"
+              - link "115,00 €" [ref=e983] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDAyNDUwMjgzODkzMjo6Ojo&url=%2Fdp%2FB0BRQCFJR9%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB0BRQCFJR9%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DyTFLeN28Er%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=yTFLeN28Er&sp_cr=ZAZ
+                - generic [ref=e984]:
+                  - generic [ref=e985]: 115,00 €
+                  - generic [aria-hidden] [ref=e986]:
+                    - generic [ref=e987]:
+                      - text: "115"
+                      - generic [ref=e988]: ","
+                    - text: 00€
+              - link "Consegna GRATUITA mar, 15 dic" [ref=e990] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDAyNDUwMjgzODkzMjo6Ojo&url=%2Fdp%2FB0BRQCFJR9%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB0BRQCFJR9%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DyTFLeN28Er%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=yTFLeN28Er&sp_cr=ZAZ
+          - listitem [ref=e996]:
+            - generic [ref=e997]:
+              - link "QWORK® Adattatore per treppiede smartphone universale, adattatore per supporto, per treppiede, selfie stick e monopiede" [ref=e998] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU5ODI1MzA0OTIzMjo6Ojo&url=%2Fdp%2FB0DYVDMWPB%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB0DYVDMWPB%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DfRjbn11wtr%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=fRjbn11wtr&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e1002]: QWORK® Adattatore per treppiede smartphone universale, adattatore per supporto, per...
+              - link "4,2 su 5 stelle 24 valutazioni" [ref=e1004] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU5ODI1MzA0OTIzMjo6Ojo&url=%2Fdp%2FB0DYVDMWPB%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB0DYVDMWPB%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DfRjbn11wtr%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=fRjbn11wtr&sp_cr=ZAZ#customerReviews
+                - text: "24"
+              - generic [ref=e1006]:
+                - link "Scelta Amazon":
+                  - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU5ODI1MzA0OTIzMjo6Ojo&url=%2Fdp%2FB0DYVDMWPB%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB0DYVDMWPB%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DfRjbn11wtr%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=fRjbn11wtr&sp_cr=ZAZ
+              - link "7,99 €" [ref=e1010] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU5ODI1MzA0OTIzMjo6Ojo&url=%2Fdp%2FB0DYVDMWPB%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB0DYVDMWPB%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DfRjbn11wtr%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=fRjbn11wtr&sp_cr=ZAZ
+                - generic [ref=e1011]:
+                  - generic [ref=e1012]: 7,99 €
+                  - generic [aria-hidden] [ref=e1013]:
+                    - generic [ref=e1014]:
+                      - text: "7"
+                      - generic [ref=e1015]: ","
+                    - text: 99€
+              - link "Consegna GRATUITA lun, 14 dic sul tuo primo ordine idoneo" [ref=e1017] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MToxNjMyOTQ2Nzc2NDQ0NjM0OjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU5ODI1MzA0OTIzMjo6Ojo&url=%2Fdp%2FB0DYVDMWPB%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB0DYVDMWPB%26pd_rd_w%3D99QZW%26content-id%3Damzn1.sym.391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_p%3D391aa50d-b098-4a06-95ca-67eb87ed1e5c%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DfRjbn11wtr%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=fRjbn11wtr&sp_cr=ZAZ
+    - generic [ref=e1027]:
+      - separator [aria-hidden] [ref=e1028]
+      - region "4 stelle e oltre" [ref=e1029]:
+        - generic [ref=e1031]:
+          - heading "4 stelle e oltre" [level=2] [ref=e1032]
+          - link "Sponsorizzato" [ref=e1036] [cursor=pointer]:
+            - /url: "#sp_detail_thematic-highly_rated_feedbackForm"
+        - list [ref=e1046]:
+          - listitem [ref=e1047]:
+            - generic [ref=e1048]:
+              - link "Soonpho M4 Treppiede Fotocamera Panorama Head Telecomando Pan Tilt testa motorizzata 360 gradi Erectable elettrico con morsetto del telefono e telecomando per fotocamere DSLR,Smartphone" [ref=e1049] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDAyNDU1NjA0ODgzMjo6Ojo&url=%2Fdp%2FB0C4CTQ3JJ%2Fref%3Dsspa_dk_detail_0%3Fpsc%3D1%26pd_rd_i%3DB0C4CTQ3JJ%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DGAlBhRZfWD%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=GAlBhRZfWD&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e1053]: Soonpho M4 Treppiede Fotocamera Panorama Head Telecomando Pan Tilt testa motorizzat...
+              - link "4,1 su 5 stelle 38 valutazioni" [ref=e1055] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDAyNDU1NjA0ODgzMjo6Ojo&url=%2Fdp%2FB0C4CTQ3JJ%2Fref%3Dsspa_dk_detail_0%3Fpsc%3D1%26pd_rd_i%3DB0C4CTQ3JJ%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DGAlBhRZfWD%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=GAlBhRZfWD&sp_cr=ZAZ#customerReviews
+                - text: "38"
+              - link "92,99 €" [ref=e1058] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDAyNDU1NjA0ODgzMjo6Ojo&url=%2Fdp%2FB0C4CTQ3JJ%2Fref%3Dsspa_dk_detail_0%3Fpsc%3D1%26pd_rd_i%3DB0C4CTQ3JJ%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DGAlBhRZfWD%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=GAlBhRZfWD&sp_cr=ZAZ
+                - generic [ref=e1059]:
+                  - generic [ref=e1060]: 92,99 €
+                  - generic [aria-hidden] [ref=e1061]:
+                    - generic [ref=e1062]:
+                      - text: "92"
+                      - generic [ref=e1063]: ","
+                    - text: 99€
+              - link "Consegna GRATUITA mar, 15 dic" [ref=e1065] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDAyNDU1NjA0ODgzMjo6Ojo&url=%2Fdp%2FB0C4CTQ3JJ%2Fref%3Dsspa_dk_detail_0%3Fpsc%3D1%26pd_rd_i%3DB0C4CTQ3JJ%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DGAlBhRZfWD%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=GAlBhRZfWD&sp_cr=ZAZ
+          - listitem [ref=e1071]:
+            - generic [ref=e1072]:
+              - link "SOLOMARK Adattatore universale per telefono e supporto per treppiede per smartphone Sony Samsung Moto – fotocamera cannocchiale/telescopio/microscopio/binocolo" [ref=e1073] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjIwMDc0NDc1OTI4NDk4Ojo6Og&url=%2Fdp%2FB0188KP6T8%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0188KP6T8%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DRdUmreyjy4%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=RdUmreyjy4&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e1077]: SOLOMARK Adattatore universale per telefono e supporto per treppiede per smartphone...
+              - link "4,0 su 5 stelle 3.528 valutazioni" [ref=e1079] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjIwMDc0NDc1OTI4NDk4Ojo6Og&url=%2Fdp%2FB0188KP6T8%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0188KP6T8%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DRdUmreyjy4%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=RdUmreyjy4&sp_cr=ZAZ#customerReviews
+                - text: "3.528"
+              - link "17,99 €" [ref=e1082] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjIwMDc0NDc1OTI4NDk4Ojo6Og&url=%2Fdp%2FB0188KP6T8%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0188KP6T8%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DRdUmreyjy4%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=RdUmreyjy4&sp_cr=ZAZ
+                - generic [ref=e1083]:
+                  - generic [ref=e1084]: 17,99 €
+                  - generic [aria-hidden] [ref=e1085]:
+                    - generic [ref=e1086]:
+                      - text: "17"
+                      - generic [ref=e1087]: ","
+                    - text: 99€
+              - link "Consegna GRATUITA lun, 14 dic sul tuo primo ordine idoneo" [ref=e1089] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjIwMDc0NDc1OTI4NDk4Ojo6Og&url=%2Fdp%2FB0188KP6T8%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0188KP6T8%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DRdUmreyjy4%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=RdUmreyjy4&sp_cr=ZAZ
+              - link "Paghi 16,19 € con coupon" [ref=e1096] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjIwMDc0NDc1OTI4NDk4Ojo6Og&url=%2Fdp%2FB0188KP6T8%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0188KP6T8%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DRdUmreyjy4%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=RdUmreyjy4&sp_cr=ZAZ
+                - generic [ref=e1097]:
+                  - generic [ref=e1098]: Paghi 16,19 €
+                  - text: con coupon
+          - listitem [ref=e1099]:
+            - generic [ref=e1100]:
+              - link "QWORK® Adattatore per treppiede smartphone universale, adattatore per supporto, per treppiede, selfie stick e monopiede" [ref=e1101] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU5ODI1MzA0OTIzMjo6Ojo&url=%2Fdp%2FB0DYVDMWPB%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB0DYVDMWPB%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DfRjbn11wtr%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=fRjbn11wtr&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e1105]: QWORK® Adattatore per treppiede smartphone universale, adattatore per supporto, per...
+              - link "4,2 su 5 stelle 24 valutazioni" [ref=e1107] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU5ODI1MzA0OTIzMjo6Ojo&url=%2Fdp%2FB0DYVDMWPB%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB0DYVDMWPB%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DfRjbn11wtr%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=fRjbn11wtr&sp_cr=ZAZ#customerReviews
+                - text: "24"
+              - generic [ref=e1109]:
+                - link "Scelta Amazon":
+                  - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU5ODI1MzA0OTIzMjo6Ojo&url=%2Fdp%2FB0DYVDMWPB%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB0DYVDMWPB%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DfRjbn11wtr%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=fRjbn11wtr&sp_cr=ZAZ
+              - link "7,99 €" [ref=e1113] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU5ODI1MzA0OTIzMjo6Ojo&url=%2Fdp%2FB0DYVDMWPB%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB0DYVDMWPB%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DfRjbn11wtr%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=fRjbn11wtr&sp_cr=ZAZ
+                - generic [ref=e1114]:
+                  - generic [ref=e1115]: 7,99 €
+                  - generic [aria-hidden] [ref=e1116]:
+                    - generic [ref=e1117]:
+                      - text: "7"
+                      - generic [ref=e1118]: ","
+                    - text: 99€
+              - link "Consegna GRATUITA lun, 14 dic sul tuo primo ordine idoneo" [ref=e1120] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU5ODI1MzA0OTIzMjo6Ojo&url=%2Fdp%2FB0DYVDMWPB%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB0DYVDMWPB%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DfRjbn11wtr%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=fRjbn11wtr&sp_cr=ZAZ
+          - listitem [ref=e1126]:
+            - generic [ref=e1127]:
+              - link "Adattatore per Microscopio 0,5×, Adattatore per Obiettivo con C-mount a Interfaccia di 23,2 mm, 30 mm e 30,5 mm Porte per Telecamera CCD e Oculare Digitale" [ref=e1128] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU5NzIwMzc3NTYzMjo6Ojo&url=%2Fdp%2FB07JNJ5BKC%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB07JNJ5BKC%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DSOPSaWTGr2%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=SOPSaWTGr2&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e1132]: Adattatore per Microscopio 0,5×, Adattatore per Obiettivo con C-mount a…
+              - link "4,2 su 5 stelle 24 valutazioni" [ref=e1134] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU5NzIwMzc3NTYzMjo6Ojo&url=%2Fdp%2FB07JNJ5BKC%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB07JNJ5BKC%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DSOPSaWTGr2%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=SOPSaWTGr2&sp_cr=ZAZ#customerReviews
+                - text: "24"
+              - link "50,15 €" [ref=e1137] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU5NzIwMzc3NTYzMjo6Ojo&url=%2Fdp%2FB07JNJ5BKC%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB07JNJ5BKC%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DSOPSaWTGr2%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=SOPSaWTGr2&sp_cr=ZAZ
+                - generic [ref=e1138]:
+                  - generic [ref=e1139]: 50,15 €
+                  - generic [aria-hidden] [ref=e1140]:
+                    - generic [ref=e1141]:
+                      - text: "50"
+                      - generic [ref=e1142]: ","
+                    - text: 15€
+              - link "Consegna GRATUITA lun, 14 dic" [ref=e1144] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU5NzIwMzc3NTYzMjo6Ojo&url=%2Fdp%2FB07JNJ5BKC%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB07JNJ5BKC%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DSOPSaWTGr2%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=SOPSaWTGr2&sp_cr=ZAZ
+          - listitem [ref=e1150]:
+            - generic [ref=e1151]:
+              - link "Seben DKA5 adattatore per smartphone per telescopi, cannocchiali, binocoli, monocoli o microscopi digiscoping con supporto flessibile" [ref=e1152] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDE1MDIwMzc2NDkzMjo6Ojo&url=%2Fdp%2FB01EJHLZNA%2Fref%3Dsspa_dk_detail_4%3Fpsc%3D1%26pd_rd_i%3DB01EJHLZNA%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dy9at6E0Pl0%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=y9at6E0Pl0&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e1156]: Seben DKA5 adattatore per smartphone per telescopi, cannocchiali, binocoli, monocol...
+              - link "4,1 su 5 stelle 1.409 valutazioni" [ref=e1158] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDE1MDIwMzc2NDkzMjo6Ojo&url=%2Fdp%2FB01EJHLZNA%2Fref%3Dsspa_dk_detail_4%3Fpsc%3D1%26pd_rd_i%3DB01EJHLZNA%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dy9at6E0Pl0%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=y9at6E0Pl0&sp_cr=ZAZ#customerReviews
+                - text: "1.409"
+              - link "22,90 €" [ref=e1161] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDE1MDIwMzc2NDkzMjo6Ojo&url=%2Fdp%2FB01EJHLZNA%2Fref%3Dsspa_dk_detail_4%3Fpsc%3D1%26pd_rd_i%3DB01EJHLZNA%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dy9at6E0Pl0%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=y9at6E0Pl0&sp_cr=ZAZ
+                - generic [ref=e1162]:
+                  - generic [ref=e1163]: 22,90 €
+                  - generic [aria-hidden] [ref=e1164]:
+                    - generic [ref=e1165]:
+                      - text: "22"
+                      - generic [ref=e1166]: ","
+                    - text: 90€
+              - link "Consegna GRATUITA 11 - 14 dic sul tuo primo ordine idoneo" [ref=e1168] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDE1MDIwMzc2NDkzMjo6Ojo&url=%2Fdp%2FB01EJHLZNA%2Fref%3Dsspa_dk_detail_4%3Fpsc%3D1%26pd_rd_i%3DB01EJHLZNA%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dy9at6E0Pl0%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=y9at6E0Pl0&sp_cr=ZAZ
+          - listitem [ref=e1174]:
+            - generic [ref=e1175]:
+              - link "APEXEL 3-Assi Adapter Telescopico in Metallo per Smartphone Alta Precisione Adapter Compatibile con Binocolo,Monocolo e Microscopio,Adattatore per Telescopio Telescopico" [ref=e1176] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU2MzQ5NjIyNDczMjo6Ojo&url=%2Fdp%2FB0DJXM9SJ4%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB0DJXM9SJ4%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dc0WMZcMSfM%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=c0WMZcMSfM&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e1180]: APEXEL 3-Assi Adapter Telescopico in Metallo per Smartphone Alta Precisione Adapter...
+              - link "4,0 su 5 stelle 80 valutazioni" [ref=e1182] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU2MzQ5NjIyNDczMjo6Ojo&url=%2Fdp%2FB0DJXM9SJ4%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB0DJXM9SJ4%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dc0WMZcMSfM%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=c0WMZcMSfM&sp_cr=ZAZ#customerReviews
+                - text: "80"
+              - link "59,99 €" [ref=e1185] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU2MzQ5NjIyNDczMjo6Ojo&url=%2Fdp%2FB0DJXM9SJ4%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB0DJXM9SJ4%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dc0WMZcMSfM%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=c0WMZcMSfM&sp_cr=ZAZ
+                - generic [ref=e1186]:
+                  - generic [ref=e1187]: 59,99 €
+                  - generic [aria-hidden] [ref=e1188]:
+                    - generic [ref=e1189]:
+                      - text: "59"
+                      - generic [ref=e1190]: ","
+                    - text: 99€
+              - link "Consegna GRATUITA lun, 14 dic" [ref=e1192] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU2MzQ5NjIyNDczMjo6Ojo&url=%2Fdp%2FB0DJXM9SJ4%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB0DJXM9SJ4%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dc0WMZcMSfM%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=c0WMZcMSfM&sp_cr=ZAZ
+              - link "Paghi 50,99 € con coupon" [ref=e1199] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDU2MzQ5NjIyNDczMjo6Ojo&url=%2Fdp%2FB0DJXM9SJ4%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB0DJXM9SJ4%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dc0WMZcMSfM%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=c0WMZcMSfM&sp_cr=ZAZ
+                - generic [ref=e1200]:
+                  - generic [ref=e1201]: Paghi 50,99 €
+                  - text: con coupon
+          - listitem [ref=e1202]:
+            - generic [ref=e1203]:
+              - link "Soonpho M6 Testa motorizzata Supporto Elettrico a 360°,con morsetto per Telefono e Telecomando wireless AI Face Tracking, riconoscimento dei gesti AB a due punti per DSLR, treppiede, telefono" [ref=e1204] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDAyNDUwMjgzODkzMjo6Ojo&url=%2Fdp%2FB0BRQCFJR9%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB0BRQCFJR9%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DyTFLeN28Er%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=yTFLeN28Er&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e1208]: Soonpho M6 Testa motorizzata Supporto Elettrico a 360°,con morsetto per Telefono…
+              - link "4,2 su 5 stelle 286 valutazioni" [ref=e1210] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDAyNDUwMjgzODkzMjo6Ojo&url=%2Fdp%2FB0BRQCFJR9%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB0BRQCFJR9%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DyTFLeN28Er%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=yTFLeN28Er&sp_cr=ZAZ#customerReviews
+                - text: "286"
+              - link "115,00 €" [ref=e1213] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDAyNDUwMjgzODkzMjo6Ojo&url=%2Fdp%2FB0BRQCFJR9%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB0BRQCFJR9%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DyTFLeN28Er%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=yTFLeN28Er&sp_cr=ZAZ
+                - generic [ref=e1214]:
+                  - generic [ref=e1215]: 115,00 €
+                  - generic [aria-hidden] [ref=e1216]:
+                    - generic [ref=e1217]:
+                      - text: "115"
+                      - generic [ref=e1218]: ","
+                    - text: 00€
+              - link "Consegna GRATUITA mar, 15 dic" [ref=e1220] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo1MDc5MzQ2NzY3NTI5MjAxOjE3OTY0MDI0MjE6c3BfZGV0YWlsX3RoZW1hdGljOjMwMDAyNDUwMjgzODkzMjo6Ojo&url=%2Fdp%2FB0BRQCFJR9%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB0BRQCFJR9%26pd_rd_w%3DU4fsx%26content-id%3Damzn1.sym.c0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_p%3Dc0d2267b-8fb3-49e6-be76-fdd6b43efaa4%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DyTFLeN28Er%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&aref=yTFLeN28Er&sp_cr=ZAZ
+    - generic [ref=e1226]:
+      - generic [ref=e1227]:
+        - separator [aria-hidden] [ref=e1228]
+        - generic [ref=e1230]:
+          - heading "Specifiche del prodotto" [level=1] [ref=e1231]
+          - generic [ref=e1235]:
+            - generic [ref=e1236]:
+              - button [ref=e1241] [cursor=pointer]:
+                - heading "Dettagli dell'articolo" [level=5] [ref=e1243]
+              - generic [ref=e1244]:
+                - generic [ref=e1246]:
+                  - heading "Garanzia legale, diritto di recesso e politica dei resi" [level=3] [ref=e1247]
+                  - generic [ref=e1248]:
+                    - text: "Garanzia e recesso:"
+                    - generic [ref=e1249]:
+                      - text: Indipendentemente dal tuo diritto di recesso legale, hai un diritto di reso di 30 giorni per molti prodotti. Puoi verificare la finestra per il reso applicabile nella pagina di dettaglio del prodotto, prima dell’acquisto. Per le eccezioni e le condizioni, consulta i
+                      - link "dettagli dei resi" [ref=e1250] [cursor=pointer]:
+                        - /url: /gp/help/customer/display.html/ref=orc_hp_s_retpol?ie=UTF8&nodeId=201819200
+                      - text: .
+                - generic [ref=e1252]:
+                  - heading "Feedback" [level=3] [ref=e1253]
+                  - generic [ref=e1258]:
+                    - text: Vuoi
+                    - button "segnalarci un prezzo più basso?" [ref=e1260] [cursor=pointer]
+            - generic [ref=e1264]:
+              - button [ref=e1267] [cursor=pointer]:
+                - heading "Dettagli aggiuntivi" [level=5] [ref=e1269]
+              - button [ref=e1272] [cursor=pointer]:
+                - heading "Dimensioni" [level=5] [ref=e1274]
+      - generic:
+        - navigation:
+          - navigation "Navigate within the product detail page":
+            - navigation "Back to top jump link":
+              - generic: Cima
+            - navigation "About this item widget jump link":
+              - generic: Informazioni sull’articolo
+            - navigation "Similar widget jump link":
+              - generic: Simili
+            - navigation "Product information widget jump link":
+              - generic: Informazioni sul prodotto
+            - navigation "From the brand widget jump link":
+              - generic: Dal marchio
+            - navigation "Customer reviews widget jump link":
+              - generic: Recensioni
+          - navigation "Back to top Image jump link":
+            - img "SUNWAYFOTO SPA-3060 Adattatore magnetico universale per smartphone per binocoli, monocoli, cannocchiali e microscopi biologici, funziona con telefono cellulare e diametro esterno dell'oculare 30-60mm"
+          - navigation "Back to top title jump link":
+            - generic: SUNWAYFOTO SPA-3060 Adattatore magnetico universale per smartphone per binocoli, monocoli, cannocchiali e microscopi biologici, funziona con telefono cellulare e diametro esterno dell'oculare 30-60mm
+      - generic [ref=e1277]:
+        - heading "Descrizione prodotto" [level=2] [ref=e1280]
+        - paragraph [ref=e1282]: "Lunghezza: 153 mm, larghezza: 90 mm, altezza: 32 mm"
+    - generic [ref=e1285]:
+      - separator [aria-hidden] [ref=e1286]
+      - generic [ref=e1287]:
+        - heading "Risorse per la sicurezza e i prodotti" [level=2] [ref=e1288]
+        - generic [ref=e1289]:
+          - generic [ref=e1290]:
+            - heading "Diritti di garanzia legale" [level=3] [ref=e1291]
+            - generic [ref=e1293]:
+              - text: Ogni consumatore nell'UE beneficia di almeno 2 anni di garanzia legale di conformità per tutti i beni di consumo venduti nell'UE.
+              - link "Scopri di più" [ref=e1294] [cursor=pointer]:
+                - /url: https://www.amazon.it/-/en/gp/help/customer/display.html?nodeId=201310960
+              - text: .
+          - generic [ref=e1296]:
+            - heading "Immagini e contatti" [level=3] [ref=e1297]
+            - button "Immagini e contatti di sicurezza" [ref=e1299] [cursor=pointer]
+    - generic [ref=e1301]:
+      - separator [aria-hidden] [ref=e1302]
+      - heading "Contenuto della scatola" [level=2] [ref=e1303]
+      - listitem [ref=e1305]: SPA-3060
+    - generic [ref=e1308]:
+      - separator [aria-hidden] [ref=e1309]
+      - region "Prodotti correlati a questo articolo" [ref=e1310]:
+        - generic [ref=e1312]:
+          - heading "Prodotti correlati a questo articolo" [level=2] [ref=e1313]
+          - link "Sponsorizzato" [ref=e1317] [cursor=pointer]:
+            - /url: "#sp_detail2_feedbackForm"
+        - list [ref=e1327]:
+          - listitem [ref=e1328]:
+            - generic [ref=e1329]:
+              - link "Adattatore C-Mount 0.5X con Anelli 30/30.5/23.2 mm | Espansione Campo Visivo, ABS, Compatibile Binoculari e Trinoculari, per Microscopia Biologica" [ref=e1330] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDEzOTUyNjEwMDk5MzI6Ojo6&url=%2Fdp%2FB08M6D5BR1%2Fref%3Dsspa_dk_detail_0%3Fpsc%3D1%26pd_rd_i%3DB08M6D5BR1%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DmwaQSb9H1f%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=mwaQSb9H1f&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e1334]: Adattatore C-Mount 0.5X con Anelli 30/30.5/23.2 mm | Espansione Campo Visivo, ABS, ...
+              - link "4,4 su 5 stelle 9 valutazioni" [ref=e1336] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDEzOTUyNjEwMDk5MzI6Ojo6&url=%2Fdp%2FB08M6D5BR1%2Fref%3Dsspa_dk_detail_0%3Fpsc%3D1%26pd_rd_i%3DB08M6D5BR1%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DmwaQSb9H1f%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=mwaQSb9H1f&sp_cr=ZAZ#customerReviews
+                - text: "9"
+              - link "49,09 €" [ref=e1339] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDEzOTUyNjEwMDk5MzI6Ojo6&url=%2Fdp%2FB08M6D5BR1%2Fref%3Dsspa_dk_detail_0%3Fpsc%3D1%26pd_rd_i%3DB08M6D5BR1%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DmwaQSb9H1f%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=mwaQSb9H1f&sp_cr=ZAZ
+                - generic [ref=e1340]:
+                  - generic [ref=e1341]: 49,09 €
+                  - generic [aria-hidden] [ref=e1342]:
+                    - generic [ref=e1343]:
+                      - text: "49"
+                      - generic [ref=e1344]: ","
+                    - text: 09€
+              - link "Consegna GRATUITA 9 - 14 dic" [ref=e1346] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDEzOTUyNjEwMDk5MzI6Ojo6&url=%2Fdp%2FB08M6D5BR1%2Fref%3Dsspa_dk_detail_0%3Fpsc%3D1%26pd_rd_i%3DB08M6D5BR1%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DmwaQSb9H1f%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=mwaQSb9H1f&sp_cr=ZAZ
+          - listitem [ref=e1352]:
+            - generic [ref=e1353]:
+              - link "APEXEL Adattatore Magnetico Universale per Smartphone per Binocoli, Telescopi, Cannocchiali e Microscopi. Adattatore Oculare 36-46mm, Compatibile con la Maggior Parte dei Cellulari" [ref=e1354] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDExNzcyODgwNzUzMzI6Ojo6&url=%2Fdp%2FB0GJ5HLVM5%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0GJ5HLVM5%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DW2xMEQYzSr%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=W2xMEQYzSr&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e1358]: APEXEL Adattatore Magnetico Universale per Smartphone per Binocoli, Telescopi,…
+              - link "3,8 su 5 stelle 3 valutazioni" [ref=e1360] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDExNzcyODgwNzUzMzI6Ojo6&url=%2Fdp%2FB0GJ5HLVM5%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0GJ5HLVM5%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DW2xMEQYzSr%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=W2xMEQYzSr&sp_cr=ZAZ#customerReviews
+                - text: "3"
+              - link "39,99 €" [ref=e1363] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDExNzcyODgwNzUzMzI6Ojo6&url=%2Fdp%2FB0GJ5HLVM5%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0GJ5HLVM5%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DW2xMEQYzSr%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=W2xMEQYzSr&sp_cr=ZAZ
+                - generic [ref=e1364]:
+                  - generic [ref=e1365]: 39,99 €
+                  - generic [aria-hidden] [ref=e1366]:
+                    - generic [ref=e1367]:
+                      - text: "39"
+                      - generic [ref=e1368]: ","
+                    - text: 99€
+              - link "Consegna GRATUITA lun, 14 dic" [ref=e1370] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDExNzcyODgwNzUzMzI6Ojo6&url=%2Fdp%2FB0GJ5HLVM5%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0GJ5HLVM5%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DW2xMEQYzSr%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=W2xMEQYzSr&sp_cr=ZAZ
+              - link "Paghi 33,99 € con coupon" [ref=e1377] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDExNzcyODgwNzUzMzI6Ojo6&url=%2Fdp%2FB0GJ5HLVM5%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0GJ5HLVM5%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DW2xMEQYzSr%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=W2xMEQYzSr&sp_cr=ZAZ
+                - generic [ref=e1378]:
+                  - generic [ref=e1379]: Paghi 33,99 €
+                  - text: con coupon
+          - listitem [ref=e1380]:
+            - generic [ref=e1381]:
+              - link "Celestron 11068 NexStar 6SE Telescopio Schmidt-Cassegrain computerizzato con montatura completamente automatica, tecnologia SkyAlign e rivestimento XLT, nero/arancio" [ref=e1382] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAxNTY3NTIxOTk0MzI6Ojo6&url=%2Fdp%2FB000GUKTDM%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB000GUKTDM%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DnUb91lDxgO%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=nUb91lDxgO&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e1386]: Celestron 11068 NexStar 6SE Telescopio Schmidt-Cassegrain computerizzato con…
+              - link "4,3 su 5 stelle 929 valutazioni" [ref=e1388] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAxNTY3NTIxOTk0MzI6Ojo6&url=%2Fdp%2FB000GUKTDM%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB000GUKTDM%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DnUb91lDxgO%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=nUb91lDxgO&sp_cr=ZAZ#customerReviews
+                - text: "929"
+              - generic [ref=e1390]:
+                - link "Scelta Amazon":
+                  - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAxNTY3NTIxOTk0MzI6Ojo6&url=%2Fdp%2FB000GUKTDM%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB000GUKTDM%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DnUb91lDxgO%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=nUb91lDxgO&sp_cr=ZAZ
+              - 'link "-16% 1.420,06 € Prezzo consigliato: 1.699,99 € Prezzo consigliato: null" [ref=e1394] [cursor=pointer]':
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAxNTY3NTIxOTk0MzI6Ojo6&url=%2Fdp%2FB000GUKTDM%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB000GUKTDM%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DnUb91lDxgO%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=nUb91lDxgO&sp_cr=ZAZ
+                - text: "-16%"
+                - generic [ref=e1395]:
+                  - generic [ref=e1396]: 1.420,06 €
+                  - generic [aria-hidden] [ref=e1397]:
+                    - generic [ref=e1398]:
+                      - text: "1.420"
+                      - generic [ref=e1399]: ","
+                    - text: 06€
+                - generic [ref=e1400]: "Prezzo consigliato: 1.699,99 €"
+                - generic [ref=e1401]:
+                  - text: "Prezzo consigliato:"
+                  - generic [ref=e1402]:
+                    - generic [ref=e1403]: "null"
+                    - text: 1.699,99€
+              - link "Consegna GRATUITA 16 - 18 dic" [ref=e1405] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAxNTY3NTIxOTk0MzI6Ojo6&url=%2Fdp%2FB000GUKTDM%2Fref%3Dsspa_dk_detail_2%3Fpsc%3D1%26pd_rd_i%3DB000GUKTDM%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DnUb91lDxgO%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=nUb91lDxgO&sp_cr=ZAZ
+          - listitem [ref=e1411]:
+            - generic [ref=e1412]:
+              - link "SOLOMARK Adattatore per telefono cellulare - Supporto per adattatore fotografico Funziona con binocoli, cannocchiali, cannocchiali, telescopio, per iPhone, Samsung, HTC, LG e altro" [ref=e1413] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjoyMDA4MzM0NDE0NjY5ODo6Ojo&url=%2Fdp%2FB0BC7PC974%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB0BC7PC974%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DggJWjQvw2b%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=ggJWjQvw2b&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e1417]: SOLOMARK Adattatore per telefono cellulare - Supporto per adattatore fotografico Fu...
+              - link "3,9 su 5 stelle 74 valutazioni" [ref=e1419] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjoyMDA4MzM0NDE0NjY5ODo6Ojo&url=%2Fdp%2FB0BC7PC974%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB0BC7PC974%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DggJWjQvw2b%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=ggJWjQvw2b&sp_cr=ZAZ#customerReviews
+                - text: "74"
+              - link "42,99 €" [ref=e1422] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjoyMDA4MzM0NDE0NjY5ODo6Ojo&url=%2Fdp%2FB0BC7PC974%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB0BC7PC974%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DggJWjQvw2b%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=ggJWjQvw2b&sp_cr=ZAZ
+                - generic [ref=e1423]:
+                  - generic [ref=e1424]: 42,99 €
+                  - generic [aria-hidden] [ref=e1425]:
+                    - generic [ref=e1426]:
+                      - text: "42"
+                      - generic [ref=e1427]: ","
+                    - text: 99€
+              - link "Consegna GRATUITA lun, 14 dic" [ref=e1429] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjoyMDA4MzM0NDE0NjY5ODo6Ojo&url=%2Fdp%2FB0BC7PC974%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB0BC7PC974%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DggJWjQvw2b%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=ggJWjQvw2b&sp_cr=ZAZ
+              - link "Paghi 38,69 € con coupon" [ref=e1436] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjoyMDA4MzM0NDE0NjY5ODo6Ojo&url=%2Fdp%2FB0BC7PC974%2Fref%3Dsspa_dk_detail_3%3Fpsc%3D1%26pd_rd_i%3DB0BC7PC974%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DggJWjQvw2b%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=ggJWjQvw2b&sp_cr=ZAZ
+                - generic [ref=e1437]:
+                  - generic [ref=e1438]: Paghi 38,69 €
+                  - text: con coupon
+          - listitem [ref=e1439]:
+            - generic [ref=e1440]:
+              - link "Soonpho M6 Testa motorizzata Supporto Elettrico a 360°,con morsetto per Telefono e Telecomando wireless AI Face Tracking, riconoscimento dei gesti AB a due punti per DSLR, treppiede, telefono" [ref=e1441] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAwMjQ1MDI4Mzg5MzI6Ojo6&url=%2Fdp%2FB0BRQCFJR9%2Fref%3Dsspa_dk_detail_4%3Fpsc%3D1%26pd_rd_i%3DB0BRQCFJR9%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DyTFLeN28Er%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=yTFLeN28Er&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e1445]: Soonpho M6 Testa motorizzata Supporto Elettrico a 360°,con morsetto per Telefono…
+              - link "4,2 su 5 stelle 286 valutazioni" [ref=e1447] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAwMjQ1MDI4Mzg5MzI6Ojo6&url=%2Fdp%2FB0BRQCFJR9%2Fref%3Dsspa_dk_detail_4%3Fpsc%3D1%26pd_rd_i%3DB0BRQCFJR9%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DyTFLeN28Er%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=yTFLeN28Er&sp_cr=ZAZ#customerReviews
+                - text: "286"
+              - link "115,00 €" [ref=e1450] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAwMjQ1MDI4Mzg5MzI6Ojo6&url=%2Fdp%2FB0BRQCFJR9%2Fref%3Dsspa_dk_detail_4%3Fpsc%3D1%26pd_rd_i%3DB0BRQCFJR9%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DyTFLeN28Er%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=yTFLeN28Er&sp_cr=ZAZ
+                - generic [ref=e1451]:
+                  - generic [ref=e1452]: 115,00 €
+                  - generic [aria-hidden] [ref=e1453]:
+                    - generic [ref=e1454]:
+                      - text: "115"
+                      - generic [ref=e1455]: ","
+                    - text: 00€
+              - link "Consegna GRATUITA mar, 15 dic" [ref=e1457] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAwMjQ1MDI4Mzg5MzI6Ojo6&url=%2Fdp%2FB0BRQCFJR9%2Fref%3Dsspa_dk_detail_4%3Fpsc%3D1%26pd_rd_i%3DB0BRQCFJR9%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DyTFLeN28Er%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=yTFLeN28Er&sp_cr=ZAZ
+          - listitem [ref=e1463]:
+            - generic [ref=e1464]:
+              - link "Soonpho M4 Treppiede Fotocamera Panorama Head Telecomando Pan Tilt testa motorizzata 360 gradi Erectable elettrico con morsetto del telefono e telecomando per fotocamere DSLR,Smartphone" [ref=e1465] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAwMjQ1NTYwNDg4MzI6Ojo6&url=%2Fdp%2FB0C4CTQ3JJ%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB0C4CTQ3JJ%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DGAlBhRZfWD%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=GAlBhRZfWD&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e1469]: Soonpho M4 Treppiede Fotocamera Panorama Head Telecomando Pan Tilt testa motorizzat...
+              - link "4,1 su 5 stelle 38 valutazioni" [ref=e1471] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAwMjQ1NTYwNDg4MzI6Ojo6&url=%2Fdp%2FB0C4CTQ3JJ%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB0C4CTQ3JJ%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DGAlBhRZfWD%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=GAlBhRZfWD&sp_cr=ZAZ#customerReviews
+                - text: "38"
+              - link "92,99 €" [ref=e1474] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAwMjQ1NTYwNDg4MzI6Ojo6&url=%2Fdp%2FB0C4CTQ3JJ%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB0C4CTQ3JJ%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DGAlBhRZfWD%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=GAlBhRZfWD&sp_cr=ZAZ
+                - generic [ref=e1475]:
+                  - generic [ref=e1476]: 92,99 €
+                  - generic [aria-hidden] [ref=e1477]:
+                    - generic [ref=e1478]:
+                      - text: "92"
+                      - generic [ref=e1479]: ","
+                    - text: 99€
+              - link "Consegna GRATUITA mar, 15 dic" [ref=e1481] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAwMjQ1NTYwNDg4MzI6Ojo6&url=%2Fdp%2FB0C4CTQ3JJ%2Fref%3Dsspa_dk_detail_5%3Fpsc%3D1%26pd_rd_i%3DB0C4CTQ3JJ%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3DGAlBhRZfWD%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=GAlBhRZfWD&sp_cr=ZAZ
+          - listitem [ref=e1487]:
+            - generic [ref=e1488]:
+              - link "Seben DKA5 adattatore per smartphone per telescopi, cannocchiali, binocoli, monocoli o microscopi digiscoping con supporto flessibile" [ref=e1489] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAxNTAyMDM3NjQ5MzI6Ojo6&url=%2Fdp%2FB01EJHLZNA%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB01EJHLZNA%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dy9at6E0Pl0%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=y9at6E0Pl0&sp_cr=ZAZ
+                - generic [aria-hidden] [ref=e1493]: Seben DKA5 adattatore per smartphone per telescopi, cannocchiali, binocoli, monocol...
+              - link "4,1 su 5 stelle 1.409 valutazioni" [ref=e1495] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAxNTAyMDM3NjQ5MzI6Ojo6&url=%2Fdp%2FB01EJHLZNA%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB01EJHLZNA%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dy9at6E0Pl0%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=y9at6E0Pl0&sp_cr=ZAZ#customerReviews
+                - text: "1.409"
+              - link "22,90 €" [ref=e1498] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAxNTAyMDM3NjQ5MzI6Ojo6&url=%2Fdp%2FB01EJHLZNA%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB01EJHLZNA%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dy9at6E0Pl0%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=y9at6E0Pl0&sp_cr=ZAZ
+                - generic [ref=e1499]:
+                  - generic [ref=e1500]: 22,90 €
+                  - generic [aria-hidden] [ref=e1501]:
+                    - generic [ref=e1502]:
+                      - text: "22"
+                      - generic [ref=e1503]: ","
+                    - text: 90€
+              - link "Consegna GRATUITA 11 - 14 dic sul tuo primo ordine idoneo" [ref=e1505] [cursor=pointer]:
+                - /url: /sspa/click?ie=UTF8&spc=MTo2NTg4ODc4NjI5OTU5NTM5OjE3OTY0MDI0MjE6c3BfZGV0YWlsMjozMDAxNTAyMDM3NjQ5MzI6Ojo6&url=%2Fdp%2FB01EJHLZNA%2Fref%3Dsspa_dk_detail_6%3Fpsc%3D1%26pd_rd_i%3DB01EJHLZNA%26pd_rd_w%3D50bw7%26content-id%3Damzn1.sym.068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_p%3D068850c3-7e44-4eab-89d5-5cc710ff229b%26pf_rd_r%3DTZ38F1DF15NKK5JGH3EW%26pd_rd_wg%3D70TGR%26pd_rd_r%3D65195487-d8c2-456d-9a2e-a7267f09499c%26aref%3Dy9at6E0Pl0%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWwy&aref=y9at6E0Pl0&sp_cr=ZAZ
+    - generic "Migliori recensioni" [ref=e1513]:
+      - separator [aria-hidden] [ref=e1514]
+      - generic [ref=e1516]:
+        - generic [ref=e1517]:
+          - generic [ref=e1522]:
+            - heading "Recensioni clienti" [level=2] [ref=e1524]
+            - generic [ref=e1526]:
+              - generic [ref=e1528]:
+                - generic [ref=e1529]: 4,3 su 5 stelle
+                - generic [aria-hidden] [ref=e1534]: 4,3 su 5
+              - generic [ref=e1535]: 11 valutazioni globali
+            - list [ref=e1540]:
+              - listitem [ref=e1541]:
+                - link "72% delle recensioni hanno 5 stelle" [ref=e1544] [cursor=pointer]:
+                  - /url: /portal/customer-reviews/B0FQJC5CKZ/ref=acr_dp_hist_5?ie=UTF8&filterByStar=five_star&reviewerType=all_reviews#reviews-filter-bar
+                  - generic [aria-hidden] [ref=e1545]: 5 stelle
+                  - progressbar [aria-hidden] [ref=e1547]
+                  - generic [aria-hidden] [ref=e1548]: 72%
+              - listitem [ref=e1549]:
+                - generic [ref=e1552]:
+                  - generic [ref=e1553]: 0% delle recensioni hanno 4 stelle
+                  - generic [aria-hidden] [ref=e1554]: 4 stelle
+                  - progressbar [aria-hidden] [ref=e1556]
+                  - generic [aria-hidden] [ref=e1557]: 0%
+              - listitem [ref=e1558]:
+                - link "19% delle recensioni hanno 3 stelle" [ref=e1561] [cursor=pointer]:
+                  - /url: /portal/customer-reviews/B0FQJC5CKZ/ref=acr_dp_hist_3?ie=UTF8&filterByStar=three_star&reviewerType=all_reviews#reviews-filter-bar
+                  - generic [aria-hidden] [ref=e1562]: 3 stelle
+                  - progressbar [aria-hidden] [ref=e1564]
+                  - generic [aria-hidden] [ref=e1565]: 19%
+              - listitem [ref=e1566]:
+                - link "9% delle recensioni hanno 2 stelle" [ref=e1569] [cursor=pointer]:
+                  - /url: /portal/customer-reviews/B0FQJC5CKZ/ref=acr_dp_hist_2?ie=UTF8&filterByStar=two_star&reviewerType=all_reviews#reviews-filter-bar
+                  - generic [aria-hidden] [ref=e1570]: 2 stelle
+                  - progressbar [aria-hidden] [ref=e1572]
+                  - generic [aria-hidden] [ref=e1573]: 9%
+              - listitem [ref=e1574]:
+                - generic [ref=e1577]:
+                  - generic [ref=e1578]: 0% delle recensioni hanno 1 stelle
+                  - generic [aria-hidden] [ref=e1579]: 1 stella
+                  - progressbar [aria-hidden] [ref=e1581]
+                  - generic [aria-hidden] [ref=e1582]: 0%
+            - button "Come funzionano le recensioni e le valutazioni dei clienti" [ref=e1587] [cursor=pointer]
+          - separator [aria-hidden] [ref=e1589]
+        - generic [ref=e1594]:
+          - generic [ref=e1597]:
+            - group [ref=e1600]:
+              - generic [ref=e1601]:
+                - heading "Recensioni con immagini" [level=3] [ref=e1603]
+                - link "Visualizza tutte le foto" [ref=e1606] [cursor=pointer]:
+                  - /url: javascript:void(0)
+              - group [ref=e1610]:
+                - list [ref=e1611]:
+                  - listitem [ref=e1612]:
+                    - button [ref=e1614] [cursor=pointer]:
+                      - img "Immagine del cliente, fai clic per aprire la recensione dei clienti" [ref=e1615]
+                  - listitem [ref=e1617]:
+                    - button [ref=e1619] [cursor=pointer]:
+                      - img "Immagine del cliente, fai clic per aprire la recensione dei clienti" [ref=e1620]
+                  - listitem [ref=e1622]:
+                    - button [ref=e1624] [cursor=pointer]:
+                      - img "Immagine del cliente, fai clic per aprire la recensione dei clienti" [ref=e1625]
+                  - listitem [ref=e1627]:
+                    - button [ref=e1629] [cursor=pointer]:
+                      - img "Immagine del cliente, fai clic per aprire la recensione dei clienti" [ref=e1630]
+                  - listitem [ref=e1632]:
+                    - button [ref=e1634] [cursor=pointer]:
+                      - img "Immagine del cliente, fai clic per aprire la recensione dei clienti" [ref=e1635]
+                  - listitem [ref=e1637]:
+                    - button [ref=e1639] [cursor=pointer]:
+                      - img "Immagine del cliente, fai clic per aprire la recensione dei clienti" [ref=e1640]
+                  - listitem [ref=e1642]:
+                    - button [ref=e1644] [cursor=pointer]:
+                      - img "Immagine del cliente, fai clic per aprire la recensione dei clienti" [ref=e1645]
+            - separator [aria-hidden] [ref=e1647]
+          - generic [ref=e1652]:
+            - generic [ref=e1653]:
+              - heading "Le migliori recensioni da Italia" [level=3] [ref=e1654]
+              - list [ref=e1655]:
+                - listitem [ref=e1656]:
+                  - generic [ref=e1659]:
+                    - link "Cliente Amazon" [ref=e1661] [cursor=pointer]:
+                      - /url: /gp/profile/amzn1.account.AHID3VTX2MVMC7QNIA4BI6A46ZLA?ref=cm_cr_dp_d_bdcrb_top
+                    - generic [ref=e1667]: 5 su 5 stelle
+                    - link [ref=e1670] [cursor=pointer]:
+                      - /url: /portal/customer-reviews/srp/-/R1WG0WI42VZPQG/ref=cm_cr_dp_d_rvw_ttl?_encoding=UTF8&ie=UTF8
+                      - heading "Ottimo prodotto" [level=5] [ref=e1671]
+                    - generic [ref=e1672]: Recensito in Italia il 27 ottobre 2026
+                    - link "Acquisto verificato" [ref=e1676] [cursor=pointer]:
+                      - /url: /gp/help/customer/display.html/ref=cm_cr_dp_d_rvw_avp?ie=UTF8&nodeId=G8UYX7LALQC8V9KA
+                    - generic [ref=e1685]:
+                      - paragraph [ref=e1686]: Ottimo prodotto, tutto in metallo.
+                      - paragraph [ref=e1687]: Permette l'installazione ad un cannocchiale senza rimuovere l'oculare in gomma
+                    - generic [ref=e1689]:
+                      - generic [ref=e1693] [cursor=pointer]:
+                        - button "Utile" [ref=e1694]
+                        - generic [ref=e1696]: Utile
+                      - button "Revisione del rapporto" [ref=e1699] [cursor=pointer]: Report
+                - listitem [ref=e1700]:
+                  - generic [ref=e1703]:
+                    - link "Samuele" [ref=e1705] [cursor=pointer]:
+                      - /url: /gp/profile/amzn1.account.AE5DPXTAUV4AIZHCPWPCI5237VHA?ref=cm_cr_dp_d_bdcrb_top
+                    - generic [ref=e1711]: 5 su 5 stelle
+                    - link [ref=e1714] [cursor=pointer]:
+                      - /url: /portal/customer-reviews/srp/-/R25TVRK8PLWGMO/ref=cm_cr_dp_d_rvw_ttl?_encoding=UTF8&ie=UTF8
+                      - heading "Ottimo sotto ogni profilo" [level=5] [ref=e1715]
+                    - generic [ref=e1716]: Recensito in Italia il 11 settembre 2026
+                    - link "Acquisto verificato" [ref=e1720] [cursor=pointer]:
+                      - /url: /gp/help/customer/display.html/ref=cm_cr_dp_d_rvw_avp?ie=UTF8&nodeId=G8UYX7LALQC8V9KA
+                    - paragraph [ref=e1730]: Articolo realizzato in metallo, robusto e solido, che rende molto semplice l'uso del cellulare per il digiscooing. Una volta montato resta fermo in sede, non si inclina, e l'installazione del cellulare con calamita permette un facile utilizzo del telefono senza gli impedimenti di sostegni laterali.
+                    - generic [ref=e1731]: Una persona l’ha trovato utile
+                    - generic [ref=e1733]:
+                      - generic [ref=e1737] [cursor=pointer]:
+                        - button "Utile" [ref=e1738]
+                        - generic [ref=e1740]: Utile
+                      - button "Revisione del rapporto" [ref=e1743] [cursor=pointer]: Report
+                - listitem [ref=e1744]:
+                  - generic [ref=e1747]:
+                    - link "Iorio Carmine" [ref=e1749] [cursor=pointer]:
+                      - /url: /gp/profile/amzn1.account.AFJFAGQ6OVPU7GQ6QWG6FC6JNUJQ?ref=cm_cr_dp_d_bdcrb_top
+                    - generic [ref=e1755]: 5 su 5 stelle
+                    - link [ref=e1758] [cursor=pointer]:
+                      - /url: /portal/customer-reviews/srp/-/R10YFOBJYA3KM1/ref=cm_cr_dp_d_rvw_ttl?_encoding=UTF8&ie=UTF8
+                      - heading "Adattatore SPA-3060" [level=5] [ref=e1759]
+                    - generic [ref=e1760]: Recensito in Italia il 3 maggio 2026
+                    - link "Acquisto verificato" [ref=e1764] [cursor=pointer]:
+                      - /url: /gp/help/customer/display.html/ref=cm_cr_dp_d_rvw_avp?ie=UTF8&nodeId=G8UYX7LALQC8V9KA
+                    - paragraph [ref=e1774]: Costruito con ottimi materiali, regolazioni precise e magnete molto potente, trattiene saldamente il cellulare. Credo sia tra i migliori adattatori per il digiscoping.
+                    - generic [ref=e1776]:
+                      - generic [ref=e1780] [cursor=pointer]:
+                        - button "Utile" [ref=e1781]
+                        - generic [ref=e1783]: Utile
+                      - button "Revisione del rapporto" [ref=e1786] [cursor=pointer]: Report
+            - link "Vedi altre recensioni" [ref=e1788] [cursor=pointer]:
+              - /url: /portal/customer-reviews/B0FQJC5CKZ/ref=cm_cr_dp_d_show_all_top?_encoding=UTF8&ie=UTF8&reviewerType=all_reviews
+            - generic [ref=e1790]:
+              - heading "Le migliori recensioni da altri Paesi" [level=3] [ref=e1791]
+              - generic [ref=e1795] [cursor=pointer]:
+                - button "Traduci tutte le recensioni in italiano" [ref=e1796]
+                - generic [aria-hidden] [ref=e1797]: Traduci tutte le recensioni in italiano
+              - list [ref=e1798]:
+                - listitem [ref=e1799]:
+                  - generic [ref=e1802]:
+                    - generic [ref=e1803]: Manfred B.
+                    - generic [ref=e1810]: 5 su 5 stelle
+                    - heading "Handyhalterung" [level=5] [ref=e1813]
+                    - generic [ref=e1814]: Recensito in Germania il 20 aprile 2026
+                    - link "Acquisto verificato" [ref=e1818] [cursor=pointer]:
+                      - /url: /gp/help/customer/display.html/ref=cm_cr_dp_d_rvw_avp?ie=UTF8&nodeId=G8UYX7LALQC8V9KA
+                    - paragraph [ref=e1828]: Ein wirklich tolles Produkt.Durch den magnetischen Halt entfällt das lästige Ausschalten des Handy's . Es sitzt bombenfest und der Durchblickspunkt wird durch den exakt sitzenden Metallring auf der Handyhülle, sofort gefunden. Besser geht es nicht
+                    - button "Revisione del rapporto" [ref=e1832] [cursor=pointer]: Report
+                    - link "Traduci recensione in italiano" [ref=e1835] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - listitem [ref=e1836]:
+                  - generic [ref=e1839]:
+                    - generic [ref=e1840]: Jeff
+                    - generic [ref=e1847]: 5 su 5 stelle
+                    - heading "Precision Machined Binocular Phone Adapter with Excellent Stability, Premium but Pricey" [level=5] [ref=e1850]
+                    - generic [ref=e1851]: Recensito negli Stati Uniti il 29 marzo 2026
+                    - generic [ref=e1852]: Recensione cliente Vine del prodotto gratuito
+                    - generic [ref=e1857]:
+                      - generic [ref=e1863]:
+                        - paragraph [ref=e1864]: The SUNWAYFOTO SPA-3060 binocular phone adapter is priced at $44.95 and is designed for mounting a smartphone to binoculars or similar optics. It offers excellent build quality and stability, though the price is higher than basic alternatives.
+                        - paragraph
+                        - paragraph [ref=e1865]: "Build Quality / Materials:"
+                        - paragraph [ref=e1866]: This is where the product stands out. The CNC-machined aluminum construction feels precise and durable, with a solid, premium finish. The anodizing appears consistent and resistant to wear.
+                        - paragraph
+                        - paragraph [ref=e1867]: There is no flex in the structure once mounted, which is critical for maintaining alignment.
+                        - paragraph
+                        - paragraph [ref=e1868]: "Performance / Functionality:"
+                        - paragraph [ref=e1869]: The adapter performs well in maintaining a stable connection between the phone and optic. Once aligned, it holds position without drifting, which is important for capturing clear images or video.
+                        - paragraph
+                        - paragraph [ref=e1870]: The adjustable ring accommodates a range of eyepiece sizes, making it broadly compatible.
+                        - paragraph
+                        - paragraph [ref=e1871]: "Comfort / Usability:"
+                        - paragraph [ref=e1872]: Initial setup requires some patience, particularly when aligning the phone camera with the eyepiece. Once configured, it becomes much easier to reuse.
+                        - paragraph
+                        - paragraph [ref=e1873]: The mounting system feels secure, though it is more of a precision tool than a quick-attach accessory.
+                        - paragraph
+                        - paragraph [ref=e1874]: "Features / Design:"
+                        - paragraph [ref=e1875]: The compact, machined design is clean and functional. The magnetic compatibility feature adds some flexibility for alternative mounting uses.
+                        - paragraph
+                        - paragraph [ref=e1876]: It is clearly designed with stability and durability as priorities over convenience.
+                        - paragraph
+                        - paragraph [ref=e1877]: "Value Consideration:"
+                        - paragraph [ref=e1878]: At $44.95, this sits at the higher end of phone adapters. The value is justified by the material quality and stability, but casual users may find cheaper options sufficient.
+                        - paragraph
+                        - paragraph [ref=e1879]: "Pros:"
+                        - paragraph [ref=e1880]: • High-quality CNC-machined aluminum construction
+                        - paragraph [ref=e1881]: • Excellent stability once aligned
+                        - paragraph [ref=e1882]: • Broad compatibility with eyepiece sizes
+                        - paragraph [ref=e1883]: • Compact and durable design
+                        - paragraph [ref=e1884]: • Maintains alignment well during use
+                        - paragraph
+                        - paragraph [ref=e1885]: "Cons:"
+                        - paragraph [ref=e1886]: • Higher price than basic adapters
+                        - paragraph [ref=e1887]: • Initial setup takes time
+                        - paragraph [ref=e1888]: • Not a quick on and off solution
+                        - paragraph [ref=e1889]: • Overbuilt for casual use
+                        - paragraph
+                        - paragraph [ref=e1890]: "Bottom Line:"
+                        - paragraph [ref=e1891]: This is a precision-focused adapter that delivers strong stability and durability. Best suited for users who prioritize build quality and consistent alignment over convenience and cost.
+                      - button "Visualizza altro" [ref=e1895] [cursor=pointer]
+                    - button "Revisione del rapporto" [ref=e1901] [cursor=pointer]: Report
+                    - link "Traduci recensione in italiano" [ref=e1904] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - listitem [ref=e1905]:
+                  - generic [ref=e1908]:
+                    - generic [ref=e1909]: Tom T
+                    - generic [ref=e1916]: 2 su 5 stelle
+                    - heading "Not the answer yet" [level=5] [ref=e1919]
+                    - generic [ref=e1920]: Recensito negli Stati Uniti il 27 aprile 2026
+                    - generic [ref=e1921]: Recensione cliente Vine del prodotto gratuito
+                    - generic [ref=e1932]:
+                      - paragraph [ref=e1933]: I have tried a numbeer different phone/spoting scope holders to take photos of birds, etc. I have yet to find one that consistently works well. I was only able to take one photo with this Sunwayfoto SPA-3060 that was poor at best. The problem was that the scope with the adapter kept moving and was not adequately held in position. The rubber holders and the pins they were on, kept coming off and falling to the ground or the phone would just turn slightly and the camera would no longer be centered.
+                      - paragraph [ref=e1934]: I was never able to adequately hold the scope in place against the adapter while adjusting the focus. Others that I have tried worked better.
+                    - button "Revisione del rapporto" [ref=e1938] [cursor=pointer]: Report
+                    - link "Traduci recensione in italiano" [ref=e1941] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - listitem [ref=e1942]:
+                  - generic [ref=e1945]:
+                    - generic [ref=e1946]: Canis
+                    - generic [ref=e1953]: 3 su 5 stelle
+                    - heading "Not Quite" [level=5] [ref=e1956]
+                    - generic [ref=e1957]: Recensito negli Stati Uniti il 29 marzo 2026
+                    - generic [ref=e1958]: Recensione cliente Vine del prodotto gratuito
+                    - generic [ref=e1963]:
+                      - generic [ref=e1969]:
+                        - paragraph [ref=e1970]: I simply could not get mine to yield a useful image.
+                        - paragraph [ref=e1971]: Setup for the binocular end is fairly simple...get your subject in view and in focus...then attach the accessory to the binoculars. I ended up just where I should be...great!
+                        - paragraph [ref=e1972]: But after that the wheels got a bit wobbly. Trying to line up my phone camera was not easy, and since I needed to attach a magnetic ring to the phone, placement would be very important. Now I tried to simply place the mag ring to the accessory and use the sticky end to temporarily keep my phone stable. That proved quite difficult to get the phone to stabilize and still be on the subject.
+                        - paragraph [ref=e1973]: I did manage to get a image of a small bird bath, but the image is blown out. I tried a supplied spacer ring to bring the lens back and perhaps isolate some light glow, but to no avail.
+                        - paragraph [ref=e1974]: I have provided the best image I got. No processing, but I tried that and nothing could calm it down.
+                        - paragraph [ref=e1975]: I have an older phone, but it works well.
+                        - paragraph
+                        - paragraph [ref=e1976]: One last bit...I started out to take an image. Then I thought, hey, turn on the video. Well, that is an entirely new adjustment since my phone has three different lenses...still, macro and video.
+                        - paragraph
+                        - paragraph [ref=e1977]: I want to like this, and maybe the newer phones will work better, but I have to pass on this one.
+                      - button "Visualizza altro" [ref=e1981] [cursor=pointer]
+                    - generic [ref=e1985]:
+                      - button [ref=e1986] [cursor=pointer]:
+                        - img "Not Quite" [ref=e1987]
+                      - button [ref=e1988] [cursor=pointer]:
+                        - img "Not Quite" [ref=e1989]
+                    - button "Revisione del rapporto" [ref=e1993] [cursor=pointer]: Report
+                    - link "Traduci recensione in italiano" [ref=e1996] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - listitem [ref=e1997]:
+                  - generic [ref=e2000]:
+                    - generic [ref=e2001]: Amazon Customer
+                    - generic [ref=e2008]: 5 su 5 stelle
+                    - heading "Fascinating, Useful Adapter" [level=5] [ref=e2011]
+                    - generic [ref=e2012]: Recensito negli Stati Uniti il 27 marzo 2026
+                    - generic [ref=e2013]: Recensione cliente Vine del prodotto gratuito
+                    - generic [ref=e2018]:
+                      - generic [ref=e2024]:
+                        - paragraph [ref=e2025]: The product listing says this is for use with binoculars, but I attached this to a low powered telescope, kind of similar to what is in the listing photos. Though I supposed a low powered telescope really is a same thing, magnification wise, as binoculars, just with one side. A mononocular? I have no idea.
+                        - paragraph
+                        - paragraph [ref=e2026]: Anyway....
+                        - paragraph
+                        - paragraph [ref=e2027]: The 30mm to 60mm range is accurate. The eyepiece does fit, and adjustment was rather simple. Alignment did take me a few minutes to get the visuals perfectly set up, but once I was there, it stayed in place.
+                        - paragraph
+                        - paragraph [ref=e2028]: I have a lighter model phone, so my phone isn't heavy, but it did hold firm once attached to the plate. There was no wobble or shifting while I was recording and taking photos. I had no vignetting, but I recommend HEAVILY that you look at the listing photos before ordering. Required phone specs for compatibility are shown there, and I do have one phone that is not compatible with this adapter.
+                        - paragraph
+                        - paragraph [ref=e2029]: Mounting and removing the adapter from my telescope (which I will call a mononocular from now on) and my phone was simple enough. The adapter is easy to store between uses and appears to be machined very well and made from quality materials.
+                        - paragraph
+                        - paragraph [ref=e2030]: I used this adapter for two different things so far - one was a t-ball game and the other was night time moon photos. Those are very different situations, and the adapter performed fine.
+                      - button "Visualizza altro" [ref=e2034] [cursor=pointer]
+                    - button "Revisione del rapporto" [ref=e2040] [cursor=pointer]: Report
+                    - link "Traduci recensione in italiano" [ref=e2043] [cursor=pointer]:
+                      - /url: javascript:void(0)
+            - link "Vedi altre recensioni" [ref=e2045] [cursor=pointer]:
+              - /url: /portal/customer-reviews/B0FQJC5CKZ/ref=cm_cr_dp_d_show_all_top?_encoding=UTF8&ie=UTF8&reviewerType=all_reviews
+  - complementary "Articoli visualizzati di recente e suggerimenti in primo piano"
+  - generic [ref=e2051]:
+    - button "Torna su" [ref=e2052] [cursor=pointer]
+    - generic [ref=e2054]:
+      - generic [ref=e2055]:
+        - heading "Per conoscerci meglio" [level=6] [ref=e2056]
+        - list [ref=e2057]:
+          - listitem [ref=e2058]:
+            - link "Opportunità di lavoro" [ref=e2059] [cursor=pointer]:
+              - /url: /gp/browse.html?node=521771031&ref_=footer_gw_m_b_careers
+          - listitem [ref=e2060]:
+            - link "Informazioni su Amazon" [ref=e2061] [cursor=pointer]:
+              - /url: https://www.amazon.it/p/feature/u2eov7zkabqn3n2
+          - listitem [ref=e2062]:
+            - link "Sostenibilità" [ref=e2063] [cursor=pointer]:
+              - /url: https://sostenibilita.aboutamazon.it/?utm_source=gateway&utm_medium=footer&ref_=susty_footer
+          - listitem [ref=e2064]:
+            - link "Amazon Science" [ref=e2065] [cursor=pointer]:
+              - /url: https://www.amazon.science
+      - generic [ref=e2067]:
+        - heading "Guadagna con Amazon" [level=6] [ref=e2068]
+        - list [ref=e2069]:
+          - listitem [ref=e2070]:
+            - link "Vendi su Amazon" [ref=e2071] [cursor=pointer]:
+              - /url: https://services.amazon.it/sell.html?ld=AZITSOAFooter&ref_=sdit_soa
+          - listitem [ref=e2072]:
+            - link "Vendi su Amazon Business" [ref=e2073] [cursor=pointer]:
+              - /url: https://services.amazon.it/servizi/raggiungi-i-clienti-business/caratteristiche-e-vantaggi.html?ld=AZITB2BRetailFooter&ref_=footer_mm_b2b
+          - listitem [ref=e2074]:
+            - link "Vendi su Amazon Handmade" [ref=e2075] [cursor=pointer]:
+              - /url: https://services.amazon.it/handmade.htm?ref=azitsoafoo53331&ld=AZITHNDFooter
+          - listitem [ref=e2076]:
+            - link "Costruisci e proteggi il tuo marchio" [ref=e2077] [cursor=pointer]:
+              - /url: https://sell.amazon.it/titolari-di-marchi/?ref_=AOITABRLGNRFOOT&ld=AZITBrandRegFooter#inscrivi-il-tuo-marchio
+          - listitem [ref=e2078]:
+            - link "Fornitura ad Amazon" [ref=e2079] [cursor=pointer]:
+              - /url: https://supply.amazon.com/?ref_=footer_sta&lang=it-IT
+          - listitem [ref=e2080]:
+            - link "Vendi a livello globale con Amazon" [ref=e2081] [cursor=pointer]:
+              - /url: https://sell.amazon.it/vendi-a-livello-globale?ld=AZITSOA_weblabfooter&ref_=footer_mm_ags
+          - listitem [ref=e2082]:
+            - link "Diventa affiliato" [ref=e2083] [cursor=pointer]:
+              - /url: https://programma-affiliazione.amazon.it?ref_=footer_mm_affiliate
+          - listitem [ref=e2084]:
+            - link "Logistica di Amazon" [ref=e2085] [cursor=pointer]:
+              - /url: https://services.amazon.it/servizi/logistica-di-amazon/caratteristiche-e-vantaggi.html?ld=AZITFBAFooter&ref_=footer_mm_fba
+          - listitem [ref=e2086]:
+            - link "Pubblica con noi da indipendente" [ref=e2087] [cursor=pointer]:
+              - /url: https://kdp.amazon.com/?language=it_IT&ref_=footer_mm_kdp
+          - listitem [ref=e2088]:
+            - link "Amazon Pay" [ref=e2089] [cursor=pointer]:
+              - /url: https://pay.amazon.com/it?ld=AWREFRAPAFooter&ref_=footer_mm_apay
+          - listitem [ref=e2090]:
+            - link "Promuovi i tuoi prodotti" [ref=e2091] [cursor=pointer]:
+              - /url: https://advertising.amazon.it/products-self-serve?ref_=ext_amzn_ftr
+          - listitem [ref=e2092]:
+            - link "Ospita un hub Amazon" [ref=e2093] [cursor=pointer]:
+              - /url: https://www.amazon.it/b?node=10833679031&ref_=footer_mm_hub
+          - listitem [ref=e2094]:
+            - text: ›
+            - link "Scopri di più su Make Money with Us" [ref=e2095] [cursor=pointer]:
+              - /url: https://www.amazon.it/b/?node=17751879031&ref_=footer_mm_seemore
+      - generic [ref=e2097]:
+        - heading "Metodi di pagamento Amazon" [level=6] [ref=e2098]
+        - list [ref=e2099]:
+          - listitem [ref=e2100]:
+            - link "Metodi di pagamento" [ref=e2101] [cursor=pointer]:
+              - /url: /gp/help/customer/display.html?nodeId=201239010&ref_=footer_payment
+          - listitem [ref=e2102]:
+            - link "Convertitore di Valuta Amazon" [ref=e2103] [cursor=pointer]:
+              - /url: /gp/help/customer/display.html?nodeId=201239250&ref_=footer_tfx
+          - listitem [ref=e2104]:
+            - link "Buoni Regalo" [ref=e2105] [cursor=pointer]:
+              - /url: /gp/gc?ref_=footer_giftcards
+          - listitem [ref=e2106]:
+            - link "Ricarica online" [ref=e2107] [cursor=pointer]:
+              - /url: /gp/gc/create?ref_=footer_topup_it
+          - listitem [ref=e2108]:
+            - link "Ricarica in cassa" [ref=e2109] [cursor=pointer]:
+              - /url: /gp/browse.html?node=13829824031&ref_=footer_purchase_code
+      - generic [ref=e2111]:
+        - heading "Bisogno di aiuto?" [level=6] [ref=e2112]
+        - list [ref=e2113]:
+          - listitem [ref=e2114]:
+            - link "Visualizza o traccia un ordine" [ref=e2115] [cursor=pointer]:
+              - /url: /gp/css/order-history?ref_=footer_hp_ss_comp_tmp
+          - listitem [ref=e2116]:
+            - link "Costi e modalità di spedizione" [ref=e2117] [cursor=pointer]:
+              - /url: /gp/help/customer/display.html?nodeId=200522630&ref_=footer_shiprates
+          - listitem [ref=e2118]:
+            - link "Amazon Prime" [ref=e2119] [cursor=pointer]:
+              - /url: /gp/prime?ref_=footer_prime
+          - listitem [ref=e2120]:
+            - link "Restituisci, sostituisci o recedi" [ref=e2121] [cursor=pointer]:
+              - /url: /gp/css/returns/homepage.html?ref_=footer_hy_f_4
+          - listitem [ref=e2122]:
+            - link "Riciclo" [ref=e2123] [cursor=pointer]:
+              - /url: /gp/browse.html?node=22380244031&ref_=footer_disposal
+          - listitem [ref=e2124]:
+            - link "I miei contenuti e dispositivi" [ref=e2125] [cursor=pointer]:
+              - /url: /hz/mycd/myx?ref_=footer_myk
+          - listitem [ref=e2126]:
+            - link "App Amazon Mobile" [ref=e2127] [cursor=pointer]:
+              - /url: /gp/browse.html?node=4951392031&ref_=footer_mobapp
+          - listitem [ref=e2128]:
+            - link "Richiami e avvisi di sicurezza del prodotto" [ref=e2129] [cursor=pointer]:
+              - /url: https://www.amazon.it/your-product-safety-alerts?ref_=footer_bsx_ypsa
+          - listitem [ref=e2130]:
+            - link "Servizio Clienti" [ref=e2131] [cursor=pointer]:
+              - /url: /gp/help/customer/display.html?nodeId=200507590&ref_=footer_gw_m_b_cs
+          - listitem [ref=e2132]:
+            - link "IVA e fatturazione" [ref=e2133] [cursor=pointer]:
+              - /url: /gp/help/customer/display.html?nodeId=201239260&ref_=footer_vat
+          - listitem [ref=e2134]:
+            - link "Garanzia legale" [ref=e2135] [cursor=pointer]:
+              - /url: /gp/help/customer/display.html?nodeId=201495950&ref_=footer_lgrt
+          - listitem [ref=e2136]:
+            - link "Accessibilità" [ref=e2137] [cursor=pointer]:
+              - /url: https://www.amazon.it/gp/help/customer/display.html?nodeId=GUUVBZ8WGVFP8R8X&ref_=nav_foot_accessibility
+          - listitem [ref=e2138]:
+            - link "Lista regali" [ref=e2139] [cursor=pointer]:
+              - /url: /registries?ref_=nav_footer_registry_giftlist_desktop
+          - listitem [ref=e2140]:
+            - link "Segnala contenuto illecito" [ref=e2141] [cursor=pointer]:
+              - /url: /gp/help/customer/display.html?nodeId=TLtMJsPGBmJPpN3hvy&ref_=footer_report_illegal_content
+    - generic [ref=e2143]:
+      - link "Amazon Italy Home" [ref=e2146] [cursor=pointer]:
+        - /url: /ref=footer_logo
+      - generic [ref=e2149]:
+        - generic [ref=e2150]:
+          - link "Scegli una lingua per lo shopping. La selezione attuale è Italiano." [ref=e2151] [cursor=pointer]:
+            - /url: /customer-preferences/edit?ie=UTF8&preferencesReturnUrl=%2F&ref_=footer_lang
+            - generic [ref=e2153]: Italiano
+          - button "Espandi per cambiare lingua o Paese" [ref=e2154] [cursor=pointer]
+        - button "Scegli un paese/area geografica per lo shopping. La selezione attuale è Italia." [ref=e2155] [cursor=pointer]:
+          - generic [ref=e2157]: Italia
+    - generic "Visualizza altro su Amazon" [ref=e2158]:
+      - generic "Visualizza altro su Amazon" [ref=e2159]:
+        - list [ref=e2160]:
+          - listitem [ref=e2161]:
+            - link "Amazon Advertising Trova, attira e coinvolgi i clienti" [ref=e2162] [cursor=pointer]:
+              - /url: https://advertising.amazon.it/?ref=footer_advtsing_2_it
+              - heading "Amazon Advertising" [level=5] [ref=e2163]
+              - generic [ref=e2164]: Trova, attira e coinvolgi i clienti
+          - listitem [aria-hidden] [ref=e2165]
+          - listitem [ref=e2166]:
+            - link [ref=e2167] [cursor=pointer]:
+              - /url: https://music.amazon.it/?ref=dm_aff_amz_it
+              - heading "Amazon Music" [level=5] [ref=e2168]
+              - generic [ref=e2169]: Streaming di milioni dicanzoni
+          - listitem [aria-hidden] [ref=e2170]
+          - listitem [ref=e2171]:
+            - link [ref=e2172] [cursor=pointer]:
+              - /url: https://www.abebooks.it
+              - heading "AbeBooks" [level=5] [ref=e2173]
+              - generic [ref=e2174]: Libri, arte e articoli da collezione
+          - listitem [aria-hidden] [ref=e2175]
+          - listitem [ref=e2176]:
+            - link [ref=e2177] [cursor=pointer]:
+              - /url: https://www.audible.it
+              - heading "Audible" [level=5] [ref=e2178]
+              - generic [ref=e2179]: DownloadAudiolibri
+          - listitem [aria-hidden] [ref=e2180]
+          - listitem [ref=e2181]:
+            - link [ref=e2182] [cursor=pointer]:
+              - /url: https://aws.amazon.com/?sc_channel=EL&sc_campaign=IT_amazonfooter
+              - heading "Amazon Web Services" [level=5] [ref=e2183]
+              - generic [ref=e2184]: Servizi CloudScalabili
+        - list [ref=e2185]:
+          - listitem [ref=e2186]:
+            - link "Amazon Seconda mano I nostri prodotti usati e come nuovi" [ref=e2187] [cursor=pointer]:
+              - /url: /gp/browse.html?node=3581999031&ref_=footer_wrhsdls
+              - heading "Amazon Seconda mano" [level=5] [ref=e2188]
+              - generic [ref=e2189]: I nostri prodotti usati e come nuovi
+          - listitem [aria-hidden] [ref=e2190]
+          - listitem [ref=e2191]:
+            - link [ref=e2192] [cursor=pointer]:
+              - /url: https://kdp.amazon.com/?language=it_IT
+              - heading "Kindle Direct Publishing" [level=5] [ref=e2193]
+              - generic [ref=e2194]: Pubblica i tuoi libriin formato elettronico
+          - listitem [aria-hidden] [ref=e2195]
+          - listitem [ref=e2196]:
+            - link [ref=e2197] [cursor=pointer]:
+              - /url: https://www.shopbop.com/it/welcome
+              - heading "Shopbop" [level=5] [ref=e2198]
+              - generic [ref=e2199]: Designer, Marche,Fashion e stile
+          - listitem [aria-hidden] [ref=e2200]
+          - listitem [ref=e2201]:
+            - link [ref=e2202] [cursor=pointer]:
+              - /url: /gp/browse.html?node=14859625031&ref_=nav_footer_business
+              - heading "Amazon Business" [level=5] [ref=e2203]
+              - generic [ref=e2204]: Servizio perclienti business
+          - listitem [aria-hidden] [ref=e2205]
+          - listitem [aria-hidden] [ref=e2206]
+    - generic [ref=e2207]:
+      - list [ref=e2208]:
+        - listitem [ref=e2209]:
+          - link "Condizioni generali di uso e vendita" [ref=e2210] [cursor=pointer]:
+            - /url: /gp/help/customer/display.html?nodeId=200545940&ref_=footer_cou
+        - listitem [ref=e2211]:
+          - link "Informativa sulla privacy" [ref=e2212] [cursor=pointer]:
+            - /url: /gp/help/customer/display.html?nodeId=200545460&ref_=footer_privacy
+        - listitem [ref=e2213]:
+          - link "Area legale" [ref=e2214] [cursor=pointer]:
+            - /url: /gp/help/customer/display.html?nodeId=200571750&ref_=footer_legal_area
+        - listitem [ref=e2215]:
+          - link "Cookie" [ref=e2216] [cursor=pointer]:
+            - /url: /gp/help/customer/display.html?nodeId=201890250&ref_=footer_cookies_notice
+        - listitem [ref=e2217]:
+          - link "Pubblicità definita in base agli interessi" [ref=e2218] [cursor=pointer]:
+            - /url: /gp/help/customer/display.html?nodeId=201909150&ref_=footer_Interest_Based_Ads_Notice
+      - generic [ref=e2219]: © 1996-2026 Amazon.com, Inc. o società affiliate
