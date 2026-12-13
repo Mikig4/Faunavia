@@ -30,6 +30,9 @@ class FieldListenUiTest {
         compose.waitUntil(10_000) {
             compose.onAllNodes(hasText("Salva nel viaggio") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
         }
+        compose.onNodeWithTag("call-monitor").assertExists()
+        compose.onNodeWithText("Powered by BirdNET", substring = true).assertExists()
+        compose.onNodeWithTag("call-vibration").assertIsOff().performClick().assertIsOn()
         compose.onNodeWithText("Salva nel viaggio").performClick()
         compose.waitUntil(10_000) { compose.onAllNodesWithText("Richiamo salvato").fetchSemanticsNodes().isNotEmpty() }
         val entry = runBlocking {

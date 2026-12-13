@@ -14,12 +14,26 @@ edges:
     condition: when implementing Room, Photo Picker, WorkManager, alarms, or Android permissions
   - target: context/data-and-provenance.md
     condition: when distinguishing manual records from provider evidence
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 ---
 
 # Add an observation or daily notification
 
 ## Steps
+
+For volume shutter changes, check the idle, armed and timeout states with eye priority on and off. Keep the identity locked after initial acquisition and reject stale, substituted or unverified targets. Exercise a sharp subject, defocus, camera shake, loss, AF lock and HAL rejection. Run `DigiscopingEyeGateTest`, `DigiscopingEyeFocusTest`, `DigiscopingEyeQualityTest`, `DigiscopingEyeQualityDeviceTest`, `DigiscopingMovementCueTest`, `FusionRendererTest` and `DigiscopingUiTest`. A detector hit alone cannot validate a crop. Use the [standalone benchmark](../../research/eye-benchmark.kt) to check both latency and the simulated shutter. In a 640 × 480 trial, a ten-pixel radius missed useful structure around a sharp eye. Recheck near the eyelid before changing thresholds.
+
+For local call suggestions, verify the three field-call assets against the manifest and keep the BirdNET credit in Android string resources. Keep recording, classification and UI separate. Run `FieldCallMonitorTest`, `FieldCallClassifierTest` and `FieldListenUiTest`. Check microphone permission, foreground exit, silence, buffer wraparound, disjoint confirmation, stale candidates and manual WAV save. Verify credit, non-commercial terms and label order before changing the model. An audio hypothesis must never become an observation automatically.
+
+For scheduling tests, join the application's startup recovery before enqueuing a synthetic schedule. Running another reconciliation does not establish that the startup coroutine finished cleaning audio and restoring persisted reminder preferences. A late cancellation can otherwise race WorkManager after a successful enqueue.
+
+For bird eye priority, check the pinned checkpoint and ONNX hashes against the asset manifest. Use `DigiscopingEyeInferenceTest` on API 36 with the real packaged model and the existing kingfisher cover. Check the upright and rotated views, the blank field, compact landmark matching and a new pair of motion samples. Run the eye worker tests with a blocked detector. Check that the viewfinder and manual selection keep working and that an old result cannot retarget an armed shot. Verify the switch survives recreation. Use the universal build for the emulator. Report target phone latency separately from host and emulator measurements.
+
+For automatic targeting, test an off-centre ocular field, a small dark mark on textured background, partial occlusion, recovery and a deliberate pan. Keep selection and match confirmation separate. An automatic shot armed on one confirmed target must never carry over to another. The gesture-selected point takes priority. Use `DigiscopingAutoSubjectTest` and `DigiscopingAutoTargetTest`.
+
+For adaptive exposure, test the three speeds, ISO and exposure bounds, stale or incomplete physical results and the focus gate. In a device check compare the time and ISO from original EXIF with the light and motion. The logical zoom option may change sensors. Do not retry a rejected manual series if any frame was already captured.
+
+For JPEG fusion run `DigiscopingBurstFusionTest` and `DigiscopingUiTest`. Check subpixel alignment, lower error on a still patch, a moving detail preserved from the reference, EXIF rotation applied once, unchanged source files and rejection of unsuitable series. Exercise the volume key and saving from the review. Keep a single DNG for RAW. See the [research notes and comparison](../../research/digiscoping-fuoco-e-luce.md).
 
 For Digiscoping, measure motion on the uncompensated camera texture. Keep the display transform outside that texture, ignore the dark ocular rim and require matching physical capture metadata when writing DNG. Exercise lost detail, a moving scene behind a stationary rim, timeout, retry and real JPEG publication. Verify third-party access to the telephoto and RAW on the target handset.
 

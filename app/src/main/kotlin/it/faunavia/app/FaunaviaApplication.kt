@@ -22,6 +22,7 @@ import it.faunavia.taxonomy.TaxonomySearchService
 import it.faunavia.taxonomy.UrlConnectionGbifHttpClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
@@ -59,9 +60,13 @@ class FaunaviaApplication : Application() {
             summaryNotifications::allowed, summaryNotifications::post)
     }
 
+    private lateinit var startupRecovery: Job
+
+    internal suspend fun awaitStartupRecovery() = startupRecovery.join()
+
     override fun onCreate() {
         super.onCreate()
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+        startupRecovery = CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             runCatching { fieldEncounters.cleanAudio() }
             try { reminderPreferences.reconcile() }
             catch (failure: Exception) { reminderRecoveryWarning(failure, "Cannot restore reminder; next app opening retries.") }

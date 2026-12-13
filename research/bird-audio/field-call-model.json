@@ -1,0 +1,61 @@
+{
+  "assets": [
+    {
+      "path": "assets/field-call.onnx",
+      "purpose": "Offline suggestions from three seconds of mono field audio",
+      "author": "K. Lisa Yang Center for Conservation Bioacoustics, Cornell Lab of Ornithology, and Chemnitz University of Technology. ONNX conversion by tphakala.",
+      "origin": "BirdNET GLOBAL 6K v2.4, https://doi.org/10.5281/zenodo.15050749",
+      "source": "https://huggingface.co/tphakala/BirdNET-v2.4/resolve/c1c306dce2171b67c87b6442dd6f5f973da00c08/BirdNET_v2.4_int8_arm_foldconv.onnx",
+      "version": "2.4, ONNX opset 17, c1c306dce2171b67c87b6442dd6f5f973da00c08",
+      "license": "CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/, see field-call-license.txt",
+      "attribution": "Powered by BirdNET (https://birdnet.cornell.edu/)",
+      "modifications": "The converter folds the spectrogram into FP32 convolutions and applies dynamic INT8 to the classification head only. Faunavia renames the file and keeps the model bytes unchanged.",
+      "sha256": "c2c63de39ff01e6e153ef28f94af56f13eb5617d09b456c054ea986fa335629b"
+    },
+    {
+      "path": "assets/field-call-it.txt",
+      "purpose": "Scientific names and available Italian common names in the order of BirdNET v2.4 outputs",
+      "author": "BirdNET, Cornell Lab of Ornithology and Chemnitz University of Technology",
+      "origin": "labels/it.txt from BirdNET_v2.4_tflite_int8.zip, MD5 69becc3e8eb1c72d1d9dae7f21062c74",
+      "source": "https://zenodo.org/records/15050749/files/BirdNET_v2.4_tflite_int8.zip?download=1",
+      "version": "2.4, DOI 10.5281/zenodo.15050749",
+      "license": "CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution": "Powered by BirdNET (https://birdnet.cornell.edu/)",
+      "modifications": "Extracted and renamed without changing the contents. All 6522 scientific names match the converter labels.txt in order. Some common names remain in English.",
+      "sha256": "1cb278ab7c07883ae314b93628cd6bdb15a99605420a866799b756fc76ec0f97"
+    },
+    {
+      "path": "assets/field-call-license.txt",
+      "purpose": "Model attribution, usage conditions and link to the full legal code",
+      "author": "tphakala, BirdNET v2.4 ONNX model repository",
+      "source": "https://huggingface.co/tphakala/BirdNET-v2.4/resolve/c1c306dce2171b67c87b6442dd6f5f973da00c08/LICENSE",
+      "version": "c1c306dce2171b67c87b6442dd6f5f973da00c08",
+      "license": "CC BY-NC-SA 4.0",
+      "modifications": "Renamed without changing the contents.",
+      "sha256": "d00bd8f872262c7f27d3c7b0e0b6277a0ff6172e443b5475367067f6d1fddacb"
+    }
+  ],
+  "desktopSmokeTest": {
+    "date": "2026-12-13",
+    "pipeline": "Source PCM resampled to 44100 Hz with scipy.signal.resample_poly and rounded to signed PCM16. Compiled fieldCallInput with Kotlin 2.3.21. Ran the bundled ONNX on Windows using ONNX Runtime 1.27.0 CPU, one thread and no CPU arena. Applied independent sigmoid scores with a 0.15 threshold. No recordings are bundled.",
+    "controls": "Silence and uniform noise from -50 to 50 PCM counts were rejected. The 8 kHz synthetic resampling test passed.",
+    "recordings": [
+      {
+        "source": "https://zenodo.org/records/21821133",
+        "author": "Ralph Martin and collaborators, Central European Birds v1.1",
+        "license": "CC BY 4.0",
+        "selection": "Eight cached CEB train_soundscape TR001 records 000001 to 000006, 000025 and 000026. The central 3 s of the first weakly annotated window per file. Every window included Strix aluco in its annotations.",
+        "result": "Strix aluco ranked first on six of eight clips and reached threshold on seven. On 000004 the top suggestion was Palmeria dolei at 0.8253. No geographic filter was applied.",
+        "example": "TR001/000002.flac, SHA256 485891b60af4d409d9c3b120f9940326db85b5dee92c1e5184efc61b10e6268b, 20.75 to 23.75 s, Strix aluco / Allocco 0.6206."
+      },
+      {
+        "source": "https://huggingface.co/datasets/GrunCrow/BIRDeep_AudioAnnotations/tree/4168dcc5e6c3ac421c24dc83cf72191e8d26f935",
+        "author": "Alba Márquez-Rodríguez and BIRDeep Project (EBD-CSIC, Universidad de Córdoba)",
+        "license": "MIT",
+        "selection": "First 3 s of the first ten locally indexed BIRDeep passive recorder WAV files. Eight clips overlapped a timed annotation.",
+        "result": "Only two of those eight clips had an annotated species above threshold. Other suggestions included species outside the annotation set. These checks cover inference and label mapping only.",
+        "example": "AM15_20230330_070000.WAV, 0 to 3 s, Melanocorypha calandra / Calandra 0.7958."
+      }
+    ]
+  }
+}

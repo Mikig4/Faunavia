@@ -7,6 +7,8 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -65,9 +67,10 @@ internal class EncounterSaveModel : ViewModel() {
     }
 }
 
-@Composable internal fun ListenButton(destination: FieldDestination, onSaved: () -> Unit = {}) {
+@Composable internal fun ListenButton(destination: FieldDestination, asRow: Boolean = false, onSaved: () -> Unit = {}) {
     var open by rememberSaveable { mutableStateOf(false) }
-    OutlinedButton(onClick = { open = true }, modifier = Modifier.testTag("field-listen")) { Text("Ascolta") }
+    if (asRow) FieldAction(FieldIcon.Sound, "Ascolta i richiami", "field-listen") { open = true }
+    else OutlinedButton(onClick = { open = true }, modifier = Modifier.testTag("field-listen")) { Text("Ascolta") }
     var confirmed by remember { mutableStateOf(false) }
     if (confirmed) Text("Richiamo salvato", style = MaterialTheme.typography.labelMedium)
     LaunchedEffect(confirmed) { if (confirmed) { kotlinx.coroutines.delay(2400); confirmed = false } }
@@ -109,11 +112,12 @@ internal class EncounterSaveModel : ViewModel() {
     }
     var attempt by remember { mutableIntStateOf(0) }
     DisposableEffect(active, permitted, attempt) {
+        var current = true
         val mic = if (active && permitted) runCatching {
-            FieldListener { notice = "Microfono interrotto."; listener = null }
+            FieldListener { if (current) { notice = "Microfono interrotto."; listener = null } }
         }.onFailure { notice = "Microfono non disponibile." }.getOrNull() else null
         listener = mic
-        onDispose { mic?.close(); listener = null }
+        onDispose { current = false; mic?.close(); listener = null }
     }
     val buffered by produceState(false, listener) {
         value = false
@@ -123,8 +127,13 @@ internal class EncounterSaveModel : ViewModel() {
     }
     LaunchedEffect(model.saved, id) { if (model.saved == id) { onSaved(); onClose() } }
     AlertDialog(onDismissRequest = { if (!model.busy) onClose() }, title = { Text("Ascolto sul campo") },
-        text = { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(if (listener != null) "In ascolto · ultimi 8 secondi" else if (denied) "Per ascoltare serve il microfono." else "Apertura del microfono…")
+            listener?.let {
+                FieldCallMonitor(it.buffer)
+                Text("Analisi sul telefono. Salvi solo se premi Salva.", style = MaterialTheme.typography.bodySmall)
+                DigiscopingButton(enabled = !model.busy, destination = destination, onOpened = onClose)
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 KindPicker(kind) { kind = it }
                 TextButton(onClick = position.request, enabled = !position.granted) { Text(position.label) }

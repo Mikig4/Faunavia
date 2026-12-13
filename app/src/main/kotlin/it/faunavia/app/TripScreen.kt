@@ -236,6 +236,7 @@ internal fun TripsScreen(
                         Text("Sul campo", style = MaterialTheme.typography.titleLarge)
                         onExplore?.let { FieldAction(FieldIcon.Compass, "Esplora una zona", "trip-explore", it) }
                         DigiscopingButton(asRow = true)
+                        ListenButton(FieldDestination(null, null, null), asRow = true)
                         onImportRoute?.let { FieldAction(FieldIcon.Map, "Importa percorso", "trip-import-route", it) }
                     }
                 } else item {

@@ -136,9 +136,12 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
     val position = rememberObserverPosition()
     val saveModel = viewModel<EncounterSaveModel>()
     val preferences = remember { context.getSharedPreferences("digiscoping", Context.MODE_PRIVATE) }
+    var movements by rememberSaveable { mutableStateOf(preferences.getBoolean("movements", true)) }
+    var eyePriority by rememberSaveable { mutableStateOf(preferences.getBoolean("eyePriority", true)) }
     var optic by rememberSaveable { mutableStateOf(
         if (preferences.getBoolean("scope", false)) ScopeOptic.SCOPE else ScopeOptic.BINOCULARS) }
-    var burst by rememberSaveable { mutableStateOf(false) }
+    var photoMode by rememberSaveable { mutableStateOf(PhotoMode.SINGLE) }
+    var hasFusion by rememberSaveable { mutableStateOf(false) }
     var uris by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     var best by rememberSaveable { mutableIntStateOf(-1) }
     var chosen by rememberSaveable { mutableIntStateOf(0) }
@@ -171,9 +174,12 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
             CameraClose(onClose, Modifier.safeDrawingPadding().padding(8.dp))
         } else if (foreground) key(choice.key, wantRaw, optic, attempt, generation) {
             val raw = wantRaw && choice.supportsRaw
+            val mode = if (raw) PhotoMode.SINGLE else photoMode
+            var merging by remember { mutableStateOf(false) }
             var compensation by rememberSaveable { mutableIntStateOf(0) }
             var readiness by remember { mutableStateOf(ScopeReadiness.READY) }
             var preview by remember { mutableStateOf<DigiscopingPreview?>(null) }
+            var eyeWait by remember { mutableStateOf<EyeWait?>(null) }
             var shutter by remember { mutableStateOf(ShutterState.READY) }
             var ready by remember { mutableStateOf(false) }
             var focus by remember { mutableStateOf(ScopeFocus.UNAVAILABLE) }
@@ -190,18 +196,24 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                         is CameraEvent.Tracking -> tracking = event.reliable
                         is CameraEvent.Focus -> focus = event.state
                         is CameraEvent.Metering -> readiness = event.state
+                        CameraEvent.Merging -> merging = true
                         is CameraEvent.Saved -> {
+                            merging = false
                             val series = event.series
-                            uris = series.frames.map { it.uri.toString() }
+                            val review = series.review
+                            uris = review.map { it.uri.toString() }
                             wasRaw = raw
-                            best = if (series.frames.size > 1 && series.frames.all { it.sharpness != null }) series.recommended else -1
-                            chosen = best.coerceAtLeast(0)
-                            exposureTimes = series.frames.map { it.capturedAt }.toLongArray()
+                            hasFusion = series.merged != null
+                            best = if (series.ranked) series.recommended else -1
+                            chosen = if (hasFusion) 0 else best.coerceAtLeast(0)
+                            exposureTimes = review.map { it.capturedAt }.toLongArray()
                             val point = position.near(exposureTimes[chosen])
                             latitude = point?.latitude; longitude = point?.longitude
                             kind = EncounterKind.SEEN
                             rankLabel = when {
                                 series.frames.size < series.requested -> "${series.frames.size} di ${series.requested} salvate"
+                                series.requested == PhotoMode.FUSION.count && !hasFusion ->
+                                    if (best >= 0) "Solo originali · più nitido" else "Solo originali"
                                 best < 0 && series.requested > 1 -> "Scegli lo scatto"
                                 best < 0 -> ""
                                 series.subject -> "Più nitido nella zona di misura"
@@ -210,11 +222,13 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                             saved = true
                             note = if (Build.VERSION.SDK_INT >= 29) "Foto salvata in Immagini/Faunavia." else "Foto salvata nella cartella scelta."
                         }
+                        CameraEvent.Missed -> { saved = false; note = "Nessuno scatto · riprova col volume" }
                         CameraEvent.SaveError -> { saved = false; note = "Salvataggio non riuscito. Controlla lo spazio e riprova." }
                         is CameraEvent.Failed -> { failure = event.message; ready = false }
                     }
-                }, { shutter = it }, { subjectNotice = it }).also { preview = it; onPreview(it) }
-            }, modifier = Modifier.fillMaxSize().testTag("digiscoping-preview"), onRelease = { it.dispose() })
+                }, { state, eye -> shutter = state; eyeWait = eye }, { subjectNotice = it }).also { preview = it; onPreview(it) }
+            }, modifier = Modifier.fillMaxSize().testTag("digiscoping-preview"),
+                update = { it.setEyePriority(eyePriority); it.setMovementHints(movements) }, onRelease = { it.dispose() })
 
             // A listed physical sensor may reject the preview/still combination. Remember only a working choice.
             LaunchedEffect(ready, selected) {
@@ -229,17 +243,17 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                 if (subjectNotice != null) { delay(1800); subjectNotice = null }
             }
             val needsFolder = Build.VERSION.SDK_INT < 29 && folder == null
-            val arm = {
+            val arm = { fromVolume: Boolean ->
                 note = null
                 saved = false
-                preview?.arm(folder?.toUri(), burst && !raw)
+                preview?.arm(folder?.toUri(), mode, fromVolume)
                 Unit
             }
             val volumeAction by rememberUpdatedState {
                 if (ready && !needsFolder && failure == null) {
                     when (shutter) {
-                        ShutterState.READY -> arm()
-                        ShutterState.TIMED_OUT -> preview?.force()
+                        ShutterState.READY -> arm(true)
+                        ShutterState.TIMED_OUT -> if (eyePriority || eyeWait != null) arm(true) else preview?.force()
                         else -> Unit
                     }
                 }
@@ -255,13 +269,21 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                     preferences.edit { putBoolean("scope", optic == ScopeOptic.SCOPE) }
                 },
                 onCompensation = { compensation = it; preview?.compensate(it) },
-                focus = focus, onFocus = { preview?.toggleFocus() }, burst = burst && !raw,
-                onBurst = { burst = !burst }, position = position,
+                eyeWait = eyeWait, movements = movements, onMovements = {
+                    movements = !movements
+                    preferences.edit { putBoolean("movements", movements) }
+                },
+                eyePriority = eyePriority, onEyePriority = {
+                    eyePriority = !eyePriority
+                    preferences.edit { putBoolean("eyePriority", eyePriority) }
+                },
+                focus = focus, onFocus = { preview?.toggleFocus() }, mode = mode, merging = merging,
+                onMode = { photoMode = photoMode.next() }, position = position,
                 review = {
                     val uri = uris.getOrNull(chosen)
                     if (uri != null && shutter != ShutterState.CAPTURING && shutter != ShutterState.WAITING) {
                         val id = remember(uri) { java.util.UUID.nameUUIDFromBytes(uri.toByteArray()).toString() }
-                        CaptureReview(uris, chosen, best, rankLabel, kind, destination.action, saveModel.saved == id,
+                        CaptureReview(uris, chosen, best, hasFusion, rankLabel, kind, destination.action, saveModel.saved == id,
                             saveModel.busy, saveModel.error, onSelect = { chosen = it }, onKind = { kind = it },
                             onView = {
                                 try {
@@ -281,7 +303,7 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                 onFolder = { pickFolder.launch(null) }, onRetry = { attempt++ },
                 onShutter = {
                     if (shutter == ShutterState.WAITING) preview?.stopWaiting()
-                    else arm()
+                    else arm(false)
                 }, onForce = { preview?.force() },
             )
         }

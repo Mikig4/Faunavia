@@ -18,10 +18,59 @@ edges:
     condition: when implementing Room, Photo Picker, alarms, or notification permission
   - target: context/offline-first.md
     condition: when storing photos and diary data without network access
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 ---
 
 # Observations and notifications
+
+## Finding wildlife and the volume shutter in build 41
+
+Volume with eye priority on arms a six-second, single-identity request. It can acquire the first eye after arming. An independent native preview crop and two recent clarity readings are required. The sensor-side eye and scene must both settle and AF/AE must be ready before dispatch. The crop shares a GL readback and timestamp with the motion thumbnail. A late capture request or a fallback to another focus position requires new evidence. There is no volume override after a strict timeout. The screen control and the volume keys with priority off preserve the general shutter. The check applies to the start of a burst.
+
+The optional lens sweep uses the camera worker, matched sensor timestamps and stationary lens results. Explicit user focus locks take precedence. Logical zoom, unsupported controls or inconclusive feedback leave AF in charge. The green eye square indicates measured local clarity. The amber cue indicates compact movement across multiple images. It has no influence on subject selection, metering, species evidence or shutter decisions.
+
+From the trip list under Sul campo, within a trip or from a memory, Ascolta runs a single local BirdNET v2.4 model while the recorder is in the foreground. PCM stays in the existing eight-second ring until the user saves. Classification uses only the latest three complete seconds. Repetition requires non-overlapping windows and optional haptic feedback is throttled. Suggestions age out, use no location prior and never populate diary species. See the [field guide](../../GUIDA-FASE-10.md), [camera benchmark](../../research/digiscoping-fuoco-e-luce.md) and [model evidence](../../research/bird-audio/field-call-model.json).
+
+The first run reproduced the build 38 F11ScheduleTest race. Its extra reconciliation could overtake application startup while audio cleanup was pending. Test setup now joins the actual startup recovery job before installing the test schedule. No reminder policy or assertions changed. Unfiltered `verifyAll` then passed in 15m21s with 13 F0, 228 JVM and 201 Android API 36 tests, zero Android skips and the visual gate. The ARM64 APK matches the build 40 signer. The 640 × 480 emulator benchmark averaged 28.99 fps with eye analysis and 28.91 fps without it. Real optics, handset latency and field accuracy remain unverified.
+
+1. Provider boundary passed. Only local camera and microphone samples are processed. The credit in Android resources is display text.
+2. Provenance passed. The manifest includes upstream revisions, authors, licences, modifications and hashes. The research record documents dates, test clips and false suggestions.
+3. Network recovery passed. Both models run offline. Unavailable eye detection leaves the general shutter accessible. Microphone errors permit retry and model failure leaves audio saving available.
+4. Observed versus plausible passed. Motion cues and call hypotheses are transient. Only an explicit save creates an encounter.
+5. Asset traceability passed. BirdNET credit is displayed and the licence notice is packaged. The new model and labels are CC BY-NC-SA 4.0. The earlier eye model is AGPL-3.0. Review both before redistribution.
+6. Geometry and ranking passed. Tests cover native crop alignment, defocus and noise, focus sweeps, identity, hand motion, timeout, audio windows, repeated calls, stale suggestions and packaged models.
+
+## Bird eye priority in build 40
+
+The illuminated centre is the starting point for the automatic tracker. Priority is on by default and persisted in the optical profile menu. The manual point wins. A turquoise square means a plausible eye was localised and followed. The green circle still means visual detail only. No species prediction is generated.
+
+The pinned [synthet/eye-pose-v0](https://huggingface.co/synthet/eye-pose-v0/tree/3025db2b961e2e0c611bcb7d13f179a5d5d085f2) export runs offline with ONNX Runtime. One low-priority worker consumes a copy of the pre-stabilisation luma up to four times per second. It drops busy and expired frames, and closes the session asynchronously when switched off or disposed. The model receives an upright 256-pixel square with padding. The tracker verifies the source patch on fresh frames before using the eye for metering, motion and local sharpness ranking. Manual selection, pans, rotation and shutter arming prevent a delayed upgrade. The export recipe, limitations and handset checks are in the [research notes](../../research/digiscoping-fuoco-e-luce.md).
+
+Unfiltered `verifyAll` passed 13 F0, 204 JVM and 198 Android API 36 tests with no skips, including four visual checks. The ARM64 APK signature matches build 39. Handset frame rate and real optical conditions remain unverified.
+
+1. Provider boundary passed. Inference uses only a bundled asset and local camera frames.
+2. Provenance passed. Existing imports are unchanged. The model source, revision, licence and hashes are recorded in the asset manifest.
+3. Network recovery passed. The detector requires no connection and unavailable inference leaves ordinary tracking active.
+4. Observed versus plausible passed. No change to species evidence or diary semantics.
+5. Licensing passed for asset traceability. The AGPL-3.0 model and MIT runtime notices are included. Review the model terms before redistribution. No training or validation photographs were added.
+6. Geometry and ranking passed. Tests cover rotation, eye visibility, competing birds, occlusion, stale proposals, shutter arming, queue backpressure and the packaged model.
+
+## Digiscoping in build 39
+
+Automatic selection searches near the centre of the illuminated field. A small ring indicates a confirmed detail. This is a contrast-based visual target and may be background. A manual tap overrides it. On a pan the viewfinder releases the automatic point and searches again after motion settles. A waiting request tied to one automatic target cannot fire on a different one. A small dark detail needs its own match even if neighbouring background patches still agree.
+
+Still exposure uses recent motion before display stabilisation. Devices with suitable Camera2 controls aim at 1/250, 1/500 or 1/1500 s subject to the selected sensor, light and ISO constraints. Preview stays automatic. Missing or stale measurements leave automatic exposure in place. Retry a rejected adaptive burst only when the device returned no images.
+
+The JPEG control cycles through single, three originals with local ranking, and five originals with an optional additional merged JPEG. The sharpest reference supplies the diary timestamp for a merged image. The merge requires at least two useful contributors, consistent geometry and sufficient memory. It runs locally on a separate worker. A refused merge leaves the original selection available. A DNG still needs matching physical metadata. Technical references and field checks are in the [research notes](../../research/digiscoping-fuoco-e-luce.md).
+
+The unfiltered `verifyAll` passed 13 F0, 191 JVM and 197 API 36 tests with no Android skips, including four visual checks. The emulator exercised the original-only fallback, volume controls and DNG. Synthetic JPEG tests covered a successful merge including subpixel shifts, preserved moving detail, unchanged originals and a greater than 20% decrease in squared error in the static test patch. Optical quality and the realme telephoto controls were not measured.
+
+1. Provider boundary passed. The UI gained no provider calls.
+2. Provenance passed. Imported source, time, licence and quality handling are unchanged. The merge leaves originals intact.
+3. Network recovery passed for this change. Tracking, exposure and merging run offline, with automatic exposure or originals available on unsupported configurations.
+4. Observed versus plausible passed. The tracker supplies no species or presence predictions.
+5. Asset licensing passed. No models or media assets were added.
+6. Geometry and ranking passed. Deterministic tests cover occlusion, panning, shutter limits, alignment, reference detail and orientation.
 
 ## Digiscoping lens choice in build 38
 

@@ -1,0 +1,137 @@
+package it.faunavia.app
+
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.PixelFormat
+import android.graphics.Rect
+import android.media.ImageReader
+import android.os.SystemClock
+import android.util.Log
+import android.util.Size
+import android.view.Surface
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import java.util.concurrent.ArrayBlockingQueue
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class EyeBenchmark {
+    @Test fun comparePreview() {
+        val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+        val w = 640
+        val h = 480
+        val output = ImageReader.newInstance(w, h, PixelFormat.RGBA_8888, 3)
+        val input = ArrayBlockingQueue<Surface>(1)
+        val done = CountDownLatch(1)
+        val renderer = FusionRenderer(output.surface, Size(w, h), false, { input.offer(it) }, {})
+        val source = BitmapFactory.decodeResource(ctx.resources, R.drawable.river_cover)
+        val kingfisher = Bitmap.createBitmap(source, 1160, 0, 920, 724)
+        source.recycle()
+        val dest = Rect(0, 0, w, h)
+        val passes = AtomicInteger()
+        val hits = AtomicInteger()
+        val failed = AtomicInteger()
+        val worker = BirdEyeWorker(create = {
+            val impl = OnDeviceBirdEyes(ctx.assets)
+            object : EyeDetector {
+                override fun detect(luma: IntArray, w: Int, h: Int, center: FramePoint, displayDegrees: Int): FramePoint? {
+                    passes.incrementAndGet()
+                    return impl.detect(luma, w, h, center, displayDegrees).also { if (it != null) hits.incrementAndGet() }
+                }
+                override fun close() = impl.close()
+            }
+        }, unavailable = { failed.incrementAndGet() })
+        renderer.start()
+        val camera = requireNotNull(input.poll(10, TimeUnit.SECONDS))
+        try {
+            fun run(n: Int, enabled: Boolean, label: String) {
+                val tracker = DigiscopingAutoTarget()
+                renderer.eyeHint = null
+                val gate = EyeGate()
+                val movement = MovementCue()
+                val shutter = SteadyShutter()
+                var clear = 0
+                var sampled = 0
+                var total = 0.0
+                val latencies = LongArray(n)
+                val p0 = passes.get()
+                val h0 = hits.get()
+                val t0 = SystemClock.elapsedRealtimeNanos()
+                var seen = 0
+                repeat(n) { i ->
+                    val start = SystemClock.elapsedRealtimeNanos()
+                    val canvas = camera.lockCanvas(null)
+                    canvas.drawBitmap(kingfisher, null, dest, null)
+                    camera.unlockCanvasAndPost(canvas)
+                    while (true) {
+                        val image = output.acquireLatestImage()
+                        if (image != null) {
+                            image.close()
+                            break
+                        }
+                        check(SystemClock.elapsedRealtimeNanos() - start < 3_000_000_000)
+                        SystemClock.sleep(1)
+                    }
+                    val m = requireNotNull(renderer.latest)
+                    val target = tracker.update(m.subjectLuma, m.width, m.height, frameCenter, m.scene,
+                        m.arrival, m.dt, m.dt in 1..120, false, if (enabled) worker else null)
+                    if (target?.eye == true) seen++
+                    if (enabled) {
+                        val eye = target?.takeIf { it.eye }
+                        renderer.eyeHint = eye?.point
+                        if (eye == null) movement.update(requireNotNull(m.subjectLuma), m.width, m.height, m.scene, m.arrival)
+                        else movement.reset()
+                        val q = eye?.point?.let { m.eyePatch?.score(it) } ?: Float.NaN
+                        if (q.isFinite()) {
+                            if (sampled == 0) {
+                                val crop = requireNotNull(m.eyePatch)
+                                val point = requireNotNull(eye?.point)
+                                val x = point.x * w - crop.left
+                                val y = point.y * h - crop.top
+                                val scores = listOf(10f, 14f, 16f, 18f, 20f, 22f).map {
+                                    eyeSharpness(crop.luma, 96, 96, x, y, it)
+                                }
+                                Log.i("FaunaviaEyeBench", "scores=$scores point=$point scene=${m.scene}")
+                            }
+                            total += q
+                            sampled++
+                        }
+                        if (i == 1) {
+                            gate.arm(null, m.arrival)
+                            shutter.arm(m.arrival, sharpEye = true)
+                        }
+                        val ready = gate.observe(eye, m.arrival, q, m.scene, m.dt, 8f, ScopeReadiness.READY) { _, _, _ -> true }
+                        if (ready) clear++
+                        shutter.sample(m.arrival, eye?.shift, m.dt, 8f, eyeReady = ready)
+                    }
+                    val elapsed = SystemClock.elapsedRealtimeNanos() - start
+                    latencies[i] = elapsed
+                    if (elapsed < 33_333_333) TimeUnit.NANOSECONDS.sleep(33_333_333 - elapsed)
+                }
+                val duration = SystemClock.elapsedRealtimeNanos() - t0
+                latencies.sort()
+                val stats = "fps=" + 1e9 * n / duration + " median=" + latencies[n/2] / 1e6 +
+                    " p95=" + latencies[n*95/100] / 1e6 + " misses=" + latencies.count { it > 33_333_333 }
+                Log.i("FaunaviaEyeBench", "$label on=$enabled n=$n $stats passes=${passes.get()-p0} hits=${hits.get()-h0} eye=$seen clear=$clear sampled=$sampled q=${total / sampled} shutter=${shutter.state}")
+            }
+            run(70, true, "warmup")
+            SystemClock.sleep(300)
+            for ((i, enabled) in listOf(false, true, true, false).withIndex()) {
+                run(150, enabled, "trial$i")
+                SystemClock.sleep(300)
+            }
+            check(failed.get() == 0 && hits.get() > 0)
+        } finally {
+            worker.close()
+            renderer.close { done.countDown() }
+            done.await(5, TimeUnit.SECONDS)
+            camera.release()
+            output.close()
+            kingfisher.recycle()
+        }
+    }
+}

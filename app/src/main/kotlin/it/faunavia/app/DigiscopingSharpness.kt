@@ -22,7 +22,17 @@ internal data class FramePoint(val x: Float, val y: Float) {
 }
 
 internal data class ScopeFrame(val uri: Uri, val sharpness: Double?, val capturedAt: Long)
-internal data class ScopeSeries(val frames: List<ScopeFrame>, val requested: Int, val subject: Boolean) {
+internal enum class PhotoMode(val count: Int, val label: String) {
+    SINGLE(1, "Scatto ×1"), BURST(3, "Raffica ×3"), FUSION(5, "Fusione ×5");
+
+    fun next() = entries[(ordinal + 1) % entries.size]
+}
+
+internal data class ScopeSeries(
+    val frames: List<ScopeFrame>, val requested: Int, val subject: Boolean, val merged: ScopeFrame? = null,
+) {
+    val ranked = frames.size > 1 && frames.all { it.sharpness != null }
+    val review get() = listOfNotNull(merged) + frames
     val recommended = frames.indices.maxByOrNull { frames[it].sharpness ?: -1.0 } ?: 0
 }
 

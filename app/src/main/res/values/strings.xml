@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Faunavia</string>
+    <string name="birdnet_credit" translatable="false">Powered by BirdNET (https://birdnet.cornell.edu/)</string>
 </resources>

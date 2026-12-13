@@ -1,7 +1,9 @@
 package it.faunavia.app
 
 import android.hardware.camera2.CameraCharacteristics.*
+import android.hardware.camera2.CameraDevice
 import android.hardware.camera2.CaptureRequest
+import android.hardware.camera2.CaptureResult
 import android.hardware.camera2.params.MeteringRectangle
 import android.os.Build
 
@@ -25,11 +27,71 @@ internal class ScopeRequests(private val lens: DigiscopingLens, private val zoom
     var point = frameCenter
     var pinnedFocus: FramePoint? = null
     var compensation = 0
+    private val physicalKeys = if (Build.VERSION.SDK_INT >= 28 && lens.physicalId != null)
+        info.availablePhysicalCameraRequestKeys.orEmpty() else emptyList()
+    val eyeRange = eyeFocusRange()
+    var eyeDistance: Float? = null
+
+    private fun eyeFocusRange(): EyeFocusRange? {
+        // A logical zoom can silently switch sensors. Use only a single, identified adjustable lens.
+        if (lens.logical || continuous == null || CONTROL_AF_MODE_OFF !in sensorModes) return null
+        val sensor = lens.info
+        if (sensor.get(REQUEST_AVAILABLE_CAPABILITIES)?.contains(REQUEST_AVAILABLE_CAPABILITIES_MANUAL_SENSOR) != true) return null
+        val allowed = if (lens.physicalId != null)
+            physicalKeys.intersect(sensor.availableCaptureRequestKeys.orEmpty().toSet()) else keys
+        if (CaptureRequest.CONTROL_AF_MODE !in allowed || CaptureRequest.LENS_FOCUS_DISTANCE !in allowed) return null
+        val results = sensor.availableCaptureResultKeys.orEmpty()
+        if (CaptureResult.LENS_FOCUS_DISTANCE !in results || CaptureResult.LENS_STATE !in results ||
+            CaptureResult.CONTROL_AF_MODE !in results || CaptureResult.CONTROL_AF_STATE !in results ||
+            CaptureResult.SENSOR_TIMESTAMP !in results) return null
+        if (CaptureRequest.CONTROL_AE_REGIONS in physicalKeys &&
+            info.get(SENSOR_INFO_ACTIVE_ARRAY_SIZE) != sensor.get(SENSOR_INFO_ACTIVE_ARRAY_SIZE)) return null
+        val nearest = sensor.get(LENS_INFO_MINIMUM_FOCUS_DISTANCE)?.takeIf { it.isFinite() && it > 0f } ?: return null
+        val calibration = sensor.get(LENS_INFO_FOCUS_DISTANCE_CALIBRATION)
+        return EyeFocusRange(nearest, calibration == LENS_INFO_FOCUS_DISTANCE_CALIBRATION_CALIBRATED ||
+            calibration == LENS_INFO_FOCUS_DISTANCE_CALIBRATION_APPROXIMATE)
+    }
+
+    fun focusBuilder(device: CameraDevice, template: Int): CaptureRequest.Builder {
+        val id = lens.physicalId
+        if (eyeDistance != null && id != null && Build.VERSION.SDK_INT >= 28) {
+            return device.createCaptureRequest(template, setOf(id))
+        }
+        return device.createCaptureRequest(template)
+    }
+
+    /** Apply last on both preview and still so exposure controls cannot restore the AF template. */
+    fun applyEyeDistance(builder: CaptureRequest.Builder) {
+        val distance = eyeDistance ?: return
+        val id = lens.physicalId
+        if (id != null && Build.VERSION.SDK_INT >= 28) {
+            // Physical overrides start from the original template, before our AE region and OIS.
+            fun <T : Any> copy(key: CaptureRequest.Key<T>) {
+                if (key in physicalKeys) builder.get(key)?.let { builder.setPhysicalCameraKey(key, it, id) }
+            }
+            copy(CaptureRequest.CONTROL_AE_REGIONS)
+            copy(CaptureRequest.CONTROL_AE_EXPOSURE_COMPENSATION)
+            copy(CaptureRequest.LENS_OPTICAL_STABILIZATION_MODE)
+            copy(CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE)
+            copy(CaptureRequest.FLASH_MODE)
+            copy(CaptureRequest.JPEG_ORIENTATION)
+            copy(CaptureRequest.JPEG_QUALITY)
+            builder.setPhysicalCameraKey(CaptureRequest.CONTROL_AF_MODE, CONTROL_AF_MODE_OFF, id)
+            builder.setPhysicalCameraKey(CaptureRequest.LENS_FOCUS_DISTANCE, distance, id)
+        } else {
+            builder.set(CaptureRequest.CONTROL_AF_MODE, CONTROL_AF_MODE_OFF)
+            builder.set(CaptureRequest.LENS_FOCUS_DISTANCE, distance)
+        }
+    }
 
     fun applyTo(builder: CaptureRequest.Builder) = with(builder) {
         if (Build.VERSION.SDK_INT >= 30 && zoom != 1f) set(CaptureRequest.CONTROL_ZOOM_RATIO, zoom)
         mode?.let { set(CaptureRequest.CONTROL_AF_MODE, it) }
         set(CaptureRequest.CONTROL_AE_MODE, CONTROL_AE_MODE_ON)
+        val id = lens.physicalId
+        if (eyeDistance != null && id != null && Build.VERSION.SDK_INT >= 28 && CaptureRequest.CONTROL_AE_MODE in physicalKeys) {
+            setPhysicalCameraKey(CaptureRequest.CONTROL_AE_MODE, CONTROL_AE_MODE_ON, id)
+        }
         set(CaptureRequest.CONTROL_AWB_MODE, CONTROL_AWB_MODE_AUTO)
         if (CaptureRequest.FLASH_MODE in keys) set(CaptureRequest.FLASH_MODE, FLASH_MODE_OFF)
         if (CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE in keys) {

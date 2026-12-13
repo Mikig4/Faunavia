@@ -50,7 +50,10 @@ internal fun CameraControls(
     choices: List<LensChoice>, selected: LensChoice, raw: Boolean, ready: Boolean, tracking: Boolean, shutter: ShutterState,
     failure: String?, note: String?, needsFolder: Boolean,
     optic: ScopeOptic, readiness: ScopeReadiness, compensation: Int, onOptic: (ScopeOptic) -> Unit, onCompensation: (Int) -> Unit,
-    focus: ScopeFocus, onFocus: () -> Unit, burst: Boolean, onBurst: () -> Unit, position: ObserverPosition,
+    eyeWait: EyeWait?, movements: Boolean, onMovements: () -> Unit,
+    eyePriority: Boolean, onEyePriority: () -> Unit,
+    focus: ScopeFocus, onFocus: () -> Unit, mode: PhotoMode, merging: Boolean,
+    onMode: () -> Unit, position: ObserverPosition,
     review: @Composable () -> Unit,
     onClose: () -> Unit, onFormat: () -> Unit, onLens: (LensChoice) -> Unit, onFolder: () -> Unit, onRetry: () -> Unit,
     onShutter: () -> Unit, onForce: () -> Unit,
@@ -59,13 +62,15 @@ internal fun CameraControls(
     val waiting = shutter == ShutterState.WAITING
     val timedOut = shutter == ShutterState.TIMED_OUT
     val stateLabel = when {
+        timedOut && eyeWait != null -> "Nessuno scatto · riprova col volume"
+        waiting && eyeWait != null -> eyeWait.label
         timedOut && readiness == ScopeReadiness.FOCUS -> "Fuoco incerto. Regola l’ottica o ritocca il soggetto."
         timedOut && readiness == ScopeReadiness.EXPOSURE -> "Luce ancora in regolazione"
         timedOut -> "Stabilità insufficiente"
         waiting && readiness == ScopeReadiness.FOCUS -> "Attendo la messa a fuoco…"
         waiting && readiness == ScopeReadiness.EXPOSURE -> "Regolo la luce…"
         waiting -> "In attesa di stabilità"
-        shutter == ShutterState.CAPTURING -> "Scatto in corso"
+        shutter == ShutterState.CAPTURING -> if (merging) "Fusione in corso…" else "Scatto in corso"
         !ready -> "Apertura del mirino"
         tracking -> "Mirino stabilizzato"
         else -> "Cerco dettagli nell’oculare"
@@ -84,7 +89,7 @@ internal fun CameraControls(
                 ScopeFocus.MISSED -> "Riprova AF"
             }
             CameraChip(label, adjustable && ready && focus != ScopeFocus.UNAVAILABLE, onFocus)
-            if (!raw) CameraChip(if (burst) "Raffica ×3" else "Scatto ×1", adjustable, onBurst)
+            if (!raw) CameraChip(mode.label, adjustable, onMode)
             CameraChip(position.label, !position.granted, position.request)
         }
         val format = if (raw) "RAW" else "JPEG"
@@ -120,7 +125,7 @@ internal fun CameraControls(
                     val action = when {
                         failure != null -> "Riprova" to onRetry
                         needsFolder -> "Scegli cartella" to onFolder
-                        timedOut -> "Scatta subito" to onForce
+                        timedOut && eyeWait == null -> "Scatta subito" to onForce
                         else -> null
                     }
                     if (action != null) Box(Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = action.second)
@@ -132,7 +137,8 @@ internal fun CameraControls(
             review()
             LensStrip(choices, selected, adjustable, onLens)
         }
-        OpticMenu(optic, selected.lens, compensation, adjustable && ready, onOptic, onCompensation,
+        OpticMenu(optic, selected.lens, compensation, adjustable && ready, eyePriority, onEyePriority, movements, onMovements,
+            onOptic, onCompensation,
             Modifier.align(if (landscape) Alignment.CenterStart else Alignment.BottomStart)
                 .widthIn(max = if (landscape) 104.dp else ((maxWidth - shutterSize) / 2 - 4.dp).coerceAtLeast(0.dp)))
         val enabled = ready && !needsFolder && failure == null && shutter != ShutterState.CAPTURING
@@ -160,6 +166,8 @@ internal fun CameraControls(
 
 @Composable
 private fun OpticMenu(optic: ScopeOptic, lens: DigiscopingLens, steps: Int, enabled: Boolean,
+    eyePriority: Boolean, onEyePriority: () -> Unit,
+    movements: Boolean, onMovements: () -> Unit,
     onOptic: (ScopeOptic) -> Unit, onCompensation: (Int) -> Unit, modifier: Modifier) {
     var open by remember { mutableStateOf(false) }
     val range = lens.compensation
@@ -179,12 +187,34 @@ private fun OpticMenu(optic: ScopeOptic, lens: DigiscopingLens, steps: Int, enab
                     Column {
                         Text(option.label, fontWeight = FontWeight.Bold)
                         Text(if (option == ScopeOptic.SCOPE) "Tocca per fissare il fuoco. Rifinisci con la ghiera."
-                            else "Tocca per dare priorità al soggetto. Scatto più rapido.",
+                            else "Centra il soggetto oppure tocca un dettaglio per seguirlo.",
                             style = MaterialTheme.typography.bodySmall)
                     }
                 }, onClick = { open = false; onOptic(option) },
                     modifier = Modifier.widthIn(max = 276.dp).semantics { selected = optic == option })
             }
+            DropdownMenuItem(
+                text = {
+                    Column {
+                        Text("Priorità occhio")
+                        Text("Volume solo con occhio nitido\ne inquadratura stabile", style = MaterialTheme.typography.bodySmall)
+                    }
+                },
+                trailingIcon = { androidx.compose.material3.Switch(checked = eyePriority, onCheckedChange = null) },
+                onClick = onEyePriority,
+                modifier = Modifier.semantics { selected = eyePriority }.testTag("digiscoping-eye"),
+            )
+            DropdownMenuItem(
+                text = {
+                    Column {
+                        Text("Segnala movimenti")
+                        Text("Cerchio ambra · anche foglie", style = MaterialTheme.typography.bodySmall)
+                    }
+                },
+                trailingIcon = { androidx.compose.material3.Switch(checked = movements, onCheckedChange = null) },
+                onClick = onMovements,
+                modifier = Modifier.semantics { selected = movements }.testTag("digiscoping-movements"),
+            )
             if (adjustable) {
                 Text("Luminosità · $light", Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.labelLarge)
                 Row(Modifier.padding(horizontal = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
@@ -227,7 +257,7 @@ private fun CameraChip(label: String, enabled: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-internal fun CaptureReview(uris: List<String>, chosen: Int, best: Int, rankLabel: String,
+internal fun CaptureReview(uris: List<String>, chosen: Int, best: Int, hasFusion: Boolean, rankLabel: String,
     kind: it.faunavia.local.EncounterKind, action: String, saved: Boolean, busy: Boolean, error: String?,
     onSelect: (Int) -> Unit, onKind: (it.faunavia.local.EncounterKind) -> Unit, onView: () -> Unit, onSave: () -> Unit) {
     Column(Modifier.background(cameraScrim, RoundedCornerShape(14.dp)).padding(horizontal = 6.dp),
@@ -236,7 +266,12 @@ internal fun CaptureReview(uris: List<String>, chosen: Int, best: Int, rankLabel
             color = Color.White, style = MaterialTheme.typography.labelSmall)
         Row(Modifier.horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
             if (uris.size > 1) uris.indices.forEach { index ->
-                CameraChip(if (index == chosen) "● ${index + 1}" else "${index + 1}", !busy) { onSelect(index) }
+                val label = when {
+                    !hasFusion -> (index + 1).toString()
+                    index == 0 -> "Fusione"
+                    else -> index.toString()
+                }
+                CameraChip(if (index == chosen) "● $label" else label, !busy) { onSelect(index) }
             }
             CameraChip("Apri", !busy, onView)
             var showKinds by remember { mutableStateOf(false) }

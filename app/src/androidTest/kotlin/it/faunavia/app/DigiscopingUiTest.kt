@@ -50,6 +50,13 @@ class DigiscopingUiTest {
         compose.waitUntil(8000) { compose.runOnIdle { compose.activity.hasWindowFocus() } }
     }
 
+    private fun useGeneralShutter() {
+        compose.onNodeWithTag("digiscoping-optic").performClick()
+        compose.onNodeWithTag("digiscoping-eye").assertIsSelected().performClick()
+        compose.onNode(hasText("Binocolo") and hasAnyAncestor(isPopup())).performClick()
+        compose.waitUntil(8000) { compose.runOnIdle { compose.activity.hasWindowFocus() } }
+    }
+
     private fun originals(): Set<Long> {
         val result = mutableSetOf<Long>()
         context.contentResolver.query(collection, arrayOf(MediaStore.MediaColumns._ID),
@@ -108,7 +115,11 @@ class DigiscopingUiTest {
                 compose.onAllNodesWithText("Scatta subito").fetchSemanticsNodes().isNotEmpty() || (originals() - singleOriginals).size == 3
             }
             if (compose.onAllNodesWithText("Scatta subito").fetchSemanticsNodes().isNotEmpty()) compose.onNodeWithText("Scatta subito").performClick()
-            compose.waitUntil(25_000) { compose.onAllNodesWithText("Più nitido al centro", substring = true).fetchSemanticsNodes().isNotEmpty() }
+            compose.waitUntil(25_000) {
+                listOf("Più nitido al centro", "Più nitido nella zona di misura").any {
+                    compose.onAllNodesWithText(it, substring = true).fetchSemanticsNodes().isNotEmpty()
+                }
+            }
             assertEquals(3, (originals() - singleOriginals).size)
             compose.onNodeWithText("Salva nel diario").performClick()
             compose.waitUntil(20_000) { compose.onAllNodesWithText("Salvato ✓").fetchSemanticsNodes().isNotEmpty() }
@@ -119,7 +130,38 @@ class DigiscopingUiTest {
                 assertNull(draft.input.location)
             }
             compose.onNodeWithText("Raffica ×3").performClick()
+            compose.onNodeWithText("Fusione ×5").assertExists()
             focusForHardwareKeys()
+            val beforeFusion = originals()
+            // The emulator has no bird. Neither the timeout nor a second volume key can force an exposure.
+            instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_VOLUME_UP)
+            compose.waitUntil(15_000) {
+                compose.onAllNodesWithText("Nessuno scatto", substring = true).fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithText("Scatta subito").assertDoesNotExist()
+            instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_VOLUME_DOWN)
+            compose.waitUntil(5000) {
+                compose.onAllNodesWithContentDescription("Annulla attesa").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithTag("digiscoping-shutter").performClick()
+            assertEquals(beforeFusion, originals())
+            useGeneralShutter()
+            instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_VOLUME_DOWN)
+            compose.waitUntil(30_000) {
+                compose.onAllNodesWithText("Scatta subito").fetchSemanticsNodes().isNotEmpty() ||
+                    (originals() - beforeFusion).size >= 5
+            }
+            if (compose.onAllNodesWithText("Scatta subito").fetchSemanticsNodes().isNotEmpty()) {
+                instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_VOLUME_DOWN)
+            }
+            compose.waitUntil(45_000) {
+                compose.onAllNodesWithText("● Fusione").fetchSemanticsNodes().isNotEmpty() ||
+                    compose.onAllNodesWithText("Solo originali", substring = true).fetchSemanticsNodes().isNotEmpty()
+            }
+            val fused = compose.onAllNodesWithText("● Fusione").fetchSemanticsNodes().isNotEmpty()
+            assertEquals(if (fused) 6 else 5, (originals() - beforeFusion).size)
+            compose.onNodeWithText("Fusione ×5").performClick()
+            compose.onNodeWithText("Scatto ×1").assertExists()
             capture(KeyEvent.KEYCODE_VOLUME_UP)
             val supportsRaw = lensChoices(lenses).single { it.preferred }.supportsRaw
             if (supportsRaw) compose.onNodeWithTag("digiscoping-format").performClick()
@@ -155,6 +197,7 @@ class DigiscopingUiTest {
         fun message(text: String) = compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
         fun locked() = compose.runOnIdle { view.contentDescription == "Soggetto agganciato" }
         try {
+            useGeneralShutter()
             assertTrue(device.click(center[0], center[1]))
             // The managed device may show a flat colour bar. A static camera image exercises the full capture path.
             if (InstrumentationRegistry.getArguments().getString("staticCameraDetail") == "true") {
@@ -241,12 +284,19 @@ class DigiscopingUiTest {
         val menu = compose.onNodeWithTag("digiscoping-optic")
         ready()
         menu.assertTextContains("Binocolo").performClick()
+        val eyes = compose.onNodeWithTag("digiscoping-eye")
+        eyes.assertIsSelected().performClick()
+        eyes.assertIsNotSelected()
+        compose.onNodeWithTag("digiscoping-movements").assertIsSelected().performClick()
         compose.onNodeWithText("Cannocchiale").performClick()
         ready()
         menu.assertTextContains("Cannocchiale")
         compose.activityRule.scenario.recreate()
         ready()
         menu.assertTextContains("Cannocchiale").performClick()
+        compose.onNodeWithTag("digiscoping-movements").assertIsNotSelected()
+        eyes.assertIsNotSelected().performClick()
+        eyes.assertIsSelected()
         val range = initial.lens.compensation
         if (range != null && range.upper > 0 && initial.lens.evStep > 0f) {
             compose.onNodeWithText("Più chiara").performClick()

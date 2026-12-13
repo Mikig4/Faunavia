@@ -194,9 +194,12 @@ internal class SteadyShutter(private val optic: ScopeOptic = ScopeOptic.BINOCULA
     var timeoutMs = 2000L
         private set
 
-    fun arm(now: Long, subject: Boolean = false) {
+    private var strict = false
+
+    fun arm(now: Long, subject: Boolean = false, sharpEye: Boolean = false) {
         armedAt = now
-        timeoutMs = if (subject) 4000L else 2000L
+        strict = sharpEye
+        timeoutMs = if (sharpEye) 6000L else if (subject) 4000L else 2000L
         stillSince = null
         state = ShutterState.WAITING
     }
@@ -205,11 +208,18 @@ internal class SteadyShutter(private val optic: ScopeOptic = ScopeOptic.BINOCULA
         if (state == ShutterState.WAITING && now - armedAt >= timeoutMs) state = ShutterState.TIMED_OUT
     }
 
-    fun sample(now: Long, shift: ImageShift?, dtMs: Long, exposureMs: Float, readiness: ScopeReadiness = ScopeReadiness.READY) {
+    fun sample(
+        now: Long, shift: ImageShift?, dtMs: Long, exposureMs: Float,
+        readiness: ScopeReadiness = ScopeReadiness.READY, trackedExposureMs: Float? = null,
+        eyeReady: Boolean = false,
+    ) {
         tick(now)
         if (state != ShutterState.WAITING || now - dtMs < armedAt) return
-        if (readiness != ScopeReadiness.READY) { stillSince = null; return }
-        val maxSpeed = (0.32f / exposureMs.coerceAtLeast(1f)).coerceAtMost(0.017f)
+        if ((strict && !eyeReady) || readiness != ScopeReadiness.READY) { stillSince = null; return }
+        val conservative = (0.32f / exposureMs.coerceAtLeast(1f)).coerceAtMost(0.017f)
+        // Only a confirmed detail and a short, supported still exposure can relax the speed gate.
+        val maxSpeed = if (strict || trackedExposureMs == null) conservative
+            else maxOf(conservative, (.06f / trackedExposureMs.coerceAtLeast(.5f)).coerceAtMost(.065f))
         if (shift == null || dtMs !in 1..120 || hypot(shift.x, shift.y) > maxSpeed * dtMs) {
             stillSince = null
             return
@@ -220,5 +230,5 @@ internal class SteadyShutter(private val optic: ScopeOptic = ScopeOptic.BINOCULA
     }
 
     fun reset() { state = ShutterState.READY; stillSince = null }
-    fun force() { if (state == ShutterState.TIMED_OUT) state = ShutterState.CAPTURING }
+    fun force() { if (!strict && state == ShutterState.TIMED_OUT) state = ShutterState.CAPTURING }
 }

@@ -43,6 +43,7 @@ internal enum class FieldIcon(val outline: String) {
     Sliders("M3 7 H9 M14 7 H21 M3 17 H14 M19 17 H21 M9 4 H14 V10 H9 Z M14 14 H19 V20 H14 Z"),
     Camera("M3 7 H7 L9 4 H15 L17 7 H21 V20 H3 Z M12 9 A4 4 0 1 1 11.99 9 Z"),
     Map("M2 5 L8 3 L16 6 L22 4 V19 L16 21 L8 18 L2 20 Z M8 3 V18 M16 6 V21"),
+    Sound("M2 10 V14 M6 6 V18 M10 2 V22 M14 8 V16 M18 5 V19 M22 10 V14"),
     Plus("M12 5 V19 M5 12 H19"),
     Chevron("M9 5 L16 12 L9 19"),
     Back("M15 5 L8 12 L15 19"),

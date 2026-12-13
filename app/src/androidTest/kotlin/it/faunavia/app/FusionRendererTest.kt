@@ -45,6 +45,7 @@ class FusionRendererTest {
         val done = CountDownLatch(1)
         val reader = ImageReader.newInstance(w, h, PixelFormat.RGBA_8888, 3)
         val renderer = FusionRenderer(reader.surface, Size(w, h), false, { inputs.offer(it) }, {})
+        renderer.eyeHint = FramePoint(.4f, .55f)
         renderer.start()
         var producer: Surface? = null
         try {
@@ -75,6 +76,14 @@ class FusionRendererTest {
             } while ((renderer.latest?.historyWeight ?: 0f) < 0.6f && SystemClock.uptimeMillis() < deadline)
             assertTrue("Automatic fusion never engaged: ${renderer.latest}", (renderer.latest?.historyWeight ?: 0f) >= 0.6f)
             assertTrue("Small differences should be averaged", frame(98) in 91..96)
+            val crop = requireNotNull(renderer.latest?.eyePatch)
+            assertEquals(98, crop.luma[(h / 2 - crop.top) * EyePatch.SIDE + w / 2 - crop.left])
+            // An off-centre, asymmetric pattern verifies crop orientation and packed row stride.
+            val raw = requireNotNull(renderer.latest?.subjectLuma)
+            for (i in crop.luma.indices step 31) {
+                val index = (crop.top + i / EyePatch.SIDE) * w + crop.left + i % EyePatch.SIDE
+                assertEquals(raw[index], crop.luma[i])
+            }
             SystemClock.sleep(28)
             assertTrue("A moving detail must appear now", frame(220) in 218..222)
             SystemClock.sleep(28)
@@ -82,6 +91,7 @@ class FusionRendererTest {
             assertEquals(0f, requireNotNull(renderer.latest).historyWeight, 0f)
             renderer.movingUntil = Long.MAX_VALUE
             assertTrue("Pan must show the live frame", frame(54) in 52..56)
+            assertNull(renderer.latest?.eyePatch)
             assertEquals(0f, requireNotNull(renderer.latest).historyWeight, 0f)
         } finally {
             producer?.release()

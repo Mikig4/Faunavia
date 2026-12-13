@@ -27,7 +27,9 @@ class F11ScheduleTest {
     private fun active() = work.getWorkInfosForUniqueWork(ReminderScheduler.WORK_NAME).get().filter { !it.state.isFinished }
 
     @Before fun settleStartup() = runBlocking<Unit> {
-        (context.applicationContext as FaunaviaApplication).reminderPreferences.reconcile()
+        // A second reconciliation can overtake audio cleanup at startup and leave a cancellation
+        // pending. Wait for the application's own recovery before installing the test schedule.
+        (context.applicationContext as FaunaviaApplication).awaitStartupRecovery()
     }
 
     @After fun cleanup() { work.cancelUniqueWork(ReminderScheduler.WORK_NAME).result.get() }

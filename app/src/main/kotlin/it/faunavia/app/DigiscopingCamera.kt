@@ -13,9 +13,11 @@ import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
+import android.os.SystemClock
 import android.view.Surface
 import androidx.exifinterface.media.ExifInterface
 import java.io.IOException
+import java.util.concurrent.Executors
 
 /** Device, session, still metadata and image ownership are serialized on one camera thread. */
 internal class DigiscopingCamera(
@@ -33,6 +35,9 @@ internal class DigiscopingCamera(
     private val resolver = context.contentResolver
     private val main = Handler(Looper.getMainLooper())
     private val still = requireNotNull(if (raw) lens.raw else lens.jpeg)
+    private val exposure = MotionExposure(lens)
+    fun plannedExposureMs(motion: Float) = exposure.plannedExposureMs(motion)
+
     @Volatile var exposureMs = 16f
         private set
     @Volatile private var closed = false
@@ -46,13 +51,21 @@ internal class DigiscopingCamera(
     private var focusAttempt = 0
     private var revision = 0
     private var manualLock = false
+    private class EyeRun(val id: Long, val search: EyeFocusSweep) {
+        @Volatile var ready = false
+    }
+    @Volatile private var requestedEye: EyeRun? = null // UI owns the request identity.
+    private var activeEye: EyeRun? = null // All search and lens changes belong to the camera thread.
+    @Volatile private var eyeStillRejected = false
     @Volatile var readiness = ScopeReadiness.READY
         private set
     private val previewCallback = object : CameraCaptureSession.CaptureCallback() {
         override fun onCaptureCompleted(s: CameraCaptureSession, request: CaptureRequest, result: TotalCaptureResult) {
             if (closed || failed || s !== session || request.tag != revision) return
             // Use the physical exposure when reported. This fallback is for preview only, never for DNG.
-            val sensor = lensResult(result) ?: result
+            val measured = lensResult(result)
+            exposure.observe(measured)
+            val sensor = measured ?: result
             sensor.get(CaptureResult.SENSOR_EXPOSURE_TIME)?.let { exposureMs = it / 1_000_000f }
             val af = sensor.get(CaptureResult.CONTROL_AF_STATE) ?: result.get(CaptureResult.CONTROL_AF_STATE)
             val ae = sensor.get(CaptureResult.CONTROL_AE_STATE) ?: result.get(CaptureResult.CONTROL_AE_STATE)
@@ -68,10 +81,20 @@ internal class DigiscopingCamera(
                 setFocus(ScopeFocus.AUTO)
             }
             setReadiness(scopeReadiness(af, ae, focus == ScopeFocus.SEEKING || focus == ScopeFocus.MISSED))
+            if (measured != null) observeEyeLens(measured)
+        }
+
+        override fun onCaptureFailed(s: CameraCaptureSession, request: CaptureRequest, failure: CaptureFailure) {
+            if (!closed && !failed && s === session && request.tag == revision && shot == null &&
+                controls.eyeDistance != null) endEyeFocus()
         }
     }
 
-    private class Shot(val orientation: Int, val folder: Uri?, val count: Int, val area: FramePoint?, val at: Long) {
+    private class Shot(
+        val orientation: Int, val folder: Uri?, val count: Int, val area: FramePoint?, val at: Long,
+        val verifiedAt: Long?,
+    ) {
+        var rejected = 0
         var received = 0
         val exposureTimes = mutableMapOf<Long, Long>()
         val frames = mutableListOf<ScopeFrame>()
@@ -161,12 +184,13 @@ internal class DigiscopingCamera(
         report(CameraEvent.Metering(value))
     }
 
-    private fun previewRequest(trigger: Int): CaptureRequest = requireNotNull(device)
-        .createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW).apply {
+    private fun previewRequest(trigger: Int): CaptureRequest =
+        controls.focusBuilder(requireNotNull(device), CameraDevice.TEMPLATE_PREVIEW).apply {
             addTarget(requireNotNull(previewSurface))
             controls.applyTo(this)
             setTag(revision)
             if (controls.mode != null) set(CaptureRequest.CONTROL_AF_TRIGGER, trigger)
+            controls.applyEyeDistance(this)
         }.build()
 
     private fun repeatPreview() {
@@ -182,6 +206,87 @@ internal class DigiscopingCamera(
             Build.VERSION.SDK_INT >= 28 -> result.physicalCameraResults[physical]
             else -> null
         }
+    }
+
+    /** Called with the original camera texture timestamp, before viewfinder stabilisation. */
+    fun refineEye(id: Long, stampNs: Long, sharpness: Float, stable: Boolean): Boolean {
+        if (eyeStillRejected) return true
+        val range = controls.eyeRange ?: return true
+        if (closed) return true
+        if (requestedEye?.id != id) resetEyeFocus()
+        val now = SystemClock.uptimeMillis()
+        val run = requestedEye ?: run {
+            if (!stable) return false
+            EyeRun(id, EyeFocusSweep(range, now)).also { requestedEye = it }
+        }
+        if (run.ready) return true
+        worker.post {
+            if (run !== requestedEye || run.ready || closed || failed || shot != null || session == null) return@post
+            if (manualLock) { run.ready = true; return@post }
+            if (activeEye !== run) {
+                activeEye = run
+                for (delay in listOf(EyeFocusSweep.BASELINE_MS, EyeFocusSweep.RETURN_MS, EyeFocusSweep.TIMEOUT_MS)) {
+                    worker.postAtTime({ advanceEye(run) }, now + delay)
+                }
+            }
+            if (SystemClock.uptimeMillis() - now <= 160) run.search.detail(stampNs, sharpness, stable, now)
+            advanceEye(run)
+        }
+        return false
+    }
+
+    fun resetEyeFocus() {
+        val run = requestedEye ?: return
+        requestedEye = null
+        worker.post { if (activeEye === run && shot == null) endEyeFocus() }
+    }
+
+    private fun observeEyeLens(result: CaptureResult) {
+        val run = activeEye ?: return
+        if (run.ready || run !== requestedEye || shot != null || readiness != ScopeReadiness.READY) return
+        val mode = result.get(CaptureResult.CONTROL_AF_MODE) ?: return
+        val manual = mode == CaptureResult.CONTROL_AF_MODE_OFF
+        val state = result.get(CaptureResult.CONTROL_AF_STATE)
+        if (!manual && state != CaptureResult.CONTROL_AF_STATE_FOCUSED_LOCKED &&
+            state != CaptureResult.CONTROL_AF_STATE_PASSIVE_FOCUSED) return
+        run.search.lens(result.get(CaptureResult.SENSOR_TIMESTAMP) ?: return,
+            result.get(CaptureResult.LENS_FOCUS_DISTANCE) ?: return, manual,
+            result.get(CaptureResult.LENS_STATE) == CaptureResult.LENS_STATE_STATIONARY, SystemClock.uptimeMillis())
+        advanceEye(run)
+    }
+
+    private fun advanceEye(run: EyeRun) {
+        if (run !== activeEye || run !== requestedEye || run.ready || closed || failed || shot != null) return
+        run.search.tick(SystemClock.uptimeMillis())
+        val next = run.search.distance
+        if (run.search.complete && next == null) { endEyeFocus(); return }
+        if (next != controls.eyeDistance) {
+            // Switching to AF_OFF ends any automatic single-shot lock. A user lock is never overridden.
+            focusAttempt++
+            controls.mode = controls.defaultMode
+            controls.pinnedFocus = null
+            controls.eyeDistance = next
+            revision++
+            exposure.observe(null)
+            setFocus(ScopeFocus.AUTO)
+            try { repeatPreview() } catch (_: Exception) { endEyeFocus(); return }
+        }
+        run.ready = run.search.complete
+    }
+
+    private fun endEyeFocus() {
+        val run = activeEye ?: return
+        activeEye = null
+        if (controls.eyeDistance != null) {
+            controls.eyeDistance = null
+            revision++
+            exposure.observe(null)
+            if (!closed && !failed && session != null) {
+                setReadiness(ScopeReadiness.FOCUS)
+                try { repeatPreview() } catch (_: Exception) { fail("Impossibile ripristinare il fuoco automatico. Riprova.") }
+            }
+        }
+        run.ready = true
     }
 
     private fun setFocus(value: ScopeFocus) {
@@ -204,6 +309,7 @@ internal class DigiscopingCamera(
     private fun unlockFocus(missed: Boolean) {
         focusAttempt++
         revision++
+        exposure.observe(null)
         manualLock = false
         try {
             cancelTrigger()
@@ -218,6 +324,7 @@ internal class DigiscopingCamera(
     private fun startLock(manual: Boolean) {
         val attempt = ++focusAttempt
         revision++
+        exposure.observe(null)
         manualLock = manual
         if (focus == ScopeFocus.LOCKED || focus == ScopeFocus.SEEKING) cancelTrigger()
         // A tap on a scope needs a new scan, not a lock of the last (possibly background) distance.
@@ -235,16 +342,19 @@ internal class DigiscopingCamera(
 
     fun toggleFocus() = adjust {
         if (controls.defaultMode == null) return@adjust
+        endEyeFocus()
         if (focus == ScopeFocus.LOCKED || focus == ScopeFocus.SEEKING) unlockFocus(false) else startLock(manual = true)
     }
 
     fun meter(point: FramePoint, tap: Boolean) = adjust {
+        if (tap) endEyeFocus()
         controls.point = point
         if (tap && !manualLock && controls.defaultMode != null) {
             if (optic == ScopeOptic.SCOPE || controls.singleOnly) startLock(manual = false)
             else unlockFocus(false) // CANCEL restarts continuous AF at the new point without pinning a moving bird.
         } else {
             revision++
+            exposure.observe(null)
             setReadiness(ScopeReadiness.EXPOSURE)
             repeatPreview()
         }
@@ -252,54 +362,98 @@ internal class DigiscopingCamera(
 
     fun compensate(steps: Int) = adjust {
         if (controls.compensation == steps) return@adjust
+        endEyeFocus()
         controls.compensation = steps
         revision++
+        exposure.observe(null)
         setReadiness(ScopeReadiness.EXPOSURE)
         repeatPreview()
     }
 
-    fun prepareShutter() = adjust {
-        // AUTO, unlike CONTINUOUS_PICTURE, never sweeps without a START request.
-        if (controls.singleOnly && focus != ScopeFocus.SEEKING && focus != ScopeFocus.LOCKED) startLock(manual = false)
+    fun prepareShutter() {
+        resetEyeFocus()
+        adjust {
+            // AUTO, unlike CONTINUOUS_PICTURE, never sweeps without a START request.
+            if (controls.singleOnly && focus != ScopeFocus.SEEKING && focus != ScopeFocus.LOCKED) startLock(manual = false)
+        }
     }
 
-    fun capture(rotation: Int, folder: Uri?, burst: Boolean, area: FramePoint?) {
+    fun capture(rotation: Int, folder: Uri?, mode: PhotoMode, area: FramePoint?, motion: Float, verifiedAt: Long?) {
         worker.post {
             if (closed || failed || shot != null) return@post
+            if (activeEye?.ready != true || activeEye !== requestedEye) endEyeFocus()
             val active = session ?: return@post
-            val pending = Shot(rotation, folder, if (burst && !raw) 3 else 1, area, System.currentTimeMillis())
-            shot = pending
-            try {
-                val request = active.device.createCaptureRequest(CameraDevice.TEMPLATE_STILL_CAPTURE).apply {
-                    addTarget(requireNotNull(reader).surface)
-                    controls.applyTo(this)
-                    if (!raw) {
-                        set(CaptureRequest.JPEG_ORIENTATION, rotation)
-                        set(CaptureRequest.JPEG_QUALITY, 96.toByte())
-                    }
-                }.build()
-                active.captureBurst(List(pending.count) { request }, object : CameraCaptureSession.CaptureCallback() {
-                    override fun onCaptureStarted(s: CameraCaptureSession, r: CaptureRequest, timestamp: Long, frameNumber: Long) {
-                        if (shot === pending) pending.exposureTimes[timestamp] = System.currentTimeMillis()
-                    }
-                    override fun onCaptureCompleted(s: CameraCaptureSession, r: CaptureRequest, result: TotalCaptureResult) {
-                        if (shot !== pending || closed || !raw) return
-                        pending.result = lensResult(result)
-                        if (pending.result == null) {
-                            fail("Metadati RAW non disponibili per questo obiettivo.")
-                            return
-                        }
-                        writeIfComplete(pending)
-                    }
-                    override fun onCaptureFailed(s: CameraCaptureSession, r: CaptureRequest, failure: CaptureFailure) {
-                        if (shot === pending && !failure.wasImageCaptured()) {
-                            if (pending.count == 1) fail("Scatto non riuscito. Riprova.") else finishFrame(pending)
-                        }
-                    }
-                }, worker)
-                worker.postDelayed({ if (shot === pending) fail("La fotocamera non ha completato lo scatto. Riprova.") }, 8000L * pending.count)
-            } catch (_: Exception) { fail("Scatto non riuscito. Riprova.") }
+            val pending = Shot(rotation, folder, if (raw) 1 else mode.count, area, System.currentTimeMillis(), verifiedAt)
+            submit(active, pending, motion, adaptive = exposure.plannedExposureMs(motion) != null)
         }
+    }
+
+    private fun submit(active: CameraCaptureSession, pending: Shot, motion: Float, adaptive: Boolean) {
+        shot = pending
+        // Some HALs advertise manual sensor support but reject it on a given stream combination.
+        // Retry only before any image was produced. A new identity isolates stale callbacks and timeouts.
+        fun missed() {
+            shot = null
+            endEyeFocus()
+            report(CameraEvent.Missed)
+        }
+        fun verified() = pending.verifiedAt == null ||
+            (SystemClock.uptimeMillis() - pending.verifiedAt in 0..120 && readiness == ScopeReadiness.READY)
+        fun retryOrFail() {
+            if (pending.verifiedAt != null && pending.image == null && pending.frames.isEmpty()) {
+                // A late retry or falling back to another focus position needs new evidence.
+                if (!adaptive && controls.eyeDistance != null) eyeStillRejected = true
+                if (!adaptive || !verified()) { missed(); return }
+            }
+            if ((adaptive || controls.eyeDistance != null) && !closed && !failed &&
+                pending.image == null && pending.frames.isEmpty()) {
+                if (!adaptive) endEyeFocus()
+                if (failed || closed) return
+                submit(active, Shot(pending.orientation, pending.folder, pending.count, pending.area, pending.at, pending.verifiedAt),
+                    motion, adaptive = false)
+            } else fail("Scatto non riuscito. Riprova.")
+        }
+        try {
+            val builder = if (controls.eyeDistance != null)
+                controls.focusBuilder(active.device, CameraDevice.TEMPLATE_STILL_CAPTURE)
+                else exposure.stillBuilder(active.device, adaptive)
+            val request = builder.apply {
+                addTarget(requireNotNull(reader).surface)
+                controls.applyTo(this)
+                if (!raw) {
+                    set(CaptureRequest.JPEG_ORIENTATION, pending.orientation)
+                    set(CaptureRequest.JPEG_QUALITY, 96.toByte())
+                }
+                if (adaptive && !exposure.applyTo(this, motion)) {
+                    retryOrFail()
+                    return
+                }
+                controls.applyEyeDistance(this)
+            }.build()
+            if (!verified()) { missed(); return }
+            active.captureBurst(List(pending.count) { request }, object : CameraCaptureSession.CaptureCallback() {
+                override fun onCaptureStarted(s: CameraCaptureSession, r: CaptureRequest, timestamp: Long, frameNumber: Long) {
+                    if (shot === pending) pending.exposureTimes[timestamp] = System.currentTimeMillis()
+                }
+                override fun onCaptureCompleted(s: CameraCaptureSession, r: CaptureRequest, result: TotalCaptureResult) {
+                    if (shot !== pending || closed || !raw) return
+                    pending.result = lensResult(result)
+                    if (pending.result == null) {
+                        fail("Metadati RAW non disponibili per questo obiettivo.")
+                        return
+                    }
+                    writeIfComplete(pending)
+                }
+                override fun onCaptureFailed(s: CameraCaptureSession, r: CaptureRequest, failure: CaptureFailure) {
+                    if (shot !== pending || closed) return
+                    if (!failure.wasImageCaptured()) {
+                        pending.rejected++
+                        if (pending.rejected == pending.count) retryOrFail() else finishFrame(pending)
+                    } else if (raw) fail("Metadati RAW mancanti. Riprova.")
+                }
+            }, worker)
+            worker.postDelayed({ if (shot === pending) fail("La fotocamera non ha completato lo scatto. Riprova.") }, 8000L * pending.count)
+        } catch (_: Exception) { retryOrFail() }
     }
 
     private fun writeIfComplete(pending: Shot) {
@@ -331,7 +485,7 @@ internal class DigiscopingCamera(
                     }
                 }
             }
-            val score = if (pending.count == 3) runCatching {
+            val score = if (pending.count > 1) runCatching {
                 localSharpness(resolver, uri, pending.area ?: FramePoint(.5f, .5f), pending.orientation)
             }.getOrNull() else null
             pending.frames += ScopeFrame(uri, score, pending.exposureTimes.remove(image.timestamp) ?: pending.at)
@@ -348,8 +502,28 @@ internal class DigiscopingCamera(
         pending.received++
         if (pending.received != pending.count) return
         shot = null
-        if (pending.frames.isEmpty()) report(CameraEvent.SaveError)
-        else report(CameraEvent.Saved(ScopeSeries(pending.frames.toList(), pending.count, pending.area != null)))
+        endEyeFocus()
+        val series = ScopeSeries(pending.frames.toList(), pending.count, pending.area != null)
+        when {
+            series.frames.isEmpty() -> report(CameraEvent.SaveError)
+            pending.count == PhotoMode.FUSION.count && series.frames.size == pending.count && series.ranked -> {
+                report(CameraEvent.Merging)
+                merger.execute {
+                    val merged = try {
+                        val uri = saveDigiscopingPhoto(resolver, pending.folder, raw = false) { output ->
+                            if (!fuseBurst(resolver, series.frames, series.recommended, output)) {
+                                throw IOException("Fotogrammi non compatibili")
+                            }
+                        }
+                        ScopeFrame(uri, null, series.frames[series.recommended].capturedAt)
+                    } catch (_: Exception) {
+                        null // The originals were already published, including the sharpest reference.
+                    }
+                    report(CameraEvent.Saved(series.copy(merged = merged)))
+                }
+            }
+            else -> report(CameraEvent.Saved(series))
+        }
         if (controls.singleOnly && !manualLock && optic == ScopeOptic.BINOCULARS && focus == ScopeFocus.LOCKED) {
             unlockFocus(missed = false)
         }
@@ -381,6 +555,7 @@ internal class DigiscopingCamera(
     }
 
     companion object {
+        private val merger by lazy { Executors.newSingleThreadExecutor { Thread(it, "Faunavia-fusione") } }
         internal val worker by lazy { Handler(HandlerThread("Faunavia-camera").apply { start() }.looper) }
     }
 }
@@ -389,10 +564,12 @@ internal enum class ScopeFocus { UNAVAILABLE, AUTO, SEEKING, LOCKED, MISSED }
 
 internal sealed interface CameraEvent {
     data object Ready : CameraEvent
+    data object Merging : CameraEvent
     data class Tracking(val reliable: Boolean) : CameraEvent
     data class Saved(val series: ScopeSeries) : CameraEvent
     data class Focus(val state: ScopeFocus) : CameraEvent
     data class Metering(val state: ScopeReadiness) : CameraEvent
+    data object Missed : CameraEvent
     data object SaveError : CameraEvent
     data class Failed(val message: String) : CameraEvent
 }

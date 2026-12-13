@@ -17,8 +17,11 @@ android {
         applicationId = "it.faunavia.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 38
-        versionName = "0.19.2-tele"
+        versionCode = 41
+        versionName = "0.22.0-field"
+
+        // Optional compact handset build. Keep all ABIs for the normal build and emulator tests.
+        if (providers.gradleProperty("faunaviaArm64").orNull == "true") ndk.abiFilters.add("arm64-v8a")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
@@ -89,6 +92,7 @@ tasks.matching { it.name == "mergeDebugAndroidTestAssets" }.configureEach {
 
 dependencies {
     implementation(libs.media3.transformer)
+    implementation(libs.onnxruntime.android)
     // Align app and instrumentation runtimes: Room migration testing needs 1.8.1.
     // AGP otherwise keeps the app's older serialization-core beside newer test JSON.
     implementation(libs.kotlinx.serialization.json)

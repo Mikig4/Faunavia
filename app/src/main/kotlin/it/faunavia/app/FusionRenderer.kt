@@ -27,8 +27,10 @@ internal class FusionRenderer(
     @Volatile private var closed = false
     @Volatile var movingUntil = 0L
     @Volatile var subjectSize: Size? = null
+    @Volatile var eyeHint: FramePoint? = null
     data class Measurement(val stamp: Long, val arrival: Long, val dt: Long, val width: Int, val height: Int,
-        val scene: ImageShift?, val subjectLuma: IntArray?, val historyWeight: Float, val eyepiece: FramePoint?)
+        val scene: ImageShift?, val subjectLuma: IntArray?, val historyWeight: Float, val eyepiece: FramePoint?,
+        val eyePatch: EyePatch? = null)
     @Volatile var latest: Measurement? = null
         private set
 
@@ -139,16 +141,18 @@ internal class FusionRenderer(
         var turning = SystemClock.elapsedRealtimeNanos() < movingUntil
         var scene: ImageShift? = null
         var subjectLuma: IntArray? = null
+        var patch: EyePatch? = null
         var eyepiece: FramePoint? = null
         if (turning && subject == null) {
             previous = null
         } else {
             if (w != analysisWidth || h != analysisHeight) {
                 analysisWidth = w; analysisHeight = h
-                allocateTarget(2, w, h)
-                rgba = ByteBuffer.allocateDirect(w * h * 4).order(ByteOrder.LITTLE_ENDIAN)
+                val capacity = (w + EyePatch.SIDE) * maxOf(h, EyePatch.SIDE)
+                allocateTarget(2, w + EyePatch.SIDE, maxOf(h, EyePatch.SIDE))
+                rgba = ByteBuffer.allocateDirect(capacity * 4).order(ByteOrder.LITTLE_ENDIAN)
                 packedView = rgba.asIntBuffer()
-                packed = IntArray(w * h)
+                packed = IntArray(capacity)
                 previous = null
                 scratch = IntArray(w * h)
                 tracker = BinocularTracker(w, h)
@@ -159,20 +163,45 @@ internal class FusionRenderer(
             glViewport(0, 0, w, h)
             use(live)
             glDrawArrays(GL_TRIANGLE_STRIP, 0, 4)
+            // Pack an unblended, native-resolution eye crop next to the motion thumbnail.
+            // A single readback keeps both samples on exactly the same camera timestamp.
+            val side = EyePatch.SIDE
+            val point = eyeHint
+            if (point != null && !turning && minOf(width, height) >= side) {
+                val left = (point.x * width - side / 2).roundToInt().coerceIn(0, width - side)
+                val top = (point.y * height - side / 2).roundToInt().coerceIn(0, height - side)
+                glEnable(GL_SCISSOR_TEST)
+                glScissor(w, 0, side, side)
+                glViewport(w - left, top + side - height, width, height)
+                glDrawArrays(GL_TRIANGLE_STRIP, 0, 4)
+                glDisable(GL_SCISSOR_TEST)
+                patch = EyePatch(width, height, left, top)
+            }
+            val stride = if (patch == null) w else w + side
+            val rows = if (patch == null) h else maxOf(h, side)
             rgba.position(0)
-            glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, rgba)
+            glReadPixels(0, 0, stride, rows, GL_RGBA, GL_UNSIGNED_BYTE, rgba)
             val old = previous
             val pixels = scratch ?: IntArray(w * h)
             // GL rows start at the bottom. Tracking/tap coordinates start at the top.
             packedView.position(0)
-            packedView.get(packed)
-            var index = 0
-            for (row in h - 1 downTo 0) for (x in 0 until w) {
-                val c = packed[index++]
-                pixels[row * w + x] = (77 * (c and 255) + 150 * (c ushr 8 and 255) + 29 * (c ushr 16 and 255)) shr 8
+            packedView.get(packed, 0, stride * rows)
+            fun unpack(offset: Int, output: IntArray, columns: Int, count: Int) {
+                for (row in 0 until count) {
+                    var index = (count - 1 - row) * stride + offset
+                    for (x in 0 until columns) {
+                        val c = packed[index++]
+                        output[row * columns + x] =
+                            (77 * (c and 255) + 150 * (c ushr 8 and 255) + 29 * (c ushr 16 and 255)) shr 8
+                    }
+                }
             }
+            unpack(0, pixels, w, h)
+            if (patch != null) unpack(w, patch.luma, side, side)
             if (!turning && old != null && dt in 1..120) scene = tracker.motion(old, pixels)
-            if (subject != null) subjectLuma = pixels.copyOf() else eyepiece = eyepieceCenter(pixels, w, h)
+            // The camera worker can still be matching when GL reuses this buffer.
+            subjectLuma = pixels.copyOf()
+            if (subject == null) eyepiece = eyepieceCenter(pixels, w, h)
             scratch = old
             previous = pixels
         }
@@ -201,7 +230,7 @@ internal class FusionRenderer(
             use(live)
         }
         glDrawArrays(GL_TRIANGLE_STRIP, 0, 4)
-        latest = Measurement(stamp, arrival, dt, w, h, scene.takeUnless { turning }, subjectLuma, applied, eyepiece)
+        latest = Measurement(stamp, arrival, dt, w, h, scene.takeUnless { turning }, subjectLuma, applied, eyepiece, patch.takeUnless { turning })
         EGLExt.eglPresentationTimeANDROID(display, window, stamp)
         check(EGL14.eglSwapBuffers(display, window))
     }

@@ -10,6 +10,7 @@ import java.nio.ByteOrder
 
 /** The microphone keeps only the last eight seconds in RAM until explicitly saved. */
 internal class CallBuffer {
+    data class Window(val end: Long, val pcm: ShortArray)
     companion object {
         const val RATE = 44100
         const val CAPACITY = RATE * 8
@@ -31,13 +32,32 @@ internal class CallBuffer {
     private val samples = ShortArray(CAPACITY)
     private var next = 0
     private var count = 0
+    private var written = 0L
+    @Volatile var level = 0f
+        private set
 
     @Synchronized fun append(data: ShortArray, length: Int) {
+        var power = 0.0
         for (i in 0 until length) {
+            power += data[i].toDouble() * data[i]
             samples[next] = data[i]
             next = (next + 1) % CAPACITY
         }
         count = minOf(CAPACITY, count + length)
+        written += length
+        // Map the last chunk's RMS (-66 to -6 dBFS) to the meter, independent of inference.
+        level = ((kotlin.math.log10(1.0 + power / maxOf(1, length)) - 2.43) / 6).toFloat().coerceIn(0f, 1f)
+    }
+
+    @Synchronized fun latest(size: Int, after: Long): Window? {
+        require(size in 1..CAPACITY)
+        if (count < size || written - after < RATE) return null
+        val pcm = ShortArray(size)
+        val start = (next - size + CAPACITY) % CAPACITY
+        val split = minOf(size, CAPACITY - start)
+        samples.copyInto(pcm, 0, start, start + split)
+        if (split < size) samples.copyInto(pcm, split, 0, size - split)
+        return Window(written, pcm)
     }
 
     @Synchronized fun ready() = count >= RATE / 4

@@ -36,7 +36,7 @@ edges:
     condition: when changing saved trips, outings, result snapshots, diary links or unidentified drafts
   - target: patterns/discover-naturalist-outings.md
     condition: when changing F17 outing discovery, public catalogue or saved proposal details
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 ---
 
 # Session Bootstrap
@@ -46,6 +46,12 @@ If you haven't already read `AGENTS.md`, read it now — it contains the project
 Then read this file fully before doing anything else in this session.
 
 ## Current Project State
+
+- [Build 41](../artifacts/Faunavia-field-0.22.0-arm64-debug.apk) (0.22.0-field) gates volume on a sharp eye and a steady frame when priority is enabled. It adds compatible lens refinement, an amber motion cue and offline BirdNET call suggestions in Ascolta. See [field guide](../GUIDA-FASE-10.md), [camera benchmark](../research/digiscoping-fuoco-e-luce.md) and [audio evidence and licensing](../research/bird-audio/field-call-model.json). The reminder schedule test now waits for startup recovery. Unfiltered `verifyAll` passed 13 F0, 228 JVM and 201 Android tests. The ARM64 APK signature matches build 40. Confirm realme lens capabilities and performance in the field.
+
+- [Build 40](../artifacts/Faunavia-eye-0.21.0-arm64-debug.apk) (0.21.0-eye) adds offline bird eye priority with a persistent switch under Binocolo or Cannocchiale. See the [field guide](../GUIDA-FASE-10.md) and [model, licence and test notes](../research/digiscoping-fuoco-e-luce.md). The optional Gradle property `-PfaunaviaArm64=true` packages the compact phone build. Unfiltered `verifyAll` passed 13 F0, 204 JVM and 198 Android API 36 tests with no skips, including four visual checks. The ARM64 APK signature matches build 39.
+
+- [Build 39](../artifacts/Faunavia-digiscoping-0.20.0-debug.apk) (0.20.0-digiscoping) adds motion-aware still exposure, automatic detail tracking and optional five-shot JPEG fusion. RAW remains single-frame. The unfiltered `verifyAll` passed 13 F0, 191 JVM and 197 API 36 tests with no Android skips, including four visual checks. See the [field guide](../GUIDA-FASE-10.md) and [research notes](../research/digiscoping-fuoco-e-luce.md). On-device exposure and optical quality still need a realme check.
 
 - [Build 38](../artifacts/Faunavia-tele-0.19.2-debug.apk) (0.19.2-tele) passed `verifyFast` and all seven camera tests. Both full `verifyAll` runs had one failure out of 195 Android tests, `F11ScheduleTest.kt:38`. Digiscoping prefers the independently addressable telephoto closest to the realme 16 Pro+ nominal 3.5×. A working manual lens choice takes precedence on subsequent opens. The separate 3.5× zoom request does not guarantee a specific sensor. See the [lens selection notes](../research/digiscoping-fuoco-e-luce.md) and [field guide](../GUIDA-FASE-10.md). Physical access still needs a handset check.
 
