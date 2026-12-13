@@ -46,7 +46,6 @@ class F12BackupUiTest {
         temporary.delete()
     }
     private fun settings() {
-        compose.onNodeWithTag("destination-bar").performScrollToIndex(3)
         compose.onNodeWithTag("nav-settings").performClick()
         compose.onNodeWithTag("settings-content").performScrollToNode(hasTestTag("backup-export"))
     }

@@ -7,13 +7,11 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -35,14 +33,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import it.faunavia.domain.CatalogueRepository
 import it.faunavia.domain.EvidenceLevel
@@ -170,14 +166,7 @@ internal fun ExplorationScreen(
     }
 
     Column(Modifier.fillMaxSize().background(FaunaviaColors.Background).testTag("screen-results")) {
-        Box(Modifier.fillMaxWidth().height(104.dp).background(ExploreGreen).padding(horizontal = 24.dp),
-            contentAlignment = Alignment.CenterStart) {
-            Column {
-                Text("Faunavia", color = Color.White, fontSize = 16.sp)
-                Text("Esplora", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold,
-                    modifier = Modifier.testTag("screen-title-results"))
-            }
-        }
+        FaunaviaHeader("Esplora", "screen-title-results")
         LazyColumn(
             modifier = Modifier.fillMaxWidth().weight(1f).testTag("explore-content"),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(20.dp),
@@ -186,10 +175,9 @@ internal fun ExplorationScreen(
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
                     Text("Scegli un’area", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = ExploreInk)
-                    Text("Cerca un luogo, usa coordinate o importa GPX/GeoJSON. Il percorso non viene salvato come viaggio.", color = ExploreMuted)
                     OutlinedTextField(query, { query = it.take(160) }, Modifier.fillMaxWidth().testTag("place-query"),
                         label = { Text("Paese, regione o città") }, singleLine = true,
-                        supportingText = { Text("Fino a 160 caratteri; la ricerca parte solo premendo Cerca luogo.") })
+                        supportingText = { Text("Cerca per località o regione.") })
                     Button(onClick = {
                         searching = true
                         placeMessage = null

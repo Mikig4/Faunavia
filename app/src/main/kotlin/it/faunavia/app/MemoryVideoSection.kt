@@ -8,7 +8,8 @@ import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -136,7 +137,7 @@ internal fun MemoryVideoSection(memoryId: String, manager: MemoryVideos) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("memory-video")) {
         HorizontalDivider()
         Text("Video del ricordo", style = MaterialTheme.typography.titleMedium)
-        Text("Un solo video, fino a 100 MB. Scegli lo spezzone prima di salvarlo. L’originale resta intatto.", style = MaterialTheme.typography.bodySmall)
+        Text("Un video fino a 100 MB. Puoi ritagliarlo.", style = MaterialTheme.typography.bodySmall)
         model.video?.let { video ->
             Text("${videoTime(video.durationMs)} · ${video.byteSize / (1024 * 1024)} MB", modifier = Modifier.testTag("video-details"))
             OutlinedButton(onClick = { playing = true }, enabled = !model.busy, modifier = Modifier.testTag("video-open")) { Text("Riproduci video") }
@@ -215,13 +216,16 @@ internal fun VideoPreview(file: File, trim: VideoTrim, enabled: Boolean = true) 
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val view = remember(file) { VideoView(context) }
+    var aspect by remember(file) { mutableStateOf(16f / 9f) }
     var prepared by remember(file) { mutableStateOf(false) }
     var error by remember(file) { mutableStateOf(false) }
     var playing by remember(file) { mutableStateOf(false) }
     var player by remember(file) { mutableStateOf<android.media.MediaPlayer?>(null) }
     DisposableEffect(view, lifecycle) {
         view.setVideoURI(Uri.fromFile(file))
-        view.setOnPreparedListener { player = it; prepared = true; it.seekTo(trim.startMs, android.media.MediaPlayer.SEEK_CLOSEST) }
+        view.setOnPreparedListener {
+            if (it.videoHeight > 0 && it.videoWidth > 0) aspect = it.videoWidth.toFloat() / it.videoHeight
+            player = it; prepared = true; it.seekTo(trim.startMs, android.media.MediaPlayer.SEEK_CLOSEST) }
         view.setOnErrorListener { _, _, _ -> error = true; playing = false; true }
         view.setOnCompletionListener { playing = false }
         val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_PAUSE) { view.pause(); playing = false } }
@@ -238,7 +242,7 @@ internal fun VideoPreview(file: File, trim: VideoTrim, enabled: Boolean = true) 
         }
     }
     if (error) Text("Anteprima non disponibile per questo formato. Puoi provare a salvare lo spezzone.")
-    else AndroidView(factory = { view }, modifier = Modifier.fillMaxWidth().height(190.dp).testTag("video-preview"))
+    else AndroidView(factory = { view }, modifier = Modifier.fillMaxWidth().heightIn(max = 400.dp).aspectRatio(aspect).testTag("video-preview"))
     OutlinedButton(onClick = {
         if (view.isPlaying) { view.pause(); playing = false }
         else {

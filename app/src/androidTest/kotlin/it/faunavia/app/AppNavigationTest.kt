@@ -5,7 +5,6 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -32,8 +31,7 @@ class AppNavigationTest {
             navigationSafeBottom = root.height - insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
         }
 
-        PrimaryDestinations.forEachIndexed { index, destination ->
-            composeRule.onNodeWithTag("destination-bar").performScrollToIndex(index)
+        PrimaryDestinations.forEach { destination ->
             val button = composeRule.onNodeWithTag("nav-${destination.route}").fetchSemanticsNode()
             assertTrue("Navigation must stay above the Android system bar", button.boundsInWindow.bottom <= navigationSafeBottom + 1)
             composeRule.onNodeWithTag("nav-${destination.route}").performClick()

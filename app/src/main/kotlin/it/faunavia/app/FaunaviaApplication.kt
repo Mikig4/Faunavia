@@ -34,12 +34,14 @@ class FaunaviaApplication : Application() {
         LocalRepositories.open(this, clock)
     }
     internal val privatePhotos by lazy { PrivatePhotoStore(this) }
+    internal val fieldEncounters by lazy { FieldEncounterStore(this) }
     internal val privateVideos by lazy { PrivateVideoStore(this, privatePhotos) }
     internal val memoryVideos by lazy { MemoryVideos(privateVideos, repositories.videos, privatePhotos) }
     internal val localBackup by lazy { LocalBackupArchive(this, repositories.backup, privatePhotos, videos = privateVideos) }
     internal suspend fun restoreBackup(prepared: PreparedBackup): BackupPreview =
         kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) {
             val report = reminderPreferences.withBackup { localBackup.restore(prepared) }
+            runCatching { fieldEncounters.cleanAudio() }
             summaryNotifications.cancel()
             val scheduled = runCatching { reminderPreferences.reconcile(force = true) }.isSuccess
             localBackup.lastMessage = listOfNotNull("Ripristino completato: ${report.summary}.",
@@ -60,6 +62,7 @@ class FaunaviaApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            runCatching { fieldEncounters.cleanAudio() }
             try { reminderPreferences.reconcile() }
             catch (failure: Exception) { reminderRecoveryWarning(failure, "Cannot restore reminder; next app opening retries.") }
         }

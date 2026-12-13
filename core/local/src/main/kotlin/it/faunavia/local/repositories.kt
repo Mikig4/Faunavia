@@ -58,6 +58,28 @@ class LocalRepositories(
         }
     }
 
+    suspend fun fieldEntries() = read { dao.allEncounters() }
+    suspend fun encounters(memoryId: String) = read { dao.encounters(memoryId) }
+    suspend fun encounter(id: String) = read { dao.encounter(id) }
+    suspend fun audioPaths() = read { dao.allEncounters().mapNotNull { it.audioPath }.toSet() }
+    suspend fun labelEncounter(id: String, kind: EncounterKind) = write { check(dao.labelEncounter(id, kind.name) == 1) }
+
+    /** Publish the draft, its evidence and its private photo together. */
+    suspend fun saveEncounter(value: FieldEncounter, newDraft: UnidentifiedInput?, photo: ObservationPhoto?) = write {
+        value.validate()
+        if (newDraft != null) {
+            require(newDraft.id == value.draftId && dao.unidentified(newDraft.id) == null && dao.observation(newDraft.id) == null)
+            validateLink(newDraft.tripId, newDraft.outingId)
+            val now = Instant.ofEpochMilli(clock.nowEpochMillis())
+            dao.saveUnidentified(UnidentifiedDraft(newDraft, now, now).toRow())
+        }
+        if (photo != null) {
+            require(photo.observationId == (value.draftId ?: value.observationId))
+            if (value.draftId != null) dao.insertDraftPhoto(photo.toDraftRow()) else dao.insertPhoto(photo.toRow())
+        }
+        dao.insertEncounter(value)
+    }
+
     val dailyReminder: DailyReminderRepository = object : DailyReminderRepository {
         override suspend fun deliver(now: Instant, zone: ZoneId, post: (DailySummary) -> Boolean): ReminderDelivery =
             withContext(io + NonCancellable) {
@@ -159,7 +181,7 @@ class LocalRepositories(
             dao.saveTrip(stored.toRow())
         } }
         override suspend fun get(id: String): Trip? = read { dao.trip(id)?.toDomain() }
-        override suspend fun list(): List<Trip> = read { dao.trips().map { it.toDomain() }.sortedWith(compareBy(Trip::startsOn, Trip::id)) }
+        override suspend fun list(): List<Trip> = read { dao.trips().map { it.toDomain() }.sortedWith(compareByDescending(Trip::startsOn).thenByDescending(Trip::createdAt).thenBy(Trip::id)) }
         override suspend fun delete(id: String) { write { dao.deleteTrip(id) } }
         override suspend fun saveOuting(outing: Outing) { write {
             val trip = requireNotNull(dao.trip(outing.tripId)?.toDomain()) { "Trip does not exist." }
@@ -211,9 +233,11 @@ class LocalRepositories(
             val old = requireNotNull(dao.unidentified(draft.id)?.toDomain()) { "Draft does not exist or was already converted." }
             val photos = dao.draftPhotos(draft.id).map { it.toDomain() }
             val video = dao.draftVideo(draft.id)?.toDomain()
+            val encounters = dao.encounters(draft.id)
             dao.deleteUnidentified(draft.id)
             createObservation(draft, photos = photos, createdAt = old.createdAt).also {
                 video?.let { dao.saveVideo(it.toObservationRow()) }
+                encounters.forEach { item -> dao.insertEncounter(item.copy(draftId = null, observationId = draft.id)) }
             }
         }
     }

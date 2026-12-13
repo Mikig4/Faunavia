@@ -11,7 +11,7 @@ import java.io.IOException
 import java.io.OutputStream
 import java.util.UUID
 
-internal fun saveDigiscopingPhoto(resolver: ContentResolver, folder: Uri?, raw: Boolean, write: (OutputStream) -> Unit): String {
+internal fun saveDigiscopingPhoto(resolver: ContentResolver, folder: Uri?, raw: Boolean, write: (OutputStream) -> Unit): Uri {
     val extension = if (raw) "dng" else "jpg"
     val mime = if (raw) "image/x-adobe-dng" else "image/jpeg"
     val name = "Faunavia_${UUID.randomUUID()}.$extension"
@@ -34,7 +34,7 @@ internal fun saveDigiscopingPhoto(resolver: ContentResolver, folder: Uri?, raw: 
             val published = resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
             if (published != 1) throw IOException("Pubblicazione della foto non riuscita")
         }
-        return name
+        return uri
     } catch (failure: Exception) {
         try {
             if (Build.VERSION.SDK_INT >= 29) resolver.delete(uri, null, null) else DocumentsContract.deleteDocument(resolver, uri)

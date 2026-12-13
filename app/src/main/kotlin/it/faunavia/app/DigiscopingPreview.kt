@@ -34,6 +34,8 @@ internal class DigiscopingPreview(
     context: Context,
     private val choice: LensChoice,
     private val raw: Boolean,
+    private val optic: ScopeOptic,
+    private var compensation: Int,
     private val onEvent: (CameraEvent) -> Unit,
     private val onShutter: (ShutterState) -> Unit,
     private val onNotice: (String) -> Unit,
@@ -48,12 +50,17 @@ internal class DigiscopingPreview(
     private var bufferSize = preferredSize
     private var renderer: FusionRenderer? = null
     private var generation = 0
-    private val gate = SteadyShutter()
+    private val gate = SteadyShutter(optic)
+    private var eyepiece = EyepieceMeter()
+    private var spot: FramePoint? = null
+    private var lastMetered = 0L
+    private var alignmentHintShown = false
     private var camera: DigiscopingCamera? = null
     private var ready = false
     private var firstFrame = false
     private var disposed = false
     private var folder: Uri? = null
+    private var burst = false
     private var processing = false
     private var lastTimestamp = 0L
     private var lastArrival = 0L
@@ -82,8 +89,8 @@ internal class DigiscopingPreview(
     private val lostCheck = object : Runnable {
         override fun run() {
             val target = subject ?: return
-            val remaining = 450 - (SystemClock.uptimeMillis() - target.lastSeen)
-            if (remaining > 0) postDelayed(this, remaining)
+            val remaining = target.expiresAt - SystemClock.uptimeMillis()
+            if (remaining > 0) postDelayed(this, minOf(DigiscopingSubject.LOSS_MS, remaining))
             else clearSubject("Soggetto perso. Tocca per riagganciare.")
         }
     }
@@ -105,7 +112,7 @@ internal class DigiscopingPreview(
     init {
         keepScreenOn = true
         isClickable = true
-        contentDescription = "Tocca un soggetto per tenerlo stabile"
+        contentDescription = freeDescription
         addView(viewport, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER))
         viewport.addView(texture, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER))
         texture.scaleX = correction.scale
@@ -128,7 +135,7 @@ internal class DigiscopingPreview(
         p[0] -= viewport.left
         p[1] -= viewport.top
         if (p[0] !in 0f..viewport.width.toFloat() || p[1] !in 0f..viewport.height.toFloat()) return true
-        val existing = subject
+        val existing = selectedPoint()
         if (existing != null) {
             val shown = markerPosition(existing)
             if (abs(p[0] - shown[0]) <= markerRadius && abs(p[1] - shown[1]) <= markerRadius) {
@@ -147,17 +154,26 @@ internal class DigiscopingPreview(
         val pixels = IntArray(w * h)
         try { bitmap.getPixels(pixels, 0, w, 0, 0, w, h) } finally { bitmap.recycle() }
         luminance(pixels)
-        val picked = DigiscopingSubject.select(pixels, w, h, (p[0] * w / texture.width).roundToInt(),
-            (p[1] * h / texture.height).roundToInt(), correction.offset, SystemClock.uptimeMillis())
+        val x = (p[0] * w / texture.width).roundToInt()
+        val y = (p[1] * h / texture.height).roundToInt()
         clearSubject(null)
-        if (picked == null) {
-            onNotice("Tocca un dettaglio visibile del soggetto.")
+        if (!illuminatedTap(pixels, w, h, x, y)) {
+            meter(eyepiece.point, tap = false)
+            onNotice("Tocca dentro il cerchio illuminato.")
             return true
         }
-        subject = picked
-        renderer?.subjectSize = Size(w, h)
-        contentDescription = "Ricerca del soggetto selezionato"
-        postDelayed(lostCheck, 450)
+        val point = FramePoint(x.toFloat() / w, y.toFloat() / h)
+        spot = point
+        meter(point, tap = true)
+        subject = DigiscopingSubject.select(pixels, w, h, x, y, correction.offset, SystemClock.uptimeMillis())
+        if (subject == null) {
+            contentDescription = "Zona di misura selezionata"
+            onNotice("Punto selezionato. Per seguirlo, tocca un dettaglio nitido.")
+        } else {
+            renderer?.subjectSize = Size(w, h)
+            contentDescription = "Ricerca del soggetto selezionato"
+            postDelayed(lostCheck, DigiscopingSubject.LOSS_MS)
+        }
         invalidate()
         return true
     }
@@ -172,8 +188,17 @@ internal class DigiscopingPreview(
         }
     }
 
-    private fun markerPosition(target: DigiscopingSubject): FloatArray {
-        val point = floatArrayOf(target.position.x * texture.width / target.width, target.position.y * texture.height / target.height)
+    private fun selectedPoint(): FramePoint? = subject?.let {
+        FramePoint(it.position.x / it.width, it.position.y / it.height)
+    } ?: spot
+
+    private fun meter(point: FramePoint, tap: Boolean) {
+        lastMetered = SystemClock.uptimeMillis()
+        camera?.meter(point.rotated(-lens.sensorRotation), tap)
+    }
+
+    private fun markerPosition(target: FramePoint): FloatArray {
+        val point = floatArrayOf(target.x * texture.width, target.y * texture.height)
         texture.matrix.mapPoints(point)
         point[0] += texture.left
         point[1] += texture.top
@@ -182,7 +207,7 @@ internal class DigiscopingPreview(
 
     override fun dispatchDraw(canvas: Canvas) {
         super.dispatchDraw(canvas)
-        val target = subject ?: return
+        val target = selectedPoint() ?: return
         val (x, y) = markerPosition(target)
         val r = markerRadius
         canvas.withTranslation(viewport.left.toFloat(), viewport.top.toFloat()) {
@@ -190,7 +215,7 @@ internal class DigiscopingPreview(
             marker.color = Color.BLACK
             marker.strokeWidth = 3f * resources.displayMetrics.density
             drawRoundRect(x - r, y - r, x + r, y + r, 4f, 4f, marker)
-            marker.color = if (target.confirmed) Color.rgb(224, 238, 175) else Color.WHITE
+            marker.color = if (subject?.confirmed == true) Color.rgb(224, 238, 175) else Color.WHITE
             marker.strokeWidth = resources.displayMetrics.density * 1.5f
             drawRoundRect(x - r, y - r, x + r, y + r, 4f, 4f, marker)
         }
@@ -199,12 +224,16 @@ internal class DigiscopingPreview(
     private fun clearSubject(notice: String?) {
         removeCallbacks(lostCheck)
         subject = null
+        spot = null
         renderer?.subjectSize = null
         previous = null
         if (gate.state == ShutterState.WAITING || gate.state == ShutterState.TIMED_OUT) stopWaiting()
-        contentDescription = "Tocca un soggetto per tenerlo stabile"
+        contentDescription = freeDescription
         invalidate()
-        if (notice != null) onNotice(notice)
+        if (notice != null) {
+            meter(eyepiece.point, tap = false)
+            onNotice(notice)
+        }
     }
 
     override fun onSensorChanged(event: SensorEvent) {
@@ -248,7 +277,7 @@ internal class DigiscopingPreview(
         bufferSize = size
         requestLayout()
         lateinit var controller: DigiscopingCamera
-        controller = DigiscopingCamera(context, lens, raw, choice.zoom, unsupported = {
+        controller = DigiscopingCamera(context, lens, raw, choice.zoom, size.width.toFloat() / size.height, optic, compensation, unsupported = {
             if (camera === controller) {
                 if (size != baseline) restart(surface, baseline, enhanced)
                 else if (enhanced) directPreview(surface)
@@ -260,7 +289,18 @@ internal class DigiscopingPreview(
         }) { event ->
             when (event) {
                 CameraEvent.Ready -> { ready = true; if (firstFrame) onEvent(event) }
-                CameraEvent.Saved, CameraEvent.SaveError -> { gate.reset(); onShutter(gate.state); onEvent(event) }
+                is CameraEvent.Focus, is CameraEvent.Metering -> onEvent(event)
+                is CameraEvent.Saved, CameraEvent.SaveError -> {
+                    subject?.let {
+                        it.resumeAfterCapture(SystemClock.uptimeMillis())
+                        contentDescription = "Ricerca del soggetto selezionato"
+                        postDelayed(lostCheck, DigiscopingSubject.LOSS_MS)
+                        invalidate()
+                    }
+                    gate.reset()
+                    onShutter(gate.state)
+                    onEvent(event)
+                }
                 is CameraEvent.Failed -> { removeCallbacks(startupTimeout); ready = false; stopWaiting(); onEvent(event) }
                 is CameraEvent.Tracking -> Unit
             }
@@ -310,7 +350,7 @@ internal class DigiscopingPreview(
         if (pipeline != null && measurement == null) return
         val arrival = measurement?.arrival ?: SystemClock.uptimeMillis()
         val stamp = measurement?.stamp ?: surface.timestamp
-        if (!ready || processing || stamp <= lastTimestamp || disposed) return
+        if (!ready || processing || stamp <= lastTimestamp || disposed || gate.state == ShutterState.CAPTURING) return
         if (measurement == null && arrival - lastArrival < 25) return
         val dt = (stamp - lastTimestamp) / 1_000_000
         val gap = arrival - lastArrival
@@ -340,7 +380,7 @@ internal class DigiscopingPreview(
             if (selected != null && (pixels == null || measurement.width != w || measurement.height != h)) return
         }
         val continuous = dt in 1..120 && gap <= 120
-        fun applyMotion(delta: ImageShift?, match: ImageShift?) {
+        fun applyMotion(delta: ImageShift?, match: ImageShift?, field: FramePoint?) {
             if (active !== camera || disposed) return
             processing = false
             if (selected !== subject) return
@@ -352,19 +392,32 @@ internal class DigiscopingPreview(
             val fresh = now - arrival <= 100
             val turnSpeed = if (SystemClock.elapsedRealtimeNanos() - gyroAt in 0..150_000_000L) hypot(gyroX, gyroY) else 0f
             val shift = if (selected == null) {
+                if (spot == null && fresh && gate.state == ShutterState.READY && eyepiece.update(field)) {
+                    meter(eyepiece.point, tap = false)
+                    if (!alignmentHintShown && eyepiece.point != frameCenter) {
+                        alignmentHintShown = true
+                        onNotice("Centra il cerchio spostando il telefono sull’oculare.")
+                    }
+                }
                 val scene = delta.takeIf { fresh }
                 movePreview(correction.free(scene, dt, w, h, turning = turnSpeed > 0.12f))
                 scene
             } else {
-                val measured = match.takeIf { fresh }
                 val wasConfirmed = selected.confirmed
-                val motion = selected.observe(measured, arrival, continuous)
-                if (measured != null) {
+                val motion = selected.observe(match, arrival, continuous, now - arrival)
+                if (selected.confirmed) {
                     if (selected.leavingFrame(now, correction.margin, turning = turnSpeed > 0.20f)) {
                         clearSubject("Inquadratura libera.")
                         return
                     }
                     movePreview(correction.hold(selected.desiredOffset))
+                    val last = spot
+                    val point = selectedPoint()
+                    if (last != null && point != null && now - lastMetered >= 350 &&
+                        hypot(last.x - point.x, last.y - point.y) >= .055f && gate.state != ShutterState.CAPTURING) {
+                        spot = point
+                        meter(point, tap = false)
+                    }
                 } else {
                     movePreview(correction.free(null, dt, w, h, turning = true))
                 }
@@ -384,7 +437,7 @@ internal class DigiscopingPreview(
             if (gate.state == ShutterState.WAITING) {
                 gate.tick(now)
                 val consecutive = selected != null || measurement == null || abs(dt - measurement.dt) <= 1
-                gate.sample(arrival, shift.takeIf { continuous && consecutive }, dt, active.exposureMs)
+                gate.sample(arrival, shift.takeIf { continuous && consecutive }, dt, active.exposureMs, active.readiness)
                 if (gate.state != ShutterState.WAITING) {
                     onShutter(gate.state)
                     if (gate.state == ShutterState.CAPTURING) takePhoto()
@@ -392,7 +445,7 @@ internal class DigiscopingPreview(
             }
         }
         if (measurement != null && selected == null) {
-            applyMotion(measurement.scene, null)
+            applyMotion(measurement.scene, null, measurement.eyepiece)
             return
         }
         val tracker = detector
@@ -401,7 +454,8 @@ internal class DigiscopingPreview(
             if (measurement == null && pixels != null) luminance(pixels)
             val match = if (selected != null && near != null && pixels != null) selected.locate(pixels, near) else null
             val scene = if (selected == null && old != null && pixels != null && continuous) tracker?.motion(old, pixels) else null
-            main.post { applyMotion(scene, match) }
+            val field = if (selected == null && pixels != null) eyepieceCenter(pixels, w, h) else null
+            main.post { applyMotion(scene, match, field) }
         }
     }
 
@@ -418,17 +472,28 @@ internal class DigiscopingPreview(
         texture.translationY = dy
     }
 
-    fun arm(destination: Uri?) {
+    fun toggleFocus() { camera?.toggleFocus() }
+
+    fun compensate(steps: Int) {
+        if (steps == compensation) return
+        compensation = steps
+        camera?.compensate(steps)
+    }
+
+    fun arm(destination: Uri?, burstMode: Boolean = false) {
         if (!ready || !firstFrame || gate.state == ShutterState.CAPTURING) return
         folder = destination
+        burst = burstMode
+        camera?.prepareShutter()
         gate.arm(SystemClock.uptimeMillis(), subject = subject != null)
         onShutter(gate.state)
         removeCallbacks(deadline)
-        if (subject == null) postDelayed(deadline, 2000)
+        postDelayed(deadline, gate.timeoutMs)
     }
 
     fun force() {
         if (gate.state != ShutterState.TIMED_OUT) return
+        if (subject?.confirmed == false) { clearSubject("Soggetto perso. Tocca per riagganciare."); return }
         gate.force()
         onShutter(gate.state)
         takePhoto()
@@ -436,7 +501,11 @@ internal class DigiscopingPreview(
 
     private fun takePhoto() {
         removeCallbacks(deadline)
-        camera?.capture((lens.sensorRotation - displayDegrees + 360) % 360, folder)
+        removeCallbacks(lostCheck)
+        val point = selectedPoint() ?: eyepiece.point.takeUnless { it == frameCenter }
+        val area = point?.rotated(-lens.sensorRotation)
+            ?.toStill(bufferSize.width.toFloat() / bufferSize.height, stillSize.width.toFloat() / stillSize.height)
+        camera?.capture((lens.sensorRotation - displayDegrees + 360) % 360, folder, burst, area)
     }
 
     fun stopWaiting() {
@@ -471,10 +540,15 @@ internal class DigiscopingPreview(
         lastArrival = 0
         sampleBitmap = null
         correction = PreviewCorrection(choice.ratio)
+        eyepiece = EyepieceMeter()
         texture.translationX = 0f
         texture.translationY = 0f
         gate.reset()
     }
 
     fun dispose() { disposed = true; keepScreenOn = false; releaseCamera() }
+
+    private companion object {
+        const val freeDescription = "Tocca il soggetto per regolare fuoco e luce"
+    }
 }

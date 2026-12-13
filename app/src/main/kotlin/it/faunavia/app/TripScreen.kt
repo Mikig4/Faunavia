@@ -1,9 +1,10 @@
 package it.faunavia.app
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -11,11 +12,9 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import it.faunavia.domain.*
 import it.faunavia.exploration.*
@@ -141,6 +140,7 @@ internal fun TripsScreen(
                     selected?.let { repository.places(it.id) }.orEmpty(), selected?.let { repository.results(it.id) }.orEmpty())
             }
         }.onSuccess { (list, details) ->
+            if (selectedId.isNotEmpty() && list.none { it.id == selectedId }) selectedId = ""
             trips = list; outings = details.first; places = details.second; savedResults = details.third
             if (outingId.isNotEmpty() && outings.none { it.id == outingId }) outingId = ""
             if (trips.firstOrNull { it.id == selectedId }?.stages?.none { it.id == stageId } != false) stageId = null
@@ -188,10 +188,19 @@ internal fun TripsScreen(
     }
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).testTag("screen-trips")) {
-        Box(Modifier.fillMaxWidth().height(104.dp).background(MaterialTheme.colorScheme.primary).padding(horizontal = 24.dp), contentAlignment = Alignment.CenterStart) {
-            Column {
-                Text("Faunavia", color = MaterialTheme.colorScheme.onPrimary, fontSize = 16.sp)
-                Text("Viaggi", color = MaterialTheme.colorScheme.onPrimary, fontSize = 30.sp, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("screen-title-trips"))
+        val overview = selectedId.isEmpty() && tripEditor == null && outingEditor == null && !stageEditor
+        if (!overview) FaunaviaHeader("Viaggi", "screen-title-trips")
+        val listState = rememberSaveable(selectedId, saver = LazyListState.Saver) { LazyListState() }
+        fun closeDetail() {
+            selectedId = ""; outingId = ""; stageId = null; deleting = null
+            analysisState.clear()
+        }
+        BackHandler(enabled = !overview && !discoveryOpen && !busy) {
+            when {
+                stageEditor -> stageEditor = false
+                tripEditor != null -> tripEditor = null
+                outingEditor != null -> outingEditor = null
+                else -> closeDetail()
             }
         }
         when {
@@ -211,22 +220,42 @@ internal fun TripsScreen(
                 geocoder, now, idFactory, busy, onCancel = { outingEditor = null }, onSave = { changed -> action {
                     repository.saveOuting(changed); outingId = changed.id; outingEditor = null; refresh++
                 } }, onImportRoute = onImportRoute)
-            else -> LazyColumn(Modifier.fillMaxWidth().weight(1f).testTag("trip-content"), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                item {
-                    Button(onClick = { tripEditor = "new" }, enabled = !busy, modifier = Modifier.testTag("trip-new")) { Text("Nuovo viaggio") }
-                    DigiscopingButton()
-                    Text("Scegli destinazione e date; partenza e percorso sono facoltativi. Ritrovi qui animali documentati e ricordi del viaggio.", color = TripMuted)
-                    onExplore?.let { TextButton(onClick = it, modifier = Modifier.testTag("trip-explore")) { Text("Esplora senza salvare un viaggio") } }
-                }
-                if (loading) item { Text("Caricamento dei viaggi…", color = TripMuted, modifier = Modifier.testTag("trip-loading")) }
-                if (!loading && trips.isEmpty()) item { Text("Crea il tuo primo viaggio con destinazione e date. Puoi aggiungere il percorso anche in seguito.", color = TripMuted, modifier = Modifier.testTag("trip-empty")) }
-                items(trips, key = { it.id }) { saved ->
-                    OutlinedButton(onClick = { selectedId = saved.id; outingId = ""; stageId = null; analysisState.clear() }, modifier = Modifier.fillMaxWidth().testTag("trip-select-${saved.id}")) {
-                        Column(Modifier.fillMaxWidth()) { Text(saved.name, fontWeight = FontWeight.Bold); Text("${saved.destination.name} · ${saved.startsOn} → ${saved.endsOn}") }
+            else -> LazyColumn(Modifier.fillMaxWidth().weight(1f).testTag("trip-content"), state = listState,
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (overview) {
+                    item { TripCover(!busy) { tripEditor = "new" } }
+                    item { Text("I tuoi viaggi", Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge) }
+                    if (!loading && trips.isEmpty() && error == null) item {
+                        Text("Ancora nessun viaggio salvato.", color = TripMuted, modifier = Modifier.testTag("trip-empty"))
+                    }
+                    items(trips, key = { it.id }) { saved ->
+                        TripListRow(saved) { selectedId = saved.id; outingId = ""; stageId = null; analysisState.clear() }
+                    }
+                    item {
+                        HorizontalDivider(Modifier.padding(vertical = 10.dp), color = FaunaviaColors.Rule)
+                        Text("Sul campo", style = MaterialTheme.typography.titleLarge)
+                        onExplore?.let { FieldAction(FieldIcon.Compass, "Esplora una zona", "trip-explore", it) }
+                        DigiscopingButton(asRow = true)
+                        onImportRoute?.let { FieldAction(FieldIcon.Map, "Importa percorso", "trip-import-route", it) }
+                    }
+                } else item {
+                    TextButton(onClick = ::closeDetail) {
+                        FieldGlyph(FieldIcon.Back, modifier = Modifier.size(16.dp))
+                        Text("Tutti i viaggi")
                     }
                 }
+                if (loading) item { Text("Caricamento…", color = TripMuted, modifier = Modifier.testTag("trip-loading")) }
                 (error ?: analysisState.error.value)?.let { item { Text(it, color = TripError, modifier = Modifier.testTag("trip-error")); OutlinedButton(onClick = { refresh++ }) { Text("Riprova lettura") } } }
                 if (trip != null && analysisTrip != null) {
+                    item {
+                        Text(trip.name, color = TripInk, style = MaterialTheme.typography.titleLarge, modifier = Modifier.testTag("trip-detail"))
+                        Text("${trip.destination.name} · ${trip.startsOn} → ${trip.endsOn}", color = TripMuted)
+                        val destination = FieldDestination(trip.id, outing?.id, null)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            DigiscopingButton(destination = destination)
+                            ListenButton(destination)
+                        }
+                    }
                     if (trip.departure != null) item {
                         Text("Tappe e giorni", color = TripInk, fontWeight = FontWeight.Bold)
                         Button(onClick = { stageEditor = true }, enabled = !busy,
@@ -243,8 +272,6 @@ internal fun TripsScreen(
                         }
                     }
                     item {
-                        Text(trip.name, color = TripInk, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("trip-detail"))
-                        Text("${trip.destination.name} · ${trip.startsOn} → ${trip.endsOn} · ${trip.radiusMeters / 1_000} km", color = TripMuted)
                         val departurePlace = analysisTrip.departure
                         if (departurePlace != null) {
                             Text("${departurePlace.name} → ${analysisTrip.destination.name}", color = TripInk)
@@ -267,13 +294,13 @@ internal fun TripsScreen(
                                 failureMessage = { "Ricerca non riuscita. Riprova: i risultati salvati sono conservati." }) {
                                 explorer.explore(route, period, RouteAnalysisConfig(corridorRadiusMeters = trip.radiusMeters), refresh = true)
                             }
-                        }, enabled = !busy, modifier = Modifier.testTag("trip-analyze")) { Text(if (busy) "Ricerca in corso…" else "Cerca animali per queste date") }
+                        }, enabled = !busy, modifier = Modifier.testTag("trip-analyze")) { Text(if (busy) "Ricerca in corso…" else "Cerca animali") }
                         OutlinedButton(onClick = { memories = true }, modifier = Modifier.testTag("trip-diary")) { Text("Diario del viaggio") }
                         Button(onClick = { prefill = DiaryPrefill(tripId = trip.id, outingId = outing?.id) }, modifier = Modifier.testTag("trip-new-observation")) { Text("Aggiungi avvistamento") }
-                        Text("Gruppi di interesse: ${trip.interests.joinToString { interestLabel(it) }.ifBlank { "tutti" }}. Se manca la classificazione del provider, scegli i risultati manualmente.", color = TripMuted)
+                        Text("Interessi: ${trip.interests.joinToString { interestLabel(it) }.ifBlank { "tutti" }}.", color = TripMuted)
                         Text(if (trip.route != null && outing == null)
-                            "Copertura: corridoio attorno al tracciato scelto; non copre l’intero territorio. Le osservazioni storiche non garantiscono nuovi avvistamenti."
-                            else "Copertura: campione attorno al luogo confermato, massimo 20 km; non copre l’intero territorio. Un luogo ricercabile può avere dati naturalistici insufficienti.", color = TripMuted, modifier = Modifier.testTag("trip-coverage"))
+                            "Il corridoio non copre l’intero territorio. I dati sono storici."
+                            else "Analisi su un campione attorno al luogo confermato, entro 20 km: non copre l’intero territorio.", color = TripMuted, modifier = Modifier.testTag("trip-coverage"))
                         OutlinedButton(onClick = { tripEditor = trip.id }, enabled = !busy, modifier = Modifier.testTag("trip-edit")) { Text("Modifica viaggio") }
                         OutlinedButton(onClick = { deleting = "trip" }, enabled = !busy, modifier = Modifier.testTag("trip-delete")) { Text("Elimina viaggio") }
                         if (deleting == "trip") {
@@ -322,7 +349,7 @@ internal fun TripsScreen(
                         } }, enabled = !busy, modifier = Modifier.testTag("trip-save-place")) { Text("Salva questo luogo") }
                         Button(onClick = { prefill = DiaryPrefill(tripId = trip.id, outingId = outing?.id, unidentified = true) }, modifier = Modifier.testTag("trip-new-draft")) { Text("Ricordo da identificare") }
                         if (outing != null) MapsLinkButton(outing.place.center, "outing-maps", openMap)
-                        Text("I risultati salvati conservano la data e le fonti. Modificare il viaggio richiede un ricalcolo esplicito.", color = TripMuted)
+                        Text("Ricalcola dopo aver modificato il viaggio.", color = TripMuted)
                     }
                     if (places.isNotEmpty()) item { Text("Luoghi salvati", color = TripInk, fontWeight = FontWeight.Bold) }
                     items(places, key = { "place-${it.id}" }) { saved ->
@@ -376,9 +403,7 @@ internal fun TripsScreen(
                         }
                     }
                 }
-                item {
-                    onImportRoute?.let { TextButton(onClick = it, modifier = Modifier.testTag("trip-import-route")) { Text("Importa un percorso (facoltativo)") } }
-                }
+
             }
         }
         if (tripEditor != null || outingEditor != null || stageEditor) error?.let { Text(it, color = TripError, modifier = Modifier.padding(16.dp).testTag("trip-error")) }
@@ -471,20 +496,20 @@ private fun ColumnScope.TripForm(initial: Trip?, geocoder: PlaceSearch, now: () 
     LazyColumn(Modifier.fillMaxWidth().weight(1f).testTag("trip-editor"), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { Text(if (initial == null) "Nuovo viaggio" else "Modifica viaggio", color = TripInk, fontWeight = FontWeight.Bold) }
         if (!hasStages) item {
-            Text("Bastano destinazione confermata e date valide. Partenza e percorso sono facoltativi: senza tracciato la ricerca usa l’area della destinazione.",
+            Text("Scegli destinazione e date. Partenza e percorso sono facoltativi.",
                 color = TripMuted, modifier = Modifier.testTag("trip-route-optional"))
         }
         if (hasStages) item { Text("${departure?.name} → ${place?.name}. Per modificare località e percorsi usa Organizza tappe nel viaggio.", color = TripMuted) }
-        if (!hasStages) item { ConfirmedPlaceForm("trip-departure", departure, geocoder, now, title = "partenza", onConfirmed = {
-            if (departure?.center != it.center) { selectedRoute = null; choices = emptyList(); generation++; routeError = null }
-            departure = it
-        }) }
         if (!hasStages) item { ConfirmedPlaceForm("trip", place, geocoder, now, title = "destinazione", onConfirmed = {
             if (place?.center != it.center) { selectedRoute = null; choices = emptyList(); generation++; routeError = null }
             place = it
         }) }
         item { OutlinedTextField(startsOn, { startsOn = it }, Modifier.fillMaxWidth().testTag("trip-start"), label = { Text("Dal (AAAA-MM-GG)") }, singleLine = true) }
         item { OutlinedTextField(endsOn, { endsOn = it }, Modifier.fillMaxWidth().testTag("trip-end"), label = { Text("Al (AAAA-MM-GG, massimo un anno)") }, singleLine = true) }
+        if (!hasStages) item { ConfirmedPlaceForm("trip-departure", departure, geocoder, now, title = "partenza", onConfirmed = {
+            if (departure?.center != it.center) { selectedRoute = null; choices = emptyList(); generation++; routeError = null }
+            departure = it
+        }) }
         if (!hasStages) item {
             Text("Percorso in auto (facoltativo)", color = TripInk, fontWeight = FontWeight.Bold)
             Button(onClick = {

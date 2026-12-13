@@ -3,6 +3,9 @@ package it.faunavia.app
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import androidx.compose.ui.unit.IntSize
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import androidx.core.content.edit
 import it.faunavia.exploration.FAUNAVIA_HTTP_USER_AGENT
 import it.faunavia.exploration.SpeciesMetadataCache
@@ -30,19 +33,53 @@ internal class SharedPreferencesSpeciesMetadataCache(context: Context) : Species
     }
 }
 
-internal interface SpeciesMapImageLoader { fun load(url: String): Bitmap }
+internal interface SpeciesMapImageLoader {
+    fun load(url: String): Bitmap
+    suspend fun loadPhoto(url: String, viewport: IntSize): Bitmap = load(url)
+}
 
-internal class CommonsMapImageLoader(context: Context) : SpeciesMapImageLoader {
+internal class CommonsMapImageLoader(private val context: Context) : SpeciesMapImageLoader {
     private val client = OkHttpClient.Builder().cache(Cache(File(context.cacheDir, "species-map-images"), 32L * 1024 * 1024))
         .connectTimeout(5, TimeUnit.SECONDS).readTimeout(15, TimeUnit.SECONDS).followRedirects(false).build()
 
-    override fun load(url: String): Bitmap {
+    private fun response(url: String): okhttp3.Response {
         require(safeCommonsMedia(url)) { "Map media origin is not permitted" }
         val request = Request.Builder().url(url).header("User-Agent", FAUNAVIA_HTTP_USER_AGENT).build()
-        val response = try { client.newCall(request).execute() } catch (_: IOException) {
+        return try { client.newCall(request).execute() } catch (_: IOException) {
             client.newCall(request.newBuilder().cacheControl(CacheControl.FORCE_CACHE).build()).execute()
         }
-        val bytes = response.use {
+    }
+
+    override suspend fun loadPhoto(url: String, viewport: IntSize): Bitmap {
+        val temp = File.createTempFile("species-photo-", ".media", context.cacheDir)
+        try {
+            response(url).use { result ->
+                val body = result.body ?: throw IOException("Missing photograph")
+                if (!result.isSuccessful || body.contentType()?.type != "image" || body.contentLength() > PrivatePhotoStore.MAX_INPUT_BYTES)
+                    throw IOException("Photograph unavailable")
+                body.byteStream().use { input -> temp.outputStream().use { output ->
+                    val buffer = ByteArray(16_384)
+                    var total = 0L
+                    while (true) {
+                        currentCoroutineContext().ensureActive()
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        total += count
+                        if (total > PrivatePhotoStore.MAX_INPUT_BYTES) throw IOException("Photograph too large")
+                        output.write(buffer, 0, count)
+                    }
+                } }
+            }
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(temp.path, bounds)
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0 ||
+                bounds.outWidth.toLong() * bounds.outHeight > PrivatePhotoStore.MAX_PIXELS) throw IOException("Invalid photograph")
+            return renderPhoto(temp, viewport)
+        } finally { temp.delete() }
+    }
+
+    override fun load(url: String): Bitmap {
+        val bytes = response(url).use {
             if (!it.isSuccessful) throw IOException("Map image unavailable")
             val body = it.body ?: throw IOException("Missing map image")
             if (body.contentLength() > 4L * 1024 * 1024) throw IOException("Map image too large")

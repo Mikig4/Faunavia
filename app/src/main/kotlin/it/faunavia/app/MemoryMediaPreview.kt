@@ -2,8 +2,6 @@ package it.faunavia.app
 
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
-import android.os.Build
-import androidx.core.graphics.scale
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -30,7 +28,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private data class MemoryCover(val bitmap: Bitmap?, val video: Boolean = false)
+private data class MemoryCover(val photo: File? = null, val video: Bitmap? = null)
 
 /** Decode only a visible row's first gallery photo, or the saved video's opening frame. */
 @Composable
@@ -41,24 +39,27 @@ internal fun MemoryMediaPreview(memoryId: String, manager: MemoryPhotos, refresh
         value = withContext(Dispatchers.IO) {
             try {
                 val photo = manager.list(memoryId).firstOrNull()
-                if (photo != null) MemoryCover(manager.store.load(photo, thumbnail = true))
+                if (photo != null) MemoryCover(photo = manager.store.verifiedFile(photo))
                 else manager.videos?.let { videos ->
-                    videos.get(memoryId)?.let { video -> MemoryCover(videoCover(videos.store.file(video.relativePath)), video = true) }
+                    videos.get(memoryId)?.let { video -> MemoryCover(video = videoCover(videos.store.file(video.relativePath))) }
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { MemoryCover(null) }
+            catch (_: Exception) { MemoryCover() }
         }
     }
     val preview = cover ?: return
     Box(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small)
         .clickable(role = Role.Button, onClickLabel = openLabel, onClick = onOpen)
         .testTag("diary-media-$memoryId")) {
-        val bitmap = preview.bitmap
-        if (bitmap != null) {
-            Image(bitmap.asImageBitmap(), if (preview.video) "Anteprima video del ricordo" else "Prima foto del ricordo",
-                contentScale = ContentScale.Crop, modifier = Modifier.fillMaxWidth().height(180.dp)
+        val frame = preview.video
+        if (preview.photo != null) {
+            OriginalPhoto(preview.photo, "Prima foto del ricordo", "diary-media-image-$memoryId",
+                "diary-media-unavailable-$memoryId", Modifier.fillMaxWidth().height(200.dp))
+        } else if (frame != null) {
+            Image(frame.asImageBitmap(), "Anteprima video del ricordo",
+                contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().height(200.dp)
                     .testTag("diary-media-image-$memoryId"))
-            if (preview.video) Text("▶ Video", color = Color.White,
+            Text("▶ Video", color = Color.White,
                 modifier = Modifier.align(Alignment.BottomStart).background(Color.Black.copy(alpha = 0.75f)).padding(8.dp)
                     .testTag("diary-media-video-$memoryId"))
         } else Text("Anteprima non disponibile · $openLabel", color = FaunaviaColors.Muted,
@@ -70,13 +71,6 @@ private fun videoCover(file: File): Bitmap? {
     val reader = MediaMetadataRetriever()
     try {
         reader.setDataSource(file.absolutePath)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-            return reader.getScaledFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST, 640, 640)
-        }
-        val frame = reader.getFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST) ?: return null
-        val scale = 640f / maxOf(frame.width, frame.height)
-        if (scale >= 1f) return frame
-        return frame.scale((frame.width * scale).toInt().coerceAtLeast(1),
-            (frame.height * scale).toInt().coerceAtLeast(1)).also { if (it !== frame) frame.recycle() }
+        return reader.getFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST)
     } finally { reader.release() }
 }

@@ -11,6 +11,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
 import org.json.JSONObject
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -36,12 +37,19 @@ class HomeGoldenTest {
             assertEquals(sample.getString("argb"), actual)
         }
 
+        val cover = composeRule.onNodeWithTag("trip-cover").captureToImage().toPixelMap()
+        var plumage = 0
+        for (x in cover.width / 2 until cover.width step 4) for (y in 0 until cover.height step 4) {
+            val color = cover[x, y]
+            if (color.red > 0.6f && color.red > color.blue + 0.35f && color.green < color.red) plumage++
+        }
+        assertTrue("The journal cover includes the kingfisher", plumage > 16)
         val outputPath = InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")
         val outputDirectory = (outputPath?.let(::File) ?: File(
             InstrumentationRegistry.getInstrumentation().targetContext.filesDir, "golden-output",
         )).apply { mkdirs() }
         File(outputDirectory, "home-actual.png").outputStream().use { stream ->
-            image.asAndroidBitmap().compress(android.graphics.Bitmap.CompressFormat.PNG, 100, stream)
+            composeRule.onNodeWithTag("app-root").captureToImage().asAndroidBitmap().compress(android.graphics.Bitmap.CompressFormat.PNG, 100, stream)
         }
     }
 

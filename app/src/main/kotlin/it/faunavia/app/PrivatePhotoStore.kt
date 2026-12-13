@@ -45,7 +45,7 @@ internal class PrivatePhotoStore(
     companion object {
         const val MAX_INPUT_BYTES = 32L * 1024 * 1024
         private const val MAX_DNG_BYTES = 128L * 1024 * 1024
-        const val MAX_EDGE = 2048
+        const val MAX_PIXELS = 100_000_000L
         const val THUMB_EDGE = 320
         private const val OUTPUT_RESERVE_BYTES = 16L * 1024 * 1024
         private const val ORPHAN_GRACE_MILLIS = 24L * 60 * 60 * 1000
@@ -114,9 +114,12 @@ internal class PrivatePhotoStore(
             val orientation = exif?.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)?.coerceIn(1, 8)
                 ?: ExifInterface.ORIENTATION_NORMAL
             rotated = Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, orientationMatrix(orientation), true)
-            flattened = createBitmap(rotated.width, rotated.height)
-            Canvas(flattened).apply { drawColor(Color.WHITE); drawBitmap(rotated, 0f, 0f, null) }
-            encode(flattened, image, 85)
+            if (rotated !== decoded) decoded.recycle()
+            flattened = if (rotated.hasAlpha()) createBitmap(rotated.width, rotated.height).also {
+                Canvas(it).apply { drawColor(Color.WHITE); drawBitmap(rotated, 0f, 0f, null) }
+            } else rotated
+            encode(flattened, image, 95)
+            if (image.length() > MAX_INPUT_BYTES) throw PhotoFailure("La copia privata supera 32 MB. Scegli un’altra foto.")
             val factor = minOf(1.0, THUMB_EDGE.toDouble() / maxOf(flattened.width, flattened.height))
             preview = flattened.scale(maxOf(1, (flattened.width * factor).toInt()),
                 maxOf(1, (flattened.height * factor).toInt()))
@@ -168,10 +171,8 @@ internal class PrivatePhotoStore(
     private fun decodePhoto(decode: (BitmapFactory.Options) -> Bitmap?): Bitmap? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         decode(bounds)
-        if (bounds.outWidth <= 0 || bounds.outHeight <= 0 || bounds.outWidth.toLong() * bounds.outHeight > 100_000_000L) return null
-        var sample = 1
-        while ((maxOf(bounds.outWidth, bounds.outHeight).toLong() + sample - 1) / sample > MAX_EDGE) sample *= 2
-        return decode(BitmapFactory.Options().apply { inSampleSize = sample; inPreferredConfig = Bitmap.Config.ARGB_8888 })
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0 || bounds.outWidth.toLong() * bounds.outHeight > MAX_PIXELS) return null
+        return decode(BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.ARGB_8888 })
     }
 
     private fun encode(bitmap: Bitmap, destination: File, quality: Int) {
@@ -181,16 +182,20 @@ internal class PrivatePhotoStore(
         }
     }
 
-    fun load(photo: ObservationPhoto, thumbnail: Boolean): Bitmap? {
+    fun verifiedFile(photo: ObservationPhoto): File? {
         val original = file(photo.relativePath)
         if (!original.isFile || original.length() != photo.byteSize || hash(original) != photo.sha256) return null
+        return original
+    }
+
+    fun load(photo: ObservationPhoto, thumbnail: Boolean): Bitmap? {
+        val original = verifiedFile(photo) ?: return null
         val target = if (thumbnail) photo.thumbnailPath?.let(::file)?.takeIf { it.isFile } ?: original else original
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(target.absolutePath, bounds)
         if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
         var sample = 1
-        val edge = if (thumbnail) THUMB_EDGE else MAX_EDGE
-        while ((maxOf(bounds.outWidth, bounds.outHeight).toLong() + sample - 1) / sample > edge) sample *= 2
+        while (thumbnail && (maxOf(bounds.outWidth, bounds.outHeight).toLong() + sample - 1) / sample > THUMB_EDGE) sample *= 2
         return BitmapFactory.decodeFile(target.absolutePath, BitmapFactory.Options().apply { inSampleSize = sample })
     }
 
@@ -250,6 +255,7 @@ internal class MemoryPhotos(
     private val diary: DiaryRepository,
     private val drafts: UnidentifiedRepository?,
     val videos: MemoryVideos? = null,
+    val field: FieldEncounterStore? = null,
 ) {
     suspend fun list(id: String): List<ObservationPhoto> =
         if (diary.get(id) != null) diary.photos(id) else drafts?.photos(id).orEmpty()
@@ -291,10 +297,12 @@ internal class MemoryPhotos(
             store.mutex.withLock {
                 if (generation != store.restoreGeneration) throw PhotoFailure("I dati sono stati ripristinati. Apri di nuovo il ricordo.")
                 val video = videos?.get(id)
+                val audio = field?.audioFiles(id).orEmpty()
                 val removed = if (identified) diary.delete(id) else requireNotNull(drafts).deleteWithPhotos(id)
                 val photosCleaned = removed.map { store.delete(it) }.all { it }
                 val videoCleaned = video?.let { requireNotNull(videos).store.delete(it) } ?: true
-                photosCleaned && videoCleaned
+                val callsCleaned = audio.map { !it.exists() || it.delete() }.all { it }
+                photosCleaned && videoCleaned && callsCleaned
             }
         }
     }

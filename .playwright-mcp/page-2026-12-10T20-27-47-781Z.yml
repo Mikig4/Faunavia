@@ -1,0 +1,650 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e4]:
+      - navigation [ref=e5]:
+        - list [ref=e6]:
+          - listitem [ref=e7]:
+            - link "Modelli auto" [ref=e8] [cursor=pointer]:
+              - /url: https://www.subito.it/schede-auto/
+          - listitem [ref=e9]:
+            - text: "|"
+            - link "Magazine" [ref=e10] [cursor=pointer]:
+              - /url: https://www.subito.it/magazine/motori/#?utm_source=sbtclassified&utm_medium=addetailheader
+          - listitem [ref=e11]:
+            - text: "|"
+            - link "Consigli per la vendita" [ref=e12] [cursor=pointer]:
+              - /url: https://info.subito.it/per-i-privati.htm
+          - listitem [ref=e13]:
+            - text: "|"
+            - link "Negozi e Aziende" [ref=e14] [cursor=pointer]:
+              - /url: https://impresapiu.subito.it/shops?xtfrom=header_menu
+          - listitem [ref=e15]:
+            - text: "|"
+            - link "Subito per le Aziende" [ref=e16] [cursor=pointer]:
+              - /url: https://aziende.subito.it/?form=1
+          - listitem [ref=e17]:
+            - text: "|"
+            - link "Assistenza" [ref=e18] [cursor=pointer]:
+              - /url: https://assistenza.subito.it/hc/it
+          - listitem [ref=e19]:
+            - text: "|"
+            - link "Ricerche salvate" [ref=e20] [cursor=pointer]:
+              - /url: https://areariservata.subito.it/ricerche
+          - listitem [ref=e21]:
+            - text: "|"
+            - link "Preferiti" [ref=e22] [cursor=pointer]:
+              - /url: https://areariservata.subito.it/preferiti
+      - generic [ref=e23]:
+        - link "Torna alla pagina principale" [ref=e24] [cursor=pointer]:
+          - /url: https://www.subito.it
+          - img "Logo di Subito" [ref=e30]
+        - generic [ref=e32]:
+          - link [ref=e33] [cursor=pointer]:
+            - /url: https://areariservata.subito.it/login_form
+            - paragraph [ref=e34]: Accedi
+          - link [ref=e35] [cursor=pointer]:
+            - /url: https://areariservata.subito.it/form
+            - paragraph [ref=e36]: Registrati
+        - link "Vendi" [ref=e37] [cursor=pointer]:
+          - /url: https://www.subito.it/vendere/
+    - main [ref=e40]:
+      - generic [ref=e41]:
+        - complementary
+        - generic [ref=e44]:
+          - region [ref=e48]:
+            - heading "Ricerche simili" [level=2] [ref=e49]
+            - generic [ref=e50]:
+              - link "kymco 500 nuovo" [ref=e51] [cursor=pointer]:
+                - /url: https://www.subito.it/annunci-italia/vendita/moto-e-scooter/?q=kymco+500
+              - link "usato come nuovo" [ref=e52] [cursor=pointer]:
+                - /url: https://www.subito.it/annunci-italia/vendita/auto/?q=usato+come+nuovo
+              - link "nuovo fiat doblo 2019" [ref=e53] [cursor=pointer]:
+                - /url: https://www.subito.it/annunci-italia/vendita/auto/?q=fiat+doblo+2019
+              - link "foto annunci varese" [ref=e54] [cursor=pointer]:
+                - /url: https://www.subito.it/annunci-lombardia/vendita/fotografia/varese/
+              - link "trattore ford nuovo" [ref=e55] [cursor=pointer]:
+                - /url: https://www.subito.it/annunci-italia/vendita/motori/?q=trattori+ford+nuovi
+              - link "gommone 40 cv nuovo" [ref=e56] [cursor=pointer]:
+                - /url: https://www.subito.it/annunci-italia/vendita/usato/?q=gommoni+nuovi+40+cv
+              - link "foto su tela" [ref=e57] [cursor=pointer]:
+                - /url: https://www.subito.it/annunci-italia/vendita/usato/?q=foto+su+tela
+              - link "pellicola foto" [ref=e58] [cursor=pointer]:
+                - /url: https://www.subito.it/annunci-italia/vendita/usato/?q=pellicola+foto
+              - link "perizoma foto" [ref=e59] [cursor=pointer]:
+                - /url: https://www.subito.it/annunci-italia/vendita/usato/?q=perizoma+foto
+              - link "smartphone in regalo telefonia" [ref=e60] [cursor=pointer]:
+                - /url: https://www.subito.it/annunci-italia/vendita/telefonia/?q=smartphone+in+regalo
+            - button "Vedi più ricerche" [ref=e62] [cursor=pointer]
+          - generic [ref=e63]:
+            - navigation [ref=e65]:
+              - link "Torna alla ricerca" [ref=e66] [cursor=pointer]:
+                - /url: /annunci-toscana/vendita/fotografia/firenze/firenze/
+              - list [ref=e69]:
+                - listitem [ref=e70]:
+                  - link "Subito" [ref=e71] [cursor=pointer]:
+                    - /url: https://www.subito.it/
+                - listitem [ref=e72]:
+                  - link "Fotografia" [ref=e73] [cursor=pointer]:
+                    - /url: https://www.subito.it/annunci-italia/vendita/fotografia/
+                - listitem [ref=e74]:
+                  - link "Toscana" [ref=e75] [cursor=pointer]:
+                    - /url: https://www.subito.it/annunci-toscana/vendita/fotografia/
+                - listitem [ref=e76]:
+                  - link "Firenze (Prov)" [ref=e77] [cursor=pointer]:
+                    - /url: https://www.subito.it/annunci-toscana/vendita/fotografia/firenze/
+                - listitem [ref=e78]:
+                  - link "Firenze" [ref=e79] [cursor=pointer]:
+                    - /url: https://www.subito.it/annunci-toscana/vendita/fotografia/firenze/firenze/
+            - generic [ref=e81]:
+              - generic [ref=e82]:
+                - generic [ref=e83]:
+                  - list [ref=e84]:
+                    - listitem [ref=e85]:
+                      - figure [ref=e86]:
+                        - button [ref=e87] [cursor=pointer]:
+                          - img "Celestron NexYZ Adattatore Foto. Smartphone NUOVO" [ref=e89]
+                    - listitem [ref=e90]:
+                      - figure [ref=e91]:
+                        - button [ref=e92] [cursor=pointer]
+                    - listitem [ref=e94]:
+                      - figure [ref=e95]:
+                        - button
+                    - listitem [ref=e96]:
+                      - figure [ref=e97]:
+                        - button
+                    - listitem [ref=e98]:
+                      - figure [ref=e99]:
+                        - button
+                  - button "Vai all'immagine precedente" [ref=e101] [cursor=pointer]
+                  - button "Vai alla prossima immagine" [ref=e105] [cursor=pointer]
+                - generic [ref=e108]: 1/5
+              - navigation [ref=e111]:
+                - button [ref=e112] [cursor=pointer]:
+                  - img "Immagine 1" [ref=e113]
+                - button [ref=e114] [cursor=pointer]:
+                  - img "Immagine 2" [ref=e115]
+                - button [ref=e116] [cursor=pointer]:
+                  - img "Immagine 3" [ref=e117]
+                - button [ref=e118] [cursor=pointer]:
+                  - img "Immagine 4" [ref=e119]
+                - button [ref=e120] [cursor=pointer]:
+                  - img "Immagine 5" [ref=e121]
+            - generic [ref=e122]:
+              - generic [ref=e123]:
+                - generic [ref=e124]:
+                  - generic [ref=e125]: Fotografia
+                  - generic [ref=e126]:
+                    - button "Condividi annuncio" [ref=e127] [cursor=pointer]
+                    - button "Aggiungi ai preferiti" [ref=e132] [cursor=pointer]
+                - separator [ref=e135]
+                - generic [ref=e136]:
+                  - generic [ref=e137]:
+                    - generic [ref=e138]:
+                      - generic [ref=e139]: 7 dic alle 05:00
+                      - status "0 persone hanno aggiunto l'annuncio ai preferiti" [ref=e140]:
+                        - generic [aria-hidden] [ref=e144]: "0"
+                    - generic [ref=e145]: "ID: 671010969"
+                  - heading "Celestron NexYZ Adattatore Foto. Smartphone NUOVO" [level=1] [ref=e146]
+                  - paragraph [ref=e148]: Firenze (FI)
+                  - paragraph [ref=e150]: 40 €
+                - generic [ref=e151]:
+                  - generic [ref=e152]:
+                    - link "A" [ref=e153] [cursor=pointer]:
+                      - /url: /utente/114414093
+                    - generic [ref=e155]:
+                      - heading [level=6] [ref=e156]:
+                        - link "Alberto" [ref=e157] [cursor=pointer]:
+                          - /url: /utente/114414093
+                      - generic [ref=e158]:
+                        - generic [aria-hidden] [ref=e159]: 5,0
+                        - 'img "Valutazione: 5,0 su 5" [ref=e161]'
+                  - list [ref=e169]:
+                    - listitem [ref=e170]:
+                      - 'button "Apri il badge: Pubblica spesso" [ref=e171] [cursor=pointer]': Pubblica spesso
+                    - listitem [ref=e173]:
+                      - 'button "Apri il badge: Scrive molte recensioni" [ref=e174] [cursor=pointer]': Scrive molte recensioni
+              - complementary [ref=e176]
+            - generic [ref=e178]:
+              - generic [ref=e179]:
+                - heading "Descrizione" [level=2] [ref=e180]
+                - paragraph [ref=e181]: "Celestron NexYZ Adattatore Foto Smartphone Universaleper foto astronomiche con smartphone. Con sistema brevettato di regolazione su tre assi (X, Y e Z) per centrare la fotocamera del telefono sull’oculare di un telescopio o altri apparecchi. NUOVO! Mai utilizzato. In garanzia 2 anni (da Aprile 2026). Compatibilità Oculari: da 25 mm a 60 mm, compresi 1.25″ e 2″ Per appassionati di astronomia, fotografia, digiscoping, spazio, ottica, video, stelle, pianeti, galassie, luna, sole, ecc... PREZZO: 40€ Consegna a mano da preferirsi. ZONA FIRENZE – SIENA. Possibilità di spedizione in tutta Italia con Corriere Espresso (+7€). Tutti gli articoli sono di provenienza legale."
+                - article [ref=e184]:
+                  - generic [ref=e185]:
+                    - generic [ref=e186]:
+                      - heading "Cessione del quinto in 5 minuti" [level=3] [ref=e187]
+                      - paragraph [ref=e188]: Rata fissa per tutta la durata. Richiedi fino a 60.000€ in pochi click. Mex. Pubb. info sul sito
+                    - img "Vai al servizio" [ref=e189]
+                    - button [ref=e190] [cursor=pointer]
+                  - button "Attiva ora" [ref=e195] [cursor=pointer]
+              - separator [ref=e196]
+              - generic [ref=e197]:
+                - heading "Dati Principali" [level=2] [ref=e198]
+                - list [ref=e199]:
+                  - listitem [ref=e200]:
+                    - generic [ref=e201]: Condizione
+                    - generic [ref=e202]: Nuovo - mai usato in confezione originale
+              - article [ref=e205]:
+                - generic [ref=e206]:
+                  - generic [ref=e207]:
+                    - heading "Verisure Allarme" [level=3] [ref=e208]
+                    - paragraph [ref=e209]: "Bonus Sicurezza 2026: -50% di detrazione e sopralluogo gratuito"
+                  - img "Vai al servizio" [ref=e210]
+                  - button [ref=e211] [cursor=pointer]
+                - button "Blocca la promo" [ref=e216] [cursor=pointer]
+              - separator [ref=e217]
+              - generic [ref=e219]:
+                - generic [ref=e220]:
+                  - generic [ref=e221]:
+                    - link "A" [ref=e222] [cursor=pointer]:
+                      - /url: /utente/114414093
+                    - generic [ref=e224]:
+                      - heading [level=6] [ref=e225]:
+                        - link "Alberto" [ref=e226] [cursor=pointer]:
+                          - /url: /utente/114414093
+                      - generic [ref=e227]:
+                        - generic [aria-hidden] [ref=e228]: 5,0
+                        - 'img "Valutazione: 5,0 su 5" [ref=e230]'
+                      - paragraph [ref=e238]: Pubblica da aprile 2024
+                  - list [ref=e239]:
+                    - listitem [ref=e240]:
+                      - 'button "Apri il badge: Pubblica spesso" [ref=e241] [cursor=pointer]': Pubblica spesso
+                    - listitem [ref=e243]:
+                      - 'button "Apri il badge: Scrive molte recensioni" [ref=e244] [cursor=pointer]': Scrive molte recensioni
+                  - generic [ref=e246]:
+                    - button "403 Annunci pubblicati" [ref=e247] [cursor=pointer]:
+                      - text: "403"
+                      - generic [ref=e248]: Annunci pubblicati
+                    - link [ref=e249] [cursor=pointer]:
+                      - /url: /utente/114414093
+                      - text: "25"
+                      - paragraph [ref=e250]: Annunci online
+                    - button "8 Affari conclusi" [ref=e251] [cursor=pointer]:
+                      - text: "8"
+                      - generic [ref=e252]: Affari conclusi
+                - generic [ref=e254]:
+                  - paragraph [ref=e255]: Di solito risponde entro 30 minuti
+                  - button "Contatta" [ref=e256] [cursor=pointer]
+              - complementary [ref=e258]:
+                - paragraph [ref=e260]:
+                  - text: "Fai attenzione: ecco come fare per evitare le truffe."
+                  - link "Acquista in sicurezza" [ref=e261] [cursor=pointer]:
+                    - /url: https://assistenza.subito.it/hc/it/articles/360001165545-I-consigli-sicuri-di-Subito-con-Polizia-Postale?from=ad_detail
+              - generic [ref=e263]:
+                - heading [level=5] [ref=e266]:
+                  - alert [ref=e267]
+                - generic [ref=e268]:
+                  - generic [ref=e269]:
+                    - alert [ref=e270]
+                    - generic [ref=e271]:
+                      - alert [ref=e272]
+                      - alert [ref=e273]
+                      - alert [ref=e274]
+                      - alert [ref=e275]
+                  - generic [ref=e276]:
+                    - alert [ref=e277]
+                    - generic [ref=e278]:
+                      - alert [ref=e279]
+                      - alert [ref=e280]
+                      - alert [ref=e281]
+                      - alert [ref=e282]
+                  - generic [ref=e283]:
+                    - alert [ref=e284]
+                    - generic [ref=e285]:
+                      - alert [ref=e286]
+                      - alert [ref=e287]
+                      - alert [ref=e288]
+                      - alert [ref=e289]
+                  - generic [ref=e290]:
+                    - alert [ref=e291]
+                    - generic [ref=e292]:
+                      - alert [ref=e293]
+                      - alert [ref=e294]
+                      - alert [ref=e295]
+                      - alert [ref=e296]
+                  - generic [ref=e297]:
+                    - alert [ref=e298]
+                    - generic [ref=e299]:
+                      - alert [ref=e300]
+                      - alert [ref=e301]
+                      - alert [ref=e302]
+                      - alert [ref=e303]
+                  - generic [ref=e304]:
+                    - alert [ref=e305]
+                    - generic [ref=e306]:
+                      - alert [ref=e307]
+                      - alert [ref=e308]
+                      - alert [ref=e309]
+                      - alert [ref=e310]
+                  - generic [ref=e311]:
+                    - alert [ref=e312]
+                    - generic [ref=e313]:
+                      - alert [ref=e314]
+                      - alert [ref=e315]
+                      - alert [ref=e316]
+                      - alert [ref=e317]
+                  - generic [ref=e318]:
+                    - alert [ref=e319]
+                    - generic [ref=e320]:
+                      - alert [ref=e321]
+                      - alert [ref=e322]
+                      - alert [ref=e323]
+                      - alert [ref=e324]
+              - generic [ref=e326]:
+                - generic [ref=e327]:
+                  - paragraph [ref=e328]: Celestron NexYZ Adattatore Foto. Smartphone NUOVO
+                  - paragraph [ref=e329]: 40 €
+                - button "Contatta" [ref=e330] [cursor=pointer]
+          - generic [ref=e332]:
+            - generic [ref=e333]:
+              - button "Condividi" [ref=e334] [cursor=pointer]
+              - button "Segnala annuncio" [ref=e339] [cursor=pointer]
+            - paragraph [ref=e343]: "ID: 671010969"
+          - generic [ref=e346]:
+            - button "Ricerche consigliate" [ref=e347] [cursor=pointer]
+            - region "Ricerche consigliate":
+              - generic [ref=e350]:
+                - link "foto pastore" [ref=e351] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/animali/?q=foto+pastore
+                - link "adattatori gpl" [ref=e352] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/usato/?q=adattatori+gpl
+                - link "ufo nuovo" [ref=e353] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/biciclette/?q=ufo+nuovo
+                - link "foto puzzle" [ref=e354] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/usato/?q=foto+puzzle
+                - link "foto cavalli" [ref=e355] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/animali/?q=foto+cavalli
+                - link "foto vintage fotografia" [ref=e356] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=foto+vintage
+                - link "ingranditori foto fotografia" [ref=e357] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=ingranditori+foto
+                - link "adattatori obiettivi analogici su digitali fotografia" [ref=e358] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=adattatori+obiettivi+analogici+su+digitali
+                - link "nuovo trattato di fotografia moderna libri riviste" [ref=e359] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/libri-riviste/?q=nuovo+trattato+di+fotografia+moderna
+                - link "foto fotografia Roma provincia" [ref=e360] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-lazio/vendita/fotografia/roma/?q=foto
+                - link "lenti fotografiche per smartphone" [ref=e361] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/telefonia/?q=lenti+fotografiche+per+smartphone
+                - link "adattatore fotografia" [ref=e362] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=adattatore
+                - link "anelli adattatori per filtri fotografici" [ref=e363] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=anelli+adattatori+per+filtri+fotografici
+                - link "adattatore tv fotografia" [ref=e364] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=adattatore+tv
+                - link "cornici per foto fotografia" [ref=e365] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=cornici+per+foto
+                - link "ricoh gr ii" [ref=e366] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=ricoh+gr+2
+                - link "nikon coolpix s3100" [ref=e367] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=nikon+coolpix+s3100
+                - link "canon g7 mark ii" [ref=e368] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=canon+g7+mark+ii
+                - link "nikon 300mm f2.8" [ref=e369] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=nikon+300mm+f2.8
+                - link "minolta dynax 500si" [ref=e370] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=minolta+dynax+500si
+                - link "sigma 28-70" [ref=e371] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=sigma+28-70
+                - link "minolta srt 303" [ref=e372] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=minolta+srt+303
+                - link "nikon d7000" [ref=e373] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=nikon+d7000
+                - link "canomatic" [ref=e374] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=canomatic
+                - link "obiettivo canon 18 55 is" [ref=e375] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=obiettivo+canon+18+55+is
+                - link "nikon coolpix p900" [ref=e376] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=nikon+coolpix+p900
+                - link "zeiss ikon ikonta fotografia" [ref=e377] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=zeiss+ikon+ikonta
+                - link "canon m6 mark ii" [ref=e378] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/fotografia/?q=canon+m6+mark+ii
+                - link "jbl tlx6" [ref=e379] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/audio-video/?q=jbl+tlx6
+                - link "classe audio" [ref=e380] [cursor=pointer]:
+                  - /url: https://www.subito.it/annunci-italia/vendita/audio-video/?q=classe+audio
+        - complementary
+      - generic [ref=e385]:
+        - button "Tutte le categorie" [ref=e386] [cursor=pointer]
+        - region "Tutte le categorie":
+          - generic [ref=e389]:
+            - generic [ref=e390]:
+              - paragraph [ref=e391]:
+                - link "motori" [ref=e392] [cursor=pointer]:
+                  - /url: /annunci-italia/vendita/motori/
+              - list [ref=e393]:
+                - listitem [ref=e394]:
+                  - paragraph [ref=e395]:
+                    - link "Auto" [ref=e396] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/auto/
+                - listitem [ref=e397]:
+                  - paragraph [ref=e398]:
+                    - link "Accessori Auto" [ref=e399] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/accessori-auto/
+                - listitem [ref=e400]:
+                  - paragraph [ref=e401]:
+                    - link "Moto e Scooter" [ref=e402] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/moto-e-scooter/
+                - listitem [ref=e403]:
+                  - paragraph [ref=e404]:
+                    - link "Accessori Moto" [ref=e405] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/accessori-moto/
+                - listitem [ref=e406]:
+                  - paragraph [ref=e407]:
+                    - link "Nautica" [ref=e408] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/nautica/
+                - listitem [ref=e409]:
+                  - paragraph [ref=e410]:
+                    - link "Caravan e Camper" [ref=e411] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/caravan-e-camper/
+                - listitem [ref=e412]:
+                  - paragraph [ref=e413]:
+                    - link "Veicoli commerciali" [ref=e414] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/veicoli-commerciali/
+            - generic [ref=e415]:
+              - paragraph [ref=e416]:
+                - link "immobili" [ref=e417] [cursor=pointer]:
+                  - /url: /annunci-italia/vendita/immobili/
+              - list [ref=e418]:
+                - listitem [ref=e419]:
+                  - paragraph [ref=e420]:
+                    - link "Appartamenti" [ref=e421] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/appartamenti/
+                - listitem [ref=e422]:
+                  - paragraph [ref=e423]:
+                    - link "Camere/Posti letto" [ref=e424] [cursor=pointer]:
+                      - /url: /annunci-italia/affitto/camere-posti-letto/
+                - listitem [ref=e425]:
+                  - paragraph [ref=e426]:
+                    - link "Ville singole e a schiera" [ref=e427] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/ville-singole-e-a-schiera/
+                - listitem [ref=e428]:
+                  - paragraph [ref=e429]:
+                    - link "Terreni e rustici" [ref=e430] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/terreni-e-rustici/
+                - listitem [ref=e431]:
+                  - paragraph [ref=e432]:
+                    - link "Garage e box" [ref=e433] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/garage-e-box/
+                - listitem [ref=e434]:
+                  - paragraph [ref=e435]:
+                    - link "Loft, mansarde e altro" [ref=e436] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/loft-mansarde/
+                - listitem [ref=e437]:
+                  - paragraph [ref=e438]:
+                    - link "Case vacanza" [ref=e439] [cursor=pointer]:
+                      - /url: /annunci-italia/affitto-vacanze/case-vacanza/
+                - listitem [ref=e440]:
+                  - paragraph [ref=e441]:
+                    - link "Uffici e Locali commerciali" [ref=e442] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/uffici-locali-commerciali/
+            - generic [ref=e443]:
+              - paragraph [ref=e444]:
+                - link "lavoro e servizi" [ref=e445] [cursor=pointer]:
+                  - /url: /annunci-italia/vendita/lavoro/
+              - list [ref=e446]:
+                - listitem [ref=e447]:
+                  - paragraph [ref=e448]:
+                    - link "Offerte di lavoro" [ref=e449] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/offerte-lavoro/
+                - listitem [ref=e450]:
+                  - paragraph [ref=e451]:
+                    - link "Servizi" [ref=e452] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/servizi/
+                - listitem [ref=e453]:
+                  - paragraph [ref=e454]:
+                    - link "Candidati in cerca di lavoro" [ref=e455] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/cerco-lavoro/
+                - listitem [ref=e456]:
+                  - paragraph [ref=e457]:
+                    - link "Attrezzature di lavoro" [ref=e458] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/attrezzature/
+            - generic [ref=e459]:
+              - paragraph [ref=e460]:
+                - link "elettronica" [ref=e461] [cursor=pointer]:
+                  - /url: /annunci-italia/vendita/elettronica/
+              - list [ref=e462]:
+                - listitem [ref=e463]:
+                  - paragraph [ref=e464]:
+                    - link "Informatica" [ref=e465] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/informatica/
+                - listitem [ref=e466]:
+                  - paragraph [ref=e467]:
+                    - link "Console e Videogiochi" [ref=e468] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/videogiochi/
+                - listitem [ref=e469]:
+                  - paragraph [ref=e470]:
+                    - link "Audio/Video" [ref=e471] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/audio-video/
+                - listitem [ref=e472]:
+                  - paragraph [ref=e473]:
+                    - link "Fotografia" [ref=e474] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/fotografia/
+                - listitem [ref=e475]:
+                  - paragraph [ref=e476]:
+                    - link "Telefonia" [ref=e477] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/telefonia/
+            - generic [ref=e478]:
+              - paragraph [ref=e479]:
+                - link "per la casa e la persona" [ref=e480] [cursor=pointer]:
+                  - /url: /annunci-italia/vendita/casa-e-persona/
+              - list [ref=e481]:
+                - listitem [ref=e482]:
+                  - paragraph [ref=e483]:
+                    - link "Arredamento e Casalinghi" [ref=e484] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/arredamento-casalinghi/
+                - listitem [ref=e485]:
+                  - paragraph [ref=e486]:
+                    - link "Elettrodomestici" [ref=e487] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/elettrodomestici/
+                - listitem [ref=e488]:
+                  - paragraph [ref=e489]:
+                    - link "Giardino e Fai da te" [ref=e490] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/giardino-fai-da-te/
+                - listitem [ref=e491]:
+                  - paragraph [ref=e492]:
+                    - link "Abbigliamento e Accessori" [ref=e493] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/abbigliamento-accessori/
+                - listitem [ref=e494]:
+                  - paragraph [ref=e495]:
+                    - link "Tutto per i bambini" [ref=e496] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/bambini-giocattoli/
+            - generic [ref=e497]:
+              - paragraph [ref=e498]:
+                - link "sports e hobby" [ref=e499] [cursor=pointer]:
+                  - /url: /annunci-italia/vendita/sport-hobby/
+              - list [ref=e500]:
+                - listitem [ref=e501]:
+                  - paragraph [ref=e502]:
+                    - link "Animali" [ref=e503] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/animali/
+                - listitem [ref=e504]:
+                  - paragraph [ref=e505]:
+                    - link "Accessori per animali" [ref=e506] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/accessori-per-animali/
+                - listitem [ref=e507]:
+                  - paragraph [ref=e508]:
+                    - link "Musica e Film" [ref=e509] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/musica-film/
+                - listitem [ref=e510]:
+                  - paragraph [ref=e511]:
+                    - link "Libri e Riviste" [ref=e512] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/libri-riviste/
+                - listitem [ref=e513]:
+                  - paragraph [ref=e514]:
+                    - link "Strumenti Musicali" [ref=e515] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/strumenti-musicali/
+                - listitem [ref=e516]:
+                  - paragraph [ref=e517]:
+                    - link "Sports" [ref=e518] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/sport/
+                - listitem [ref=e519]:
+                  - paragraph [ref=e520]:
+                    - link "Biciclette" [ref=e521] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/biciclette/
+                - listitem [ref=e522]:
+                  - paragraph [ref=e523]:
+                    - link "Collezionismo" [ref=e524] [cursor=pointer]:
+                      - /url: /annunci-italia/vendita/hobby-collezionismo/
+    - contentinfo [ref=e526]:
+      - generic [ref=e527]:
+        - generic [ref=e528]:
+          - paragraph [ref=e529]: Subito
+          - list [ref=e530]:
+            - listitem [ref=e531]:
+              - link "Assistenza" [ref=e532] [cursor=pointer]:
+                - /url: https://assistenza.subito.it/hc/it/
+            - listitem [ref=e533]:
+              - link "Regole" [ref=e534] [cursor=pointer]:
+                - /url: https://assistenza.subito.it/hc/it/sections/10743588495133-Regole-di-pubblicazione
+            - listitem [ref=e535]:
+              - link "Sicurezza" [ref=e536] [cursor=pointer]:
+                - /url: https://assistenza.subito.it/hc/it/categories/10743145756317-Sicurezza
+            - listitem [ref=e537]:
+              - link "Condizioni" [ref=e538] [cursor=pointer]:
+                - /url: https://info.subito.it/policies/condizioni-generali.htm
+            - listitem [ref=e539]:
+              - link "Privacy" [ref=e540] [cursor=pointer]:
+                - /url: https://info.subito.it/policies/privacy.htm
+            - listitem [ref=e541]:
+              - link "Accessibilità" [ref=e542] [cursor=pointer]:
+                - /url: https://info.subito.it/policies/accessibilita.htm
+            - listitem [ref=e543]:
+              - button "Gestisci cookies" [ref=e544] [cursor=pointer]
+            - listitem [ref=e545]:
+              - link "TuttoSubito Vendi" [ref=e546] [cursor=pointer]:
+                - /url: https://info.subito.it/tuttosubito.htm?utm_medium=autopromo&utm_source=subito&utm_campaign=free-attraction-lp_tuttosubito_seller&utm_content=autopromo_pmm_footer_info#vendi
+            - listitem [ref=e547]:
+              - link "TuttoSubito Compra" [ref=e548] [cursor=pointer]:
+                - /url: https://info.subito.it/tuttosubito.htm?utm_medium=autopromo&utm_source=subito&utm_campaign=free-attraction-lp_tuttosubito_buyer&utm_content=autopromo_pmm_footer_info#compra
+            - listitem [ref=e549]:
+              - link "Servizio TuttoSubito" [ref=e550] [cursor=pointer]:
+                - /url: https://info.subito.it/policies/tutto-subito.htm
+            - listitem [ref=e551]:
+              - link "Servizio TuttoSubito per Professionisti" [ref=e552] [cursor=pointer]:
+                - /url: https://info.subito.it/policies/tutto-subito-per-professionisti.htm
+            - listitem [ref=e553]:
+              - link "SubitoPiù" [ref=e554] [cursor=pointer]:
+                - /url: https://info.subito.it/subitopiu.htm
+            - listitem [ref=e555]:
+              - link "Inserisci annuncio" [ref=e556] [cursor=pointer]:
+                - /url: https://www.subito.it/vendere/
+            - listitem [ref=e557]:
+              - link "Promuovi annuncio" [ref=e558] [cursor=pointer]:
+                - /url: https://info.subito.it/policies/condizioni-promuovi.htm
+            - listitem [ref=e559]:
+              - link "Consigli per la vendita" [ref=e560] [cursor=pointer]:
+                - /url: https://info.subito.it/per-i-privati.htm
+            - listitem [ref=e561]:
+              - link "Negozi e Aziende" [ref=e562] [cursor=pointer]:
+                - /url: https://impresapiu.subito.it//shops?xtfrom=footer_menu
+            - listitem [ref=e563]:
+              - link "Subito per le aziende" [ref=e564] [cursor=pointer]:
+                - /url: https://aziende.subito.it/?form=1
+        - generic [ref=e565]:
+          - paragraph [ref=e566]
+          - list [ref=e567]:
+            - listitem [ref=e568]:
+              - link "Chi siamo" [ref=e569] [cursor=pointer]:
+                - /url: https://info.subito.it/about.htm
+            - listitem [ref=e570]:
+              - link "Lavora con noi" [ref=e571] [cursor=pointer]:
+                - /url: https://info.subito.it/lavora-con-noi.htm
+            - listitem [ref=e572]:
+              - link "Magazine" [ref=e573] [cursor=pointer]:
+                - /url: https://www.subito.it/magazine/
+            - listitem [ref=e574]:
+              - link "Idee regalo" [ref=e575] [cursor=pointer]:
+                - /url: https://info.subito.it/idearegalo.htm
+            - listitem [ref=e576]:
+              - link "Mappa del sito" [ref=e577] [cursor=pointer]:
+                - /url: https://www.subito.it/sitemaps/
+            - listitem [ref=e578]:
+              - link "Modelli auto" [ref=e579] [cursor=pointer]:
+                - /url: https://www.subito.it/schede-auto/
+        - generic [ref=e580]:
+          - paragraph [ref=e581]: Seguici su
+          - list [ref=e582]:
+            - listitem [ref=e583]:
+              - link "Facebook" [ref=e584] [cursor=pointer]:
+                - /url: https://it-it.facebook.com/subitoit
+            - listitem [ref=e585]:
+              - link "TikTok" [ref=e586] [cursor=pointer]:
+                - /url: https://www.tiktok.com/@subito_it
+            - listitem [ref=e587]:
+              - link "Instagram" [ref=e588] [cursor=pointer]:
+                - /url: https://www.instagram.com/subito_it/
+            - listitem [ref=e589]:
+              - link "YouTube" [ref=e590] [cursor=pointer]:
+                - /url: https://www.youtube.it/user/subitoit
+        - generic [ref=e591]:
+          - paragraph [ref=e592]: Scarica gratis l'App
+          - list [ref=e593]:
+            - listitem [ref=e594]:
+              - link "Subito per Android" [ref=e595] [cursor=pointer]:
+                - /url: https://play.google.com/store/apps/details?id=it.subito&referrer=utm_source%3Dsite%26utm_medium%3Dfooter
+            - listitem [ref=e596]:
+              - link "Subito per iOS" [ref=e597] [cursor=pointer]:
+                - /url: https://itunes.apple.com/it/app/subito.it/id450775137?mt=8
+      - paragraph [ref=e599]: © 2026 Subito.it - P.IVA 05526340962
+  - alert [ref=e600]

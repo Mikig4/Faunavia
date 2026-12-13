@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "name": "home-v1",
   "samples": [
-    { "xRatio": 0.01, "yRatio": 0.01, "argb": "FF1F5C3F" },
-    { "xRatio": 0.01, "yRatio": 0.50, "argb": "FFF4F7F2" },
-    { "xRatio": 0.99, "yRatio": 0.50, "argb": "FFF4F7F2" }
+    { "xRatio": 0.01, "yRatio": 0.01, "argb": "FFFAF8F1" },
+    { "xRatio": 0.01, "yRatio": 0.50, "argb": "FFFAF8F1" },
+    { "xRatio": 0.99, "yRatio": 0.50, "argb": "FFFAF8F1" }
   ]
 }

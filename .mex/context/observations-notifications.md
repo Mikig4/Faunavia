@@ -18,16 +18,57 @@ edges:
     condition: when implementing Room, Photo Picker, alarms, or notification permission
   - target: context/offline-first.md
     condition: when storing photos and diary data without network access
-last_updated: 2026-12-10
+last_updated: 2026-12-12
 ---
 
 # Observations and notifications
 
+## Digiscoping lens choice in build 38
+
+A working explicit lens choice is stored locally once the preview receives frames. Without a matching saved key the initial choice is a non-logical rear camera near 3.5×, otherwise the main 1× camera. Compare equivalent focal lengths, not camera IDs or raw focal lengths. The reference prefers a physical main in the 18–35 mm band; a logical main in that band outranks a bare telephoto. The 3.2–3.8 ratio window is a heuristic, not handset identification. The selected native lens uses its own stream at zoom 1, with no second magnification. When supported, the separately labelled 3.5× zoom option asks Android for zoom, may crop or switch sensors and remains JPEG-only. A rejected camera configuration leaves the other lens buttons available.
+
+Build 38 passed `verifyFast` (177 JVM tests). Both unfiltered `verifyAll` runs passed 13 F0 and 194/195 API 36 tests, including all seven Digiscoping tests and four visual cases. The overall gate failed both times: WorkManager logged the new daily reminder job being cancelled before `active().single()` at `F11ScheduleTest.kt:38`. The reminder code and its tests were not changed for this lens update. No physical realme was connected.
+
+1. Provider boundary: passed. Lens discovery is local and the architecture check passed.
+2. Provenance: passed. Imported source, time, licence and quality handling are unchanged.
+3. Network recovery: passed. Existing fallback tests passed; the lens picker does not require network access.
+4. Observed versus plausible: passed. No changes to species evidence or diary semantics.
+5. Asset licensing: passed. No new bundled assets.
+6. Geometry and ranking: passed. The four lens tests cover reported fields, multiple telephotos, a logical main, missing metadata and non-matching optics.
+
+## Digiscoping verification in build 37
+
+`verifyAll` passed in 15m56s: 13 F0, 173 JVM, 195 API 36 tests including seven camera tests and four visual signatures. No Android tests failed, errored, were skipped or omitted. An additional [static eyepiece trial](../../research/digiscoping-fuoco-e-luce.md) passed four consecutive runs on a dedicated emulator. Parallel software emulators produced intermittent tracking and shutter timeouts. Physical performance is unverified.
+
+1. Provider boundary: passed. AF, AE and tracking use Camera2 and local preview frames.
+2. Provenance: passed. Import and round-trip tests retain the existing data contract.
+3. Recovery: passed. Provider retry and camera write-failure tests preserve existing data.
+4. Observed versus plausible: passed. Domain tests and draft conversion keep personal and provider evidence distinct.
+5. Assets: passed. The test target was generated locally; no media assets were added to the APK.
+6. Geometry and ranking: passed. Tests cover rotation, preview crops, dark rims, delayed matches, reacquisition and local sharpness despite stronger edges elsewhere.
+
+## Field encounters in build 36
+
+Opening the camera from a trip carries the selected trip and outing. Opening from a gallery carries the exact memory. Saving from the overview creates an unlinked diary draft. The phone confirms AF lock through Camera2. JPEG bursts retain three original files and rank a small region of the full-resolution JPEG, using the confirmed subject or the frame centre. RAW uses single capture. Foreground listening retains eight seconds of mono PCM in RAM and publishes a WAV only after an explicit save. Each encounter carries an editable seen/heard/unidentified label, its own time and optional recent observer coordinates. Identifying the parent draft preserves this evidence and its original time.
+
+Build 36 passed `verifyAll` with 166 JVM tests, 193 Android API 36 tests and the visual gate. The digiscoping tests cover single JPEG, a three-frame burst, best-frame saving and hardware shutter input. The field encounter tests cover local sharpness, microphone capture, playback, migration, conversion and WAV backup. Actual cadence and AF confirmation through the realme and the mounted eyepiece still require a handset trial.
+
+| Verification item | Build 36 outcome |
+|---|---|
+| Direct provider calls | Architectural boundary check passed. Capture, ranking and audio persistence execute locally. |
+| Imported data provenance | Existing provider fixtures and round-trip tests passed. Field samples keep their own capture times. |
+| Network failure recovery | Existing provider fallback tests passed. The new field flow works offline. |
+| Evidence and personal observations | Conversion and diary tests passed. Unidentified encounters stay in drafts. |
+| Asset licences | No new bundled media assets in build 36. |
+| Geometry and ranking | The image-coordinate rotation and local-detail regression test passed. |
+
 ## Observation contract
 
-Digiscoping is an optional Camera2 activity in Trips and each saved memory gallery. CAMERA is requested inside that mode. The visible viewfinder keeps the display awake. In free framing, image motion and the available gyroscope allow deliberate pans through. A tap selects a textured detail in the displayed frame. The camera matches that original detail locally on each incoming frame and uses the preview crop to hold its position. Another tap on the marker releases it. Switching subjects, losing the match for 450 ms, or sustained movement beyond the crop cancels a pending assisted shot. Preview compensation uses a 1.12× crop for the main lens and 1.25× at lens or zoom ratios of 1.5× and above.
+Digiscoping is an optional Camera2 activity in Trips and each saved memory gallery. CAMERA is requested inside that mode. The visible viewfinder keeps the display awake. In free framing, image motion and the available gyroscope allow deliberate pans through. A tap inside the illuminated field selects a metering point even without texture. When a textured detail is available, the camera matches it locally on each incoming frame and uses the preview crop to hold its position. The green marker confirms tracking, not AF lock. Another tap on the marker releases it. Initial acquisition and reacquisition after a still or burst allow 2.5 seconds for the first fresh match. The shutter needs a new pair of fresh frames; a pause while saving is not evidence of stillness. Switching subjects, losing an established match for 450 ms, or sustained movement beyond the crop cancels a pending assisted shot. Preview compensation uses a 1.12× crop for the main lens and 1.25× at lens or zoom ratios of 1.5× and above.
 
-Releasing either volume key requests one exposure. The shutter requires at least 200 ms of sufficiently small uncompensated displacement for the measured exposure. With a selection it measures the selected detail and waits while the detail remains trackable. In free framing it measures the illuminated scene and offers immediate capture after the two-second timeout. Camera2 output capabilities govern lens and DNG choices. Originals are published under Pictures/Faunavia on Android 10 and later or in a user-selected folder on Android 8–9. The existing diary picker imports only explicitly selected shots.
+Build 37 remembers the optical profile, not the exposure offset. Binocolo restarts continuous AF at the tap where available. Cannocchiale requests a scan and lock there; a manual lock stays pinned while exposure follows the selected point. Only FOCUSED_LOCKED confirms a lock. ScopeRequests applies compatible AF and AE regions to preview and still requests, with automatic exposure and white balance, flash off, OIS when supported and optional hardware-step EV adjustment. With no tap, a sustained off-centre illuminated circle moves the default metering and burst-ranking point; otherwise both use the frame centre.
+
+Releasing either volume key requests the selected shot or burst. Reported focus scans, unsuccessful focus or adjusting exposure interrupt the quiet interval. Free framing measures scene motion; a tracked selection measures the selected detail. Require at least 200 ms of quiet with Binocolo and 400 ms with Cannocchiale. Offer retry or forced capture after two seconds, four with a tracked selection; loss cancels a pending assisted shot. Camera2 output capabilities govern lens and DNG choices. Originals are published under Pictures/Faunavia on Android 10 and later or in a user-selected folder on Android 8–9. The existing diary picker imports only explicitly selected shots.
 
 The diary opens on species cards grouped by stored accepted taxon ID, not by common/personal names or individual-animal identity. Opening a card shows its encounters newest first and an add action that prefills only the taxon and current planning scope. New date/time uses the current clock; quantity starts at one, location/notes/personal name start empty. Existing observation IDs and media ownership stay unchanged (Room 12/backup 3). The cover uses the newest encounter with a photo or video; opening it navigates to the species history, where each encounter retains its own gallery and edit/delete actions. Drafts stay separate. Filters/calendar/map are disclosed on demand and apply to the selected species when its card is open. Selected species survives saved-state restoration; deleting the last encounter returns to the species list.
 
@@ -86,7 +127,7 @@ Build 34 passed `verifyAll` with 13 F0 tests, 166 JVM tests, 188 Android tests a
 
 Video extension 2026-10-26: **Foto e video** also accepts one private video per identified or unidentified memory. The editor selects start/end and previews only that interval before saving; replacement keeps the previous attachment until the new complete MP4 and metadata commit. Identification retains video atomically; deleting a memory cascades metadata and attempts private-file cleanup. Video copies are independent from image normalization, included in format-3 backup and never treated as taxonomy/evidence input. Original staging is limited to 2 GiB; final MP4 to 100 MiB, export to five minutes, orphan recovery to unreferenced files older than 24 hours. See `GUIDA-VIDEO.md`.
 
-The Trips shortcut and each saved memory gallery open Faunavia’s full-screen camera. Its lens strip directly selects exposed rear cameras. Supported Camera2 zoom presets are labelled as zoom and saved in JPEG. The round shutter arms the stability gate. Returning to the gallery lets the user select shots with Photo Picker or choose a DNG through Files. Faunavia stores a newly encoded JPEG up to 2048 pixels and a 320-pixel thumbnail. The import applies orientation and discards original EXIF/GPS. Ordinary inputs are limited to 32 MiB and DNG to 128 MiB. Both use sampled decoding with a 100 MP pixel limit. If the device decoder cannot read a DNG, the importer tries its embedded JPEG. Backup format 3 includes the private copies.
+The Trips shortcut and each saved memory gallery open Faunavia’s full-screen camera. Its lens strip directly selects exposed rear cameras. Supported Camera2 zoom presets are labelled as zoom and saved in JPEG. The round shutter arms the stability gate. Returning to the gallery lets the user select shots with Photo Picker or choose a DNG through Files. Faunavia stores a newly encoded JPEG at the decoded source dimensions and a 320-pixel companion for archive compatibility. Diary and gallery previews read the verified main JPEG in native-resolution tiles. The gallery can display one source pixel per screen pixel. Video covers read the native opening frame. The import applies orientation and discards original EXIF/GPS. Ordinary inputs are limited to 32 MiB and DNG to 128 MiB. Both use a 100 MP pixel limit. If the device decoder cannot read a DNG, the importer tries its embedded JPEG. Backup format 3 includes the private copies.
 
 Room 8 stores normalized dimensions, orientation 1, hash/byte size/MIME/private paths and draft-photo relationships; original picker URIs are not retained. File pairs precede metadata, failed attachment cleans the pair, and deletion removes metadata before private files. Recovery under a shared mutex removes only unreferenced files older than 24 hours. Conversion captures draft photos before cascade deletion, then reinserts them under the same identified memory ID atomically; rollback preserves the draft and its files.
 
@@ -110,3 +151,14 @@ Build 33 passed the unfiltered `verifyAll` with 13 F0 tests, 163 JVM tests, 186 
 4. The distinction between observed and plausible species passed the existing domain tests.
 5. Asset licensing check passed. The emulator scene is generated for the test. The photographic replays read local test inputs. Neither adds media to the APK.
 6. Geometry passed the first-frame pan, sustained pan without a gyro, independently moving subject, fractional-pixel settling, crop limit, dark field, repeated pattern and decentered-eyepiece tests. An API 36 emulator with a textured camera image accepted an actual touch, saved one selected-subject photo on a volume-key event and released the selection on a second touch.
+
+### Build 35 diary and gallery checks
+
+The unfiltered `verifyAll` gate passed on an isolated copy of the build sources. The checkout’s format scan also includes two pre-existing generated research XML files with tabs.
+
+1. Provider boundary passed the static architecture check.
+2. Imported data retained its source, timestamp, licence and quality in the repository and provenance tests.
+3. Network, offline and missing-media fallback cases passed in the catalogue, species photo and gallery tests.
+4. Existing evidence tests passed for the distinction between historical observations and inferred presence.
+5. The generated kingfisher cover has provenance, generation prompt, repository licence information and a SHA-256 digest in the app asset manifest.
+6. Existing geometry and ranking tests passed. Additional regressions cover trip ordering and ties after reopening, a misleading legacy thumbnail and native detail from a rotated 4800 × 2400 input.

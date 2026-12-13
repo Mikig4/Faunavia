@@ -186,27 +186,29 @@ internal class PreviewCorrection(lensRatio: Double? = null) {
 
 internal enum class ShutterState { READY, WAITING, TIMED_OUT, CAPTURING }
 
-internal class SteadyShutter {
+internal class SteadyShutter(private val optic: ScopeOptic = ScopeOptic.BINOCULARS) {
     var state = ShutterState.READY
         private set
     private var armedAt = 0L
     private var stillSince: Long? = null
-    private var subjectSelected = false
+    var timeoutMs = 2000L
+        private set
 
     fun arm(now: Long, subject: Boolean = false) {
         armedAt = now
-        subjectSelected = subject
+        timeoutMs = if (subject) 4000L else 2000L
         stillSince = null
         state = ShutterState.WAITING
     }
 
     fun tick(now: Long) {
-        if (!subjectSelected && state == ShutterState.WAITING && now - armedAt >= 2000) state = ShutterState.TIMED_OUT
+        if (state == ShutterState.WAITING && now - armedAt >= timeoutMs) state = ShutterState.TIMED_OUT
     }
 
-    fun sample(now: Long, shift: ImageShift?, dtMs: Long, exposureMs: Float) {
+    fun sample(now: Long, shift: ImageShift?, dtMs: Long, exposureMs: Float, readiness: ScopeReadiness = ScopeReadiness.READY) {
         tick(now)
         if (state != ShutterState.WAITING || now - dtMs < armedAt) return
+        if (readiness != ScopeReadiness.READY) { stillSince = null; return }
         val maxSpeed = (0.32f / exposureMs.coerceAtLeast(1f)).coerceAtMost(0.017f)
         if (shift == null || dtMs !in 1..120 || hypot(shift.x, shift.y) > maxSpeed * dtMs) {
             stillSince = null
@@ -214,7 +216,7 @@ internal class SteadyShutter {
         }
         val start = stillSince ?: (now - dtMs)
         stillSince = start
-        if (now - start >= 200) state = ShutterState.CAPTURING
+        if (now - start >= optic.settleMs) state = ShutterState.CAPTURING
     }
 
     fun reset() { state = ShutterState.READY; stillSince = null }

@@ -12,23 +12,35 @@ internal class DigiscopingSubject private constructor(
         private set
     var confirmed = false
         private set
-    var lastSeen = selectedAt
+    private var acquireFrom = selectedAt
+    var expiresAt = selectedAt + ACQUISITION_MS
         private set
     private val anchor = ImageShift(start.x / width + offset.x, start.y / height + offset.y)
     private var beyondSince: Long? = null
     val desiredOffset get() = ImageShift(anchor.x - position.x / width, anchor.y - position.y / height)
 
+    // A JPEG burst or DNG write may stall the preview. Keep the template, not proof of stillness.
+    fun resumeAfterCapture(at: Long) {
+        acquireFrom = at
+        expiresAt = at + ACQUISITION_MS
+        confirmed = false
+        beyondSince = null
+    }
+
     /** UI thread only. Return raw travel in the same 144-pixel units as the exposure gate. */
-    fun observe(match: ImageShift?, at: Long, continuous: Boolean): ImageShift? {
+    fun observe(match: ImageShift?, at: Long, continuous: Boolean, ageMs: Long = 0): ImageShift? {
+        if (at < acquireFrom) return null
+        val fresh = ageMs in 0..100
+        // Delayed matches can preserve the selection, but never move the marker or allow a shot.
+        if (match != null && ageMs in 0..300) {
+            expiresAt = if (fresh) at + LOSS_MS else maxOf(expiresAt, at + LOSS_MS)
+        }
         val factor = 144f / maxOf(width, height)
-        val raw = if (match != null && confirmed && continuous) {
+        val raw = if (match != null && fresh && confirmed && continuous) {
             ImageShift((match.x - position.x) * factor, (match.y - position.y) * factor)
         } else null
-        confirmed = match != null
-        if (match != null) {
-            position = match
-            lastSeen = at
-        } else beyondSince = null
+        confirmed = match != null && fresh
+        if (match != null && fresh) position = match else beyondSince = null
         return raw
     }
 
@@ -99,6 +111,9 @@ internal class DigiscopingSubject private constructor(
     }
 
     companion object {
+        // Give the initial AF sweep and analysis-size change time to deliver the first usable frame.
+        private const val ACQUISITION_MS = 2500L
+        const val LOSS_MS = 450L
         private const val RADIUS = 6
         private const val BORDER = RADIUS + 1
         private const val MIN_ENERGY = 49 * 49 * 6 * 6

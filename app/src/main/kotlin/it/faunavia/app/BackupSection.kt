@@ -143,7 +143,7 @@ internal fun BackupSection() {
 internal fun BackupControls(model: BackupViewModel, onExport: () -> Unit, onImport: () -> Unit, onRestored: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("backup-section")) {
         Text("Backup e ripristino", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        Text("Conserva diario, foto, viaggi, uscite, luoghi, risultati salvati, desideri e impostazioni in un unico archivio.", color = FaunaviaColors.Muted)
+        Text("Un archivio per viaggi, diario, media e preferenze.", color = FaunaviaColors.Muted)
         Text("Il file contiene i tuoi ricordi e le posizioni personali. Scegli dove conservarlo. Limite: 2 GB e 10.000 file foto; serve spazio temporaneo sul dispositivo.",
             style = MaterialTheme.typography.bodyMedium, color = FaunaviaColors.Muted)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

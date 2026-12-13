@@ -1,0 +1,312 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - banner [ref=e5]:
+      - generic [ref=e7]:
+        - link [ref=e8] [cursor=pointer]:
+          - /url: "#content"
+        - link "Logo di Vinted" [ref=e14] [cursor=pointer]:
+          - /url: /
+          - img "Logo di Vinted" [ref=e18]
+        - generic [ref=e24]:
+          - button "Catalogo" [ref=e28] [cursor=pointer]
+          - textbox "Catalogo" [ref=e42]:
+            - /placeholder: Cerca articoli
+          - button "Ricerca tramite immagini" [ref=e45] [cursor=pointer]
+        - generic [ref=e53]:
+          - link "Iscriviti | Accedi" [ref=e55] [cursor=pointer]:
+            - /url: /member/signup/select_type?ref_url=%2Fitems%2F10054517358-treppiede-manfrotto-compact-advanced
+          - link "Vendi subito" [ref=e58] [cursor=pointer]:
+            - /url: /member/signup/select_type
+          - link "Assistenza" [ref=e61] [cursor=pointer]:
+            - /url: /help?access_channel=vinted_guide
+          - button "IT" [ref=e73] [cursor=pointer]
+    - navigation "Categorie" [ref=e85]:
+      - list [ref=e87]:
+        - listitem [ref=e88]:
+          - button "Donna" [ref=e89] [cursor=pointer]
+        - listitem [ref=e91]:
+          - button "Uomo" [ref=e92] [cursor=pointer]
+        - listitem [ref=e94]:
+          - button "Articoli griffati" [ref=e95] [cursor=pointer]
+        - listitem [ref=e97]:
+          - button "Bambini" [ref=e98] [cursor=pointer]
+        - listitem [ref=e100]:
+          - button "Casa" [ref=e101] [cursor=pointer]
+        - listitem [ref=e103]:
+          - button "Elettronica" [ref=e104] [cursor=pointer]
+        - listitem [ref=e106]:
+          - button "Libri e media" [ref=e107] [cursor=pointer]
+        - listitem [ref=e109]:
+          - button "Hobby e collezionismo" [ref=e110] [cursor=pointer]
+        - listitem [ref=e112]:
+          - button "Sport" [ref=e113] [cursor=pointer]
+  - main [ref=e115]:
+    - main [ref=e122]:
+      - generic [ref=e123]:
+        - generic [ref=e124]:
+          - generic [ref=e126]:
+            - generic [ref=e127]:
+              - button "Aggiungi ai preferiti. Aggiunto ai preferiti da 9 utenti" [ref=e128] [cursor=pointer]:
+                - generic [ref=e132]: "9"
+              - generic [ref=e133]: Rimosso!
+            - figure [ref=e134]:
+              - button [ref=e135] [cursor=pointer]:
+                - img "Treppiede Manfrotto Compact Advanced 1" [ref=e137]
+            - figure [ref=e138]:
+              - button [ref=e139] [cursor=pointer]:
+                - img "Treppiede Manfrotto Compact Advanced 2" [ref=e141]
+            - figure [ref=e142]:
+              - button [ref=e143] [cursor=pointer]:
+                - img "Treppiede Manfrotto Compact Advanced 3" [ref=e145]
+            - figure [ref=e146]:
+              - button [ref=e147] [cursor=pointer]:
+                - img "Treppiede Manfrotto Compact Advanced 4" [ref=e149]
+            - figure [ref=e150]:
+              - button "Treppiede Manfrotto Compact Advanced 5 + 3" [ref=e151] [cursor=pointer]:
+                - generic [ref=e152]:
+                  - img "Treppiede Manfrotto Compact Advanced 5" [ref=e153]
+                  - generic [ref=e154]: + 3
+          - list [ref=e158]:
+            - listitem [ref=e159]:
+              - link "Elettronica" [ref=e160] [cursor=pointer]:
+                - /url: /catalog/2994-electronics?referrer=item-crumbs
+            - listitem [ref=e161]:
+              - text: /
+              - link "Fotocamere e accessori" [ref=e162] [cursor=pointer]:
+                - /url: /catalog/3054-cameras-and-accessories?referrer=item-crumbs
+            - listitem [ref=e163]:
+              - text: /
+              - link "Treppiedi e monopiedi" [ref=e164] [cursor=pointer]:
+                - /url: /catalog/3067-tripods-and-monopods?referrer=item-crumbs
+            - listitem [ref=e165]:
+              - text: /
+              - link "Manfrotto Treppiedi e monopiedi" [ref=e166] [cursor=pointer]:
+                - /url: /catalog/3067-tripods-and-monopods/brand/373521-manfrotto?referrer=item-crumbs
+          - link "Segnala articolo" [ref=e168] [cursor=pointer]:
+            - /url: /admin_alert/new?ref_id=10054517358&ref_type=item&ref_url=%2Fitems%2F10054517358-treppiede-manfrotto-compact-advanced
+        - complementary [ref=e174]:
+          - generic [ref=e175]:
+            - generic [ref=e180]:
+              - generic [ref=e181]:
+                - generic [ref=e182]:
+                  - heading "Treppiede Manfrotto Compact Advanced" [level=1] [ref=e184]
+                  - generic [ref=e185]:
+                    - generic [ref=e186]: Nuovo senza cartellino
+                    - generic [ref=e187]: ·
+                    - link "Manfrotto" [ref=e188] [cursor=pointer]:
+                      - /url: /brand/373521-manfrotto
+                - generic [ref=e192]:
+                  - paragraph [ref=e194]: 50,00 €
+                  - button "53,20 € include la commissione Vinted" [ref=e195] [cursor=pointer]:
+                    - text: 53,20 €
+                    - generic [ref=e196]: incl. la commissione Vinted
+                - generic [ref=e197]:
+                  - generic [ref=e200]:
+                    - generic [ref=e201]: Brand
+                    - generic [ref=e204]:
+                      - link "Manfrotto" [ref=e205] [cursor=pointer]:
+                        - /url: /brand/373521-manfrotto
+                      - button "Menu del brand" [ref=e210] [cursor=pointer]
+                  - generic [ref=e215]:
+                    - generic [ref=e216]: Condizioni
+                    - generic [ref=e219]:
+                      - text: Nuovo senza cartellino
+                      - button "Condition information" [ref=e220] [cursor=pointer]
+                  - generic [ref=e225]:
+                    - generic [ref=e226]: Colore
+                    - generic [ref=e228]: Nero
+                  - generic [ref=e231]:
+                    - generic [ref=e232]: Caricato
+                    - generic [ref=e234]: 2 mesi fa
+              - generic [ref=e236]:
+                - generic [ref=e239]: "Treppiede Manfrotto Compact Advanced – 50 € Treppiede Manfrotto Compact Advanced, nuovo e mai utilizzato, in condizioni impeccabili. Completo di testa a 3 vie e borsa per il trasporto. Ideale per fotografia e video, pratico e facilmente trasportabile. 💰 Prezzo: 50 €"
+                - heading "Spedizione" [level=2] [ref=e250]
+                - generic [ref=e251]: da 4,09 €
+                - generic [ref=e255]:
+                  - button "Acquista" [ref=e256] [cursor=pointer]
+                  - button "Fai un'offerta" [ref=e259] [cursor=pointer]
+                  - link "Chiedi info" [ref=e262] [cursor=pointer]:
+                    - /url: /member/signup/select_type?button_name=message&ch=item&receiver_id=53022139&ref_url=%2Fitems%2F10054517358-treppiede-manfrotto-compact-advanced&source=wantit
+            - generic [ref=e272]:
+              - heading "Compra e vendi in tutta sicurezza" [level=2] [ref=e275]
+              - generic [ref=e277]:
+                - text: Ogni acquisto è coperto dalla nostra politica di rimborso, da transazioni sicure e dal nostro servizio di assistenza.
+                - button "Ecco la protezione che ricevi" [ref=e278] [cursor=pointer]
+            - generic [ref=e281]:
+              - link "manuelpettinato" [ref=e282] [cursor=pointer]:
+                - /url: /member/53022139
+                - generic [ref=e286]:
+                  - generic [ref=e287]: manuelpettinato
+                  - group [ref=e292]:
+                    - generic [ref=e343]: "0"
+              - generic [ref=e346]: Ultima visita 2 ore fa
+          - paragraph [ref=e355]:
+            - generic [ref=e356]:
+              - text: Le leggi a tutela dei consumatori non si applicano agli acquisti effettuati presso altri consumatori. Alla tua transazione non si applicano il diritto di recesso previsto
+              - link "dall’articolo 52" [ref=e357] [cursor=pointer]:
+                - /url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206;~art52!vig=
+              - text: e il diritto generale alla conformità
+            - button "... Leggi di più" [ref=e358] [cursor=pointer]
+        - generic [ref=e359]:
+          - heading "Articoli dell'utente" [level=2] [ref=e365]
+          - generic [ref=e367]:
+            - generic [ref=e369]:
+              - generic [ref=e370]: ‌
+              - generic [ref=e374]:
+                - generic [ref=e375]: ‌
+                - generic [ref=e378]: ‌
+                - generic [ref=e382]: ‌
+                - generic [ref=e385]: ‌
+            - generic [ref=e389]:
+              - generic [ref=e390]: ‌
+              - generic [ref=e394]:
+                - generic [ref=e395]: ‌
+                - generic [ref=e398]: ‌
+                - generic [ref=e402]: ‌
+                - generic [ref=e405]: ‌
+            - generic [ref=e409]:
+              - generic [ref=e410]: ‌
+              - generic [ref=e414]:
+                - generic [ref=e415]: ‌
+                - generic [ref=e418]: ‌
+                - generic [ref=e422]: ‌
+                - generic [ref=e425]: ‌
+            - generic [ref=e429]:
+              - generic [ref=e430]: ‌
+              - generic [ref=e434]:
+                - generic [ref=e435]: ‌
+                - generic [ref=e438]: ‌
+                - generic [ref=e442]: ‌
+                - generic [ref=e445]: ‌
+          - heading "Articoli simili" [level=2] [ref=e453]
+          - generic [ref=e455]:
+            - generic [ref=e457]:
+              - generic [ref=e458]: ‌
+              - generic [ref=e462]:
+                - generic [ref=e463]: ‌
+                - generic [ref=e466]: ‌
+                - generic [ref=e470]: ‌
+                - generic [ref=e473]: ‌
+            - generic [ref=e477]:
+              - generic [ref=e478]: ‌
+              - generic [ref=e482]:
+                - generic [ref=e483]: ‌
+                - generic [ref=e486]: ‌
+                - generic [ref=e490]: ‌
+                - generic [ref=e493]: ‌
+            - generic [ref=e497]:
+              - generic [ref=e498]: ‌
+              - generic [ref=e502]:
+                - generic [ref=e503]: ‌
+                - generic [ref=e506]: ‌
+                - generic [ref=e510]: ‌
+                - generic [ref=e513]: ‌
+            - generic [ref=e517]:
+              - generic [ref=e518]: ‌
+              - generic [ref=e522]:
+                - generic [ref=e523]: ‌
+                - generic [ref=e526]: ‌
+                - generic [ref=e530]: ‌
+                - generic [ref=e533]: ‌
+  - contentinfo [ref=e538]:
+    - generic [ref=e540]:
+      - list [ref=e541]:
+        - listitem [ref=e542]:
+          - generic [ref=e543]: Vinted
+          - list [ref=e544]:
+            - listitem [ref=e545]:
+              - link "Chi siamo" [ref=e546] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e547]:
+              - link "La sostenibilità" [ref=e548] [cursor=pointer]:
+                - /url: https://company.vinted.com/sustainability?lang=it
+            - listitem [ref=e549]:
+              - link "Stampa" [ref=e550] [cursor=pointer]:
+                - /url: https://company.vinted.com/newsroom
+            - listitem [ref=e551]:
+              - link "Pubblicità" [ref=e552] [cursor=pointer]:
+                - /url: /advertising
+            - listitem [ref=e553]:
+              - link "Accessibilità" [ref=e554] [cursor=pointer]:
+                - /url: /accessibility
+            - listitem [ref=e555]:
+              - link "Lavori" [ref=e556] [cursor=pointer]:
+                - /url: https://careers.vinted.com/?gh_src=xo3s2xe2teu&utm_source=vinted&utm_medium=web
+        - listitem [ref=e557]:
+          - generic [ref=e558]: Scopri
+          - list [ref=e559]:
+            - listitem [ref=e560]:
+              - link "Come funziona" [ref=e561] [cursor=pointer]:
+                - /url: /how_it_works
+            - listitem [ref=e562]:
+              - link "Verifica dell’articolo" [ref=e563] [cursor=pointer]:
+                - /url: /item_verification
+            - listitem [ref=e564]:
+              - link "App mobili" [ref=e565] [cursor=pointer]:
+                - /url: /app
+            - listitem [ref=e566]:
+              - link "Notizie" [ref=e567] [cursor=pointer]:
+                - /url: /infoboard
+            - listitem [ref=e568]:
+              - link "Vinted Pro" [ref=e569] [cursor=pointer]:
+                - /url: /pro
+            - listitem [ref=e570]:
+              - link "Guida a Vinted Pro" [ref=e571] [cursor=pointer]:
+                - /url: /pro-guide
+        - listitem [ref=e572]:
+          - generic [ref=e573]: Assistenza
+          - list [ref=e574]:
+            - listitem [ref=e575]:
+              - link "Centro assistenza" [ref=e576] [cursor=pointer]:
+                - /url: /help
+            - listitem [ref=e577]:
+              - link "Vendere" [ref=e578] [cursor=pointer]:
+                - /url: /help/4-selling?access_channel=hc_topics
+            - listitem [ref=e579]:
+              - link "Acquistare" [ref=e580] [cursor=pointer]:
+                - /url: /help/5-buying?access_channel=hc_topics
+            - listitem [ref=e581]:
+              - link "Sicurezza e affidabilità" [ref=e582] [cursor=pointer]:
+                - /url: /safety
+        - listitem [ref=e583]
+      - generic [ref=e586]:
+        - list [ref=e587]:
+          - listitem [ref=e588]:
+            - link [ref=e589] [cursor=pointer]:
+              - /url: https://www.facebook.com/vinted
+              - img "Facebook" [ref=e591]
+          - listitem [ref=e592]:
+            - link [ref=e593] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/vinted
+              - img "LinkedIn" [ref=e595]
+          - listitem [ref=e596]:
+            - link [ref=e597] [cursor=pointer]:
+              - /url: https://www.instagram.com/vinted
+              - img "Instagram" [ref=e599]
+        - list [ref=e600]:
+          - listitem [ref=e601]:
+            - link [ref=e602] [cursor=pointer]:
+              - /url: https://4uwb.adj.st/?adj_t=owueu3&adj_link=https%3A%2F%2Fwww.vinted.fr
+              - img "Scarica su App Store" [ref=e604]
+          - listitem [ref=e605]:
+            - link [ref=e606] [cursor=pointer]:
+              - /url: https://app.adjust.com/fplloz?link=https%3A%2F%2Fwww.vinted.fr%2F
+              - img "Disponibile su Google Play" [ref=e608]
+      - list [ref=e610]:
+        - listitem [ref=e611]:
+          - link "Centro privacy" [ref=e612] [cursor=pointer]:
+            - /url: /privacy
+        - listitem [ref=e613]:
+          - link "Informativa sui cookie" [ref=e614] [cursor=pointer]:
+            - /url: /cookie-policy
+        - listitem [ref=e615]:
+          - button "Impostazioni cookie" [ref=e616] [cursor=pointer]
+        - listitem [ref=e617]:
+          - link "Termini e condizioni" [ref=e618] [cursor=pointer]:
+            - /url: /terms_and_conditions
+        - listitem [ref=e619]:
+          - link "La nostra piattaforma" [ref=e620] [cursor=pointer]:
+            - /url: /our-platform
+        - listitem [ref=e621]:
+          - link "Termini e condizioni di Vinted Pro" [ref=e622] [cursor=pointer]:
+            - /url: /pro-terms-and-conditions

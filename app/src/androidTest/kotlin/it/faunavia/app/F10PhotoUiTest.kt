@@ -196,12 +196,14 @@ class F10PhotoUiTest {
         } finally { bitmap.recycle() }
         val first = runBlocking { manager.list("o").first() }
         val second = runBlocking { manager.list("o").last() }
+        // A misleading legacy thumbnail must never supply display pixels.
+        store.file(requireNotNull(second.thumbnailPath)).copyTo(store.file(requireNotNull(first.thumbnailPath)), overwrite = true)
         show()
         fun assertCover(photo: ObservationPhoto) {
             compose.waitUntil(10_000) {
                 runCatching { compose.onNodeWithTag("diary-list").performScrollToNode(hasTestTag("diary-media-o")) }.isSuccess
             }
-            val expected = requireNotNull(store.load(photo, true))
+            val expected = requireNotNull(store.load(photo, false))
             val color = expected.getPixel(expected.width / 2, expected.height / 2)
             expected.recycle()
             compose.waitUntil(10_000) {

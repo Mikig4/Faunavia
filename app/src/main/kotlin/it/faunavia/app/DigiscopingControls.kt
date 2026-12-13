@@ -12,7 +12,10 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -46,6 +49,9 @@ internal fun CameraClose(onClose: () -> Unit, modifier: Modifier = Modifier) {
 internal fun CameraControls(
     choices: List<LensChoice>, selected: LensChoice, raw: Boolean, ready: Boolean, tracking: Boolean, shutter: ShutterState,
     failure: String?, note: String?, needsFolder: Boolean,
+    optic: ScopeOptic, readiness: ScopeReadiness, compensation: Int, onOptic: (ScopeOptic) -> Unit, onCompensation: (Int) -> Unit,
+    focus: ScopeFocus, onFocus: () -> Unit, burst: Boolean, onBurst: () -> Unit, position: ObserverPosition,
+    review: @Composable () -> Unit,
     onClose: () -> Unit, onFormat: () -> Unit, onLens: (LensChoice) -> Unit, onFolder: () -> Unit, onRetry: () -> Unit,
     onShutter: () -> Unit, onForce: () -> Unit,
 ) {
@@ -53,8 +59,12 @@ internal fun CameraControls(
     val waiting = shutter == ShutterState.WAITING
     val timedOut = shutter == ShutterState.TIMED_OUT
     val stateLabel = when {
-        waiting -> "In attesa di stabilità"
+        timedOut && readiness == ScopeReadiness.FOCUS -> "Fuoco incerto. Regola l’ottica o ritocca il soggetto."
+        timedOut && readiness == ScopeReadiness.EXPOSURE -> "Luce ancora in regolazione"
         timedOut -> "Stabilità insufficiente"
+        waiting && readiness == ScopeReadiness.FOCUS -> "Attendo la messa a fuoco…"
+        waiting && readiness == ScopeReadiness.EXPOSURE -> "Regolo la luce…"
+        waiting -> "In attesa di stabilità"
         shutter == ShutterState.CAPTURING -> "Scatto in corso"
         !ready -> "Apertura del mirino"
         tracking -> "Mirino stabilizzato"
@@ -63,6 +73,20 @@ internal fun CameraControls(
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().padding(8.dp)) {
         val landscape = maxWidth > maxHeight
         CameraClose(onClose, Modifier.align(Alignment.TopStart))
+        Row(Modifier.align(Alignment.TopCenter).padding(horizontal = 54.dp)
+            .horizontalScroll(rememberScrollState()).background(cameraScrim, CircleShape),
+            verticalAlignment = Alignment.CenterVertically) {
+            val label = when (focus) {
+                ScopeFocus.UNAVAILABLE -> "AF n/d"
+                ScopeFocus.AUTO -> "Blocca AF"
+                ScopeFocus.SEEKING -> "Cerco fuoco…"
+                ScopeFocus.LOCKED -> "AF bloccato"
+                ScopeFocus.MISSED -> "Riprova AF"
+            }
+            CameraChip(label, adjustable && ready && focus != ScopeFocus.UNAVAILABLE, onFocus)
+            if (!raw) CameraChip(if (burst) "Raffica ×3" else "Scatto ×1", adjustable, onBurst)
+            CameraChip(position.label, !position.granted, position.request)
+        }
         val format = if (raw) "RAW" else "JPEG"
         Box(Modifier.align(Alignment.TopEnd).heightIn(min = 48.dp).widthIn(min = 52.dp).clip(CircleShape)
             .clickable(enabled = adjustable && selected.supportsRaw, role = Role.Button, onClick = onFormat)
@@ -84,7 +108,9 @@ internal fun CameraControls(
                 failure != null -> failure
                 needsFolder -> "Scegli dove salvare le foto."
                 waiting || timedOut || shutter == ShutterState.CAPTURING -> stateLabel
-                else -> note
+                note != null -> note
+                focus == ScopeFocus.MISSED -> "Regola la ghiera e tocca un dettaglio con più contrasto."
+                else -> null
             }
             if (message != null) {
                 Column(Modifier.widthIn(max = 300.dp).background(cameraScrim, RoundedCornerShape(14.dp))
@@ -103,8 +129,12 @@ internal fun CameraControls(
                     }
                 }
             }
+            review()
             LensStrip(choices, selected, adjustable, onLens)
         }
+        OpticMenu(optic, selected.lens, compensation, adjustable && ready, onOptic, onCompensation,
+            Modifier.align(if (landscape) Alignment.CenterStart else Alignment.BottomStart)
+                .widthIn(max = if (landscape) 104.dp else ((maxWidth - shutterSize) / 2 - 4.dp).coerceAtLeast(0.dp)))
         val enabled = ready && !needsFolder && failure == null && shutter != ShutterState.CAPTURING
         val actionName = when {
             waiting -> "Annulla attesa"
@@ -129,6 +159,45 @@ internal fun CameraControls(
 }
 
 @Composable
+private fun OpticMenu(optic: ScopeOptic, lens: DigiscopingLens, steps: Int, enabled: Boolean,
+    onOptic: (ScopeOptic) -> Unit, onCompensation: (Int) -> Unit, modifier: Modifier) {
+    var open by remember { mutableStateOf(false) }
+    val range = lens.compensation
+    val adjustable = range != null && range.lower < range.upper && lens.evStep.isFinite() && lens.evStep > 0f
+    val light = if (steps == 0) "Luce auto" else String.format(java.util.Locale.ITALIAN, "%+.2f EV", steps * lens.evStep)
+    Box(modifier) {
+        Column(Modifier.clip(RoundedCornerShape(14.dp)).background(cameraScrim)
+            .clickable(enabled = enabled, role = Role.Button) { open = true }.testTag("digiscoping-optic")
+            .heightIn(min = 52.dp).padding(horizontal = 6.dp, vertical = 4.dp),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+            Text(optic.label, color = cameraAccent, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+            Text("$light ▾", color = Color.White, style = MaterialTheme.typography.labelSmall)
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            ScopeOptic.entries.forEach { option ->
+                DropdownMenuItem(text = {
+                    Column {
+                        Text(option.label, fontWeight = FontWeight.Bold)
+                        Text(if (option == ScopeOptic.SCOPE) "Tocca per fissare il fuoco. Rifinisci con la ghiera."
+                            else "Tocca per dare priorità al soggetto. Scatto più rapido.",
+                            style = MaterialTheme.typography.bodySmall)
+                    }
+                }, onClick = { open = false; onOptic(option) },
+                    modifier = Modifier.widthIn(max = 276.dp).semantics { selected = optic == option })
+            }
+            if (adjustable) {
+                Text("Luminosità · $light", Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.labelLarge)
+                Row(Modifier.padding(horizontal = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    TextButton(onClick = { onCompensation(steps - 1) }, enabled = steps > range.lower) { Text("Più scura") }
+                    TextButton(onClick = { onCompensation(0) }, enabled = steps != 0) { Text("Auto") }
+                    TextButton(onClick = { onCompensation(steps + 1) }, enabled = steps < range.upper) { Text("Più chiara") }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun LensStrip(choices: List<LensChoice>, selected: LensChoice, enabled: Boolean, onLens: (LensChoice) -> Unit) {
     Row(Modifier.clip(CircleShape).background(cameraScrim).horizontalScroll(rememberScrollState()).selectableGroup()
         .testTag("digiscoping-lenses"), verticalAlignment = Alignment.CenterVertically) {
@@ -146,5 +215,42 @@ private fun LensStrip(choices: List<LensChoice>, selected: LensChoice, enabled: 
                     maxLines = 1)
             }
         }
+    }
+}
+
+@Composable
+private fun CameraChip(label: String, enabled: Boolean, onClick: () -> Unit) {
+    Box(Modifier.heightIn(min = 44.dp).clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+        .padding(horizontal = 9.dp), contentAlignment = Alignment.Center) {
+        Text(label, color = if (enabled) cameraAccent else Color.LightGray, style = MaterialTheme.typography.labelMedium)
+    }
+}
+
+@Composable
+internal fun CaptureReview(uris: List<String>, chosen: Int, best: Int, rankLabel: String,
+    kind: it.faunavia.local.EncounterKind, action: String, saved: Boolean, busy: Boolean, error: String?,
+    onSelect: (Int) -> Unit, onKind: (it.faunavia.local.EncounterKind) -> Unit, onView: () -> Unit, onSave: () -> Unit) {
+    Column(Modifier.background(cameraScrim, RoundedCornerShape(14.dp)).padding(horizontal = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        if (rankLabel.isNotEmpty()) Text(if (best >= 0) "$rankLabel · ${best + 1}" else rankLabel,
+            color = Color.White, style = MaterialTheme.typography.labelSmall)
+        Row(Modifier.horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
+            if (uris.size > 1) uris.indices.forEach { index ->
+                CameraChip(if (index == chosen) "● ${index + 1}" else "${index + 1}", !busy) { onSelect(index) }
+            }
+            CameraChip("Apri", !busy, onView)
+            var showKinds by remember { mutableStateOf(false) }
+            Box {
+                CameraChip(kind.label, !busy && !saved) { showKinds = true }
+                androidx.compose.material3.DropdownMenu(showKinds, onDismissRequest = { showKinds = false }) {
+                    it.faunavia.local.EncounterKind.entries.forEach { item ->
+                        androidx.compose.material3.DropdownMenuItem(text = { Text(item.label) },
+                            onClick = { onKind(item); showKinds = false })
+                    }
+                }
+            }
+            CameraChip(if (saved) "Salvato ✓" else if (busy) "Salvataggio…" else action, !busy && !saved, onSave)
+        }
+        error?.let { Text(it, color = Color.White, style = MaterialTheme.typography.labelSmall) }
     }
 }

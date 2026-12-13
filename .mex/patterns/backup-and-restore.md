@@ -13,18 +13,18 @@ edges:
   - target: patterns/change-local-storage.md
     condition: when the database schema changes
 grounds_to: []
-last_updated: 2026-10-30
+last_updated: 2026-12-10
 ---
 
 # Backup and restore
 
 ## Context
 
-`LocalBackupStore` owns the schema-aware table snapshot and Room transaction. `LocalBackupArchive` owns ZIP, inventory, hashes, bounded staging and private photos, videos and opaque legacy attachments. The current code targets format 3/schema 12; previous format 1, 2 and schema-11 archives remain readable. The schema-12 change is pending compiler export and Android/Room verification; see `38 - Nome comune personale negli avvistamenti.md`. `BackupViewModel` survives Activity recreation; SAF and confirmation stay in `BackupSection`. See `GUIDA-FASE-12.md`, `GUIDA-VIDEO.md` and `36 - Rimozione modelli 3D.md` for contracts and limits.
+`LocalBackupStore` owns the schema-aware table snapshot and Room transaction. `LocalBackupArchive` owns ZIP, inventory, hashes, bounded staging and private photos, videos and opaque legacy attachments. The writer targets format 4 and Room schema 13. Earlier supported formats 1–3 and database schemas 8–12 remain readable. `BackupViewModel` survives Activity recreation; SAF and confirmation stay in `BackupSection`. See `GUIDA-FASE-12.md`, `GUIDA-VIDEO.md` and `36 - Rimozione modelli 3D.md` for contracts and limits.
 
 ## Steps
 
-Video extension: current writer is format 3/schema 11 with 22 tables. `LocalBackupSnapshot.videos` and observation/draft video inventories are durable; exclude staged originals. Publish restored MP4 files in unique UUID directories and rewrite both video tables before the same database commit. Validate exact inventory/hash/size/duration/dimensions, preserve the photo mutex/restore generation, and clean only unpublished files on rollback. Format 2/schema 10 and format 1/schema 8–9 stay readable; synthetic downgrade tests must remove the new empty tables/counts explicitly. See `GUIDA-VIDEO.md` and `MemoryVideoTest`.
+The video extension introduced format 3/schema 11 with 22 tables. `LocalBackupSnapshot.videos` and observation/draft video inventories are durable; exclude staged originals. Publish restored MP4 files in unique UUID directories and rewrite both video tables before the same database commit. Validate exact inventory/hash/size/duration/dimensions, preserve the photo mutex/restore generation, and clean only unpublished files on rollback. Format 2/schema 10 and format 1/schema 8–9 stay readable; synthetic downgrade tests must remove the new empty tables/counts explicitly. See `GUIDA-VIDEO.md` and `MemoryVideoTest`.
 
 1. Inspect the exported Room schema and `LocalBackupStore.TABLES`. Keep every durable table, its provenance and nanosecond timestamp strings. Include photo metadata, planning links, wishlist, settings and notification ledger. Do not copy a live SQLite file or WAL.
 2. Snapshot in a Room transaction while holding the application's photo mutex. Verify all referenced files; missing/corrupt images must fail export rather than silently disappear. Write manifest first, then data and images, with sizes and SHA-256.
@@ -35,6 +35,8 @@ Video extension: current writer is format 3/schema 11 with 22 tables. `LocalBack
 7. Keep copied files referenced by a successful commit. Remove unpublished copies after failure; orphan recovery includes nested photo directories after its 24-hour grace. Temporary ZIP/staging databases from a terminated process can be removed after 24 hours on the next backup operation. Expose incomplete cleanup instead of logging private content.
 
 ## Gotchas
+
+- Field recordings use a separate WAV inventory. Check the PCM header, file bounds and hash against the encounter row. Copy to fresh paths before replacing the database. Synthetic archives for schemas 8–12 must also drop the field_encounters table and its count.
 
 - ZIP streaming alone can accept a missing central-directory tail. Test truncation after complete local entries too.
 - DB rows and private files do not share one filesystem transaction. Appending unique complete files before Room publication leaves either old references or new complete references after an ordinary process interruption; it must never overwrite existing referenced files.

@@ -51,6 +51,15 @@ class TripPersistenceTest {
     }
     @After fun close() { db.close(); context.deleteDatabase(name) }
 
+    @Test fun tripsReopenInDescendingDepartureOrderWithStableTies() = runBlocking<Unit> {
+        val next = trip.copy(id = "next", startsOn = trip.startsOn.plusYears(1), endsOn = trip.endsOn.plusYears(1))
+        val sameDay = trip.copy(id = "newer", createdAt = trip.createdAt.plusSeconds(1), updatedAt = trip.updatedAt.plusSeconds(1))
+        local.trips.save(next)
+        local.trips.save(sameDay)
+        db.close(); db = FaunaviaDatabase.open(context, name); local = LocalRepositories(db, clock)
+        assertEquals(listOf(next.id, sameDay.id, trip.id), local.trips.list().map { it.id })
+    }
+
     @Test fun stagesAndTheirEvidenceReopenAndRemovedStageDoesNotEraseDiaryOrSnapshot() = runBlocking<Unit> {
         val departure = trip.destination.copy(name = "Partenza", center = GeoPoint(45.1, 9.1))
         val base = trip.copy(departure = departure)

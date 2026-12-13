@@ -14,7 +14,7 @@ edges:
     condition: when implementing Room, Photo Picker, WorkManager, alarms, or Android permissions
   - target: context/data-and-provenance.md
     condition: when distinguishing manual records from provider evidence
-last_updated: 2026-12-10
+last_updated: 2026-12-12
 ---
 
 # Add an observation or daily notification
@@ -23,13 +23,17 @@ last_updated: 2026-12-10
 
 For Digiscoping, measure motion on the uncompensated camera texture. Keep the display transform outside that texture, ignore the dark ocular rim and require matching physical capture metadata when writing DNG. Exercise lost detail, a moving scene behind a stationary rim, timeout, retry and real JPEG publication. Verify third-party access to the telephoto and RAW on the target handset.
 
+For lens changes, run `DigiscopingLensPreferenceTest` and `DigiscopingUiTest`. Exercise a logical main with only a separately exposed telephoto, missing metadata, and multiple rear lenses. Check physical selection at unit zoom, distinct zoom labels, and persistence only after a working preview. The [realme field-of-view comparison](../../research/digiscoping-fuoco-e-luce.md) explains why exact 3.5 equality is unreliable. Verify the active lens on the handset before mounting the adapter.
+
+For Digiscoping AF/AE changes, run `DigiscopingOpticsTest` and `DigiscopingUiTest`. Check a lit but textureless tap separately from subject tracking. Map the untransformed point back through sensor rotation and preview aspect crop once; check the same region on preview and still requests. Scope AF triggers to a single request and ignore callbacks from superseded requests. Test the selected-subject timeout as well as free framing. Use the [field comparison](../../research/digiscoping-fuoco-e-luce.md) before claiming optical gains.
+
 For temporal preview changes, feed a textured synthetic scene into the real EGL renderer and read back its displayed pixels. Check that stationary noise is averaged, independently moving detail appears on the same frame and a pan immediately drops the accumulated history. Include both resolution negotiation and a conservative session retry when testing additional lenses.
 
 Exercise magnified jumps and a small decentered eyepiece separately. A short search can return zero on repeating texture even when the scene moves by a whole period. Require a distinct wide match and agreement across several separated patches. Check that the viewfinder holds the screen awake only in the foreground and that each volume key works after release, including a held key, a cancelled press and a second press after a timeout.
 
 On a fresh emulator, dismiss the SystemUI fullscreen tutorial and wait for actual window focus before sending hardware keys. Compose controls can already receive test clicks while SystemUI receives the volume events.
 
-For tap-to-hold, invert the displayed texture transform before sampling the touched detail. Keep the original template through uncertain matches and clear the pending shot on loss or retargeting. Exercise a moving subject against a still background, an intentional pan, and disappearance followed by reacquisition. Use a static textured emulator camera image and the instrumentation argument `staticCameraDetail=true` to exercise a screen tap, hardware volume capture and a second tap to release the selection.
+For tap-to-hold, invert the displayed texture transform before sampling the touched detail. Keep the original template through uncertain matches and clear the pending shot on loss or retargeting. Exercise a moving subject against a still background, an intentional pan, and disappearance followed by reacquisition. Use a static textured emulator camera image and the instrumentation argument `staticCameraDetail=true` to exercise a screen tap, hardware volume capture and a second tap to release the selection. Run this timing check separately from other software-rendered emulators. If it fails, compare the age of matched frames and gaps between them before changing the matcher. On a busy emulator an exact match can arrive too late for safe capture. Test that a long JPEG/DNG write neither loses the template nor authorizes the next shot without new frames.
 
 Exercise fractional-pixel motion as well as whole-pixel shifts. Apply the same small Gaussian filter to the selected template and each search region. On fine detail, sampling an unfiltered image at a half-pixel offset can produce weak matches even after the scene has stopped moving.
 

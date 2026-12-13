@@ -199,7 +199,7 @@ class F12BackupTest {
                 arrayOf<Any>("legacy-${index + 1}", "Historical attachment", path, legacyHash, legacyBytes.size, "author", "source", "license", "unchanged", f8bNow.toString()))
         }
         val original = source.backup.snapshot()
-        assertTrue(original.counts.filterKeys { it !in setOf("observation_videos", "draft_videos") }.values.all { it > 0 })
+        assertTrue(original.counts.filterKeys { it !in setOf("observation_videos", "draft_videos", "field_encounters") }.values.all { it > 0 })
         assertEquals(4, original.counts.getValue("personal_models"))
         val output = ByteArrayOutputStream()
         val exported = sourceArchive.export(output)
@@ -308,11 +308,12 @@ class F12BackupTest {
             manifest.getJSONObject("counts").remove("personal_models")
             manifest.getJSONObject("counts").remove("observation_videos")
             manifest.getJSONObject("counts").remove("draft_videos")
+            manifest.getJSONObject("counts").remove("field_encounters")
             manifest.put("formatVersion", 1)
             changePayload(files, manifest) {
                 it.put("schemaVersion", 8)
                 removePersonalCommonNameColumn(it)
-                for (table in listOf("daily_summary_deliveries", "personal_models", "observation_videos", "draft_videos")) it.getJSONObject("tables").remove(table)
+                for (table in listOf("daily_summary_deliveries", "personal_models", "observation_videos", "draft_videos", "field_encounters")) it.getJSONObject("tables").remove(table)
             }
         }
         val pending = targetArchive.prepare(ByteArrayInputStream(older))
@@ -333,8 +334,10 @@ class F12BackupTest {
         assertEquals(source.catalogue.taxon(f8bTaxon.id), target.catalogue.taxon(f8bTaxon.id))
         val older = mutate(valid) { files, manifest ->
             manifest.put("databaseSchema", 11)
+            manifest.getJSONObject("counts").remove("field_encounters")
             changePayload(files, manifest) { payload ->
                 payload.put("schemaVersion", 11)
+                payload.getJSONObject("tables").remove("field_encounters")
                 removePersonalCommonNameColumn(payload)
             }
         }

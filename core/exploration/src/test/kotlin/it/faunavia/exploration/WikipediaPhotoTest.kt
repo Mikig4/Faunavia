@@ -19,7 +19,7 @@ class WikipediaPhotoTest {
         url.contains("wbsearchentities") -> """{"search":[{"id":"Q1"}]}"""
         url.contains("wbgetentities") -> """{"entities":{"Q1":{"claims":{"P225":[{"rank":"normal","mainsnak":{"datavalue":{"value":"Turdus merula"}}}]},"sitelinks":{"itwiki":{"title":"Turdus merula"},"enwiki":{"title":"Common blackbird"}}}}}"""
         url.contains("wikipedia.org") -> """{"query":{"pages":{"1":{"title":"Turdus merula","pageimage":"Blackbird.jpg","pageprops":{"wikibase_item":"Q1"}}}}}"""
-        else -> """{"query":{"pages":{"1":{"imageinfo":[{"thumburl":"https://thumb.wikimedia.org/blackbird.jpg","thumbmime":"image/jpeg","descriptionurl":"https://commons.wikimedia.org/wiki/File:Blackbird.jpg","extmetadata":{"LicenseShortName":{"value":"CC BY-SA 4.0"},"Artist":{"value":"<a>Bird photographer</a>"},"DateTimeOriginal":{"value":"2020"}}}]}}}}"""
+        else -> """{"query":{"pages":{"1":{"imageinfo":[{"url":"https://upload.wikimedia.org/blackbird.jpg","mime":"image/jpeg","thumburl":"https://thumb.wikimedia.org/small.jpg","thumbmime":"image/jpeg","descriptionurl":"https://commons.wikimedia.org/wiki/File:Blackbird.jpg","extmetadata":{"LicenseShortName":{"value":"CC BY-SA 4.0"},"Artist":{"value":"<a>Bird photographer</a>"},"DateTimeOriginal":{"value":"2020"}}}]}}}}"""
     }
     private fun lookup(cache: Cache = Cache(), clock: AppClock = object : AppClock { override fun nowEpochMillis() = now.toEpochMilli() },
         reply: (String) -> String = ::response) = RemoteSpeciesMetadata(object : SpeciesMetadataHttp {
@@ -29,7 +29,7 @@ class WikipediaPhotoTest {
     @Test fun exactItalianWikipediaImageHasReusableRightsCreditsAndOriginalDate() = runBlocking {
         val photo = requireNotNull(lookup().photo("gbif:1", "Turdus merula Linnaeus, 1758").value)
         assertEquals("https://it.wikipedia.org/wiki/Turdus_merula", photo.articleUrl)
-        assertEquals("https://thumb.wikimedia.org/blackbird.jpg", photo.imageUrl)
+        assertEquals("https://upload.wikimedia.org/blackbird.jpg", photo.imageUrl)
         assertEquals("Bird photographer · Wikimedia Commons", photo.source.attribution)
         assertEquals("CC BY-SA 4.0", photo.source.license)
         assertEquals("2020", photo.date)
@@ -54,7 +54,7 @@ class WikipediaPhotoTest {
     }
     @Test fun unsupportedLicenseMissingAuthorAndUnsafeMediaHaveAnExplicitFallback() = runBlocking {
         for ((original, replacement) in listOf("CC BY-SA 4.0" to "CC BY-NC 4.0", "<a>Bird photographer</a>" to "",
-            "https://thumb.wikimedia.org/blackbird.jpg" to "https://evil.test/blackbird.jpg")) {
+            "https://upload.wikimedia.org/blackbird.jpg" to "https://evil.test/blackbird.jpg")) {
             assertNull(lookup(reply = { response(it).replace(original, replacement) }).photo("gbif:1", "Turdus merula").value)
         }
         assertFalse(safeWikipediaArticle("https://it.wikipedia.org.evil.test/wiki/Turdus_merula"))
@@ -85,7 +85,7 @@ class WikipediaPhotoTest {
         val service = lookup(cache)
         assertNotNull(service.photo("gbif:1", "Turdus merula").value)
         val key = cache.values.keys.single()
-        cache.values[key] = cache.values.getValue(key).replace("https://thumb.wikimedia.org", "https://evil.test")
+        cache.values[key] = cache.values.getValue(key).replace("https://upload.wikimedia.org", "https://evil.test")
         val offline = lookup(cache, reply = { throw IOException("offline") }).photo("gbif:1", "Turdus merula")
         assertNull(offline.value); assertNotNull(offline.warning)
     }

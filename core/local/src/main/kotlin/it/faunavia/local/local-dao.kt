@@ -9,6 +9,12 @@ import androidx.room.Upsert
 /** Blocking DAO is confined to the repository IO dispatcher; Room still rejects main-thread access. */
 @Dao
 interface LocalDao {
+    @Query("SELECT * FROM field_encounters WHERE draftId = :id OR observationId = :id ORDER BY capturedAt DESC")
+    fun encounters(id: String): List<FieldEncounter>
+    @Query("SELECT * FROM field_encounters") fun allEncounters(): List<FieldEncounter>
+    @Query("SELECT * FROM field_encounters WHERE id = :id") fun encounter(id: String): FieldEncounter?
+    @Insert fun insertEncounter(value: FieldEncounter)
+    @Query("UPDATE field_encounters SET kind = :kind WHERE id = :id") fun labelEncounter(id: String, kind: String): Int
     @Query("SELECT * FROM observation_videos WHERE memoryId = :id") fun observationVideo(id: String): ObservationVideoRow?
     @Query("SELECT * FROM draft_videos WHERE memoryId = :id") fun draftVideo(id: String): DraftVideoRow?
     @Query("SELECT * FROM observation_videos") fun observationVideos(): List<ObservationVideoRow>

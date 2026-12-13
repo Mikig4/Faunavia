@@ -173,7 +173,10 @@ class TripScreenUiTest {
                     F8BOfflineTaxonomy(), PlaceSearch { PlaceSearchResult.Unavailable() }, f8bExplorer(provider), local.routes, fakeMap) }
             }
         }
-        composeRule.onNodeWithTag("digiscoping").performClick()
+        // The asynchronous empty-state row is inserted above the shortcut and moves its hit target.
+        waitForNode("trip-empty")
+        click("trip-content", "digiscoping")
+        composeRule.waitUntil(5_000) { composeRule.runOnIdle { attempts.isNotEmpty() } }
         assertEquals(DigiscopingActivity::class.java.name, attempts.single().component?.className)
         assertTrue(attempts.all { it.data == null && it.extras == null })
         assertTrue(runBlocking { local.diary.list().isEmpty() && local.unidentified.list().isEmpty() })

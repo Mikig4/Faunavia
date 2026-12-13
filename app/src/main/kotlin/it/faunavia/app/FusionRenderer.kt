@@ -28,7 +28,7 @@ internal class FusionRenderer(
     @Volatile var movingUntil = 0L
     @Volatile var subjectSize: Size? = null
     data class Measurement(val stamp: Long, val arrival: Long, val dt: Long, val width: Int, val height: Int,
-        val scene: ImageShift?, val subjectLuma: IntArray?, val historyWeight: Float)
+        val scene: ImageShift?, val subjectLuma: IntArray?, val historyWeight: Float, val eyepiece: FramePoint?)
     @Volatile var latest: Measurement? = null
         private set
 
@@ -139,6 +139,7 @@ internal class FusionRenderer(
         var turning = SystemClock.elapsedRealtimeNanos() < movingUntil
         var scene: ImageShift? = null
         var subjectLuma: IntArray? = null
+        var eyepiece: FramePoint? = null
         if (turning && subject == null) {
             previous = null
         } else {
@@ -171,7 +172,7 @@ internal class FusionRenderer(
                 pixels[row * w + x] = (77 * (c and 255) + 150 * (c ushr 8 and 255) + 29 * (c ushr 16 and 255)) shr 8
             }
             if (!turning && old != null && dt in 1..120) scene = tracker.motion(old, pixels)
-            if (subject != null) subjectLuma = pixels.copyOf()
+            if (subject != null) subjectLuma = pixels.copyOf() else eyepiece = eyepieceCenter(pixels, w, h)
             scratch = old
             previous = pixels
         }
@@ -200,7 +201,7 @@ internal class FusionRenderer(
             use(live)
         }
         glDrawArrays(GL_TRIANGLE_STRIP, 0, 4)
-        latest = Measurement(stamp, arrival, dt, w, h, scene.takeUnless { turning }, subjectLuma, applied)
+        latest = Measurement(stamp, arrival, dt, w, h, scene.takeUnless { turning }, subjectLuma, applied, eyepiece)
         EGLExt.eglPresentationTimeANDROID(display, window, stamp)
         check(EGL14.eglSwapBuffers(display, window))
     }

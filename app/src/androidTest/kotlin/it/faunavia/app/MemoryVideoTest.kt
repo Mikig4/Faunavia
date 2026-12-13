@@ -171,7 +171,7 @@ class MemoryVideoTest {
         removePersonalCommonNameColumn(payload)
         val manifest = JSONObject(files.getValue("manifest.json").toString(Charsets.UTF_8))
         manifest.put("databaseSchema", 10).put("formatVersion", 2)
-        for (table in listOf("observation_videos", "draft_videos")) {
+        for (table in listOf("observation_videos", "draft_videos", "field_encounters")) {
             payload.getJSONObject("tables").remove(table)
             manifest.getJSONObject("counts").remove(table)
         }

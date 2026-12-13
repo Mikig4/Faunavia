@@ -37,7 +37,9 @@ internal data class BackupPreview(val createdAt: Instant, val schema: Int, val c
     val summary: String get() = listOf(count("observations", "avvistamento", "avvistamenti"), count("unidentified_drafts", "bozza", "bozze"),
         count("trips", "viaggio", "viaggi"), count("outings", "uscita", "uscite"),
         "${(counts["observation_photos"] ?: 0) + (counts["draft_photos"] ?: 0)} foto",
-        "${(counts["observation_videos"] ?: 0) + (counts["draft_videos"] ?: 0)} video").joinToString(", ")
+        "${(counts["observation_videos"] ?: 0) + (counts["draft_videos"] ?: 0)} video").let { summary ->
+        if ((counts["field_encounters"] ?: 0) > 0) summary + count("field_encounters", "incontro sul campo", "incontri sul campo") else summary
+    }.joinToString(", ")
     val legacyWarning: String? get() = when (omittedLegacyAttachments) {
         0 -> null
         1 -> "Un allegato di una versione precedente era mancante o danneggiato e non è incluso in questo backup."
@@ -61,7 +63,7 @@ internal class LocalBackupArchive(
     private val legacyRoot: File = context.noBackupFilesDir,
 ) {
     companion object {
-        const val FORMAT = 3
+        const val FORMAT = 4
         const val MAX_BYTES = 2L * 1024 * 1024 * 1024
         private const val RESERVE = 64L * 1024 * 1024
         private const val MAX_MANIFEST = 2L * 1024 * 1024
@@ -112,6 +114,7 @@ internal class LocalBackupArchive(
                 paths.forEach { path -> files[path] = photos.file(path) }
                 snapshot.legacyAttachments.forEach { item -> files[item.relativePath] = legacyFile(item.relativePath) }
                 snapshot.videos.forEach { video -> files[video.relativePath] = requireNotNull(videos) { "Video store unavailable." }.file(video.relativePath) }
+                snapshot.encounters.mapNotNull { it.audioPath }.forEach { files[it] = audioFile(context.noBackupFilesDir, it) }
                 if (files.size > MAX_FILES) throw BackupFailure("Il backup supera il limite di 10.000 file foto.")
                 val inventory = files.map { (path, file) ->
                     checkedPath(path)
@@ -119,6 +122,7 @@ internal class LocalBackupArchive(
                     BackupInventory(path, file.length(), hash(file)).also(::checkInventory)
                 }
                 validatePhotos(snapshot, inventory) { photos.file(it) }
+                validateAudio(snapshot, inventory) { audioFile(context.noBackupFilesDir, it) }
                 validateLegacyAttachments(snapshot, inventory)
                 validateVideos(snapshot, inventory) { requireNotNull(videos).file(it) }
                 val total = inventory.sumOf { it.bytes }
@@ -181,6 +185,7 @@ internal class LocalBackupArchive(
                 }
                 val schema = manifest.getInt("databaseSchema")
                 if (schema !in 8..LocalBackupStore.SCHEMA) throw BackupFailure("Versione del database non supportata.")
+                if (format < 4 && schema > 12) throw BackupFailure("Versioni di archivio e database incompatibili.")
                 if (format == 1 && schema > 9) throw BackupFailure("Versioni di archivio e database incompatibili.")
                 if (format < 3 && schema > 10) throw BackupFailure("Il formato precedente non supporta video.")
                 val listed = manifest.getJSONArray("files")
@@ -232,6 +237,7 @@ internal class LocalBackupArchive(
             validatePhotos(snapshot, inventory) { stagedFile(stage, it) }
             validateLegacyAttachments(snapshot, inventory)
             validateVideos(snapshot, inventory) { stagedFile(stage, it) }
+            validateAudio(snapshot, inventory) { stagedFile(stage, it) }
             PreparedBackup(stage, snapshot, inventory, preview)
         } catch (failure: Throwable) {
             cleanup(stage)
@@ -246,13 +252,15 @@ internal class LocalBackupArchive(
             val photoEntries = prepared.inventory.filter { it.path.startsWith("photos/") }
             val legacyEntries = prepared.inventory.filter { it.path.startsWith("models/") }
             val videoEntries = prepared.inventory.filter { it.path.startsWith("videos/") }
-            requireSpace((photoEntries + legacyEntries + videoEntries).sumOf { it.bytes } + RESERVE)
+            val audioEntries = prepared.inventory.filter { it.path.startsWith("audio/") }
+            requireSpace((photoEntries + legacyEntries + videoEntries + audioEntries).sumOf { it.bytes } + RESERVE)
             val prefix = "photos/restore-${UUID.randomUUID()}"
             val directory = photos.file("$prefix/placeholder").parentFile!!
             if (!directory.mkdirs()) throw BackupFailure("Non riesco a preparare le foto del ripristino.")
             var committed = false
             val legacyDirectories = mutableListOf<File>()
             val videoFiles = mutableListOf<File>()
+            val audioFiles = mutableListOf<File>()
             try {
                 val mapping = photoEntries.mapIndexed { i, item -> item.path to "$prefix/$i.image" }.toMap()
                 photoEntries.forEachIndexed { i, item ->
@@ -316,12 +324,31 @@ internal class LocalBackupArchive(
                     val rows = content.getJSONArray("rows")
                     for (i in 0 until rows.length()) rows.getJSONArray(i).let { it.put(column, videoMapping.getValue(it.getString(column))) }
                 }
+                val audioMapping = audioEntries.associate { item ->
+                    val path = "audio/${UUID.randomUUID()}.wav"
+                    val target = audioFile(context.noBackupFilesDir, path)
+                    target.parentFile!!.mkdirs()
+                    audioFiles.add(target)
+                    stagedFile(prepared.directory, item.path).inputStream().use { input -> FileOutputStream(target).use {
+                        copyChecked(input, it, item.bytes); it.fd.sync()
+                    } }
+                    if (hash(target) != item.sha256) throw BackupFailure("Copia del richiamo fallita.")
+                    item.path to path
+                }
+                tables.getJSONObject("field_encounters").let { table ->
+                    val columns = table.getJSONArray("columns")
+                    val index = (0 until columns.length()).first { columns.getString(it) == "audioPath" }
+                    val rows = table.getJSONArray("rows")
+                    for (i in 0 until rows.length()) rows.getJSONArray(i).let { row ->
+                        if (!row.isNull(index)) row.put(index, audioMapping.getValue(row.getString(index)))
+                    }
+                }
                 database.replace(rewritten.toString(), beforeCommit)
                 committed = true
                 photos.restoreGeneration++
                 if (!prepared.discard()) cleanupWarning = "Ripristino completato; pulizia dei file temporanei da riprovare dopo aver liberato spazio."
                 prepared.preview
-            } finally { if (!committed) { cleanup(directory); legacyDirectories.forEach(::cleanup); videoFiles.forEach { cleanup(it.parentFile!!) } } }
+            } finally { if (!committed) { audioFiles.forEach { it.delete() }; cleanup(directory); legacyDirectories.forEach(::cleanup); videoFiles.forEach { cleanup(it.parentFile!!) } } }
         } }
 
     private fun manifest(preview: BackupPreview, files: List<BackupInventory>) = JSONObject()
@@ -331,7 +358,7 @@ internal class LocalBackupArchive(
         .apply { if (preview.omittedLegacyAttachments > 0) put("omittedLegacyAttachments", preview.omittedLegacyAttachments) }
 
     private fun checkedPath(path: String) {
-        if (path.length > 240 || (path != "database.json" && !path.startsWith("photos/") && !path.matches(Regex("models/[a-f0-9-]{36}/model\\.glb")) && !path.matches(Regex("videos/[a-f0-9-]{36}/clip\\.mp4"))) ||
+        if (path.length > 240 || (path != "database.json" && !path.matches(Regex("audio/[a-f0-9-]{36}[.]wav")) && !path.startsWith("photos/") && !path.matches(Regex("models/[a-f0-9-]{36}/model\\.glb")) && !path.matches(Regex("videos/[a-f0-9-]{36}/clip\\.mp4"))) ||
             ':' in path || '\\' in path || path.split('/').any { it.isEmpty() || it == "." || it == ".." }) {
             throw BackupFailure("L’archivio contiene un percorso non valido.")
         }
@@ -339,6 +366,7 @@ internal class LocalBackupArchive(
     private fun checkInventory(item: BackupInventory) {
         checkedPath(item.path)
         val limit = when { item.path == "database.json" -> LocalBackupStore.MAX_PAYLOAD_BYTES
+            item.path.startsWith("audio/") -> CallBuffer.MAX_BYTES
             item.path.startsWith("models/") -> 20L * 1024 * 1024
             item.path.startsWith("videos/") -> it.faunavia.domain.MAX_MEMORY_VIDEO_BYTES
             else -> PrivatePhotoStore.MAX_INPUT_BYTES }
@@ -396,7 +424,7 @@ internal class LocalBackupArchive(
     private fun writeSynced(file: File, bytes: ByteArray) = FileOutputStream(file).use { it.write(bytes); it.fd.sync() }
     private fun validatePhotos(snapshot: LocalBackupSnapshot, inventory: List<BackupInventory>, file: (String) -> File) {
         val referenced = snapshot.photos.flatMap { listOfNotNull(it.relativePath, it.thumbnailPath) }.toSet()
-        if (inventory.filterNot { it.path.startsWith("models/") || it.path.startsWith("videos/") }.map { it.path }.toSet() != referenced + "database.json") throw BackupFailure("Inventario delle foto incompleto o incoerente.")
+        if (inventory.filterNot { it.path.startsWith("audio/") || it.path.startsWith("models/") || it.path.startsWith("videos/") }.map { it.path }.toSet() != referenced + "database.json") throw BackupFailure("Inventario delle foto incompleto o incoerente.")
         val byPath = inventory.associateBy { it.path }
         snapshot.photos.forEach { photo ->
             val item = byPath.getValue(photo.relativePath)
@@ -404,11 +432,21 @@ internal class LocalBackupArchive(
             listOfNotNull(photo.relativePath, photo.thumbnailPath).forEach { path ->
                 val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                 BitmapFactory.decodeFile(file(path).absolutePath, bounds)
-                if (bounds.outWidth <= 0 || bounds.outHeight <= 0 || maxOf(bounds.outWidth, bounds.outHeight) > PrivatePhotoStore.MAX_EDGE ||
+                if (bounds.outWidth <= 0 || bounds.outHeight <= 0 || bounds.outWidth.toLong() * bounds.outHeight > PrivatePhotoStore.MAX_PIXELS ||
                     (path == photo.relativePath && photo.width > 0 && (photo.width != bounds.outWidth || photo.height != bounds.outHeight))) {
                     throw BackupFailure("Il backup contiene una foto non leggibile o incoerente.")
                 }
             }
+        }
+    }
+    private fun validateAudio(snapshot: LocalBackupSnapshot, inventory: List<BackupInventory>, file: (String) -> File) {
+        val listed = inventory.filter { it.path.startsWith("audio/") }.associateBy { it.path }
+        val clips = snapshot.encounters.filter { it.audioPath != null }
+        require(clips.size == listed.size && clips.map { it.audioPath }.toSet() == listed.keys)
+        clips.forEach {
+            val path = requireNotNull(it.audioPath)
+            require(listed.getValue(path).sha256 == it.audioSha256)
+            CallBuffer.validate(file(path))
         }
     }
     private fun validateVideos(snapshot: LocalBackupSnapshot, inventory: List<BackupInventory>, file: (String) -> File) {

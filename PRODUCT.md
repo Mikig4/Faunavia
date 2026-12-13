@@ -14,7 +14,7 @@ Faunavia è un atlante faunistico personale Android, local-first e senza account
 
 ## Brand Personality
 
-Sobria, naturalistica, precisa. L'interfaccia deve far prevalere i dati necessari al gesto di osservare e ricordare, non la decorazione o la gamification.
+Un atlante fotografico personale. Titoli da taccuino, colori ispirati al martin pescatore, icone accompagnate da etichette brevi. Fotografie e date guidano la consultazione.
 
 ## Anti-references
 
@@ -24,7 +24,7 @@ Non deve sembrare un social network, un gioco a punti o una dashboard affollata.
 
 - Aprire la ricerca sugli animali tipici, con le evidenze complete come vista secondaria. Scheda iniziale con nome sempre leggibile, nome comune italiano quando disponibile, habitat e stagionalità; fonti ed evidenze espandibili. Habitat apre la distribuzione dentro l’app per ogni specie: areale illustrato verificato quando disponibile, segnalazioni GBIF aggregate come alternativa esplicitamente distinta. Nessuna presenza o probabilità inventata. La rotazione conserva risultati e analisi in corso. Le curiosità F13 devono essere una sezione cliccabile con fonti verificabili.
 - Organizzare facoltativamente il viaggio in tappe libere con giorni separati; mostrare ordine, località e data, consentendo la scelta del singolo tratto per mappa e ricerca animali. Più tappe possono condividere un giorno.
-- Aprire sul viaggio: partenza, destinazione, date e scelta del tracciato sulla mappa; risultati e ricordi restano nello stesso contesto. Nome, raggio, interessi e uscite sono facoltativi. Google Maps apre le indicazioni, ricalcolate autonomamente.
+- Mostrare i viaggi in ordine di partenza decrescente. Aprire sul viaggio: partenza, destinazione, date e scelta del tracciato sulla mappa; risultati e ricordi restano nello stesso contesto. Nome, raggio, interessi e uscite sono facoltativi. Google Maps apre le indicazioni, ricalcolate autonomamente.
 - Cercare le specie del catalogo generale direttamente nel Diario, conservando la possibilità di usare le scelte locali offline.
 - Aprire il Diario sulle specie incontrate: una scheda per identità tassonomica, con storico degli avvistamenti e aggiunta di nuovi incontri dalla stessa scheda. Data, luogo, quantità, note, nome personale, foto e video restano propri di ciascun incontro; non rappresentano il riconoscimento di un singolo individuo.
 - Rendere immediata la registrazione locale di un avvistamento.

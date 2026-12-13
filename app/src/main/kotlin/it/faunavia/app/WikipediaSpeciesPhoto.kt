@@ -9,6 +9,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -26,20 +28,23 @@ internal fun WikipediaSpeciesPhoto(id: String, scientificName: String) {
     var bitmap by remember(id, scientificName) { mutableStateOf<Bitmap?>(null) }
     var loading by remember(id, scientificName) { mutableStateOf(true) }
     var imageFailed by remember(id, scientificName) { mutableStateOf(false) }
-    LaunchedEffect(id, scientificName, lookup, loader, retry) {
-        loading = true; imageFailed = false
-        try {
-            val metadata = withContext(Dispatchers.IO) { lookup.photo(id, scientificName, retry > 0) }
-            result = metadata
-            bitmap = null
-            metadata.value?.let { image ->
-                try { bitmap = withContext(Dispatchers.IO) { loader.load(image.imageUrl) }
-                } catch (cancelled: CancellationException) { throw cancelled
-                } catch (_: Exception) { imageFailed = true }
-            }
-        } catch (cancelled: CancellationException) { throw cancelled
-        } catch (_: Exception) { result = MetadataResult(null, "Foto Wikipedia non recuperabile. Riprova.")
-        } finally { loading = false }
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val viewport = IntSize(constraints.maxWidth.coerceAtLeast(1), with(LocalDensity.current) { 220.dp.roundToPx() })
+        LaunchedEffect(id, scientificName, lookup, loader, retry, viewport) {
+            loading = true; imageFailed = false
+            try {
+                val metadata = withContext(Dispatchers.IO) { lookup.photo(id, scientificName, retry > 0) }
+                result = metadata
+                bitmap = null
+                metadata.value?.let { image ->
+                    try { bitmap = withContext(Dispatchers.IO) { loader.loadPhoto(image.imageUrl, viewport) }
+                    } catch (cancelled: CancellationException) { throw cancelled
+                    } catch (_: Exception) { imageFailed = true }
+                }
+            } catch (cancelled: CancellationException) { throw cancelled
+            } catch (_: Exception) { result = MetadataResult(null, "Foto Wikipedia non recuperabile. Riprova.")
+            } finally { loading = false }
+        }
     }
     val photo = result?.value
     val image = bitmap

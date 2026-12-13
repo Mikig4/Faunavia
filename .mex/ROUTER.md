@@ -21,7 +21,7 @@ edges:
   - target: patterns/search-taxon-with-preview.md
     condition: when searching and selecting a taxon
   - target: patterns/add-observation-and-notification.md
-    condition: when adding an observation or notification
+    condition: when changing Digiscoping, an observation or notification
   - target: patterns/add-species-profile.md
     condition: when adding a species profile, sourced photograph or 2D fallback
   - target: patterns/change-local-storage.md
@@ -36,7 +36,7 @@ edges:
     condition: when changing saved trips, outings, result snapshots, diary links or unidentified drafts
   - target: patterns/discover-naturalist-outings.md
     condition: when changing F17 outing discovery, public catalogue or saved proposal details
-last_updated: 2026-12-10
+last_updated: 2026-12-12
 ---
 
 # Session Bootstrap
@@ -46,6 +46,14 @@ If you haven't already read `AGENTS.md`, read it now — it contains the project
 Then read this file fully before doing anything else in this session.
 
 ## Current Project State
+
+- [Build 38](../artifacts/Faunavia-tele-0.19.2-debug.apk) (0.19.2-tele) passed `verifyFast` and all seven camera tests. Both full `verifyAll` runs had one failure out of 195 Android tests, `F11ScheduleTest.kt:38`. Digiscoping prefers the independently addressable telephoto closest to the realme 16 Pro+ nominal 3.5×. A working manual lens choice takes precedence on subsequent opens. The separate 3.5× zoom request does not guarantee a specific sensor. See the [lens selection notes](../research/digiscoping-fuoco-e-luce.md) and [field guide](../GUIDA-FASE-10.md). Physical access still needs a handset check.
+
+- [Build 37](../artifacts/Faunavia-ottica-0.19.1-debug.apk) (0.19.1-ottica) passed `verifyAll` with 13 F0, 173 JVM and 195 Android API 36 tests, including four visual checks. It adds remembered binocular and spotting-scope profiles. Digiscoping targets focus and exposure at the tap or illuminated field when supported, waits for reported camera adjustments and bounds both shutter waits. See the [camera contract](context/observations-notifications.md), [field guide](../GUIDA-FASE-10.md) and [optical test plan](../research/digiscoping-fuoco-e-luce.md). Physical performance remains unmeasured.
+
+- Build 36 (0.19.0-campo) adds focus lock, three-frame JPEG capture and local detail ranking. A travel or gallery capture can save the selected photo or the last eight seconds of foreground listening into its memory with optional observer coordinates. See the [field guide](../GUIDA-FASE-10.md), [camera contract](context/observations-notifications.md) and [storage contract](context/android-local.md).
+
+- Build 35 (0.18.0-atlante) opens on a photographic trip journal. Saved trips and diary trip selectors use descending departure dates, then creation time. The diary and gallery render the private image at its available resolution, and the gallery has a 1:1 view. The [APK](../artifacts/Faunavia-atlante-0.18.0-debug.apk) passed `verifyAll` with 166 JVM tests, 189 API 36 instrumentation tests and four visual signatures. See the [photo guide](../GUIDA-FASE-10.md).
 
 - Trips and saved memory galleries open Faunavia’s Digiscoping camera. Build 34 (0.17.12-digiscoping) requests a higher-resolution live preview and automatically merges aligned frames in a steady scene. Panning returns to the current frame. The optional tap holds a visible detail and either volume key requests a photo when steady. See the [APK](../artifacts/Faunavia-digiscoping-0.17.12-debug.apk), [camera and diary contract](context/observations-notifications.md) and [photo guide](../GUIDA-FASE-10.md).
 
@@ -165,7 +173,7 @@ Load the relevant file based on the current task. Always load `context/architect
 | Adding a provider adapter | `patterns/add-data-provider.md` |
 | Importing a route and running analysis | `patterns/import-route-and-analyze.md` |
 | Searching and selecting a taxon | `patterns/search-taxon-with-preview.md` |
-| Adding an observation or notification | `patterns/add-observation-and-notification.md` |
+| Changing Digiscoping, an observation or notification | `patterns/add-observation-and-notification.md` |
 | Adding species facts, photographs or a 2D fallback | `patterns/add-species-profile.md` |
 | Backup ZIP, SAF export/import, staging or restoration | `patterns/backup-and-restore.md` |
 | Debugging Gradle, JVM tests, managed devices or Compose UI gates | `patterns/debug-gradle-android-gates.md` |

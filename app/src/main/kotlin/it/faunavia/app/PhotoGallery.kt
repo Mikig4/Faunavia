@@ -1,13 +1,16 @@
 package it.faunavia.app
 
-import android.graphics.Bitmap
+import java.io.File
+import androidx.compose.foundation.layout.*
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.material3.Surface
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts.PickMultipleVisualMedia
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
 import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -33,7 +36,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -102,6 +104,14 @@ internal class PhotoGalleryModel : ViewModel() {
 
 @Composable
 internal fun PhotoGallery(memoryId: String, manager: MemoryPhotos, onClose: () -> Unit) {
+    val app = androidx.compose.ui.platform.LocalContext.current.applicationContext as FaunaviaApplication
+    val destination = FieldDestination(null, null, memoryId)
+    var refresh by remember { mutableIntStateOf(0) }
+    var fieldError by remember { mutableStateOf(false) }
+    val encounters by produceState(emptyList<it.faunavia.local.FieldEncounter>(), memoryId, refresh) {
+        runCatching { app.repositories.encounters(memoryId) }.onSuccess { value = it; fieldError = false }
+            .onFailure { fieldError = true }
+    }
     val model = viewModel<PhotoGalleryModel>(key = "photos-$memoryId")
     var fullPhotoId by rememberSaveable(memoryId) { mutableStateOf<String?>(null) }
     var removingId by rememberSaveable(memoryId) { mutableStateOf<String?>(null) }
@@ -118,16 +128,16 @@ internal fun PhotoGallery(memoryId: String, manager: MemoryPhotos, onClose: () -
             model.import(memoryId, listOf(uri), manager)
         }
     }
-    LaunchedEffect(memoryId) { model.load(memoryId, manager) }
+    LaunchedEffect(memoryId, refresh) { model.load(memoryId, manager) }
     Dialog(onDismissRequest = { if (!model.busy) onClose() }) {
         Card(Modifier.fillMaxWidth().heightIn(max = 640.dp).testTag("photo-gallery")) {
             LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.testTag("photo-list")) {
                 item {
-                    Text("Foto e video del ricordo", style = MaterialTheme.typography.titleLarge)
-                    Text("Copie private su questo dispositivo. Le foto vengono salvate senza posizione GPS e metadati EXIF.",
+                    Text("Foto, video e richiami", style = MaterialTheme.typography.titleLarge)
+                    Text("File privati sul dispositivo.",
                         style = MaterialTheme.typography.bodySmall)
-                    Text("${model.photos.size} foto", modifier = Modifier.testTag("photo-count"))
+                    Text("${model.photos.size} foto" + encounters.count { it.audioPath != null }.let { if (it > 0) " · $it richiami" else "" }, modifier = Modifier.testTag("photo-count"))
                     if (choosingShot) Text("Scegli gli scatti da aggiungere al ricordo. Gli originali restano nella galleria del telefono.",
                         style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("photo-camera-return"))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -137,7 +147,9 @@ internal fun PhotoGallery(memoryId: String, manager: MemoryPhotos, onClose: () -
                         }, enabled = !model.busy, modifier = Modifier.testTag("photo-add")) {
                             Text(if (choosingShot) "Scegli gli scatti" else "Aggiungi foto")
                         }
-                        DigiscopingButton(enabled = !model.busy, onOpened = { choosingShot = true })
+                        DigiscopingButton(enabled = !model.busy, destination = destination, onReturn = { refresh++ },
+                            onOpened = { choosingShot = true })
+                        ListenButton(destination) { refresh++ }
                     }
                     TextButton(onClick = {
                         // Some file providers report a DNG as a generic binary file.
@@ -151,18 +163,20 @@ internal fun PhotoGallery(memoryId: String, manager: MemoryPhotos, onClose: () -
                     }
                     TextButton(onClick = onClose, enabled = !model.busy, modifier = Modifier.testTag("photo-close")) { Text("Chiudi") }
                 }
+                if (fieldError) item { TextButton(onClick = { refresh++ }) { Text("Riprova a caricare gli incontri") } }
+                items(encounters, key = { "field-${it.id}" }) { entry -> EncounterDetails(entry) { refresh++ } }
                 manager.videos?.let { videos -> item { MemoryVideoSection(memoryId, videos) } }
                 if (!model.busy && model.photos.isEmpty()) item {
-                    Text("Nessuna foto. Il ricordo resta completo anche senza immagini.", modifier = Modifier.testTag("photo-empty"))
+                    Text("Nessuna foto.", modifier = Modifier.testTag("photo-empty"))
                 }
                 items(model.photos, key = { it.id }) { photo ->
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        PrivatePhotoPreview(photo, manager.store, fullPhotoId != photo.id)
+                        PrivatePhotoPreview(photo, manager.store, Modifier.fillMaxWidth().height(192.dp), onOpen = { fullPhotoId = photo.id })
                         Text("${if (photo.width > 0) "${photo.width} × ${photo.height}" else "Dimensioni non disponibili"} · ${photo.byteSize / 1024} KB",
                             style = MaterialTheme.typography.bodySmall)
-                        TextButton(onClick = { fullPhotoId = if (fullPhotoId == photo.id) null else photo.id },
+                        TextButton(onClick = { fullPhotoId = photo.id },
                             modifier = Modifier.testTag("photo-open-${photo.id}")) {
-                            Text(if (fullPhotoId == photo.id) "Mostra miniatura" else "Apri foto")
+                            Text("Apri foto")
                         }
                         if (removingId == photo.id) {
                             Text("Eliminare solo questa foto? Il ricordo sarà conservato.")
@@ -176,19 +190,32 @@ internal fun PhotoGallery(memoryId: String, manager: MemoryPhotos, onClose: () -
             }
         }
     }
+    model.photos.firstOrNull { it.id == fullPhotoId }?.let { photo ->
+        var detail by rememberSaveable(photo.id) { mutableStateOf(false) }
+        Dialog(onDismissRequest = { fullPhotoId = null }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            Surface(Modifier.fillMaxSize()) {
+                Column(Modifier.fillMaxSize().systemBarsPadding()) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                        TextButton(onClick = { detail = !detail }) { Text(if (detail) "Adatta allo schermo" else "Dettaglio 1:1") }
+                        TextButton(onClick = { fullPhotoId = null }) { Text("Chiudi foto") }
+                    }
+                    PrivatePhotoPreview(photo, manager.store, Modifier.weight(1f).fillMaxWidth(), detail)
+                }
+            }
+        }
+    }
 }
 
 @Composable
-private fun PrivatePhotoPreview(photo: ObservationPhoto, store: PrivatePhotoStore, thumbnail: Boolean) {
-    var loaded by remember(photo, thumbnail) { mutableStateOf(false) }
-    val bitmap by produceState<Bitmap?>(null, photo, thumbnail) {
-        loaded = false
-        value = withContext(Dispatchers.IO) { runCatching { store.load(photo, thumbnail) }.getOrNull() }
+private fun PrivatePhotoPreview(photo: ObservationPhoto, store: PrivatePhotoStore, modifier: Modifier, detail: Boolean = false, onOpen: (() -> Unit)? = null) {
+    var loaded by remember(photo, store) { mutableStateOf(false) }
+    val file by produceState<File?>(null, photo, store) {
+        value = withContext(Dispatchers.IO) { runCatching { store.verifiedFile(photo) }.getOrNull() }
         loaded = true
     }
-    val image = bitmap
-    if (image != null) Image(image.asImageBitmap(), "Foto privata del ricordo", modifier = Modifier
-        .fillMaxWidth().heightIn(max = if (thumbnail) 180.dp else 400.dp).testTag("photo-image-${photo.id}"))
-    else Text(if (loaded) "Foto mancante o non leggibile. Puoi rimuoverla o aggiungerla di nuovo; il ricordo è conservato."
-        else "Caricamento foto…", modifier = Modifier.padding(8.dp).testTag("photo-unavailable-${photo.id}"))
+    val original = file
+    if (original != null) OriginalPhoto(original, "Foto privata del ricordo", "photo-image-${photo.id}",
+        "photo-unavailable-${photo.id}", modifier, detail, IntSize(photo.width, photo.height), onOpen)
+    else Text(if (loaded) "Foto mancante o illeggibile. Puoi aggiungerla di nuovo." else "Caricamento…",
+        modifier = Modifier.padding(8.dp).testTag("photo-unavailable-${photo.id}"))
 }

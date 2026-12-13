@@ -45,7 +45,6 @@ class F11ReminderUiTest {
     }
 
     private fun settings() {
-        compose.onNodeWithTag("destination-bar").performScrollToIndex(3)
         compose.onNodeWithTag("nav-settings").performClick()
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("reminder-save").fetchSemanticsNodes().isNotEmpty() &&
             runCatching { compose.onNodeWithTag("reminder-save").assertIsEnabled() }.isSuccess }
@@ -80,7 +79,6 @@ class F11ReminderUiTest {
         assertEquals(android.content.pm.PackageManager.PERMISSION_DENIED,
             androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS))
         assertFalse(runBlocking { application.repositories.settings.get().reminderEnabled })
-        compose.onNodeWithTag("destination-bar").performScrollToIndex(1)
         compose.onNodeWithTag("nav-diary").performClick()
         compose.onNodeWithTag("screen-diary").assertIsDisplayed()
     }

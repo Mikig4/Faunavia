@@ -12,8 +12,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         SuggestionProfileRow::class, ObservationRow::class, ObservationPhotoRow::class,
         RouteRow::class, SourceEvidenceRow::class, OccurrenceCacheRow::class, AppSettingsRow::class,
         TripRow::class, OutingRow::class, SavedTripPlaceRow::class, SavedTripResultRow::class, UnidentifiedRow::class, WishlistRow::class, DraftPhotoRow::class,
-        DailySummaryDeliveryRow::class, PersonalModelRow::class, ObservationVideoRow::class, DraftVideoRow::class],
-    version = 12,
+        DailySummaryDeliveryRow::class, PersonalModelRow::class, ObservationVideoRow::class, DraftVideoRow::class, FieldEncounter::class],
+    version = 13,
     exportSchema = true,
 )
 abstract class FaunaviaDatabase : RoomDatabase() {
@@ -141,9 +141,20 @@ abstract class FaunaviaDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_12_13 = object : Migration(12, 13) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""CREATE TABLE field_encounters (id TEXT NOT NULL PRIMARY KEY, draftId TEXT, observationId TEXT,
+                    kind TEXT NOT NULL, capturedAt TEXT NOT NULL, latitude REAL, longitude REAL, audioPath TEXT, audioSha256 TEXT,
+                    FOREIGN KEY(draftId) REFERENCES unidentified_drafts(id) ON UPDATE NO ACTION ON DELETE CASCADE,
+                    FOREIGN KEY(observationId) REFERENCES observations(id) ON UPDATE NO ACTION ON DELETE CASCADE)""")
+                db.execSQL("CREATE INDEX index_field_encounters_draftId ON field_encounters(draftId)")
+                db.execSQL("CREATE INDEX index_field_encounters_observationId ON field_encounters(observationId)")
+            }
+        }
+
         fun open(context: Context, name: String = "faunavia.db"): FaunaviaDatabase =
             Room.databaseBuilder(context.applicationContext, FaunaviaDatabase::class.java, name)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13)
                 .addCallback(INTEGRITY_CALLBACK)
                 .build()
 

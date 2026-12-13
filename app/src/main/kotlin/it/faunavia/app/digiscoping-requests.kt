@@ -1,0 +1,56 @@
+package it.faunavia.app
+
+import android.hardware.camera2.CameraCharacteristics.*
+import android.hardware.camera2.CaptureRequest
+import android.hardware.camera2.params.MeteringRectangle
+import android.os.Build
+
+/** Shared by the preview, one-shot AF triggers and stills. All values belong to the camera thread. */
+internal class ScopeRequests(private val lens: DigiscopingLens, private val zoom: Float, private val previewAspect: Float) {
+    private val info = lens.controls
+    private val keys = info.availableCaptureRequestKeys.orEmpty()
+    private val modes = info.get(CONTROL_AF_AVAILABLE_MODES) ?: intArrayOf()
+    private val sensorModes = lens.info.get(CONTROL_AF_AVAILABLE_MODES) ?: modes
+    private val continuous = listOf(CONTROL_AF_MODE_CONTINUOUS_PICTURE, CONTROL_AF_MODE_CONTINUOUS_VIDEO)
+        .firstOrNull { it in modes && it in sensorModes }
+    private val single = CONTROL_AF_MODE_AUTO.takeIf { it in modes && it in sensorModes }
+    val defaultMode = continuous ?: single
+    val singleOnly = continuous == null && single != null
+    val scanMode = single ?: continuous
+    private val focusRegion = (info.get(CONTROL_MAX_REGIONS_AF) ?: 0) > 0 && CaptureRequest.CONTROL_AF_REGIONS in keys
+    private val lightRegion = (info.get(CONTROL_MAX_REGIONS_AE) ?: 0) > 0 && CaptureRequest.CONTROL_AE_REGIONS in keys
+    private val ois = info.get(LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION)?.contains(LENS_OPTICAL_STABILIZATION_MODE_ON) == true &&
+        lens.info.get(LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION)?.contains(LENS_OPTICAL_STABILIZATION_MODE_ON) == true
+    var mode = defaultMode
+    var point = frameCenter
+    var pinnedFocus: FramePoint? = null
+    var compensation = 0
+
+    fun applyTo(builder: CaptureRequest.Builder) = with(builder) {
+        if (Build.VERSION.SDK_INT >= 30 && zoom != 1f) set(CaptureRequest.CONTROL_ZOOM_RATIO, zoom)
+        mode?.let { set(CaptureRequest.CONTROL_AF_MODE, it) }
+        set(CaptureRequest.CONTROL_AE_MODE, CONTROL_AE_MODE_ON)
+        set(CaptureRequest.CONTROL_AWB_MODE, CONTROL_AWB_MODE_AUTO)
+        if (CaptureRequest.FLASH_MODE in keys) set(CaptureRequest.FLASH_MODE, FLASH_MODE_OFF)
+        if (CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE in keys) {
+            set(CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE, CONTROL_VIDEO_STABILIZATION_MODE_OFF)
+        }
+        if (ois && CaptureRequest.LENS_OPTICAL_STABILIZATION_MODE in keys) {
+            set(CaptureRequest.LENS_OPTICAL_STABILIZATION_MODE, LENS_OPTICAL_STABILIZATION_MODE_ON)
+        }
+        if (lens.compensation?.contains(compensation) == true && CaptureRequest.CONTROL_AE_EXPOSURE_COMPENSATION in keys) {
+            set(CaptureRequest.CONTROL_AE_EXPOSURE_COMPENSATION, compensation)
+        }
+        val uncorrected = Build.VERSION.SDK_INT >= 28 && CaptureRequest.DISTORTION_CORRECTION_MODE in keys &&
+            get(CaptureRequest.DISTORTION_CORRECTION_MODE) == DISTORTION_CORRECTION_MODE_OFF
+        val bounds = (if (uncorrected) info.get(SENSOR_INFO_PRE_CORRECTION_ACTIVE_ARRAY_SIZE) else null)
+            ?: info.get(SENSOR_INFO_ACTIVE_ARRAY_SIZE) ?: return@with
+        if (bounds.isEmpty) return@with
+        fun region(center: FramePoint, fraction: Float): Array<MeteringRectangle> {
+            val box = center.meterBox(bounds.width(), bounds.height(), previewAspect, fraction)
+            return arrayOf(MeteringRectangle(box.x, box.y, box.side, box.side, MeteringRectangle.METERING_WEIGHT_MAX))
+        }
+        if (focusRegion && mode != null) set(CaptureRequest.CONTROL_AF_REGIONS, region(pinnedFocus ?: point, .12f))
+        if (lightRegion) set(CaptureRequest.CONTROL_AE_REGIONS, region(point, .24f))
+    }
+}

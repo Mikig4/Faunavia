@@ -92,12 +92,12 @@ internal fun SettingsScreen(preferences: ReminderPreferences, notifications: Dai
     }
 
     Column(Modifier.fillMaxSize().testTag("screen-settings")) {
-        FaunaviaHeader("Impostazioni", "screen-title-settings")
+        FaunaviaHeader("Preferenze", "screen-title-settings")
         LazyColumn(Modifier.weight(1f).testTag("settings-content"), contentPadding = PaddingValues(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
             item {
-                Text("Il riepilogo della giornata", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text("Una notifica con gli avvistamenti identificati registrati oggi. Le bozze da identificare sono escluse.",
+                Text("Notifiche", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text("Gli avvistamenti identificati di oggi, in una notifica.",
                     modifier = Modifier.padding(top = 8.dp), color = FaunaviaColors.Muted)
             }
             item {
@@ -121,7 +121,7 @@ internal fun SettingsScreen(preferences: ReminderPreferences, notifications: Dai
                     isError = parsed == null, modifier = Modifier.fillMaxWidth().testTag("reminder-time"),
                     supportingText = { Text(if (parsed == null) "Usa un orario da 00:00 a 23:59."
                         else "Fuso del dispositivo: ${ZoneId.systemDefault().id}") })
-                Text("Android può ritardare il riepilogo per risparmiare energia. Viene inviato solo se ci sono avvistamenti, dall’orario scelto fino a fine giornata.",
+                Text("L’orario può variare con il risparmio energetico.",
                     color = FaunaviaColors.Muted, style = MaterialTheme.typography.bodyMedium)
             }
             item {
@@ -146,7 +146,6 @@ internal fun SettingsScreen(preferences: ReminderPreferences, notifications: Dai
                 HorizontalDivider()
                 TextButton(onClick = { onSummary(SummaryLink(LocalDate.now(), ZoneId.systemDefault())) },
                     modifier = Modifier.testTag("summary-today")) { Text("Apri riepilogo di oggi") }
-                Text("Specie e foto restano sul dispositivo e si consultano anche senza connessione.", color = FaunaviaColors.Muted)
             }
             item {
                 HorizontalDivider()

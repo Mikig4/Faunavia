@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "exploration-v1",
-  "header": "FF1F5C3F",
+  "header": "FFFAF8F1",
   "listCard": "FFFFFFFF",
   "fakeMap": "FFDFEDE2",
   "states": ["map", "list", "error"]

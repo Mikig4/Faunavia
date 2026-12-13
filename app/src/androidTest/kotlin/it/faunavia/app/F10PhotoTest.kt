@@ -1,6 +1,8 @@
 package it.faunavia.app
 
 import android.graphics.Bitmap
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.unit.IntSize
 import android.graphics.Color
 import androidx.exifinterface.media.ExifInterface
 import androidx.core.graphics.createBitmap
@@ -136,11 +138,16 @@ class F10PhotoTest {
         }
     }
 
-    @Test fun largeRotatedImagesAreSampledBeforeDecodingAndHaveBoundedThumbnails() {
+    @Test fun largeRotatedImagesRetainEveryPixelAndHaveBoundedLegacyThumbnails() {
         photoFixture(source, 6, 4800, 2400)
         val photo = store.import(uri, "o")
-        assertTrue(maxOf(photo.width, photo.height) <= PrivatePhotoStore.MAX_EDGE)
-        assertTrue(photo.height > photo.width)
+        assertEquals(2400, photo.width)
+        assertEquals(4800, photo.height)
+        val original = store.file(photo.relativePath)
+        val detail = runBlocking { renderPhoto(original, IntSize(160, 80), detail = true, pan = Offset(1120f, 2360f)) }
+        val corner = detail.getPixel(5, 5)
+        assertTrue(Color.green(corner) > 200 && Color.red(corner) < 40)
+        detail.recycle()
         val thumbnail = store.load(photo, true)!!
         assertTrue(maxOf(thumbnail.width, thumbnail.height) <= PrivatePhotoStore.THUMB_EDGE)
         thumbnail.recycle()

@@ -67,16 +67,16 @@ class RemoteSpeciesMetadata(private val http: SpeciesMetadataHttp, private val c
     private val wikidata = "https://www.wikidata.org/w/api.php"
 
     override suspend fun photo(id: String, scientificName: String, refresh: Boolean): MetadataResult<SpeciesPhoto> = requests.withPermit {
-        val key = "photo-v1:$id:${scientificIdentity(scientificName)}"
+        val key = "photo-v2:$id:${scientificIdentity(scientificName)}"
         val cached = cached(key)
-        val previous = cached?.let { runCatching {
+        val previous = (cached ?: cached(key.replaceFirst("photo-v2:", "photo-v1:")))?.let { runCatching {
             it["photo"]?.jsonObject?.let { value -> SpeciesPhoto(requireNotNull(value.text("imageUrl")),
                 requireNotNull(value.text("articleUrl")), requireNotNull(value.text("date")), readSource(value.getValue("source").jsonObject)) }
         }.getOrNull() }
         if (!refresh && fresh(cached) && (cached?.containsKey("photo") != true || previous != null)) return@withPermit MetadataResult(previous)
         try {
             val page = wikipediaImage(scientificName)
-            val image = page?.let { commonsIllustration(it.first, scientificName) }
+            val image = page?.let { commonsIllustration(it.first, scientificName, original = true) }
             val value = image?.let { SpeciesPhoto(it.imageUrl, requireNotNull(page).second, it.date,
                 it.source.copy(query = "Wikipedia page image, exact scientific identity: $scientificName",
                     quality = "immagine della voce Wikipedia associata al taxon esatto; non identifica un avvistamento personale",
@@ -201,8 +201,9 @@ class RemoteSpeciesMetadata(private val http: SpeciesMetadataHttp, private val c
         .map { it.jsonObject }.filter { it.text("rank") != "deprecated" }.sortedBy { if (it.text("rank") == "preferred") 0 else 1 }
         .mapNotNull { it["mainsnak"]?.jsonObject?.get("datavalue")?.jsonObject?.text("value") }
 
-    private fun commonsIllustration(file: String, name: String): RangeIllustration? {
-        val response = objectAt("$commons?action=query&titles=${encoded("File:$file")}&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=1600&format=json")
+    private fun commonsIllustration(file: String, name: String, original: Boolean = false): RangeIllustration? {
+        val sizeParameter = if (original) "" else "&iiurlwidth=1600"
+        val response = objectAt("$commons?action=query&titles=${encoded("File:$file")}&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata${sizeParameter}&format=json")
         val pages = response["query"]?.jsonObject?.get("pages")?.jsonObject ?: return null
         val info = pages.values.firstOrNull()?.jsonObject?.get("imageinfo")?.jsonArray?.firstOrNull()?.jsonObject ?: return null
         val metadata = info["extmetadata"]?.jsonObject ?: return null
@@ -210,9 +211,9 @@ class RemoteSpeciesMetadata(private val http: SpeciesMetadataHttp, private val c
         val license = field("LicenseShortName") ?: return null
         if (!reusableMapLicense(license)) return null
         val author = field("Artist")?.takeIf(String::isNotBlank) ?: return null
-        val imageUrl = info.text("thumburl") ?: info.text("url") ?: return null
+        val imageUrl = (if (original) info.text("url") else info.text("thumburl") ?: info.text("url")) ?: return null
         if (!safeCommonsMedia(imageUrl)) return null
-        val mime = info.text("thumbmime") ?: info.text("mime")
+        val mime = if (original) info.text("mime") else info.text("thumbmime") ?: info.text("mime")
         if (mime !in listOf("image/png", "image/jpeg", "image/gif", "image/webp")) return null
         val description = info.text("descriptionurl") ?: return null
         if (URI(description).host != "commons.wikimedia.org" || URI(description).scheme != "https") return null

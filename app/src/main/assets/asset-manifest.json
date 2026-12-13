@@ -17,6 +17,15 @@
       "modifications": "Original geometry; procedural Canvas reserve in SpeciesProfileDialog.kt if the resource is unreadable",
       "version": "species-fallback-v1",
       "sha256": "4bfc9ca119275b2d7ec04ef8d946cadac6e27b65c5060a6960bee000f3fb5ed1"
+    },
+    {
+      "path": "res/drawable-nodpi/river_cover.webp",
+      "purpose": "Decorative trip journal cover; no species identification or observation data",
+      "origin": "Generated specifically for Faunavia with the built-in OpenAI ImageGen tool, 2026-12-10",
+      "prompt": "Create one refined panoramic wildlife photograph for the decorative cover of an Italian field journal mobile app. Very wide landscape 3:1 aspect ratio. A single vivid European kingfisher in strict side profile facing left, perched on a slender diagonal weathered willow branch in the far right third of the frame, its eye and cyan crown around x=78%, y=43%, chest rusty orange. The bird is small enough to fit fully inside the central 65% of the image height. The left 55% is uninterrupted dark petrol teal water and soft distant reed shadows, for white title overlay. Moody Italian riverbank in blue hour light, rich botanical teal and deep ink shadows, sparkling natural copper sunlight on the feathers, tactile analog 35mm grain, uncluttered negative space, sharply focused feathers and natural anatomy. No letters, no text, no mockup, no logo, no borders. Only one continuous photograph.",
+      "license": "Project-generated artwork, repository terms apply",
+      "modifications": "WebP encoding at generated dimensions",
+      "sha256": "27473b5b528e9e2699fd2f717f97d7fa765c1c7f45ef29e884b94835e3ba29b4"
     }
   ]
 }

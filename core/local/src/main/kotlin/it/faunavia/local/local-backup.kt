@@ -25,26 +25,28 @@ data class LegacyBackupAttachment(val relativePath: String, val sha256: String, 
 }
 
 data class LocalBackupSnapshot(val payload: String, val counts: Map<String, Int>, val photos: List<ObservationPhoto>,
-    val legacyAttachments: List<LegacyBackupAttachment> = emptyList(), val videos: List<MemoryVideo> = emptyList())
+    val legacyAttachments: List<LegacyBackupAttachment> = emptyList(), val videos: List<MemoryVideo> = emptyList(),
+    val encounters: List<FieldEncounter> = emptyList())
 
 /** Row snapshots avoid closing a live Room connection or copying an uncheckpointed WAL. */
 class LocalBackupStore(private val database: FaunaviaDatabase,
     private val io: CoroutineDispatcher = Dispatchers.IO,
     private val onReplacement: () -> Unit = {}) {
     companion object {
-        const val SCHEMA = 12
+        const val SCHEMA = 13
         const val MAX_PAYLOAD_BYTES = 64L * 1024 * 1024
         private const val MAX_ROWS = 100_000
         // Parents precede children. Reverse order also respects the custom planning unlink triggers.
         val TABLES = listOf("taxa", "taxon_aliases", "taxon_previews", "species_profiles", "suggestion_profiles",
             "wishlist", "source_evidence", "routes", "occurrence_cache", "app_settings", "trips", "outings",
             "saved_trip_places", "saved_trip_results", "observations", "unidentified_drafts",
-            "observation_photos", "draft_photos", "daily_summary_deliveries", "personal_models", "observation_videos", "draft_videos")
+            "observation_photos", "draft_photos", "daily_summary_deliveries", "personal_models", "observation_videos", "draft_videos", "field_encounters")
         fun tablesFor(schema: Int): List<String> = when (schema) {
-            8 -> TABLES.dropLast(4)
-            9 -> TABLES.dropLast(3)
-            10 -> TABLES.dropLast(2)
-            11, 12 -> TABLES
+            8 -> TABLES.dropLast(5)
+            9 -> TABLES.dropLast(4)
+            10 -> TABLES.dropLast(3)
+            11, 12 -> TABLES.dropLast(1)
+            13 -> TABLES
             else -> error("Unsupported database backup version.")
         }
     }
@@ -149,7 +151,7 @@ class LocalBackupStore(private val database: FaunaviaDatabase,
         val dao = database.dao()
         return LocalBackupSnapshot(payload, counts, dao.allPhotos().map { it.toDomain() } + dao.allDraftPhotos().map { it.toDomain() },
             dao.legacyAttachments().map { LegacyBackupAttachment(it.relativePath, it.sha256, it.byteSize) },
-            dao.observationVideos().map { it.toDomain() } + dao.draftVideos().map { it.toDomain() })
+            dao.observationVideos().map { it.toDomain() } + dao.draftVideos().map { it.toDomain() }, dao.allEncounters())
     }
 
     private fun validateDomain() {
@@ -191,5 +193,6 @@ class LocalBackupStore(private val database: FaunaviaDatabase,
         dao.legacyAttachments().forEach { LegacyBackupAttachment(it.relativePath, it.sha256, it.byteSize) }
         dao.observationVideos().forEach { it.toDomain() }
         dao.draftVideos().forEach { it.toDomain() }
+        dao.allEncounters().forEach { it.validate() }
     }
 }

@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -76,6 +78,7 @@ private data class DiaryListEntry(
     val taxon: Taxon?,
     val photoCount: Int = 0,
     val hasVideo: Boolean = false,
+    val calls: Int = 0,
 )
 
 internal data class DiaryPrefill(val taxon: Taxon? = null, val query: String = "",
@@ -204,7 +207,7 @@ internal fun DiaryScreen(
     val context = LocalContext.current
     val photos = remember(context, diary, unidentifiedRepository, photoManager) {
         photoManager ?: (context.applicationContext as FaunaviaApplication).let {
-            MemoryPhotos(it.privatePhotos, diary, unidentifiedRepository, it.memoryVideos)
+            MemoryPhotos(it.privatePhotos, diary, unidentifiedRepository, it.memoryVideos, it.fieldEncounters)
         }
     }
     var photoMemoryId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -228,6 +231,7 @@ internal fun DiaryScreen(
     var dateFilter by remember { mutableStateOf("") }
     var view by remember { mutableStateOf("list") }
     var filtersExpanded by rememberSaveable { mutableStateOf(false) }
+    var fieldSummaries by remember { mutableStateOf(emptyMap<String?, FieldSummary>()) }
     var deletingDraft by remember { mutableStateOf<String?>(null) }
     var deletingId by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
@@ -242,12 +246,13 @@ internal fun DiaryScreen(
         listError = null
         runCatching {
             withContext(Dispatchers.IO) {
+                fieldSummaries = photos.field?.summaries().orEmpty()
                 drafts = unidentifiedRepository?.list().orEmpty()
                 draftPhotoCounts = drafts.associate { it.input.id to unidentifiedRepository?.photos(it.input.id).orEmpty().size }
                 trips = tripRepository?.list().orEmpty()
                 outings = trips.flatMap { tripRepository?.outings(it.id).orEmpty() }
                 diary.list().map { observation -> DiaryListEntry(observation, catalogue.taxon(observation.taxonId),
-                    diary.photos(observation.id).size, photos.videos?.get(observation.id) != null) }
+                    diary.photos(observation.id).size, photos.videos?.get(observation.id) != null, fieldSummaries[observation.id]?.calls ?: 0) }
             }
         }.onSuccess { entries = it }
             .onFailure { listError = "Non riesco a leggere il diario locale. Riprova." }
@@ -260,7 +265,7 @@ internal fun DiaryScreen(
             .background(MaterialTheme.colorScheme.background)
             .testTag("screen-diary"),
     ) {
-        FaunaviaHeader("Diario", "screen-title-diary", MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onPrimary)
+        FaunaviaHeader("Diario", "screen-title-diary")
         val activeEditor = editor
         if (activeEditor == null) {
             val scoped = entries.filter { entry ->
@@ -346,8 +351,7 @@ internal fun DiaryScreen(
                     if (unidentifiedRepository != null && selectedSpeciesId == null) {
                         item {
                             Button(onClick = { editor = DiaryEditor.new(now(), deviceZone).copy(unidentified = true, tripId = selectedTrip, outingId = selectedOuting) },
-                                modifier = Modifier.testTag("diary-new-draft")) { Text("Nuova bozza da identificare") }
-                            Text("Le bozze conservano il ricordo e non contano come specie osservate.", color = FaunaviaColors.Muted)
+                                modifier = Modifier.testTag("diary-new-draft")) { Text("Da identificare") }
                         }
                         items(drafts.filter { (selectedTrip == null || it.input.tripId == selectedTrip) &&
                             (selectedOuting == null || it.input.outingId == selectedOuting) && speciesFilter.isBlank() &&
@@ -355,9 +359,13 @@ internal fun DiaryScreen(
                             Column(Modifier.fillMaxWidth().testTag("diary-draft-${draft.input.id}"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 MemoryMediaPreview(draft.input.id, photos, refresh, onOpen = { photoMemoryId = draft.input.id })
                                 Text("Da identificare · ${draft.input.observedAt.atZone(draft.input.zoneId).toLocalDate()}", fontWeight = FontWeight.Bold, color = FaunaviaColors.Ink)
-                                Text(draft.input.notes.ifBlank { "Nessuna nota" }, color = FaunaviaColors.Muted)
+                                val evidence = fieldSummaries[draft.input.id]
+                                if (evidence != null && evidence.kind != it.faunavia.local.EncounterKind.UNKNOWN) {
+                                    Text(evidence.kind.label, color = FaunaviaColors.Muted)
+                                }
+                                if (draft.input.notes.isNotBlank()) Text(draft.input.notes, color = FaunaviaColors.Muted)
                                 OutlinedButton(onClick = { photoMemoryId = draft.input.id }, modifier = Modifier.testTag("diary-photos-${draft.input.id}")) {
-                                    Text("Foto e video (${draftPhotoCounts[draft.input.id] ?: 0} foto)")
+                                    Text(if ((evidence?.calls ?: 0) > 0) "Apri richiami e foto" else "Foto e video (${draftPhotoCounts[draft.input.id] ?: 0} foto)")
                                 }
                                 OutlinedButton(onClick = { editor = DiaryEditor.from(draft) }, modifier = Modifier.testTag("diary-draft-edit-${draft.input.id}")) { Text("Modifica o identifica") }
                                 if (deletingDraft == draft.input.id) {
@@ -441,18 +449,14 @@ private fun androidx.compose.foundation.layout.ColumnScope.DiaryList(
             if (selectedSpeciesId != null) TextButton(onClick = onBackToSpecies, modifier = Modifier.testTag("diary-species-back")) {
                 Text("Tutti gli animali")
             }
-            Text(if (selectedSpeciesId == null) "Gli animali del tuo diario" else selectedTaxon?.commonName ?: selectedTaxon?.scientificName ?: selectedSpeciesId,
+            Text(if (selectedSpeciesId == null) "Specie incontrate" else selectedTaxon?.commonName ?: selectedTaxon?.scientificName ?: selectedSpeciesId,
                 modifier = Modifier.testTag("diary-species-title"),
                 color = FaunaviaColors.Ink, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             if (selectedTaxon?.commonName != null) Text(selectedTaxon.scientificName, color = FaunaviaColors.Muted)
-            Text(
-                if (selectedSpeciesId == null) "Una scheda per specie, tutti i tuoi incontri. Apri un animale per aggiungere un avvistamento."
-                else "I tuoi avvistamenti, dal più recente. Ogni incontro conserva luogo, quantità e ricordi propri.",
-                color = FaunaviaColors.Muted,
-                style = MaterialTheme.typography.bodyMedium,
-            )
             Spacer(Modifier.height(12.dp))
             Button(onClick = onCreate, modifier = Modifier.testTag("diary-new")) {
+                FieldGlyph(FieldIcon.Plus, Modifier.size(18.dp), Color.White)
+                Spacer(Modifier.width(6.dp))
                 Text(if (selectedSpeciesId == null) "Aggiungi animale" else "Aggiungi avvistamento")
             }
         }
@@ -474,15 +478,14 @@ private fun androidx.compose.foundation.layout.ColumnScope.DiaryList(
                 val cover = memories.firstOrNull { it.photoCount > 0 || it.hasVideo }
                 Card(onClick = { onOpenSpecies(taxonId) }, modifier = Modifier.fillMaxWidth().testTag("diary-species-$taxonId"),
                     colors = CardDefaults.cardColors(containerColor = Color.White)) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        if (cover != null) MemoryMediaPreview(cover.observation.id, photoManager, mediaRefresh,
+                    if (cover != null) MemoryMediaPreview(cover.observation.id, photoManager, mediaRefresh,
                             onOpen = { onOpenSpecies(taxonId) }, openLabel = "Apri scheda animale")
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(latest.taxon?.commonName ?: latest.taxon?.scientificName ?: taxonId,
                             color = FaunaviaColors.Ink, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                         if (latest.taxon?.commonName != null) Text(latest.taxon.scientificName, color = FaunaviaColors.Muted)
                         Text("${memories.size} ${if (memories.size == 1) "avvistamento" else "avvistamenti"} · Ultimo: ${latest.observation.localDate}",
                             color = FaunaviaColors.Muted, modifier = Modifier.testTag("diary-species-count-$taxonId"))
-                        Text("Apri scheda", color = MaterialTheme.colorScheme.primary)
                     }
                 }
             }
@@ -500,13 +503,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.DiaryList(
                 )
             }
         }
-        item {
-            Text(
-                "Foto e video restano legati al singolo avvistamento e sono privati su questo dispositivo.",
-                color = FaunaviaColors.Muted,
-                style = MaterialTheme.typography.bodySmall,
-            )
-        }
+
     }
 }
 
@@ -549,7 +546,7 @@ private fun DiaryEntry(
                 Text("Posizione: ${location.latitude}, ${location.longitude}", color = FaunaviaColors.Muted, style = MaterialTheme.typography.bodySmall)
             }
             if (observation.tripId != null) Text("Collegato al viaggio${if (observation.outingId != null) " e all’uscita" else ""}", color = FaunaviaColors.Muted)
-            OutlinedButton(onClick = onPhotos, modifier = Modifier.testTag("diary-photos-${observation.id}")) { Text("Foto e video (${entry.photoCount} foto)") }
+            OutlinedButton(onClick = onPhotos, modifier = Modifier.testTag("diary-photos-${observation.id}")) { Text(if (entry.calls > 0) "Apri richiami e foto" else "Foto e video (${entry.photoCount} foto)") }
             if (deleteConfirmation) {
                 Text("Eliminare definitivamente questo avvistamento?", color = FaunaviaColors.Error, style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

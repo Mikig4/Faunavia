@@ -3,19 +3,22 @@ package it.faunavia.app
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.*
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -30,7 +33,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -87,8 +89,21 @@ fun FaunaviaTheme(content: @Composable () -> Unit) {
             primary = FaunaviaColors.Green,
             onPrimary = Color.White,
             background = FaunaviaColors.Background,
-            surface = FaunaviaColors.Background,
+            surface = FaunaviaColors.Navigation,
+            onSurface = FaunaviaColors.Ink, onBackground = FaunaviaColors.Ink,
+            onSurfaceVariant = FaunaviaColors.Muted, outline = FaunaviaColors.Muted, outlineVariant = FaunaviaColors.Rule,
+            primaryContainer = FaunaviaColors.Mint, onPrimaryContainer = FaunaviaColors.Ink,
+            secondary = FaunaviaColors.Green, secondaryContainer = FaunaviaColors.Mint, onSecondaryContainer = FaunaviaColors.Ink,
+            surfaceContainer = FaunaviaColors.Background, surfaceContainerLow = FaunaviaColors.Navigation,
+            surfaceContainerHigh = FaunaviaColors.Background, surfaceContainerHighest = FaunaviaColors.Navigation,
+            error = FaunaviaColors.Error,
             surfaceVariant = FaunaviaColors.Navigation,
+        ),
+        shapes = Shapes(small = RoundedCornerShape(8.dp), medium = RoundedCornerShape(12.dp), large = RoundedCornerShape(16.dp)),
+        typography = Typography(
+            headlineLarge = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold,
+                fontSize = 36.sp, lineHeight = 42.sp, letterSpacing = (-1).sp),
+            titleLarge = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 30.sp),
         ),
         content = content,
     )
@@ -149,7 +164,7 @@ internal fun FaunaviaApp(
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
-            .background(FaunaviaColors.Green)
+            .background(FaunaviaColors.Background)
             .testTag("app-root"),
         bottomBar = {
             DestinationBar(
@@ -161,7 +176,7 @@ internal fun FaunaviaApp(
                 onDestinationSelected = ::navigate,
             )
         },
-        containerColor = FaunaviaColors.Green,
+        containerColor = FaunaviaColors.Background,
         contentColor = MaterialTheme.colorScheme.onBackground,
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).background(FaunaviaColors.Background)) {
@@ -176,7 +191,7 @@ internal fun FaunaviaApp(
                 modifier = Modifier.weight(1f),
             ) {
                 composable("daily-summary") {
-                    val photos = remember(diary, unidentified) { MemoryPhotos(application.privatePhotos, diary, unidentified, application.memoryVideos) }
+                    val photos = remember(diary, unidentified) { MemoryPhotos(application.privatePhotos, diary, unidentified, application.memoryVideos, application.fieldEncounters) }
                     DailySummaryScreen(SummaryLink(java.time.LocalDate.parse(summaryDate), java.time.ZoneId.of(summaryZone)),
                         diary, catalogue, photos, onBack = { navigate(AppDestination.DIARY) })
                 }
@@ -272,34 +287,29 @@ internal fun CatalogueScreen(
             .testTag("screen-catalogue"),
     ) {
         FaunaviaHeader("Catalogo", "screen-title-catalogue")
-        wishlist?.let { TextButton(onClick = { showWishes = true }, modifier = Modifier.testTag("catalogue-wishlist")) { Text("Lista: vorrei vederlo") } }
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
                 .padding(horizontal = 20.dp, vertical = 16.dp),
         ) {
-            Text(
-                text = "Cerca un animale",
-                color = FaunaviaColors.Ink,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-            )
-            Text(
-                text = "Nome comune, scientifico o sinonimo. Salviamo solo il taxon accettato.",
-                color = FaunaviaColors.Muted,
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            Spacer(Modifier.height(12.dp))
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("catalogue-query"),
-                label = { Text("Cerca, ad esempio merlo") },
+                label = { Text("Nome comune o scientifico") },
+                leadingIcon = { FieldGlyph(FieldIcon.Search) },
                 singleLine = true,
             )
+            wishlist?.let {
+                TextButton(onClick = { showWishes = true }, modifier = Modifier.testTag("catalogue-wishlist")) {
+                    FieldGlyph(FieldIcon.Bookmark, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Vorrei vederli")
+                }
+            }
             selectedName?.let { name ->
                 Text(
                     text = "Selezionato: $name. Sarà disponibile anche offline.",
@@ -424,27 +434,11 @@ private fun CatalogueEntries(
     ) {
         items(entries, key = { it.taxon.id }) { entry ->
             Column {
-                Button(
-                    onClick = { onSelect(entry) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("catalogue-result-${entry.taxon.id}"),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.White,
-                        contentColor = FaunaviaColors.Ink,
-                    ),
-                ) {
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        Text(entry.taxon.scientificName, fontWeight = FontWeight.Bold)
-                        Text(entry.taxon.commonName ?: "Nome comune non disponibile")
-                        Text("${entry.taxon.rank} · ${entry.taxon.provenance.recordId}")
-                        Text(
-                            text = "Anteprima fotografica non disponibile o senza licenza compatibile.",
-                            color = FaunaviaColors.Muted,
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    }
-                }
+                ListItem(modifier = Modifier.fillMaxWidth().clickable { onSelect(entry) }
+                    .testTag("catalogue-result-${entry.taxon.id}"),
+                    headlineContent = { Text(entry.taxon.commonName ?: entry.taxon.scientificName, fontWeight = FontWeight.Bold) },
+                    supportingContent = entry.taxon.commonName?.let { { Text(entry.taxon.scientificName) } },
+                    trailingContent = { FieldGlyph(FieldIcon.Chevron, modifier = Modifier.size(18.dp)) })
                 SpeciesProfileAction(entry.taxon.id, entry.taxon.scientificName, catalogue, entry.taxon.commonName, entry.taxon.provenance)
             }
         }
@@ -456,29 +450,25 @@ private fun DestinationBar(
     selectedRoute: String?,
     onDestinationSelected: (AppDestination) -> Unit,
 ) {
-    LazyRow(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(FaunaviaColors.Navigation)
-            .navigationBarsPadding()
-            .testTag("destination-bar"),
-        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        items(PrimaryDestinations, key = { it.route }) { destination ->
-            val selected = currentRouteMatches(selectedRoute, destination)
-            Button(
-                onClick = { onDestinationSelected(destination) },
-                modifier = Modifier.testTag("nav-${destination.route}"),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if (selected) FaunaviaColors.Green else Color.White,
-                    contentColor = if (selected) Color.White else FaunaviaColors.Green,
-                ),
-                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(destination.label)
+    Column(Modifier.fillMaxWidth().background(FaunaviaColors.Navigation)) {
+        HorizontalDivider(color = FaunaviaColors.Rule)
+        NavigationBar(containerColor = FaunaviaColors.Navigation, tonalElevation = 0.dp,
+            modifier = Modifier.testTag("destination-bar")) {
+            PrimaryDestinations.forEach { destination ->
+                val (icon, caption) = when (destination) {
+                    AppDestination.TRIPS -> FieldIcon.Compass to "Viaggi"
+                    AppDestination.DIARY -> FieldIcon.Journal to "Diario"
+                    AppDestination.CATALOGUE -> FieldIcon.Search to "Catalogo"
+                    else -> FieldIcon.Sliders to "Preferenze"
                 }
+                NavigationBarItem(selected = currentRouteMatches(selectedRoute, destination),
+                    onClick = { onDestinationSelected(destination) },
+                    modifier = Modifier.testTag("nav-${destination.route}"),
+                    icon = { FieldGlyph(icon, color = LocalContentColor.current) },
+                    label = { Text(caption, maxLines = 1) },
+                    colors = NavigationBarItemDefaults.colors(indicatorColor = FaunaviaColors.Mint,
+                        selectedIconColor = FaunaviaColors.Ink, selectedTextColor = FaunaviaColors.Ink,
+                        unselectedIconColor = FaunaviaColors.Muted, unselectedTextColor = FaunaviaColors.Muted))
             }
         }
     }

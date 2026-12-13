@@ -25,10 +25,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import it.faunavia.local.EncounterKind
+import it.faunavia.domain.GeoPoint
+import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -52,7 +56,9 @@ class DigiscopingActivity : ComponentActivity() {
                 var asked by rememberSaveable { mutableStateOf(false) }
                 val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed = it }
                 Surface(Modifier.fillMaxSize()) {
-                    if (allowed) DigiscopingScreen(foreground, generation, onPreview = { live = it },
+                    if (allowed) DigiscopingScreen(foreground, generation,
+                        FieldDestination(intent.getStringExtra("trip"), intent.getStringExtra("outing"), intent.getStringExtra("memory")),
+                        onPreview = { live = it },
                         onVolumeAction = { volumeShutter = it; heldVolumeKey = null }, onClose = ::finish)
                     else Column(Modifier.safeDrawingPadding().padding(20.dp),
                         verticalArrangement = Arrangement.Center) {
@@ -105,20 +111,45 @@ class DigiscopingActivity : ComponentActivity() {
 }
 
 @Composable
-internal fun DigiscopingButton(enabled: Boolean = true, onOpened: () -> Unit = {}) {
+internal fun DigiscopingButton(enabled: Boolean = true, asRow: Boolean = false,
+    destination: FieldDestination = FieldDestination(null, null, null), onReturn: () -> Unit = {}, onOpened: () -> Unit = {}) {
     val context = LocalContext.current
-    OutlinedButton(onClick = {
-        context.startActivity(Intent(context, DigiscopingActivity::class.java))
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { onReturn() }
+    val open = {
+        val intent = Intent(context, DigiscopingActivity::class.java).apply {
+            destination.tripId?.let { putExtra("trip", it) }
+            destination.outingId?.let { putExtra("outing", it) }
+            destination.memoryId?.let { putExtra("memory", it) }
+        }
+        if (destination.memoryId == null) context.startActivity(intent) else launcher.launch(intent)
         onOpened()
-    }, enabled = enabled, modifier = Modifier.testTag("digiscoping")) { Text("Digiscoping") }
+    }
+    if (asRow) FieldAction(FieldIcon.Camera, "Fotocamera digiscoping", "digiscoping", open)
+    else OutlinedButton(onClick = open, enabled = enabled, modifier = Modifier.testTag("digiscoping")) { Text("Digiscoping") }
 }
 
 @Composable
-private fun DigiscopingScreen(foreground: Boolean, generation: Int, onPreview: (DigiscopingPreview) -> Unit,
+private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination: FieldDestination, onPreview: (DigiscopingPreview) -> Unit,
     onVolumeAction: ((() -> Unit)?) -> Unit, onClose: () -> Unit) {
     val context = LocalContext.current
+    val app = context.applicationContext as FaunaviaApplication
+    val position = rememberObserverPosition()
+    val saveModel = viewModel<EncounterSaveModel>()
+    val preferences = remember { context.getSharedPreferences("digiscoping", Context.MODE_PRIVATE) }
+    var optic by rememberSaveable { mutableStateOf(
+        if (preferences.getBoolean("scope", false)) ScopeOptic.SCOPE else ScopeOptic.BINOCULARS) }
+    var burst by rememberSaveable { mutableStateOf(false) }
+    var uris by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    var best by rememberSaveable { mutableIntStateOf(-1) }
+    var chosen by rememberSaveable { mutableIntStateOf(0) }
+    var exposureTimes by rememberSaveable { mutableStateOf(longArrayOf()) }
+    var latitude by rememberSaveable { mutableStateOf<Double?>(null) }
+    var longitude by rememberSaveable { mutableStateOf<Double?>(null) }
+    var rankLabel by rememberSaveable { mutableStateOf("") }
+    var wasRaw by rememberSaveable { mutableStateOf(false) }
+    var kind by rememberSaveable { mutableStateOf(EncounterKind.SEEN) }
     var attempt by remember { mutableIntStateOf(0) }
-    var selected by rememberSaveable { mutableStateOf("") }
+    var selected by rememberSaveable { mutableStateOf(preferences.getString("lens", null)) }
     var wantRaw by rememberSaveable { mutableStateOf(false) }
     var folder by rememberSaveable { mutableStateOf<String?>(null) }
     val pickFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { if (it != null) folder = it.toString() }
@@ -129,8 +160,7 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, onPreview: (
         }
     }
     val choices = remember(lenses) { lensChoices(lenses.orEmpty()) }
-    val choice = choices.find { it.key == selected }
-        ?: choices.find { it.lens === lenses?.firstOrNull() && it.zoom == 1f }
+    val choice = choices.find { it.key == selected } ?: choices.find { it.preferred }
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         if (choice == null) {
             Column(Modifier.align(Alignment.Center).safeDrawingPadding().padding(16.dp),
@@ -139,11 +169,14 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, onPreview: (
                 if (lenses != null) OutlinedButton(onClick = { attempt++ }) { Text("Riprova", color = Color.White) }
             }
             CameraClose(onClose, Modifier.safeDrawingPadding().padding(8.dp))
-        } else if (foreground) key(choice.key, wantRaw, attempt, generation) {
+        } else if (foreground) key(choice.key, wantRaw, optic, attempt, generation) {
             val raw = wantRaw && choice.supportsRaw
+            var compensation by rememberSaveable { mutableIntStateOf(0) }
+            var readiness by remember { mutableStateOf(ScopeReadiness.READY) }
             var preview by remember { mutableStateOf<DigiscopingPreview?>(null) }
             var shutter by remember { mutableStateOf(ShutterState.READY) }
             var ready by remember { mutableStateOf(false) }
+            var focus by remember { mutableStateOf(ScopeFocus.UNAVAILABLE) }
             var tracking by remember { mutableStateOf(false) }
             var failure by remember { mutableStateOf<String?>(null) }
             var note by remember { mutableStateOf<String?>(null) }
@@ -151,11 +184,29 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, onPreview: (
             var saved by remember { mutableStateOf(false) }
 
             AndroidView(factory = { ctx ->
-                DigiscopingPreview(ctx, choice, raw, { event ->
+                DigiscopingPreview(ctx, choice, raw, optic, compensation, { event ->
                     when (event) {
                         CameraEvent.Ready -> ready = true
                         is CameraEvent.Tracking -> tracking = event.reliable
-                        CameraEvent.Saved -> {
+                        is CameraEvent.Focus -> focus = event.state
+                        is CameraEvent.Metering -> readiness = event.state
+                        is CameraEvent.Saved -> {
+                            val series = event.series
+                            uris = series.frames.map { it.uri.toString() }
+                            wasRaw = raw
+                            best = if (series.frames.size > 1 && series.frames.all { it.sharpness != null }) series.recommended else -1
+                            chosen = best.coerceAtLeast(0)
+                            exposureTimes = series.frames.map { it.capturedAt }.toLongArray()
+                            val point = position.near(exposureTimes[chosen])
+                            latitude = point?.latitude; longitude = point?.longitude
+                            kind = EncounterKind.SEEN
+                            rankLabel = when {
+                                series.frames.size < series.requested -> "${series.frames.size} di ${series.requested} salvate"
+                                best < 0 && series.requested > 1 -> "Scegli lo scatto"
+                                best < 0 -> ""
+                                series.subject -> "Più nitido nella zona di misura"
+                                else -> "Più nitido al centro"
+                            }
                             saved = true
                             note = if (Build.VERSION.SDK_INT >= 29) "Foto salvata in Immagini/Faunavia." else "Foto salvata nella cartella scelta."
                         }
@@ -165,6 +216,12 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, onPreview: (
                 }, { shutter = it }, { subjectNotice = it }).also { preview = it; onPreview(it) }
             }, modifier = Modifier.fillMaxSize().testTag("digiscoping-preview"), onRelease = { it.dispose() })
 
+            // A listed physical sensor may reject the preview/still combination. Remember only a working choice.
+            LaunchedEffect(ready, selected) {
+                if (ready && selected == choice.key && preferences.getString("lens", null) != selected) {
+                    preferences.edit { putString("lens", choice.key) }
+                }
+            }
             LaunchedEffect(saved) {
                 if (saved) { delay(3000); saved = false; note = null }
             }
@@ -175,7 +232,7 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, onPreview: (
             val arm = {
                 note = null
                 saved = false
-                preview?.arm(folder?.toUri())
+                preview?.arm(folder?.toUri(), burst && !raw)
                 Unit
             }
             val volumeAction by rememberUpdatedState {
@@ -192,6 +249,32 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, onPreview: (
                 onDispose { onVolumeAction(null) }
             }
             CameraControls(
+                optic = optic, readiness = readiness, compensation = compensation,
+                onOptic = {
+                    optic = it
+                    preferences.edit { putBoolean("scope", optic == ScopeOptic.SCOPE) }
+                },
+                onCompensation = { compensation = it; preview?.compensate(it) },
+                focus = focus, onFocus = { preview?.toggleFocus() }, burst = burst && !raw,
+                onBurst = { burst = !burst }, position = position,
+                review = {
+                    val uri = uris.getOrNull(chosen)
+                    if (uri != null && shutter != ShutterState.CAPTURING && shutter != ShutterState.WAITING) {
+                        val id = remember(uri) { java.util.UUID.nameUUIDFromBytes(uri.toByteArray()).toString() }
+                        CaptureReview(uris, chosen, best, rankLabel, kind, destination.action, saveModel.saved == id,
+                            saveModel.busy, saveModel.error, onSelect = { chosen = it }, onKind = { kind = it },
+                            onView = {
+                                try {
+                                    context.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri.toUri(),
+                                        if (wasRaw) "image/x-adobe-dng" else "image/jpeg")
+                                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+                                } catch (_: android.content.ActivityNotFoundException) { note = "Nessun visualizzatore disponibile." }
+                            }, onSave = {
+                                val point = latitude?.let { lat -> longitude?.let { lon -> GeoPoint(lat, lon) } }
+                                saveModel.save(app.fieldEncounters, id, destination, exposureTimes[chosen], point, kind, uri = uri.toUri())
+                            })
+                    }
+                },
                 choices = choices, selected = choice, raw = raw, ready = ready, tracking = tracking, shutter = shutter,
                 failure = failure, note = subjectNotice ?: note, needsFolder = needsFolder,
                 onClose = onClose, onFormat = { wantRaw = !raw }, onLens = { selected = it.key },
