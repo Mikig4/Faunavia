@@ -1,5 +1,11 @@
 package it.faunavia.app
 
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import android.media.AudioDeviceInfo
+import android.os.SystemClock
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
@@ -61,12 +67,14 @@ internal class CallHistory {
 private val callDispatcher = Dispatchers.Default.limitedParallelism(1)
 
 @Composable
-internal fun FieldCallMonitor(buffer: CallBuffer) {
+internal fun FieldCallMonitor(buffer: CallBuffer, input: CallInput?) {
     val context = LocalContext.current.applicationContext
     val view = LocalView.current
     var vibrate by rememberSaveable { mutableStateOf(false) }
     var hints by remember(buffer) { mutableStateOf<List<CallHint>>(emptyList()) }
     var message by remember(buffer) { mutableStateOf("Ascolto i primi 3 secondi…") }
+    var sweep by remember(buffer) { mutableStateOf<CallSweep?>(null) }
+    LaunchedEffect(input) { sweep?.stop("Ingresso audio cambiato. Ripeti la ricerca.") }
     LaunchedEffect(buffer) {
         try {
             withContext(callDispatcher) {
@@ -77,12 +85,19 @@ internal fun FieldCallMonitor(buffer: CallBuffer) {
                         val window = buffer.latest(FieldCallClassifier.SAMPLES, end)
                         if (window == null) { delay(180); continue }
                         end = window.end
-                        val result = history.update(end, classifier.classify(window.pcm))
+                        val guesses = classifier.classify(window.pcm)
+                        val result = history.update(end, guesses)
+                        val scan = sweep
+                        val contrast = scan?.let { callContrast(it.target.scientific, guesses, window.pcm) }
                         ensureActive()
                         withContext(Dispatchers.Main) {
                             hints = result
                             message = "Nessun richiamo riconosciuto"
-                            if (vibrate && history.alert) view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                            if (scan != null && scan === sweep)
+                                scan.listen(end, window.endMs, contrast, SystemClock.elapsedRealtime())
+                            // Vibration produces a loud local transient during a measurement.
+                            if (sweep == null && vibrate && history.alert)
+                                view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
                         }
                     }
                 }
@@ -90,29 +105,107 @@ internal fun FieldCallMonitor(buffer: CallBuffer) {
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
+            sweep = null
+            hints = emptyList()
             message = "Identificazione non disponibile. Puoi salvare l’audio."
         } catch (_: LinkageError) {
+            sweep = null
+            hints = emptyList()
             message = "Identificazione non disponibile su questo telefono."
         }
     }
     LevelHistory(buffer)
     Column(Modifier.fillMaxWidth().testTag("call-monitor"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        if (hints.isEmpty()) Text(message, style = MaterialTheme.typography.bodyMedium)
-        else {
-            Text("Specie possibili · da verificare", style = MaterialTheme.typography.labelLarge)
-            hints.forEach { hint ->
-                val age = if (hint.ageSeconds == 0) "ora" else "${hint.ageSeconds} s fa"
-                val label = if (hint.repeated) "ripetuto · $age" else age
+        val source = when (input?.type) {
+            AudioDeviceInfo.TYPE_BUILTIN_MIC -> "Microfono interno"
+            AudioDeviceInfo.TYPE_USB_HEADSET, AudioDeviceInfo.TYPE_USB_DEVICE, AudioDeviceInfo.TYPE_USB_ACCESSORY -> "Microfono USB"
+            AudioDeviceInfo.TYPE_WIRED_HEADSET -> "Microfono auricolari"
+            AudioDeviceInfo.TYPE_BLUETOOTH_SCO -> "Microfono Bluetooth"
+            else -> "Ingresso Android"
+        }
+        Text("$source · mono", Modifier.testTag("call-input"), style = MaterialTheme.typography.labelSmall)
+        CallSearch(hints, message, sweep, onPick = { target ->
+            sweep = target?.let { CallSweep(it, SystemClock.elapsedRealtime()) }
+        })
+        if (sweep == null) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text("Vibra per richiami ripetuti", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                Switch(checked = vibrate, onCheckedChange = { vibrate = it }, modifier = Modifier.testTag("call-vibration"))
+            }
+        }
+        Text(androidx.compose.ui.res.stringResource(R.string.birdnet_credit), style = MaterialTheme.typography.labelSmall)
+    }
+}
+
+@Composable
+internal fun CallSearch(hints: List<CallHint>, message: String, sweep: CallSweep?, onPick: (CallGuess?) -> Unit) {
+    if (sweep != null) {
+        CallGuidance(sweep, onPick)
+        return
+    }
+    if (hints.isEmpty()) {
+        Text(message, style = MaterialTheme.typography.bodyMedium)
+        return
+    }
+    Text("Specie possibili · da verificare", style = MaterialTheme.typography.labelLarge)
+    Text("Punta il dorso verso il canto e premi Cerca per confrontare tre direzioni.",
+        style = MaterialTheme.typography.bodySmall)
+    hints.forEach { hint ->
+        val age = if (hint.ageSeconds == 0) "ora" else "${hint.ageSeconds} s fa"
+        val label = if (hint.repeated) "ripetuto · $age" else age
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
                 Text("${hint.species.name} · $label", style = MaterialTheme.typography.titleSmall,
                     color = if (hint.ageSeconds == 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(hint.species.scientific, style = MaterialTheme.typography.bodySmall)
             }
+            TextButton(onClick = { onPick(hint.species) }) { Text("Cerca") }
         }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("Vibra per richiami ripetuti", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
-            Switch(checked = vibrate, onCheckedChange = { vibrate = it }, modifier = Modifier.testTag("call-vibration"))
+    }
+}
+
+@Composable
+private fun CallGuidance(scan: CallSweep, onPick: (CallGuess?) -> Unit) {
+    val context = LocalContext.current
+    val view = LocalView.current
+    var guidance by remember(scan) { mutableStateOf("Tieni il telefono verticale, dorso verso il canto.") }
+    var stopped by remember(scan) { mutableStateOf(false) }
+    if (!stopped) DisposableEffect(scan, context, view) {
+        val previous = view.keepScreenOn
+        view.keepScreenOn = true
+        val manager = context.getSystemService(SensorManager::class.java)
+        val sensor = manager?.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR)
+        val listener = object : SensorEventListener {
+            private val rotation = FloatArray(9)
+            override fun onSensorChanged(event: SensorEvent) {
+                SensorManager.getRotationMatrixFromVector(rotation, event.values)
+                scan.pose(event.timestamp / 1_000_000, callHeading(rotation))
+            }
+            override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) = Unit
         }
-        Text(androidx.compose.ui.res.stringResource(R.string.birdnet_credit), style = MaterialTheme.typography.labelSmall)
+        if (manager == null || sensor == null || !manager.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_UI)) {
+            scan.stop("Sensore di rotazione non disponibile.")
+        }
+        onDispose {
+            manager?.unregisterListener(listener)
+            view.keepScreenOn = previous
+        }
+    }
+    LaunchedEffect(scan) {
+        while (isActive) {
+            guidance = scan.guidance(SystemClock.elapsedRealtime())
+            stopped = scan.stopped != null
+            if (stopped) break
+            delay(120)
+        }
+    }
+    Text("Cerca ${scan.target.name} · sperimentale", style = MaterialTheme.typography.titleSmall)
+    Text(guidance, Modifier.testTag("call-guidance"), color = MaterialTheme.colorScheme.primary)
+    if (!stopped) Text("Tre settori, andata e ritorno. Tieni il telefono verticale. Se usi un microfono esterno, ruotalo insieme al telefono.",
+        style = MaterialTheme.typography.bodySmall)
+    Row {
+        TextButton(onClick = { onPick(scan.target) }) { Text("Ricomincia") }
+        TextButton(onClick = { onPick(null) }) { Text("Fine ricerca") }
     }
 }
 

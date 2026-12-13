@@ -48,6 +48,27 @@
       "sha256": "96f92e5a6107dd3df38725aeeec1088fa0e52b037ae8db19f87baae6416ef6f0"
     },
     {
+      "path": "assets/nanodet.onnx",
+      "purpose": "Locate possible birds and mammals in still viewfinder scenes, offline",
+      "author": "RangiLyu (NanoDet), Sri Siddarth Chakaravarthy and OpenCV Zoo",
+      "origin": "NanoDet-M-Plus 1.5x 416 trained on COCO. No training images or annotations are redistributed.",
+      "source": "https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/object_detection_nanodet/object_detection_nanodet_2022nov.onnx",
+      "version": "2022nov, OpenCV Zoo 48b10fa505aeb51fbd127fc60a5c660040e823b7",
+      "license": "Apache-2.0, see nanodet-license.txt and https://github.com/opencv/opencv_zoo/blob/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/object_detection_nanodet/README.md#license",
+      "attribution": "NanoDet by RangiLyu (https://github.com/RangiLyu/nanodet), distributed by OpenCV Zoo",
+      "modifications": "Renamed without changing the model bytes.",
+      "sha256": "4b82da9944b88577175ee23a459dce2e26e6e4be573def65b1055dc2d9720186"
+    },
+    {
+      "path": "assets/nanodet-license.txt",
+      "purpose": "License for the OpenCV Zoo NanoDet detector",
+      "author": "Apache Software Foundation",
+      "source": "https://raw.githubusercontent.com/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/object_detection_nanodet/LICENSE",
+      "version": "48b10fa505aeb51fbd127fc60a5c660040e823b7",
+      "license": "Apache-2.0",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
       "path": "assets/onnxruntime-license.txt",
       "purpose": "License for the bundled Android inference runtime",
       "author": "Microsoft Corporation",

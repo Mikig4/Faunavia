@@ -51,7 +51,7 @@ internal fun CameraControls(
     failure: String?, note: String?, needsFolder: Boolean,
     optic: ScopeOptic, readiness: ScopeReadiness, compensation: Int, onOptic: (ScopeOptic) -> Unit, onCompensation: (Int) -> Unit,
     eyeWait: EyeWait?, movements: Boolean, onMovements: () -> Unit,
-    eyePriority: Boolean, onEyePriority: () -> Unit,
+    eyePriority: Boolean, onEyePriority: () -> Unit, animals: Boolean, onAnimals: () -> Unit,
     focus: ScopeFocus, onFocus: () -> Unit, mode: PhotoMode, merging: Boolean,
     onMode: () -> Unit, position: ObserverPosition,
     review: @Composable () -> Unit,
@@ -62,8 +62,7 @@ internal fun CameraControls(
     val waiting = shutter == ShutterState.WAITING
     val timedOut = shutter == ShutterState.TIMED_OUT
     val stateLabel = when {
-        timedOut && eyeWait != null -> "Nessuno scatto · riprova col volume"
-        waiting && eyeWait != null -> eyeWait.label
+        waiting && eyeWait != null -> "Seconda foto · ${eyeWait.label}"
         timedOut && readiness == ScopeReadiness.FOCUS -> "Fuoco incerto. Regola l’ottica o ritocca il soggetto."
         timedOut && readiness == ScopeReadiness.EXPOSURE -> "Luce ancora in regolazione"
         timedOut -> "Stabilità insufficiente"
@@ -137,12 +136,13 @@ internal fun CameraControls(
             review()
             LensStrip(choices, selected, adjustable, onLens)
         }
-        OpticMenu(optic, selected.lens, compensation, adjustable && ready, eyePriority, onEyePriority, movements, onMovements,
+        OpticMenu(optic, selected.lens, compensation, adjustable && ready, eyePriority, onEyePriority, animals, onAnimals, movements, onMovements,
             onOptic, onCompensation,
             Modifier.align(if (landscape) Alignment.CenterStart else Alignment.BottomStart)
                 .widthIn(max = if (landscape) 104.dp else ((maxWidth - shutterSize) / 2 - 4.dp).coerceAtLeast(0.dp)))
         val enabled = ready && !needsFolder && failure == null && shutter != ShutterState.CAPTURING
         val actionName = when {
+            waiting && eyeWait != null -> "Annulla solo la seconda foto"
             waiting -> "Annulla attesa"
             timedOut -> "Riprova lo scatto assistito"
             else -> "Scatta quando è ferma"
@@ -166,7 +166,7 @@ internal fun CameraControls(
 
 @Composable
 private fun OpticMenu(optic: ScopeOptic, lens: DigiscopingLens, steps: Int, enabled: Boolean,
-    eyePriority: Boolean, onEyePriority: () -> Unit,
+    eyePriority: Boolean, onEyePriority: () -> Unit, animals: Boolean, onAnimals: () -> Unit,
     movements: Boolean, onMovements: () -> Unit,
     onOptic: (ScopeOptic) -> Unit, onCompensation: (Int) -> Unit, modifier: Modifier) {
     var open by remember { mutableStateOf(false) }
@@ -197,7 +197,7 @@ private fun OpticMenu(optic: ScopeOptic, lens: DigiscopingLens, steps: Int, enab
                 text = {
                     Column {
                         Text("Priorità occhio")
-                        Text("Volume solo con occhio nitido\ne inquadratura stabile", style = MaterialTheme.typography.bodySmall)
+                        Text("Volume subito · in ×1 o RAW\nseconda se nitida e stabile", style = MaterialTheme.typography.bodySmall)
                     }
                 },
                 trailingIcon = { androidx.compose.material3.Switch(checked = eyePriority, onCheckedChange = null) },
@@ -214,6 +214,17 @@ private fun OpticMenu(optic: ScopeOptic, lens: DigiscopingLens, steps: Int, enab
                 trailingIcon = { androidx.compose.material3.Switch(checked = movements, onCheckedChange = null) },
                 onClick = onMovements,
                 modifier = Modifier.semantics { selected = movements }.testTag("digiscoping-movements"),
+            )
+            DropdownMenuItem(
+                text = {
+                    Column {
+                        Text("Cerca animali")
+                        Text("Angoli ambra · possibile sagoma\nanche da ferma", style = MaterialTheme.typography.bodySmall)
+                    }
+                },
+                trailingIcon = { androidx.compose.material3.Switch(checked = animals, onCheckedChange = null) },
+                onClick = onAnimals,
+                modifier = Modifier.semantics { selected = animals }.testTag("digiscoping-animals"),
             )
             if (adjustable) {
                 Text("Luminosità · $light", Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.labelLarge)

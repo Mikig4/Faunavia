@@ -23,6 +23,25 @@ last_updated: 2026-12-13
 
 # Observations and notifications
 
+## Wildlife search and volume shutter in build 42
+
+This supersedes the shutter behavior described for build 41 below. The first volume key down submits the selected single, burst or fusion sequence immediately when the sensor and storage slots are available. Key repeat and key up cannot start another capture. The screen control retains its stability wait. For one JPEG or DNG with eye priority, allow at most one more exposure within two seconds of the press. Retain the original eye template across a brief jolt or capture stall. Require fresh eye clarity, subject and scene stability and AF/AE readiness before submitting. Cancel on retargeting or pan. A single writer can save the first image as the sensor acquires the second. Keep both originals with independent timestamps and rank only comparable eye crops in JPEGs. A missing second never revokes the first.
+
+Cerca animali is a separate, persistent option. One background worker runs NanoDet on pre-fusion thumbnails using the existing GL readback. A miss can trigger local contrast enhancement on a private copy. Two compatible boxes are required. Amber corners indicate a possible animal shape. The amber interrupted circle still shows local movement. These are exploratory hints. Ascolta lets a user select a BirdNET candidate and compare three sectors in both directions. The game rotation vector tracks the phone back relative to the starting pose. Require six disjoint audio windows, one dominant species and the same sector ahead by at least 3 dB on each pass. Record no inferred bearing in the diary. Stop measuring when the input changes or the listen screen closes.
+
+The [emulator benchmark](../../research/digiscoping-fuoco-e-luce.md) measured about 28.9 fps with both models and 29.0 fps without at 640 × 480. Under host contention some detections expired before confirmation. Confirm sustained frame pacing, exposure timing, actual DNG support and microphone directionality on the realme.
+
+### Verification checklist for build 42
+
+1. UI uses local camera, audio and model adapters without direct provider calls.
+2. The asset manifest retains provenance, checksums and licensing. Captures retain individual timestamps and the chosen file remains a manual decision.
+3. No network is needed for either detector. Missing sensors, incompatible inputs or detector failure leave the general capture and recording paths available.
+4. Movement, shapes and call directions remain hypotheses. No sighting or location is inferred automatically.
+5. The OpenCV Zoo NanoDet ONNX and Apache 2.0 text are packaged with source and license information. BirdNET and bird eye assets retain their existing terms.
+6. Deterministic tests cover queue order, frame age, target continuity, blur, camera motion, box overlap, rotation and ambiguous or inconsistent sound direction. The managed device tests add real model files and camera controls.
+
+Unfiltered `verifyAll` passed 13 F0, 256 JVM and 205 Android tests with no Android skips. The ARM64 APK matches the build 41 signing certificate. Packaged model files and license text were verified against the manifest.
+
 ## Finding wildlife and the volume shutter in build 41
 
 Volume with eye priority on arms a six-second, single-identity request. It can acquire the first eye after arming. An independent native preview crop and two recent clarity readings are required. The sensor-side eye and scene must both settle and AF/AE must be ready before dispatch. The crop shares a GL readback and timestamp with the motion thumbnail. A late capture request or a fallback to another focus position requires new evidence. There is no volume override after a strict timeout. The screen control and the volume keys with priority off preserve the general shutter. The check applies to the start of a burst.

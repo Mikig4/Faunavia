@@ -33,12 +33,19 @@ internal class DigiscopingAutoTarget {
             (previous != null && scene.x * previous.x + scene.y * previous.y > .0016f * dt * dt))
         val rotated = lastRotation != null && lastRotation != degrees
         lastRotation = degrees
-        if (pixels == null || turning || pan || !continuous || rotated) {
+        // A still exposure can interrupt preview. Re-match only the original eye template.
+        // follow(..., continuous = false) gives no motion credit across the gap.
+        val resume = confirmId == started && eyeSeen != null && dt in 1..SecondShot.MAX_GAP_MS
+        if (pixels == null || turning || pan || (!continuous && !resume) || rotated) {
             lastPan = at
-            eyeSeen = null
             incoming.set(null)
-            target = null
             previousScene = null
+            if (resume && !rotated) {
+                hits = 0
+                return null
+            }
+            eyeSeen = null
+            target = null
             searchAfter = at + 65
             return null
         }

@@ -199,9 +199,15 @@ internal class SteadyShutter(private val optic: ScopeOptic = ScopeOptic.BINOCULA
     fun arm(now: Long, subject: Boolean = false, sharpEye: Boolean = false) {
         armedAt = now
         strict = sharpEye
-        timeoutMs = if (sharpEye) 6000L else if (subject) 4000L else 2000L
+        timeoutMs = if (sharpEye) SecondShot.WINDOW_MS else if (subject) 4000L else 2000L
         stillSince = null
         state = ShutterState.WAITING
+    }
+
+    fun immediate() {
+        strict = false
+        stillSince = null
+        state = ShutterState.CAPTURING
     }
 
     fun tick(now: Long) {

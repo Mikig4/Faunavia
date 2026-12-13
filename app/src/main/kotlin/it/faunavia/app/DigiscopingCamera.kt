@@ -19,7 +19,7 @@ import androidx.exifinterface.media.ExifInterface
 import java.io.IOException
 import java.util.concurrent.Executors
 
-/** Device, session, still metadata and image ownership are serialized on one camera thread. */
+/** The camera thread owns device, session and metadata. Completed singles transfer to the photo writer. */
 internal class DigiscopingCamera(
     context: Context,
     private val lens: DigiscopingLens,
@@ -41,7 +41,12 @@ internal class DigiscopingCamera(
     @Volatile var exposureMs = 16f
         private set
     @Volatile private var closed = false
+    @Volatile private var configured = false
     private var failed = false
+    private val saves = StillCaptureQueue<CameraEvent>(writer, { main.post(it) }, CameraEvent.SaveError) {
+        if (!closed) event(it)
+    }
+    val canCapture: Boolean get() = configured && !closed && saves.canCapture
     private var device: CameraDevice? = null
     private var session: CameraCaptureSession? = null
     private var reader: ImageReader? = null
@@ -92,7 +97,7 @@ internal class DigiscopingCamera(
 
     private class Shot(
         val orientation: Int, val folder: Uri?, val count: Int, val area: FramePoint?, val at: Long,
-        val verifiedAt: Long?,
+        val verifiedAt: Long?, val until: Long?, val rankSingle: Boolean,
     ) {
         var rejected = 0
         var received = 0
@@ -133,7 +138,8 @@ internal class DigiscopingCamera(
 
     @Suppress("DEPRECATION")
     private fun configure(camera: CameraDevice, surface: Surface) {
-        val images = ImageReader.newInstance(still.width, still.height, if (raw) ImageFormat.RAW_SENSOR else ImageFormat.JPEG, 2)
+        val images = ImageReader.newInstance(still.width, still.height,
+            if (raw) ImageFormat.RAW_SENSOR else ImageFormat.JPEG, StillCaptureQueue.CAPACITY)
         reader = images
         images.setOnImageAvailableListener({ source ->
             if (closed || failed) return@setOnImageAvailableListener
@@ -154,6 +160,7 @@ internal class DigiscopingCamera(
                 try {
                     repeatPreview()
                     setFocus(if (controls.defaultMode == null) ScopeFocus.UNAVAILABLE else ScopeFocus.AUTO)
+                    this@DigiscopingCamera.configured = true
                     report(CameraEvent.Ready)
                 } catch (_: Exception) { configurationFailed() }
             }
@@ -378,14 +385,22 @@ internal class DigiscopingCamera(
         }
     }
 
-    fun capture(rotation: Int, folder: Uri?, mode: PhotoMode, area: FramePoint?, motion: Float, verifiedAt: Long?) {
+    /** A true return reserves one ordered terminal event. Deadlines use SystemClock.uptimeMillis. */
+    fun capture(
+        rotation: Int, folder: Uri?, mode: PhotoMode, area: FramePoint?, motion: Float, verifiedAt: Long?,
+        until: Long? = null, rankSingle: Boolean = false,
+    ): Boolean {
+        val count = if (raw) 1 else mode.count
+        if (!canCapture || !saves.reserve(single = count == 1)) return false
         worker.post {
-            if (closed || failed || shot != null) return@post
+            if (closed || failed) return@post
+            val active = session ?: return@post saves.finish { CameraEvent.Missed }
             if (activeEye?.ready != true || activeEye !== requestedEye) endEyeFocus()
-            val active = session ?: return@post
-            val pending = Shot(rotation, folder, if (raw) 1 else mode.count, area, System.currentTimeMillis(), verifiedAt)
+            if (failed || closed) return@post
+            val pending = Shot(rotation, folder, count, area, System.currentTimeMillis(), verifiedAt, until, rankSingle)
             submit(active, pending, motion, adaptive = exposure.plannedExposureMs(motion) != null)
         }
+        return true
     }
 
     private fun submit(active: CameraCaptureSession, pending: Shot, motion: Float, adaptive: Boolean) {
@@ -394,11 +409,11 @@ internal class DigiscopingCamera(
         // Retry only before any image was produced. A new identity isolates stale callbacks and timeouts.
         fun missed() {
             shot = null
+            saves.finish { CameraEvent.Missed }
             endEyeFocus()
-            report(CameraEvent.Missed)
         }
-        fun verified() = pending.verifiedAt == null ||
-            (SystemClock.uptimeMillis() - pending.verifiedAt in 0..120 && readiness == ScopeReadiness.READY)
+        fun verified() = freshStillRequest(SystemClock.uptimeMillis(), pending.verifiedAt, pending.until,
+            readiness == ScopeReadiness.READY)
         fun retryOrFail() {
             if (pending.verifiedAt != null && pending.image == null && pending.frames.isEmpty()) {
                 // A late retry or falling back to another focus position needs new evidence.
@@ -409,8 +424,8 @@ internal class DigiscopingCamera(
                 pending.image == null && pending.frames.isEmpty()) {
                 if (!adaptive) endEyeFocus()
                 if (failed || closed) return
-                submit(active, Shot(pending.orientation, pending.folder, pending.count, pending.area, pending.at, pending.verifiedAt),
-                    motion, adaptive = false)
+                submit(active, Shot(pending.orientation, pending.folder, pending.count, pending.area, pending.at,
+                    pending.verifiedAt, pending.until, pending.rankSingle), motion, adaptive = false)
             } else fail("Scatto non riuscito. Riprova.")
         }
         try {
@@ -464,8 +479,25 @@ internal class DigiscopingCamera(
             fail("I dati RAW e i metadati dello scatto non corrispondono.")
             return
         }
-        try {
-            val uri = saveDigiscopingPhoto(resolver, pending.folder, raw) { out ->
+        val capturedAt = pending.exposureTimes.remove(image.timestamp) ?: pending.at
+        pending.image = null
+        if (pending.count == 1) {
+            shot = null
+            saves.finish {
+                val frame = saveFrame(pending, image, result, capturedAt)
+                if (frame == null) CameraEvent.SaveError
+                else CameraEvent.Saved(ScopeSeries(listOf(frame), 1, pending.area != null))
+            }
+            releaseFocusAfterShot()
+        } else {
+            saveFrame(pending, image, result, capturedAt)?.let { pending.frames += it }
+            finishFrame(pending)
+        }
+    }
+
+    private fun saveFrame(pending: Shot, image: Image, result: CaptureResult?, capturedAt: Long): ScopeFrame? {
+        val uri = try {
+            saveDigiscopingPhoto(resolver, pending.folder, raw) { out ->
                 if (raw) DngCreator(lens.info, requireNotNull(result)).use {
                     val exif = when (pending.orientation) {
                         90 -> ExifInterface.ORIENTATION_ROTATE_90
@@ -485,30 +517,29 @@ internal class DigiscopingCamera(
                     }
                 }
             }
-            val score = if (pending.count > 1) runCatching {
-                localSharpness(resolver, uri, pending.area ?: FramePoint(.5f, .5f), pending.orientation)
-            }.getOrNull() else null
-            pending.frames += ScopeFrame(uri, score, pending.exposureTimes.remove(image.timestamp) ?: pending.at)
         } catch (_: Exception) {
             // Keep any already published frames available if another member failed to write.
+            return null
         } finally {
             image.close()
-            pending.image = null
-            finishFrame(pending)
         }
+        val score = if (!raw && (pending.count > 1 || pending.rankSingle && pending.area != null)) runCatching {
+            localSharpness(resolver, uri, pending.area ?: FramePoint(.5f, .5f), pending.orientation)
+        }.getOrNull() else null
+        return ScopeFrame(uri, score, capturedAt)
     }
 
     private fun finishFrame(pending: Shot) {
         pending.received++
         if (pending.received != pending.count) return
         shot = null
-        endEyeFocus()
         val series = ScopeSeries(pending.frames.toList(), pending.count, pending.area != null)
-        when {
-            series.frames.isEmpty() -> report(CameraEvent.SaveError)
-            pending.count == PhotoMode.FUSION.count && series.frames.size == pending.count && series.ranked -> {
-                report(CameraEvent.Merging)
-                merger.execute {
+        val merge = pending.count == PhotoMode.FUSION.count && series.frames.size == pending.count && series.ranked
+        if (merge) report(CameraEvent.Merging)
+        saves.finish {
+            when {
+                series.frames.isEmpty() -> CameraEvent.SaveError
+                merge -> {
                     val merged = try {
                         val uri = saveDigiscopingPhoto(resolver, pending.folder, raw = false) { output ->
                             if (!fuseBurst(resolver, series.frames, series.recommended, output)) {
@@ -519,11 +550,16 @@ internal class DigiscopingCamera(
                     } catch (_: Exception) {
                         null // The originals were already published, including the sharpest reference.
                     }
-                    report(CameraEvent.Saved(series.copy(merged = merged)))
+                    CameraEvent.Saved(series.copy(merged = merged))
                 }
+                else -> CameraEvent.Saved(series)
             }
-            else -> report(CameraEvent.Saved(series))
         }
+        releaseFocusAfterShot()
+    }
+
+    private fun releaseFocusAfterShot() {
+        endEyeFocus()
         if (controls.singleOnly && !manualLock && optic == ScopeOptic.BINOCULARS && focus == ScopeFocus.LOCKED) {
             unlockFocus(missed = false)
         }
@@ -532,11 +568,12 @@ internal class DigiscopingCamera(
     private fun fail(reason: String) {
         if (failed || closed) return
         failed = true
-        shot?.takeIf { it.frames.isNotEmpty() }?.let {
-            report(CameraEvent.Saved(ScopeSeries(it.frames.toList(), it.count, it.area != null)))
+        val partial = shot?.takeIf { it.frames.isNotEmpty() }?.let {
+            CameraEvent.Saved(ScopeSeries(it.frames.toList(), it.count, it.area != null))
         }
+        saves.stop(partial ?: CameraEvent.Missed)
         releaseResources()
-        report(CameraEvent.Failed(reason))
+        writer.execute { report(CameraEvent.Failed(reason)) }
     }
 
     fun close() { closed = true; worker.post { releaseResources() } }
@@ -548,14 +585,18 @@ internal class DigiscopingCamera(
         session = null
         device?.close()
         device = null
-        reader?.close()
+        reader?.let { images ->
+            images.setOnImageAvailableListener(null, null)
+            // Closing the reader invalidates any acquired image, including a DNG still being written.
+            writer.execute { images.close() }
+        }
         reader = null
         previewSurface?.release()
         previewSurface = null
     }
 
     companion object {
-        private val merger by lazy { Executors.newSingleThreadExecutor { Thread(it, "Faunavia-fusione") } }
+        private val writer by lazy { Executors.newSingleThreadExecutor { Thread(it, "Faunavia-foto") } }
         internal val worker by lazy { Handler(HandlerThread("Faunavia-camera").apply { start() }.looper) }
     }
 }

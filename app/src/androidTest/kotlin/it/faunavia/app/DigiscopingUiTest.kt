@@ -133,27 +133,8 @@ class DigiscopingUiTest {
             compose.onNodeWithText("Fusione ×5").assertExists()
             focusForHardwareKeys()
             val beforeFusion = originals()
-            // The emulator has no bird. Neither the timeout nor a second volume key can force an exposure.
-            instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_VOLUME_UP)
-            compose.waitUntil(15_000) {
-                compose.onAllNodesWithText("Nessuno scatto", substring = true).fetchSemanticsNodes().isNotEmpty()
-            }
-            compose.onNodeWithText("Scatta subito").assertDoesNotExist()
+            // An explicit sequence starts immediately and never schedules a second sequence.
             instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_VOLUME_DOWN)
-            compose.waitUntil(5000) {
-                compose.onAllNodesWithContentDescription("Annulla attesa").fetchSemanticsNodes().isNotEmpty()
-            }
-            compose.onNodeWithTag("digiscoping-shutter").performClick()
-            assertEquals(beforeFusion, originals())
-            useGeneralShutter()
-            instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_VOLUME_DOWN)
-            compose.waitUntil(30_000) {
-                compose.onAllNodesWithText("Scatta subito").fetchSemanticsNodes().isNotEmpty() ||
-                    (originals() - beforeFusion).size >= 5
-            }
-            if (compose.onAllNodesWithText("Scatta subito").fetchSemanticsNodes().isNotEmpty()) {
-                instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_VOLUME_DOWN)
-            }
             compose.waitUntil(45_000) {
                 compose.onAllNodesWithText("● Fusione").fetchSemanticsNodes().isNotEmpty() ||
                     compose.onAllNodesWithText("Solo originali", substring = true).fetchSemanticsNodes().isNotEmpty()
@@ -162,7 +143,10 @@ class DigiscopingUiTest {
             assertEquals(if (fused) 6 else 5, (originals() - beforeFusion).size)
             compose.onNodeWithText("Fusione ×5").performClick()
             compose.onNodeWithText("Scatto ×1").assertExists()
+            // No eye in the emulated scene. The original remains available after the window.
             capture(KeyEvent.KEYCODE_VOLUME_UP)
+            compose.onNodeWithText("Nessuno scatto", substring = true).assertDoesNotExist()
+            useGeneralShutter()
             val supportsRaw = lensChoices(lenses).single { it.preferred }.supportsRaw
             if (supportsRaw) compose.onNodeWithTag("digiscoping-format").performClick()
             val volumeShot = capture(KeyEvent.KEYCODE_VOLUME_DOWN)
@@ -288,29 +272,31 @@ class DigiscopingUiTest {
         eyes.assertIsSelected().performClick()
         eyes.assertIsNotSelected()
         compose.onNodeWithTag("digiscoping-movements").assertIsSelected().performClick()
-        compose.onNodeWithText("Cannocchiale").performClick()
+        compose.onNodeWithTag("digiscoping-animals").performScrollTo().assertIsSelected().performClick()
+        compose.onNodeWithText("Cannocchiale").performScrollTo().performClick()
         ready()
         menu.assertTextContains("Cannocchiale")
         compose.activityRule.scenario.recreate()
         ready()
         menu.assertTextContains("Cannocchiale").performClick()
         compose.onNodeWithTag("digiscoping-movements").assertIsNotSelected()
+        compose.onNodeWithTag("digiscoping-animals").assertIsNotSelected()
         eyes.assertIsNotSelected().performClick()
         eyes.assertIsSelected()
         val range = initial.lens.compensation
         if (range != null && range.upper > 0 && initial.lens.evStep > 0f) {
-            compose.onNodeWithText("Più chiara").performClick()
+            compose.onNodeWithText("Più chiara").performScrollTo().performClick()
             compose.onNodeWithText("Luminosità · +", substring = true).assertIsDisplayed()
             compose.onNode(hasText("Auto") and hasAnyAncestor(isPopup())).performClick()
             compose.onNodeWithText("Luminosità · Luce auto").assertIsDisplayed()
         } else compose.onNodeWithText("Più chiara").assertDoesNotExist()
-        compose.onNodeWithText("Binocolo").performClick()
+        compose.onNodeWithText("Binocolo").performScrollTo().performClick()
         ready()
         menu.assertTextContains("Binocolo")
         compose.onNodeWithTag("lens-${initial.key}").assertIsSelected()
     }
 
-    @Test fun viewfinderKeepsScreenAwakeOnlyWhileOpenAndIgnoresHeldOrCancelledVolumePresses() {
+    @Test fun viewfinderKeepsScreenAwakeAndTakesOnePhotoBeforeVolumeKeyUpEvenWithoutAnEye() {
         instrumentation.uiAutomation.grantRuntimePermission(context.packageName, Manifest.permission.CAMERA)
         val scenario = compose.activityRule.scenario
         scenario.recreate()
@@ -323,13 +309,21 @@ class DigiscopingUiTest {
         focusForHardwareKeys()
         assertTrue(preview.keepScreenOn)
         val down = KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_VOLUME_UP)
-        instrumentation.sendKeySync(down)
-        instrumentation.sendKeySync(KeyEvent.changeTimeRepeat(down, android.os.SystemClock.uptimeMillis(), 2))
-        compose.onNodeWithContentDescription("Scatta quando è ferma").assertIsEnabled()
-        val up = KeyEvent.changeAction(down, KeyEvent.ACTION_UP)
-        instrumentation.sendKeySync(KeyEvent.changeFlags(up, KeyEvent.FLAG_CANCELED))
-        compose.onNodeWithContentDescription("Scatta quando è ferma").assertIsEnabled()
-        assertEquals(before, originals())
+        try {
+            instrumentation.sendKeySync(down)
+            compose.waitUntil(15_000) { (originals() - before).size == 1 }
+            compose.waitUntil(12_000) {
+                compose.onAllNodesWithContentDescription("Scatta quando è ferma").fetchSemanticsNodes().isNotEmpty()
+            }
+            // Even when the camera is ready again, holding the key cannot fire a second time.
+            instrumentation.sendKeySync(KeyEvent.changeTimeRepeat(down, android.os.SystemClock.uptimeMillis(), 2))
+            val up = KeyEvent.changeAction(down, KeyEvent.ACTION_UP)
+            instrumentation.sendKeySync(KeyEvent.changeFlags(up, KeyEvent.FLAG_CANCELED))
+            compose.onNodeWithContentDescription("Scatta quando è ferma").assertIsEnabled()
+            assertEquals(1, (originals() - before).size)
+        } finally {
+            for (id in originals() - before) context.contentResolver.delete(ContentUris.withAppendedId(collection, id), null, null)
+        }
         scenario.moveToState(Lifecycle.State.CREATED)
         instrumentation.runOnMainSync { assertFalse(preview.keepScreenOn) }
     }
@@ -405,5 +399,49 @@ class DigiscopingUiTest {
             }
         }
         assertEquals(before, originals())
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+class DigiscopingCaptureReceiptsTest {
+    private fun saved(id: Long, score: Double?) = CameraEvent.Saved(ScopeSeries(listOf(
+        ScopeFrame(ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id), score, id)
+    ), 1, subject = true))
+
+    @Test fun consecutivePairsRemainSeparateWhenSavingOverlapsAndAFollowUpIsMissed() {
+        val receipts = CaptureReceipts()
+        val old = SecondShot(1, 0, frameCenter, .14f, 4)
+        val pair = SecondShot(2, 0, frameCenter, .14f, 5)
+        receipts.accepted(old, false)
+        receipts.accepted(pair, false)
+        assertEquals(saved(10, .9), receipts.finish(saved(10, .9)))
+        receipts.accepted(pair, true)
+        assertEquals(saved(20, .5), receipts.finish(saved(20, .5)))
+        val series = (receipts.finish(saved(21, .8)) as CameraEvent.Saved).series
+        assertEquals(listOf(20L, 21L), series.frames.map { it.capturedAt })
+        assertEquals(1, series.recommended)
+        assertFalse(receipts.pending)
+        for (error in listOf(CameraEvent.SaveError, CameraEvent.Missed)) {
+            receipts.accepted(old, false)
+            receipts.accepted(old, true)
+            assertEquals(saved(30, null), receipts.finish(saved(30, null)))
+            assertNull(receipts.finish(error))
+            assertFalse(receipts.pending)
+        }
+    }
+
+    @Test fun bothDngFilesRemainSelectableAndFailedFirstDoesNotHideSecond() {
+        val receipts = CaptureReceipts()
+        val pair = SecondShot(1, 0, frameCenter, .14f, 4)
+        receipts.accepted(pair, false)
+        receipts.accepted(pair, true)
+        receipts.finish(saved(10, null))
+        val series = (receipts.finish(saved(11, null)) as CameraEvent.Saved).series
+        assertFalse(series.ranked)
+        assertEquals(listOf(10L, 11L), series.review.map { it.capturedAt })
+        receipts.accepted(pair, false)
+        receipts.accepted(pair, true)
+        assertEquals(CameraEvent.SaveError, receipts.finish(CameraEvent.SaveError))
+        assertEquals(saved(12, .9), receipts.finish(saved(12, .9)))
     }
 }

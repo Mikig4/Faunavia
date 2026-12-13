@@ -28,9 +28,10 @@ internal class FusionRenderer(
     @Volatile var movingUntil = 0L
     @Volatile var subjectSize: Size? = null
     @Volatile var eyeHint: FramePoint? = null
+    @Volatile var requestColor = false
     data class Measurement(val stamp: Long, val arrival: Long, val dt: Long, val width: Int, val height: Int,
         val scene: ImageShift?, val subjectLuma: IntArray?, val historyWeight: Float, val eyepiece: FramePoint?,
-        val eyePatch: EyePatch? = null)
+        val eyePatch: EyePatch? = null, val argb: IntArray? = null)
     @Volatile var latest: Measurement? = null
         private set
 
@@ -141,6 +142,7 @@ internal class FusionRenderer(
         var turning = SystemClock.elapsedRealtimeNanos() < movingUntil
         var scene: ImageShift? = null
         var subjectLuma: IntArray? = null
+        var argb: IntArray? = null
         var patch: EyePatch? = null
         var eyepiece: FramePoint? = null
         if (turning && subject == null) {
@@ -198,6 +200,20 @@ internal class FusionRenderer(
             }
             unpack(0, pixels, w, h)
             if (patch != null) unpack(w, patch.luma, side, side)
+            // Reuse the readback. The detector asks for colour only when it has capacity.
+            if (requestColor && !turning && subject == null) {
+                requestColor = false
+                val rgb = IntArray(w * h)
+                for (y in 0 until h) {
+                    var i = (h - 1 - y) * stride
+                    for (x in 0 until w) {
+                        val c = packed[i++]
+                        rgb[y * w + x] = (c and 0xff00) or ((c and 255) shl 16) or
+                            (c ushr 16 and 255) or -0x1000000
+                    }
+                }
+                argb = rgb
+            }
             if (!turning && old != null && dt in 1..120) scene = tracker.motion(old, pixels)
             // The camera worker can still be matching when GL reuses this buffer.
             subjectLuma = pixels.copyOf()
@@ -230,7 +246,7 @@ internal class FusionRenderer(
             use(live)
         }
         glDrawArrays(GL_TRIANGLE_STRIP, 0, 4)
-        latest = Measurement(stamp, arrival, dt, w, h, scene.takeUnless { turning }, subjectLuma, applied, eyepiece, patch.takeUnless { turning })
+        latest = Measurement(stamp, arrival, dt, w, h, scene.takeUnless { turning }, subjectLuma, applied, eyepiece, patch.takeUnless { turning }, argb)
         EGLExt.eglPresentationTimeANDROID(display, window, stamp)
         check(EGL14.eglSwapBuffers(display, window))
     }

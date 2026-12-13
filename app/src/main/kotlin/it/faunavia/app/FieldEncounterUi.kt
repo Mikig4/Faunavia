@@ -129,8 +129,9 @@ internal class EncounterSaveModel : ViewModel() {
     AlertDialog(onDismissRequest = { if (!model.busy) onClose() }, title = { Text("Ascolto sul campo") },
         text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(if (listener != null) "In ascolto · ultimi 8 secondi" else if (denied) "Per ascoltare serve il microfono." else "Apertura del microfono…")
-            listener?.let {
-                FieldCallMonitor(it.buffer)
+            listener?.takeIf { active && permitted }?.let {
+                val input by it.input.collectAsState()
+                FieldCallMonitor(it.buffer, input)
                 Text("Analisi sul telefono. Salvi solo se premi Salva.", style = MaterialTheme.typography.bodySmall)
                 DigiscopingButton(enabled = !model.busy, destination = destination, onOpened = onClose)
             }

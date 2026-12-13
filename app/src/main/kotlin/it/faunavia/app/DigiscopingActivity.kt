@@ -96,16 +96,16 @@ class DigiscopingActivity : ComponentActivity() {
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         if (!isVolumeShutterKey(keyCode)) return super.onKeyDown(keyCode, event)
-        if (event.repeatCount == 0 && heldVolumeKey == null) heldVolumeKey = keyCode
+        if (!event.isCanceled && event.repeatCount == 0 && heldVolumeKey == null) {
+            heldVolumeKey = keyCode
+            volumeShutter?.invoke()
+        }
         return true
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         if (!isVolumeShutterKey(keyCode)) return super.onKeyUp(keyCode, event)
-        if (heldVolumeKey == keyCode) {
-            heldVolumeKey = null
-            if (!event.isCanceled) volumeShutter?.invoke()
-        }
+        if (heldVolumeKey == keyCode) heldVolumeKey = null
         return true
     }
 }
@@ -136,6 +136,7 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
     val position = rememberObserverPosition()
     val saveModel = viewModel<EncounterSaveModel>()
     val preferences = remember { context.getSharedPreferences("digiscoping", Context.MODE_PRIVATE) }
+    var animals by rememberSaveable { mutableStateOf(preferences.getBoolean("animals", true)) }
     var movements by rememberSaveable { mutableStateOf(preferences.getBoolean("movements", true)) }
     var eyePriority by rememberSaveable { mutableStateOf(preferences.getBoolean("eyePriority", true)) }
     var optic by rememberSaveable { mutableStateOf(
@@ -205,12 +206,19 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                             wasRaw = raw
                             hasFusion = series.merged != null
                             best = if (series.ranked) series.recommended else -1
-                            chosen = if (hasFusion) 0 else best.coerceAtLeast(0)
+                            chosen = when {
+                                hasFusion -> 0
+                                best >= 0 -> best
+                                series.requested == 2 -> review.lastIndex
+                                else -> 0
+                            }
                             exposureTimes = review.map { it.capturedAt }.toLongArray()
                             val point = position.near(exposureTimes[chosen])
                             latitude = point?.latitude; longitude = point?.longitude
                             kind = EncounterKind.SEEN
                             rankLabel = when {
+                                series.requested == 2 && best < 0 -> "Seconda con occhio nitido nel mirino"
+                                series.requested == 2 -> "Più nitido sull’occhio"
                                 series.frames.size < series.requested -> "${series.frames.size} di ${series.requested} salvate"
                                 series.requested == PhotoMode.FUSION.count && !hasFusion ->
                                     if (best >= 0) "Solo originali · più nitido" else "Solo originali"
@@ -220,7 +228,11 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                                 else -> "Più nitido al centro"
                             }
                             saved = true
-                            note = if (Build.VERSION.SDK_INT >= 29) "Foto salvata in Immagini/Faunavia." else "Foto salvata nella cartella scelta."
+                            note = when {
+                                series.requested == 2 -> "Entrambe le foto salvate."
+                                Build.VERSION.SDK_INT >= 29 -> "Foto salvata in Immagini/Faunavia."
+                                else -> "Foto salvata nella cartella scelta."
+                            }
                         }
                         CameraEvent.Missed -> { saved = false; note = "Nessuno scatto · riprova col volume" }
                         CameraEvent.SaveError -> { saved = false; note = "Salvataggio non riuscito. Controlla lo spazio e riprova." }
@@ -228,7 +240,7 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                     }
                 }, { state, eye -> shutter = state; eyeWait = eye }, { subjectNotice = it }).also { preview = it; onPreview(it) }
             }, modifier = Modifier.fillMaxSize().testTag("digiscoping-preview"),
-                update = { it.setEyePriority(eyePriority); it.setMovementHints(movements) }, onRelease = { it.dispose() })
+                update = { it.setEyePriority(eyePriority); it.setMovementHints(movements); it.setAnimalHints(animals) }, onRelease = { it.dispose() })
 
             // A listed physical sensor may reject the preview/still combination. Remember only a working choice.
             LaunchedEffect(ready, selected) {
@@ -236,7 +248,7 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                     preferences.edit { putString("lens", choice.key) }
                 }
             }
-            LaunchedEffect(saved) {
+            LaunchedEffect(saved, uris) {
                 if (saved) { delay(3000); saved = false; note = null }
             }
             LaunchedEffect(subjectNotice) {
@@ -251,11 +263,7 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
             }
             val volumeAction by rememberUpdatedState {
                 if (ready && !needsFolder && failure == null) {
-                    when (shutter) {
-                        ShutterState.READY -> arm(true)
-                        ShutterState.TIMED_OUT -> if (eyePriority || eyeWait != null) arm(true) else preview?.force()
-                        else -> Unit
-                    }
+                    arm(true)
                 }
             }
             DisposableEffect(Unit) {
@@ -272,6 +280,10 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                 eyeWait = eyeWait, movements = movements, onMovements = {
                     movements = !movements
                     preferences.edit { putBoolean("movements", movements) }
+                },
+                animals = animals, onAnimals = {
+                    animals = !animals
+                    preferences.edit { putBoolean("animals", animals) }
                 },
                 eyePriority = eyePriority, onEyePriority = {
                     eyePriority = !eyePriority

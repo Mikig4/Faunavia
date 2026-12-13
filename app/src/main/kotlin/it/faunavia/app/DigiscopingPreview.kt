@@ -67,7 +67,11 @@ internal class DigiscopingPreview(
     private var detail: DigiscopingAutoTarget.Reading? = null
     private val eyeGate = EyeGate()
     private var visibleEye: DigiscopingAutoTarget.Reading? = null
-    private var timedOutEye: EyeWait? = null
+    private val receipts = CaptureReceipts()
+    private var opportunity: SecondShot? = null
+    private var scout: AnimalScout? = null
+    private var animal: AnimalHint? = null
+    private var scanning = false
     private var eyeUnavailable = false
     private var movement: MovementCue? = null
     private var hint: FramePoint? = null
@@ -113,13 +117,11 @@ internal class DigiscopingPreview(
     }
 
     private fun publishShutter() {
-        if (gate.state == ShutterState.TIMED_OUT && eyeGate.wait != null) {
-            timedOutEye = eyeGate.wait
-            eyeGate.reset()
-            camera?.resetEyeFocus()
-            invalidate()
+        if (gate.state == ShutterState.TIMED_OUT && opportunity != null) {
+            stopWaiting()
+            return
         }
-        onShutter(gate.state, timedOutEye ?: eyeGate.wait)
+        onShutter(gate.state, eyeGate.wait)
     }
     private val startupTimeout = Runnable {
         if (!disposed && !(ready && firstFrame)) {
@@ -236,12 +238,33 @@ internal class DigiscopingPreview(
         super.dispatchDraw(canvas)
         val manual = selectedPoint()
         val eyePoint = visibleEye?.point
-        val cue = hint?.takeIf { manual == null && eyePoint == null && gate.state == ShutterState.READY }
-        val target = eyePoint ?: manual ?: cue ?: detail?.point ?: return
+        val showHints = manual == null && eyePoint == null && gate.state == ShutterState.READY
+        val outline = animal?.takeIf { showHints }
+        val cue = hint?.takeIf { showHints }
+        val target = eyePoint ?: manual ?: outline?.point ?: cue ?: detail?.point ?: return
         val (x, y) = markerPosition(target)
         val r = if (manual != null && eyePoint == null) markerRadius else markerRadius * .60f
         canvas.withTranslation(viewport.left.toFloat(), viewport.top.toFloat()) {
             clipRect(0, 0, viewport.width, viewport.height)
+            if (outline != null) {
+                val p = outline.point
+                val a = markerPosition(FramePoint(p.x - outline.width / 2, p.y - outline.height / 2))
+                val b = markerPosition(FramePoint(p.x + outline.width / 2, p.y + outline.height / 2))
+                val rx = maxOf(r, abs(a[0] - b[0]) / 2)
+                val ry = maxOf(r, abs(a[1] - b[1]) / 2)
+                val length = minOf(r, minOf(rx, ry) * .55f)
+                marker.color = Color.rgb(255, 195, 76)
+                marker.strokeWidth = resources.displayMetrics.density * 2f
+                for (i in 0..3) {
+                    val dx = if (i < 2) 1 else -1
+                    val dy = if (i % 2 == 0) 1 else -1
+                    val cx = x + dx * rx
+                    val cy = y + dy * ry
+                    drawLine(cx, cy, cx - dx * length, cy, marker)
+                    drawLine(cx, cy, cx, cy - dy * length, marker)
+                }
+                return@withTranslation
+            }
             if (cue != null) {
                 marker.color = Color.rgb(255, 195, 76)
                 marker.strokeWidth = resources.displayMetrics.density * 2f
@@ -269,6 +292,28 @@ internal class DigiscopingPreview(
         }
     }
 
+    fun setAnimalHints(enabled: Boolean) {
+        if (disposed || enabled == (scout != null)) return
+        scout?.close()
+        scout = null
+        animal = null
+        if (enabled) {
+            val assets = context.applicationContext.assets
+            lateinit var worker: AnimalScout
+            worker = AnimalScout(create = { OnDeviceAnimals(assets) }, unavailable = {
+                main.post {
+                    if (!disposed && scout === worker) {
+                        animal = null
+                        invalidate()
+                        onNotice("Ricerca delle sagome non disponibile.")
+                    }
+                }
+            })
+            scout = worker
+        }
+        invalidate()
+    }
+
     fun setMovementHints(enabled: Boolean) {
         if (disposed || enabled == (movement != null)) return
         movement = if (enabled) MovementCue() else null
@@ -290,7 +335,7 @@ internal class DigiscopingPreview(
                     if (!disposed && eyeWorker === worker) {
                         eyeUnavailable = true
                         if (eyeGate.wait != null) stopWaiting()
-                        onNotice("Occhio non disponibile. Usa lo scatto a schermo.")
+                        onNotice("Occhio non disponibile. Il volume scatta subito.")
                     }
                 }
             })
@@ -307,7 +352,7 @@ internal class DigiscopingPreview(
         visibleEye = null
         hint = null
         eyeGate.reset()
-        timedOutEye = null
+        animal = null
         if (subject == null && spot == null) contentDescription = freeDescription
         armedTarget = null
         motion.reset()
@@ -389,16 +434,10 @@ internal class DigiscopingPreview(
                 }
                 is CameraEvent.Saved, CameraEvent.SaveError, CameraEvent.Missed -> {
                     merging = false
-                    forgetDetail()
-                    subject?.let {
-                        it.resumeAfterCapture(SystemClock.uptimeMillis())
-                        contentDescription = "Ricerca del soggetto selezionato"
-                        postDelayed(lostCheck, DigiscopingSubject.LOSS_MS)
-                        invalidate()
-                    }
-                    gate.reset()
-                    publishShutter()
-                    onEvent(event)
+                    val result = receipts.finish(event)
+                    if (opportunity == null && !receipts.pending) finishCapture()
+                    if (result != null) onEvent(result)
+                    else if (event == CameraEvent.SaveError) onNotice("Prima foto salvata. Seconda non salvata.")
                 }
                 is CameraEvent.Failed -> { removeCallbacks(startupTimeout); ready = false; stopWaiting(); onEvent(event) }
                 is CameraEvent.Tracking -> Unit
@@ -461,6 +500,7 @@ internal class DigiscopingPreview(
         val manualPoint = selectedPoint()
         val center = manualPoint ?: eyepiece.point
         val cues = movement
+        val animals = scout
         val near = selected?.position
         val w = selected?.width ?: measurement?.width ?: analysisSize(texture.width, 144)
         val h = selected?.height ?: measurement?.height ?: analysisSize(texture.height, 144)
@@ -488,7 +528,7 @@ internal class DigiscopingPreview(
         fun turning() = SystemClock.elapsedRealtimeNanos() - gyroAt in 0..150_000_000L && hypot(gyroX, gyroY) > .12f
         fun applyMotion(
             delta: ImageShift?, match: ImageShift?, field: FramePoint?, reading: DigiscopingAutoTarget.Reading?,
-            quality: Float = Float.NaN, cue: FramePoint? = null,
+            quality: Float = Float.NaN, cue: FramePoint? = null, candidate: AnimalHint? = null,
         ) {
             if (active !== camera || disposed) return
             processing = false
@@ -563,25 +603,38 @@ internal class DigiscopingPreview(
             val wasSharp = eyeGate.sharp
             val previousEye = visibleEye
             val previousCue = hint
+            val previousAnimal = animal
             val before = eyeGate.wait
             if (gate.state == ShutterState.WAITING) {
                 gate.tick(now)
-                if (gate.state == ShutterState.TIMED_OUT) publishShutter()
+                if (gate.state == ShutterState.TIMED_OUT) { publishShutter(); return }
             }
             val valid = continuous && fresh && !isTurning && selected?.confirmed != false
             visibleEye = reading?.takeIf { valid && it.eye && it.point != null }
             pipeline?.eyeHint = visibleEye?.point
             hint = cue?.takeIf { valid && movement === cues && visibleEye == null }
+            animal = candidate?.takeIf { valid && scout === animals && visibleEye == null }
             // Global motion belongs to the two consecutive GL samples, even if the worker skipped one.
             val scene = delta?.takeIf { valid && measurement != null && measurement.dt in 1..120 }
             // Compare speeds even when GL rendered more frames than the subject tracker processed.
             val factor = 144f / maxOf(w, h) * dt / (measurement?.dt ?: dt).coerceAtLeast(1)
+            val follow = opportunity
+            if (follow != null && !follow.follows(arrival, displayDegrees, isTurning,
+                    delta?.takeIf { continuous }?.let { ImageShift(it.x * factor, it.y * factor) }, dt, visibleEye)) {
+                stopWaiting()
+                return
+            }
             val eyeReady = if (gate.state == ShutterState.CAPTURING) false else eyeGate.observe(
                 visibleEye, arrival, quality, scene?.let { ImageShift(it.x * factor, it.y * factor) },
                 dt, active.exposureMs, active.readiness,
-            ) { id, score, stable -> active.refineEye(id, stamp, score, stable && active.readiness == ScopeReadiness.READY) }
+            ) { id, score, stable ->
+                val settled = stable && active.readiness == ScopeReadiness.READY
+                active.canCapture && follow != null && follow.settled(score, settled) {
+                    active.refineEye(id, stamp, score, settled)
+                }
+            }
             if (eyeGate.wait == EyeWait.LOST) active.resetEyeFocus()
-            if (previousCue != hint || previousEye?.point != visibleEye?.point || wasSharp != eyeGate.sharp) invalidate()
+            if (previousAnimal != animal || previousCue != hint || previousEye?.point != visibleEye?.point || wasSharp != eyeGate.sharp) invalidate()
             if (gate.state == ShutterState.WAITING) {
                 val strict = eyeGate.wait != null
                 if (!strict && armedTarget == null && detail?.point != null) armedTarget = detail?.id
@@ -593,13 +646,15 @@ internal class DigiscopingPreview(
                 gate.sample(arrival, sample, dt, active.exposureMs, active.readiness, exposure, eyeReady)
                 if (gate.state != ShutterState.WAITING || before != eyeGate.wait) {
                     publishShutter()
-                    if (gate.state == ShutterState.CAPTURING) takePhoto()
+                    if (gate.state == ShutterState.CAPTURING) takePhoto(opportunity, second = strict)
                 }
             }
         }
         if (measurement != null && selected == null && ((!automaticEnabled && eyeWorker == null) || pixels == null || turning())) {
             applyMotion(measurement.scene, null, measurement.eyepiece, null)
-            if (automaticEnabled) automatic = DigiscopingAutoTarget()
+            if (automaticEnabled && eyeGate.pinned == null) automatic = DigiscopingAutoTarget()
+            if (animals != null && scanning) DigiscopingCamera.worker.post { animals.reset() }
+            scanning = false
             return
         }
         val tracker = detector
@@ -610,8 +665,13 @@ internal class DigiscopingPreview(
         val allowRetarget = gate.state == ShutterState.READY || gate.state == ShutterState.TIMED_OUT ||
             (eyeGate.wait != null && confirmId == null)
         val seekMovement = automaticEnabled && gate.state == ShutterState.READY && visibleEye == null
+        scanning = seekMovement && !rotating
         processing = true
         DigiscopingCamera.worker.post {
+            val search = seekMovement && !rotating
+            val color = if (measurement == null) {
+                if (search && animals?.wantsColor(arrival) == true) pixels?.copyOf() else null
+            } else measurement.argb
             if (measurement == null && pixels != null) luminance(pixels)
             val match = if (selected != null && near != null && pixels != null) selected.locate(pixels, near) else null
             val scene = if (measurement != null) measurement.scene
@@ -627,11 +687,16 @@ internal class DigiscopingPreview(
             } else null
             val point = reading?.point
             val quality = if (reading?.eye == true && point != null) measurement?.eyePatch?.score(point) else null
-            val cue = if (cues != null && seekMovement && !rotating && pixels != null) {
-                val adjacent = continuous && (measurement == null || abs(dt - measurement.dt) <= 1)
+            val adjacent = continuous && (measurement == null || abs(dt - measurement.dt) <= 1)
+            val cue = if (cues != null && search && pixels != null) {
                 cues.update(pixels, w, h, scene.takeIf { adjacent }, arrival)
             } else { cues?.reset(); null }
-            main.post { applyMotion(scene, match, field, reading, quality ?: Float.NaN, cue) }
+            val candidate = if (animals != null && search && pixels != null) {
+                val hit = animals.update(pixels, w, h, scene.takeIf { adjacent }, arrival, degrees, color)
+                pipeline?.requestColor = animals.wantsColor(arrival + 45)
+                hit
+            } else { animals?.reset(); null }
+            main.post { applyMotion(scene, match, field, reading, quality ?: Float.NaN, cue, candidate) }
         }
     }
 
@@ -657,53 +722,106 @@ internal class DigiscopingPreview(
     }
 
     fun arm(destination: Uri?, photoMode: PhotoMode = PhotoMode.SINGLE, fromVolume: Boolean = false) {
-        if (!ready || !firstFrame || gate.state == ShutterState.CAPTURING) return
-        val strict = fromVolume && eyeWorker != null
-        if (strict && (renderer == null || eyeUnavailable)) {
-            stopWaiting()
-            onNotice("Verifica occhio non disponibile. Usa lo scatto a schermo.")
-            return
-        }
+        if (!ready || !firstFrame || disposed) return
+        val active = camera ?: return
+        if (!fromVolume && (gate.state == ShutterState.CAPTURING || receipts.pending)) return
         val now = SystemClock.uptimeMillis()
-        timedOutEye = null
-        if (strict) eyeGate.arm(visibleEye?.takeIf { now - lastArrival <= 100 }?.id, now) else eyeGate.reset()
-        invalidate()
         folder = destination
         mode = photoMode
+        if (fromVolume) {
+            // A new press supersedes the optional shot. Never queue a manual shot for a later scene.
+            if (opportunity != null) {
+                opportunity = null
+                removeCallbacks(deadline)
+                active.resetEyeFocus()
+            }
+            eyeGate.reset()
+            if (!active.canCapture) {
+                if (gate.state == ShutterState.WAITING) stopWaiting()
+                onNotice("Fotocamera occupata. Premi di nuovo.")
+                return
+            }
+            val fresh = now - lastArrival in 0..100
+            val eye = visibleEye?.takeIf { fresh }
+            val anchor = eye?.point ?: selectedPoint() ?: animal?.takeIf { fresh && it.bird }?.point
+                ?: detail?.point?.takeIf { fresh }
+            val pair = if (mode == PhotoMode.SINGLE && eyeWorker != null && !eyeUnavailable && renderer != null) {
+                SecondShot(now, displayDegrees, anchor ?: eyepiece.point, if (anchor == null) .22f else .14f, eye?.id)
+            } else null
+            gate.immediate()
+            if (!takePhoto(pair)) return
+            if (pair != null) {
+                opportunity = pair
+                eyeGate.arm(eye?.id, now)
+                gate.arm(now, sharpEye = true)
+                postDelayed(deadline, (pair.until - SystemClock.uptimeMillis()).coerceAtLeast(0))
+            }
+            invalidate()
+            publishShutter()
+            return
+        }
+        eyeGate.reset()
+        invalidate()
         armedTarget = detail?.takeIf { it.point != null }?.id
-        camera?.prepareShutter()
-        gate.arm(now, subject = subject != null || armedTarget != null, sharpEye = strict)
+        active.prepareShutter()
+        gate.arm(now, subject = subject != null || armedTarget != null)
         publishShutter()
         removeCallbacks(deadline)
         postDelayed(deadline, gate.timeoutMs)
     }
 
     fun force() {
-        if (gate.state != ShutterState.TIMED_OUT || timedOutEye != null) return
+        if (gate.state != ShutterState.TIMED_OUT || opportunity != null) return
         if (subject?.confirmed == false) { clearSubject("Soggetto perso. Tocca per riagganciare."); return }
         gate.force()
         publishShutter()
         takePhoto()
     }
 
-    private fun takePhoto() {
+    private fun takePhoto(pair: SecondShot? = null, second: Boolean = false): Boolean {
         removeCallbacks(deadline)
-        removeCallbacks(lostCheck)
-        renderer?.eyeHint = null
-        val point = visibleEye?.point?.takeIf { eyeGate.wait != null } ?: selectedPoint() ?: detail?.point ?: eyepiece.point.takeUnless { it == frameCenter }
+        val now = SystemClock.uptimeMillis()
+        val eyePoint = visibleEye?.point?.takeIf { pair != null && now - lastArrival in 0..100 }
+        val point = eyePoint ?: selectedPoint() ?: detail?.point ?: eyepiece.point.takeUnless { it == frameCenter }
         val area = point?.rotated(-lens.sensorRotation)
             ?.toStill(bufferSize.width.toFloat() / bufferSize.height, stillSize.width.toFloat() / stillSize.height)
-        camera?.capture((lens.sensorRotation - displayDegrees + 360) % 360, folder, mode, area,
-            motion.speed(SystemClock.uptimeMillis()), verifiedAt = lastArrival.takeIf { eyeGate.wait != null })
+        val accepted = camera?.capture((lens.sensorRotation - displayDegrees + 360) % 360, folder, mode, area,
+            motion.speed(now), verifiedAt = lastArrival.takeIf { second }, until = pair?.until?.takeIf { second },
+            rankSingle = eyePoint != null) == true
+        if (!accepted) {
+            stopWaiting()
+            if (!second) onNotice("Fotocamera occupata. Premi di nuovo.")
+            return false
+        }
+        receipts.accepted(pair, second)
+        if (second) opportunity = null
+        if (pair == null || second) {
+            removeCallbacks(lostCheck)
+            renderer?.eyeHint = null
+        }
+        return true
+    }
+
+    private fun finishCapture() {
+        removeCallbacks(lostCheck)
+        forgetDetail()
+        subject?.let {
+            it.resumeAfterCapture(SystemClock.uptimeMillis())
+            contentDescription = "Ricerca del soggetto selezionato"
+            postDelayed(lostCheck, DigiscopingSubject.LOSS_MS)
+        }
+        gate.reset()
+        invalidate()
+        publishShutter()
     }
 
     fun stopWaiting() {
         removeCallbacks(deadline)
         camera?.resetEyeFocus()
-        timedOutEye = null
+        opportunity = null
         eyeGate.reset()
         invalidate()
-        gate.reset()
+        if (receipts.pending) gate.immediate() else gate.reset()
         publishShutter()
     }
 
@@ -720,6 +838,9 @@ internal class DigiscopingPreview(
         removeCallbacks(startupTimeout)
         sensors.unregisterListener(this)
         gyroAt = 0
+        receipts.clear()
+        opportunity = null
+        scout?.let { DigiscopingCamera.worker.post { it.reset() } }
         clearSubject(null)
         camera?.close()
         camera = null
@@ -746,6 +867,8 @@ internal class DigiscopingPreview(
         keepScreenOn = false
         eyeWorker?.close()
         eyeWorker = null
+        scout?.close()
+        scout = null
         releaseCamera()
     }
 

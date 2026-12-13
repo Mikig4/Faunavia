@@ -3,14 +3,17 @@ package it.faunavia.app
 import android.annotation.SuppressLint
 import android.media.AudioFormat
 import android.media.AudioRecord
+import android.media.AudioTimestamp
 import android.media.MediaRecorder
+import android.os.SystemClock
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /** The microphone keeps only the last eight seconds in RAM until explicitly saved. */
 internal class CallBuffer {
-    data class Window(val end: Long, val pcm: ShortArray)
+    data class Window(val end: Long, val pcm: ShortArray, val endMs: Long?)
     companion object {
         const val RATE = 44100
         const val CAPACITY = RATE * 8
@@ -33,10 +36,18 @@ internal class CallBuffer {
     private var next = 0
     private var count = 0
     private var written = 0L
+    private var lastTime: Long? = null
+    private var timed = 0
     @Volatile var level = 0f
         private set
 
-    @Synchronized fun append(data: ShortArray, length: Int) {
+    @Synchronized fun append(data: ShortArray, length: Int, endMs: Long? = null) {
+        val previous = lastTime
+        if (previous == null || endMs == null || kotlin.math.abs(endMs - previous - length * 1000L / RATE) > 100) {
+            timed = 0
+        }
+        lastTime = endMs
+        if (endMs != null) timed = minOf(CAPACITY, timed + length)
         var power = 0.0
         for (i in 0 until length) {
             power += data[i].toDouble() * data[i]
@@ -57,7 +68,7 @@ internal class CallBuffer {
         val split = minOf(size, CAPACITY - start)
         samples.copyInto(pcm, 0, start, start + split)
         if (split < size) samples.copyInto(pcm, split, 0, size - split)
-        return Window(written, pcm)
+        return Window(written, pcm, lastTime.takeIf { timed >= size })
     }
 
     @Synchronized fun ready() = count >= RATE / 4
@@ -72,9 +83,12 @@ internal class CallBuffer {
     }
 }
 
+internal data class CallInput(val id: Int, val type: Int)
+
 @SuppressLint("MissingPermission") // The listening control requests RECORD_AUDIO before construction.
 internal class FieldListener(private val onError: () -> Unit) : AutoCloseable {
     val buffer = CallBuffer()
+    val input = MutableStateFlow<CallInput?>(null)
     private val minimum = AudioRecord.getMinBufferSize(CallBuffer.RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
     private val record = AudioRecord(MediaRecorder.AudioSource.MIC, CallBuffer.RATE, AudioFormat.CHANNEL_IN_MONO,
         AudioFormat.ENCODING_PCM_16BIT, maxOf(8192, minimum * 2))
@@ -88,17 +102,44 @@ internal class FieldListener(private val onError: () -> Unit) : AutoCloseable {
     }
     private val thread = kotlin.concurrent.thread(name = "Faunavia-ascolto") {
         val chunk = ShortArray(2048)
+        val stamp = AudioTimestamp()
+        var frames = 0L
+        var refreshAt = 0L
+        var origin: Long? = null
         try {
+            val guard = record.bufferSizeInFrames * 1000L / CallBuffer.RATE
             while (running) {
                 val n = record.read(chunk, 0, chunk.size)
-                if (n <= 0) break
-                buffer.append(chunk, n)
+                if (n <= 0 || !running) break
+                frames += n
+                val now = SystemClock.elapsedRealtime()
+                // Match SensorEvent.timestamp on the boot clock, independently of inference latency.
+                if (now >= refreshAt) {
+                    input.value = runCatching { record.routedDevice?.let { CallInput(it.id, it.type) } }.getOrNull()
+                    origin = runCatching {
+                        if (record.getTimestamp(stamp, AudioTimestamp.TIMEBASE_BOOTTIME) == AudioRecord.SUCCESS)
+                            stamp.nanoTime / 1_000_000 - stamp.framePosition * 1000 / CallBuffer.RATE
+                        else null
+                    }.getOrNull()
+                    refreshAt = now + 500
+                }
+                val end = origin?.plus(frames * 1000 / CallBuffer.RATE)?.takeIf { now - it in -25L..500L }
+                // Some recorders lack hardware timestamps. Include the full input buffer as a guard.
+                buffer.append(chunk, n, end ?: (now - guard))
             }
+        } catch (_: IllegalStateException) {
+            // Some recorders throw instead of returning ERROR_DEAD_OBJECT on route loss.
         } finally {
-            if (running) android.os.Handler(android.os.Looper.getMainLooper()).post(onError)
+            if (running) android.os.Handler(android.os.Looper.getMainLooper()).post {
+                if (running) {
+                    close()
+                    onError()
+                }
+            }
         }
     }
     override fun close() {
+        if (!running) return
         running = false
         try { runCatching { record.stop() }; thread.join(500) } finally { record.release() }
     }

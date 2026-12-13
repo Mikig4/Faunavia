@@ -24,12 +24,17 @@ Centra la testa dell’uccello nel campo illuminato. La **Priorità occhio** è 
 - Il **quadratino turchese** segue un possibile occhio. Diventa **verde vivo** quando il dettaglio resta nitido per più fotogrammi e il telefono ha finito di regolare fuoco e luce. La stabilità viene controllata separatamente.
 - Il **cerchietto verde chiaro** segue un dettaglio, anche un ramo. Puoi scegliere un altro punto toccandolo. Quando tocchi la testa, il telefono cerca l’occhio vicino al punto selezionato. Con un altro tocco sulla cornice liberi la selezione.
 - Il **cerchio ambra tratteggiato** segnala una piccola zona in movimento. Fermati qualche istante per cercare un uccello tra i rami. Anche una foglia o un riflesso possono farlo comparire. Il segnale lascia invariati fuoco e scatto. Puoi disattivare **Segnala movimenti** nel menu **Binocolo** o **Cannocchiale**.
+- I **quattro angoli ambra** indicano una possibile sagoma, anche ferma. Con **Cerca animali** attivo nel menu dell’ottica, lascia il campo fermo per un paio di secondi senza selezionare un punto. Faunavia cerca conferma su più immagini. Se vede un occhio, gli dà precedenza. Una sagoma molto piccola, coperta o confusa con la vegetazione può sfuggire. Il riquadro è un invito a controllare quella zona.
 
-Con **Priorità occhio** attiva premi e rilascia **Volume +** o **Volume −**. Hai fino a sei secondi per tenere l’uccello fermo nel mirino. Puoi premere anche prima che compaia il quadratino. Faunavia aspetta un occhio riconosciuto e nitido e controlla che siano stabili sia la testa sia lo sfondo. Dopo l’aggancio resta sullo stesso bersaglio. Se cambi uccello, annulla con il pulsante quadrato e ripremi il volume. Allo scadere appare **Nessuno scatto**. Premere di nuovo avvia una nuova attesa.
+Premi **Volume +** o **Volume −** una volta. Faunavia chiede subito la prima foto, anche se il quadratino è assente o turchese. Tenere premuto non ripete lo scatto. La prima foto può essere mossa e il tempo di risposta dipende dalla fotocamera.
+
+Con **Priorità occhio** attiva, in **Scatto ×1** o **RAW**, tieni ancora l’uccello nel mirino per un massimo di due secondi. Se vicino al soggetto compare un occhio nitido, la testa e lo sfondo sono stabili e il telefono è pronto, Faunavia scatta una seconda volta. Se cambi inquadratura o tocchi il quadrato, annulli soltanto questa possibilità. Puoi premere di nuovo il volume quando la fotocamera è libera.
+
+Quando riescono entrambi gli scatti puoi rivedere le due foto e scegliere quella da aggiungere al diario. Se il telefono ha potuto misurare la nitidezza sull’occhio in entrambi i JPEG, Faunavia propone quello con il dettaglio più netto. In RAW conserva i due DNG e propone il secondo in base al mirino. Controlla il file ingrandito prima di scegliere.
 
 Sulle lenti compatibili Faunavia prova piccole variazioni del fuoco del telefono e verifica il dettaglio migliore. Se hai bloccato l’AF rispetta la tua impostazione. Con lo zoom logico o in assenza dei controlli necessari usa la normale regolazione del telefono. Se l’occhio resta turchese, regola la ghiera dello strumento, centra l’oculare e prova con più luce. Il telefono può rifinire il fuoco, ma una forte sfocatura dell’ottica esterna richiede la ghiera.
 
-Per soggetti senza occhio visibile usa il pulsante rotondo a schermo. Se preferisci lo stesso comportamento sui tasti volume disattiva **Priorità occhio** nel menu dell’ottica. L’app ricorda la scelta.
+Per avere sempre una sola foto col volume in **Scatto ×1** o **RAW**, disattiva **Priorità occhio** nel menu dell’ottica. L’app ricorda la scelta. Il pulsante rotondo a schermo mantiene lo scatto assistito con attesa della stabilità.
 
 Lo schermo resta acceso. Se rileva un cerchio luminoso decentrato e stabile, Faunavia sposta lì la misura e ti suggerisce di riallineare il telefono. Un tocco ha la precedenza: regola fuoco e luce dove l’hardware lo consente, anche se il punto non è ancora nitido. La cornice grande indica il dettaglio che l’app riesce a seguire. Ritocca la cornice per liberare la selezione.
 
@@ -37,9 +42,9 @@ Se le piume bianche perdono dettaglio, apri il profilo e prova **Più scura**; s
 
 Per osservare attraverso l’oculare basta inquadrare. Faunavia sceglie una risoluzione di anteprima compatibile con l’obiettivo e il formato, fino a 1920 × 1440. Quando la scena resta abbastanza ferma e mostra dettagli riconoscibili, il mirino allinea e combina fotogrammi successivi per ridurre la grana. Le zone che cambiano usano il dettaglio più recente. Quando ruoti il telefono per seguire l’uccello, il mirino interrompe la fusione e la riprende automaticamente alla sosta successiva. Puoi provare l’effetto guardando la corteccia vicino a un uccello posato, poi seguendolo mentre si sposta.
 
-Per entrambi i tipi di scatto Faunavia attende che il telefono finisca di regolare fuoco e luce, quando lo segnala, e cerca almeno 0,2 secondi di stabilità con il binocolo o 0,4 con il cannocchiale. Se perde il dettaglio selezionato con un tocco, annulla la richiesta. Se perde il punto automatico, l’attesa in corso non passa a un nuovo punto. Puoi annullarla e riprovare. Il quadratino annulla solo l’attesa.
+Per lo scatto assistito a schermo e la seconda foto opzionale, Faunavia verifica fuoco e luce quando il telefono li segnala e cerca almeno 0,2 secondi di stabilità con il binocolo o 0,4 con il cannocchiale. Se perde il dettaglio selezionato con un tocco, annulla l’attesa. Se perde l’occhio agganciato, evita di seguirne un altro per la seconda foto.
 
-Per lo scatto generale, dopo due secondi (quattro seguendo un dettaglio), puoi riprovare o scegliere **Scatta subito**. Il volume può forzare lo scatto solo con **Priorità occhio** disattivata. Lo scatto forzato può essere mosso o sfocato. La stabilizzazione del mirino non ritaglia il file. Se cambi lente fisica riallinea il telefono. Le voci **zoom** salvano in JPEG; sulle lenti compatibili tocca **JPEG** per passare a **RAW**. [Fonti e prova sul campo](research/digiscoping-fuoco-e-luce.md).
+Per lo scatto a schermo, dopo due secondi (quattro seguendo un dettaglio), puoi riprovare o scegliere **Scatta subito**. Lo scatto forzato può essere mosso o sfocato. La stabilizzazione del mirino lascia intatto il file. Se cambi lente fisica riallinea il telefono. Le voci **zoom** salvano in JPEG. Sulle lenti compatibili tocca **JPEG** per passare a **RAW**. [Fonti e prova sul campo](research/digiscoping-fuoco-e-luce.md).
 
 Sul realme trovi gli originali in **Immagini/Faunavia**. Su Android 8 e 9 scegli la cartella prima di scattare.
 
@@ -47,7 +52,7 @@ Sul realme trovi gli originali in **Immagini/Faunavia**. Su Android 8 e 9 scegli
 
 Apri un viaggio e premi **Digiscoping**. Inquadra il posatoio, premi **Blocca AF** e aspetta **AF bloccato**. Da quel momento puoi rifinire il fuoco con la manopola del cannocchiale. Tocca di nuovo il comando per liberare il fuoco. **Riprova AF** indica che il telefono non ha confermato il blocco. **AF n/d** indica un obiettivo senza blocco disponibile.
 
-In JPEG, tocca il comando **Scatto ×1** per passare a **Raffica ×3**, poi a **Fusione ×5**. Un altro tocco ripristina lo scatto singolo. Ogni modalità si può usare con il volume. RAW rimane uno scatto singolo DNG.
+In JPEG, tocca il comando **Scatto ×1** per passare a **Raffica ×3**, poi a **Fusione ×5**. Un altro tocco ripristina lo scatto singolo. Con il volume la sequenza scelta parte subito, senza foto extra. In RAW sono disponibili lo scatto singolo e l’eventuale seconda foto.
 
 - **Raffica ×3** conserva tre originali e suggerisce quello più nitido nella zona seguita o, in mancanza di un punto, al centro del campo.
 - **Fusione ×5** è consigliata per un uccello posato. Conserva cinque originali e, se possibile, crea un JPEG aggiuntivo. Usa lo scatto più nitido come riferimento e combina solo le zone che coincidono abbastanza bene. L’elaborazione può richiedere alcuni secondi. Se mancano memoria o dettagli per l’allineamento, restano gli originali.
@@ -60,7 +65,11 @@ Quando appare **● Fusione**, la foto elaborata è già selezionata. Tocca un n
 
 Da **Viaggi → Sul campo → Ascolta i richiami** consenti il microfono. Puoi anche entrare in un viaggio o in un ricordo e premere **Ascolta**. Ferma il telefono per ridurre il fruscio e lascia libero il microfono. Dopo almeno tre secondi compaiono le eventuali **specie possibili**. Il grafico mostra come varia il livello sonoro. Un richiamo ripetuto in finestre separate può produrre una vibrazione se abiliti **Vibra per richiami ripetuti** e il sistema consente il feedback tattile.
 
-I nomi sono suggerimenti del modello mondiale BirdNET, anche in modalità aereo. Possono comparire specie improbabili per la zona. Rumore, vento o versi simili possono ingannare il modello. Verifica la specie prima di inserirla nel diario. Il grafico da solo non dà direzione o distanza. Ascolta da dove viene il verso e premi **Digiscoping** per aprire il mirino. Passando alla fotocamera l’ascolto termina, quindi salva prima il frammento che vuoi conservare.
+Per orientarti verso un uccello che canta spesso, tieni il telefono verticale con le fotocamere verso il canto e tocca **Cerca** accanto al nome. Segui le indicazioni di rotazione. Fermati almeno tre secondi a ogni tappa, finché l’app rileva il richiamo. I tre settori vengono misurati all’andata e al ritorno. Se usi un microfono esterno direzionale, muovilo insieme al telefono. Durante la scansione le vibrazioni sono sospese.
+
+**Richiamo più netto** indica dove iniziare a guardare. L’indizio resta disponibile per 20 secondi se entrambi i passaggi concordano. La ricerca scade dopo 90 secondi. Un microfono poco direzionale, un uccello che si allontana, un’eco o il vento possono impedire o falsare la stima. Il telefono non misura la distanza e non distingue due individui della stessa specie. Con **Ricomincia** puoi ripetere la ricerca da un’altra posizione.
+
+I nomi sono suggerimenti del modello mondiale BirdNET, anche in modalità aereo. Possono comparire specie improbabili per la zona. Verifica la specie prima di inserirla nel diario. Premi **Digiscoping** per aprire il mirino. Passando alla fotocamera l’ascolto termina, quindi salva prima il frammento che vuoi conservare.
 
 Per conservare il richiamo premi **Salva nel diario**, **Salva nel viaggio** o **Salva nel ricordo**. L’app conserva fino agli ultimi otto secondi disponibili in un WAV mono a 44,1 kHz, con l’ora di fine del frammento. Il microfono si ferma chiudendo l’ascolto o passando in secondo piano. Nel diario apri **Apri richiami e foto**, poi **Riascolta**. Puoi anche registrare dalla galleria di un ricordo esistente.
 

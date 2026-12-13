@@ -1,6 +1,9 @@
 package it.faunavia.app
 
 import android.Manifest
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -31,6 +34,7 @@ class FieldListenUiTest {
             compose.onAllNodes(hasText("Salva nel viaggio") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag("call-monitor").assertExists()
+        compose.onNodeWithTag("call-input").assertTextContains("mono", substring = true)
         compose.onNodeWithText("Powered by BirdNET", substring = true).assertExists()
         compose.onNodeWithTag("call-vibration").assertIsOff().performClick().assertIsOn()
         compose.onNodeWithText("Salva nel viaggio").performClick()
@@ -49,5 +53,28 @@ class FieldListenUiTest {
             assertTrue(player.duration in 240..8100)
             player.start()
         } finally { player.release() }
+    }
+
+    @Test fun selectingAndClosingSearchKeepsTheOriginalSpeciesList() {
+        val hints = listOf(
+            CallHint(CallGuess("Turdus merula", "Merlo", .81f), true, 0),
+            CallHint(CallGuess("Sturnus vulgaris", "Storno", .74f), false, 1)
+        )
+        compose.activityRule.scenario.onActivity { activity -> activity.showTestContent {
+            FaunaviaTheme {
+                val selection = remember { mutableStateOf<CallSweep?>(null) }
+                Column {
+                    CallSearch(hints, "", selection.value) { target ->
+                        selection.value = target?.let { CallSweep(it, android.os.SystemClock.elapsedRealtime()) }
+                    }
+                }
+            }
+        } }
+        compose.onAllNodesWithText("Cerca")[1].performClick()
+        compose.onNodeWithText("Cerca Storno", substring = true).assertExists()
+        compose.onNodeWithTag("call-guidance").assertExists()
+        compose.onNodeWithText("Fine ricerca").performClick()
+        compose.onNodeWithTag("call-guidance").assertDoesNotExist()
+        compose.onAllNodesWithText("Cerca").assertCountEquals(2)
     }
 }

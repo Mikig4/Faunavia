@@ -19,7 +19,7 @@ internal class EyePatch(val width: Int, val height: Int, val left: Int, val top:
 
 internal enum class EyeWait(val label: String) {
     SEEK("Cerco l’occhio…"),
-    LOST("Ho perso l’occhio · riprova se hai cambiato soggetto"),
+    LOST("Cerco di nuovo l’occhio…"),
     REFINE("Affino il fuoco…"),
     DETAIL("Occhio poco nitido · regola l’ottica"),
     STEADY("Attendo stabilità…"),
