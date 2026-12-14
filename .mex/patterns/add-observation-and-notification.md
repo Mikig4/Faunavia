@@ -21,6 +21,8 @@ last_updated: 2026-12-14
 
 ## Steps
 
+After a lock fails, passive focus can return in one frame. Delay only the return to the automatic label, cancel it when the focus attempt changes and keep sensor readiness current. Exercise the original JPEG, AF, burst, fusion and volume sequence as well as video.
+
 For worldwide recognition, keep the full 10,000-logit denominator, including masked non-animal classes. Preserve label order and verify the checksums in both asset manifests. Use `scripts/export-world-species.py` with the pinned checkpoint and IOC archive for conversions. Run `WorldSpeciesTest`, `WorldSpeciesDeviceTest` and the scout, fusion and UI tests below. Check a subject with no detector support as well as a confirmed mammal box. The two independent readings must concern the same stable area, with a different timestamp. A private region must not extend the lifetime of a drawn box or move AF.
 
 Compare on and off trials on identical scenes in [EyeBenchmark](../../research/eye-benchmark.kt). Check whether the name was actually suggested, since accepting an image classification can still leave it waiting for confirmation. Include cold start separately, compare tail latency and check that panning runs no detailed scan. See [build 44 experiments](../../research/digiscoping-fuoco-e-luce.md).
@@ -112,6 +114,8 @@ F9 verification: pure profile/threshold/sort/identity/absence tests; Room popula
 Verify with `F10PhotoTest`, `F10PhotoUiTest`, domain metadata constraints and the full `verifyAll` gate. Seed only synthetic images into MediaStore for the real UI Automator picker; delete those test media afterward. Capture the gallery and check actual rotated image colors, not only semantics. See `GUIDA-FASE-10.md`.
 
 ## Private memory video extension
+
+For Digiscoping video, exercise `DigiscopingVideoProfilesTest` and `DigiscopingVideoTest` alongside the camera, video and field encounter suites. Keep the persistent input surface configured before creating the Camera2 session. Route recording frames directly to the encoder even on AF triggers. Finalize on the camera handler before releasing the surface and publish off that handler. Check silent volume capture without microphone permission, repeated AVC/AAC recordings, background stop, a decoded frame, gallery publication and return to photo mode. Verify the private copy and reject changed bytes or an occupied video slot. The document-tree path needs a separate API 26–28 check.
 
 1. Keep the gallery's image picker and the single-video picker separate. Use `MemoryVideoSection`/`MemoryVideoModel` for staged source/range/preview/export; cancellation preserves the old attachment and the selected range. Retain the selection/jobs across real Activity recreation, not in a large saved-state bundle.
 2. `PrivateVideoStore` owns source bounds, media parsing, frame-accurate Transformer export, metadata removal and private paths. Force video/audio encoding; do not approximate start times with previous-keyframe remuxing or preserve hidden pre-roll through MP4 edit lists. Keep Transformer callbacks/cancellation on its application looper and wait for cancellation before deleting output.

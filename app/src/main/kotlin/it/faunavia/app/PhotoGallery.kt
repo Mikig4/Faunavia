@@ -138,7 +138,7 @@ internal fun PhotoGallery(memoryId: String, manager: MemoryPhotos, onClose: () -
                     Text("File privati sul dispositivo.",
                         style = MaterialTheme.typography.bodySmall)
                     Text("${model.photos.size} foto" + encounters.count { it.audioPath != null }.let { if (it > 0) " · $it richiami" else "" }, modifier = Modifier.testTag("photo-count"))
-                    if (choosingShot) Text("Scegli gli scatti da aggiungere al ricordo. Gli originali restano nella galleria del telefono.",
+                    if (choosingShot) Text("Scegli le foto o aggiungi un video qui sotto. Gli originali restano nella galleria del telefono.",
                         style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("photo-camera-return"))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = {
@@ -165,7 +165,7 @@ internal fun PhotoGallery(memoryId: String, manager: MemoryPhotos, onClose: () -
                 }
                 if (fieldError) item { TextButton(onClick = { refresh++ }) { Text("Riprova a caricare gli incontri") } }
                 items(encounters, key = { "field-${it.id}" }) { entry -> EncounterDetails(entry) { refresh++ } }
-                manager.videos?.let { videos -> item { MemoryVideoSection(memoryId, videos) } }
+                manager.videos?.let { videos -> item { MemoryVideoSection(memoryId, videos, refresh) } }
                 if (!model.busy && model.photos.isEmpty()) item {
                     Text("Nessuna foto.", modifier = Modifier.testTag("photo-empty"))
                 }

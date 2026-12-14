@@ -8,6 +8,8 @@ Le bozze hanno la stessa galleria. Dopo la scelta di una specie accettata e **Co
 
 ## Scattare con binocolo e cannocchiale
 
+Per filmare, tocca **Video** accanto allo scatto. Usa il tasto rosso o il volume per iniziare e fermare la ripresa. **Foto** ripristina la modalità fotografica. Vedi la [guida ai video](GUIDA-VIDEO.md) per audio, anteprima e salvataggio nel ricordo.
+
 Apri **Viaggi → Digiscoping** o la fotocamera dalla galleria del ricordo. Sul realme 16 Pro+ cerca **Tele 3,5×** o **Tele ≈3,5×**. Al primo avvio Faunavia preferisce il teleobiettivo fisico se Android lo espone separatamente e le focali dichiarate lo identificano. Il simbolo ≈ indica che l’ingrandimento stimato differisce dal valore commerciale. Se scegli un altro obiettivo, l’app lo ricorda appena il mirino riceve immagini.
 
 Prima di fissare il telefono, copri per un istante una lente alla volta senza toccare il vetro: quella che oscura il mirino è quella da centrare sull’oculare. Lascia **JPEG** e **Luce auto**. Metti a fuoco lo strumento e, sul cannocchiale, parti dall’ingrandimento minimo. Regola la distanza dal vetro finché il campo è ampio e uniforme.

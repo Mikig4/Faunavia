@@ -66,8 +66,9 @@ class LocalRepositories(
     suspend fun audioPaths() = read { dao.allEncounters().mapNotNull { it.audioPath }.toSet() }
     suspend fun labelEncounter(id: String, kind: EncounterKind) = write { check(dao.labelEncounter(id, kind.name) == 1) }
 
-    /** Publish the draft, its evidence and its private photo together. */
-    suspend fun saveEncounter(value: FieldEncounter, newDraft: UnidentifiedInput?, photo: ObservationPhoto?) = write {
+    /** Publish the draft, its evidence and its private media together. */
+    suspend fun saveEncounter(value: FieldEncounter, newDraft: UnidentifiedInput?, photo: ObservationPhoto?,
+        video: MemoryVideo? = null) = write {
         value.validate()
         if (newDraft != null) {
             require(newDraft.id == value.draftId && dao.unidentified(newDraft.id) == null && dao.observation(newDraft.id) == null)
@@ -78,6 +79,11 @@ class LocalRepositories(
         if (photo != null) {
             require(photo.observationId == (value.draftId ?: value.observationId))
             if (value.draftId != null) dao.insertDraftPhoto(photo.toDraftRow()) else dao.insertPhoto(photo.toRow())
+        }
+        if (video != null) {
+            require(video.memoryId == (value.draftId ?: value.observationId))
+            check(dao.draftVideo(video.memoryId) == null && dao.observationVideo(video.memoryId) == null)
+            if (value.draftId != null) dao.saveDraftVideo(video.toDraftVideoRow()) else dao.saveVideo(video.toObservationRow())
         }
         dao.insertEncounter(value)
     }

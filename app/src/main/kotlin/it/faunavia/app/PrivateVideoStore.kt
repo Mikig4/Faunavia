@@ -94,6 +94,44 @@ internal class PrivateVideoStore(
         }
     }
 
+    // Only a byte-identical clip made by our recorder can bypass the picker/transcode path.
+    // FieldEncounterStore holds the shared media lock until the Room transaction commits.
+    fun importRecording(owner: String, clip: RecordedClip): MemoryVideo {
+        if (clip.bytes !in 1..MAX_MEMORY_VIDEO_BYTES || clip.hash == null) {
+            throw VideoFailure("Ritaglia il video da Foto e video per rientrare nei 100 MB.")
+        }
+        if (availableBytes() < clip.bytes + RESERVE) throw VideoFailure("Libera spazio per la copia privata.")
+        val path = "videos/${UUID.randomUUID()}/clip.mp4"
+        val target = file(path)
+        if (!target.parentFile!!.mkdirs()) throw VideoFailure("Non riesco a preparare la copia privata.")
+        try {
+            val input = context.contentResolver.openInputStream(clip.uri) ?: throw VideoFailure("Video non disponibile.")
+            input.use {
+                FileOutputStream(target).use { output ->
+                    val buffer = ByteArray(128 * 1024)
+                    var remaining = clip.bytes
+                    while (true) {
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        remaining -= count
+                        if (remaining < 0) throw VideoFailure("Il video è stato modificato. Selezionalo da Foto e video.")
+                        output.write(buffer, 0, count)
+                    }
+                    output.fd.sync()
+                }
+            }
+            if (target.length() != clip.bytes || VideoInspection.hash(target) != clip.hash) {
+                throw VideoFailure("Video modificato o incompleto. Selezionalo da Foto e video.")
+            }
+            val info = VideoInspection.info(target)
+            return MemoryVideo(owner, path, clip.hash, clip.bytes, info.durationMs, info.width, info.height)
+        } catch (failure: Throwable) {
+            target.delete()
+            target.parentFile?.delete()
+            throw failure
+        }
+    }
+
     suspend fun stage(uri: Uri): StagedVideo {
         val generation = mediaLock.restoreGeneration
         return withContext(Dispatchers.IO) {

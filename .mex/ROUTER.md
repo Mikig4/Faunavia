@@ -47,6 +47,10 @@ Then read this file fully before doing anything else in this session.
 
 ## Current Project State
 
+- Build 45 (0.26.0-video) adds local MP4 recording in Digiscoping. Video uses the chosen lens, an explicit microphone control and either volume key for start and stop. An optional private attachment uses the existing memory video tables. See the [video guide](../GUIDA-VIDEO.md) and [camera contract](context/observations-notifications.md).
+
+- Build 45 (0.26.0-video) adds local MP4 recording in Digiscoping. Video uses the chosen lens, an explicit microphone control and either volume key for start and stop. An optional private attachment uses the existing memory video tables. See the [video guide](../GUIDA-VIDEO.md) and [camera contract](context/observations-notifications.md).
+
 - Android packages and raw Gradle reports stay local. Keep offline models, licenses, test fixtures and verification summaries in Git. See [APK build instructions](../README.md#generare-lapk-su-windows) and [checks before committing](patterns/check-android-artifacts.md).
 
 - Build 44 (0.25.0-world) defaults to a worldwide offline visual model with 5,388 animal binomials. Ricerca e specie offers the previous European bird specialist as an alternative. Confirmed boxes and stationary centre or priority crops share the existing scan budget. A classification area never requests autofocus or a shutter release. See [measurements](../research/digiscoping-fuoco-e-luce.md) and [operating guide](../GUIDA-FASE-10.md).

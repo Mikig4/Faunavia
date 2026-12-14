@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
 @Composable
-internal fun IdentificationOptions(settings: IdentificationSettings, close: () -> Unit) {
+internal fun IdentificationOptions(settings: IdentificationSettings, close: () -> Unit, allowListening: Boolean = true) {
     var open by remember { mutableStateOf(false) }
     DropdownMenuItem(text = { Text("Ricerca e specie") },
         trailingIcon = { Text(if (open) "−" else "+") },
@@ -40,7 +40,7 @@ internal fun IdentificationOptions(settings: IdentificationSettings, close: () -
                     style = MaterialTheme.typography.bodySmall)
             }
         }, onClick = settings::toggleCoverage, modifier = Modifier.testTag("search-coverage"))
-        SearchSwitch("Ascolta nel mirino", "Microfono per questa sessione · nessun file", "search-listen",
+        if (allowListening) SearchSwitch("Ascolta nel mirino", "Microfono per questa sessione · nessun file", "search-listen",
             settings.microphone) {
             if (settings.microphone) settings.stopListening() else {
                 close()

@@ -40,16 +40,22 @@ internal class EncounterSaveModel : ViewModel() {
         private set
     var saved by mutableStateOf<String?>(null)
         private set
+    var lastAttempt by mutableStateOf<String?>(null)
+        private set
     var error by mutableStateOf<String?>(null)
         private set
     fun save(store: FieldEncounterStore, id: String, destination: FieldDestination, at: Long, point: GeoPoint?,
-        kind: EncounterKind, uri: Uri? = null, wav: ByteArray? = null) {
+        kind: EncounterKind, uri: Uri? = null, wav: ByteArray? = null, video: RecordedClip? = null) {
         if (busy || saved == id) return
+        lastAttempt = id
         busy = true
         error = null
         viewModelScope.launch {
-            try { store.save(id, destination, Instant.ofEpochMilli(at), point, kind, uri, wav); saved = id }
-            catch (e: Exception) { error = (e as? PhotoFailure)?.message ?: "Salvataggio non riuscito. Controlla lo spazio e riprova." }
+            try { store.save(id, destination, Instant.ofEpochMilli(at), point, kind, uri, wav, video); saved = id }
+            catch (e: Exception) {
+                error = (e as? PhotoFailure)?.message ?: (e as? VideoFailure)?.message
+                    ?: "Salvataggio non riuscito. Controlla lo spazio e riprova."
+            }
             finally { busy = false }
         }
     }

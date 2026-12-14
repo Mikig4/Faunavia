@@ -17,8 +17,8 @@ android {
         applicationId = "it.faunavia.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 44
-        versionName = "0.25.0-world"
+        versionCode = 45
+        versionName = "0.26.0-video"
 
         // Optional compact handset build. Keep all ABIs for the normal build and emulator tests.
         if (providers.gradleProperty("faunaviaArm64").orNull == "true") ndk.abiFilters.add("arm64-v8a")

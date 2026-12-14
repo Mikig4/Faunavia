@@ -37,6 +37,16 @@ internal class DigiscopingLens(
         streams.getOutputSizes(ImageFormat.RAW_SENSOR)?.maxByOrNull { area(it) } else null
     private val previewSizes = streams.getOutputSizes(SurfaceTexture::class.java).orEmpty().toList()
 
+    // Both outputs must use a supported, matching field of view on this exact sensor.
+    val videoSizes by lazy {
+        val recorder = android.media.MediaRecorder::class.java
+        val common = runCatching { streams.getOutputSizes(recorder) }.getOrNull().orEmpty().filter { it in previewSizes }
+        videoProfiles(common.map { size ->
+            val duration = runCatching { streams.getOutputMinFrameDuration(recorder, size) }.getOrDefault(0L)
+            VideoProfile(size.width, size.height, duration)
+        }).map { Size(it.width, it.height) }
+    }
+
     fun preview(still: Size, conservative: Boolean = false) = selectPreviewSize(previewSizes, still, conservative) {
         try { streams.getOutputMinFrameDuration(SurfaceTexture::class.java, it) }
         catch (_: IllegalArgumentException) { Long.MAX_VALUE }
@@ -140,7 +150,7 @@ internal fun lensChoices(lenses: List<DigiscopingLens>): List<LensChoice> {
             }
             for (zoom in presets) {
                 val label = "${number.format(zoom)}×"
-                choices += LensChoice(automatic, "$label zoom", "Zoom $label, JPEG", zoom.toDouble(), zoom)
+                choices += LensChoice(automatic, "$label zoom", "Zoom $label", zoom.toDouble(), zoom)
             }
         }
     }

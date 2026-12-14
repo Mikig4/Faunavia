@@ -40,14 +40,16 @@ internal class DigiscopingPreview(
     private val onShutter: (ShutterState, EyeWait?) -> Unit,
     private val onNotice: (String) -> Unit,
     private val onSpecies: (SpeciesView?) -> Unit = {},
+    private val video: VideoCaptureModel? = null,
 ) : FrameLayout(context), TextureView.SurfaceTextureListener, SensorEventListener {
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
     private val lens = choice.lens
     private val viewport = FrameLayout(context)
     private val texture = TextureView(context)
     private val stillSize = requireNotNull(if (raw) lens.raw else lens.jpeg)
-    private val preferredSize = lens.preview(stillSize)
-    private val baseline = lens.preview(stillSize, conservative = true)
+    private val videoSizes = if (video == null) emptyList() else lens.videoSizes
+    private val preferredSize = videoSizes.firstOrNull() ?: lens.preview(stillSize)
+    private val baseline = videoSizes.lastOrNull() ?: lens.preview(stillSize, conservative = true)
     private var bufferSize = preferredSize
     private var renderer: FusionRenderer? = null
     private var generation = 0
@@ -491,6 +493,10 @@ internal class DigiscopingPreview(
 
     override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
         if (disposed) return
+        if (video != null && videoSizes.isEmpty()) {
+            onEvent(CameraEvent.Failed("Questo obiettivo non offre video compatibili. Scegline un altro."))
+            return
+        }
         startStream(surface, preferredSize, enhanced = true)
     }
 
@@ -498,13 +504,14 @@ internal class DigiscopingPreview(
         bufferSize = size
         requestLayout()
         lateinit var controller: DigiscopingCamera
-        controller = DigiscopingCamera(context, lens, raw, choice.zoom, size.width.toFloat() / size.height, optic, compensation, unsupported = {
+        controller = DigiscopingCamera(context, lens, raw, choice.zoom, size.width.toFloat() / size.height, optic, compensation, video, size, unsupported = {
             if (camera === controller) {
                 if (size != baseline) restart(surface, baseline, enhanced)
                 else if (enhanced) directPreview(surface)
                 else {
                     releaseCamera()
-                    onEvent(CameraEvent.Failed("Combinazione di obiettivo e formato non disponibile."))
+                    onEvent(CameraEvent.Failed(if (video == null) "Combinazione di obiettivo e formato non disponibile."
+                        else "Video non disponibile. Controlla lo spazio o scegli un altro obiettivo."))
                 }
             }
         }) { event ->
@@ -825,8 +832,14 @@ internal class DigiscopingPreview(
         camera?.compensate(steps)
     }
 
+    fun startVideo(folder: Uri?, audio: Boolean, point: it.faunavia.domain.GeoPoint?): Boolean =
+        ready && firstFrame && !disposed &&
+            camera?.startVideo(folder, audio, (lens.sensorRotation - displayDegrees + 360) % 360, point) == true
+
+    fun stopVideo() { camera?.stopVideo() }
+
     fun arm(destination: Uri?, photoMode: PhotoMode = PhotoMode.SINGLE, fromVolume: Boolean = false) {
-        if (!ready || !firstFrame || disposed) return
+        if (!ready || !firstFrame || disposed || video != null) return
         val active = camera ?: return
         if (!fromVolume && (gate.state == ShutterState.CAPTURING || receipts.pending)) return
         val now = SystemClock.uptimeMillis()

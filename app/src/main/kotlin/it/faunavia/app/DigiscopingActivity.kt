@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.KeyEvent
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -64,7 +65,7 @@ class DigiscopingActivity : ComponentActivity() {
                     else Column(Modifier.safeDrawingPadding().padding(20.dp),
                         verticalArrangement = Arrangement.Center) {
                         Text("Digiscoping", style = MaterialTheme.typography.headlineSmall)
-                        Text("Consenti l’accesso alla fotocamera per aprire il mirino e scattare attraverso il binocolo.")
+                        Text("Consenti l’accesso alla fotocamera per scattare foto e registrare video.")
                         val settings = asked && !shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)
                         Button(onClick = {
                             if (settings) startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()))
@@ -137,6 +138,25 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
     val app = context.applicationContext as FaunaviaApplication
     val position = rememberObserverPosition()
     val saveModel = viewModel<EncounterSaveModel>()
+    val recording = viewModel<VideoCaptureModel>()
+    var videoMode by rememberSaveable { mutableStateOf(false) }
+    var withAudio by rememberSaveable { mutableStateOf(false) }
+    val microphone = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        withAudio = granted
+        recording.notice = if (granted) null else "Microfono negato. Puoi registrare senza audio."
+    }
+    val audio = withAudio && context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+    val lastClip = recording.latest
+    var clipKind by rememberSaveable(lastClip?.uri) { mutableStateOf(EncounterKind.SEEN) }
+    LaunchedEffect(lastClip, recording.notice) {
+        if (recording.notice != null) { delay(4500); recording.notice = null }
+    }
+    val activity = androidx.activity.compose.LocalActivity.current
+    if (activity != null && recording.busy) DisposableEffect(activity) {
+        val previous = activity.requestedOrientation
+        activity.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LOCKED
+        onDispose { activity.requestedOrientation = previous }
+    }
     val preferences = remember { context.getSharedPreferences("digiscoping", Context.MODE_PRIVATE) }
     val identification = rememberIdentification(initialCalls)
     var animals by rememberSaveable { mutableStateOf(preferences.getBoolean("animals", true)) }
@@ -176,8 +196,8 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                 if (lenses != null) OutlinedButton(onClick = { attempt++ }) { Text("Riprova", color = Color.White) }
             }
             CameraClose(onClose, Modifier.safeDrawingPadding().padding(8.dp))
-        } else if (foreground) key(choice.key, wantRaw, optic, attempt, generation) {
-            val raw = wantRaw && choice.supportsRaw
+        } else if (foreground) key(choice.key, wantRaw, optic, attempt, generation, videoMode) {
+            val raw = !videoMode && wantRaw && choice.supportsRaw
             val mode = if (raw) PhotoMode.SINGLE else photoMode
             var speciesView by remember { mutableStateOf<SpeciesView?>(null) }
             var merging by remember { mutableStateOf(false) }
@@ -194,7 +214,7 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
             var subjectNotice by remember { mutableStateOf<String?>(null) }
             var saved by remember { mutableStateOf(false) }
 
-            FieldListening(identification, running = ready && animals && identification.species && failure == null)
+            FieldListening(identification, running = !videoMode && ready && animals && identification.species && failure == null)
             AndroidView(factory = { ctx ->
                 DigiscopingPreview(ctx, choice, raw, optic, compensation, { event ->
                     when (event) {
@@ -243,7 +263,8 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                         CameraEvent.SaveError -> { saved = false; note = "Salvataggio non riuscito. Controlla lo spazio e riprova." }
                         is CameraEvent.Failed -> { failure = event.message; ready = false }
                     }
-                }, { state, eye -> shutter = state; eyeWait = eye }, { subjectNotice = it }, { speciesView = it }).also { preview = it; onPreview(it) }
+                }, { state, eye -> shutter = state; eyeWait = eye }, { subjectNotice = it }, { speciesView = it },
+                    video = recording.takeIf { videoMode }).also { preview = it; onPreview(it) }
             }, modifier = Modifier.fillMaxSize().testTag("digiscoping-preview"),
                 update = {
                     it.setEyePriority(eyePriority)
@@ -271,9 +292,17 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                 preview?.arm(folder?.toUri(), mode, fromVolume)
                 Unit
             }
+            val videoPress = {
+                recording.press(preview, folder?.toUri(), audio, position.near(System.currentTimeMillis()))
+            }
+            val closeCamera = {
+                if (!recording.busy) onClose()
+                else if (recording.phase == VideoPhase.RECORDING) videoPress()
+            }
+            BackHandler(enabled = recording.busy, onBack = closeCamera)
             val volumeAction by rememberUpdatedState {
                 if (ready && !needsFolder && failure == null) {
-                    arm(true)
+                    if (videoMode) videoPress() else arm(true)
                 }
             }
             DisposableEffect(Unit) {
@@ -281,6 +310,19 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                 onDispose { onVolumeAction(null) }
             }
             CameraControls(
+                video = recording.takeIf { videoMode }, audio = audio,
+                onSwitch = {
+                    if (!recording.busy && (shutter == ShutterState.READY || shutter == ShutterState.TIMED_OUT)) {
+                        identification.stopListening()
+                        recording.notice = null
+                        videoMode = !videoMode
+                    }
+                },
+                onAudio = {
+                    if (audio) withAudio = false
+                    else if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) withAudio = true
+                    else microphone.launch(Manifest.permission.RECORD_AUDIO)
+                },
                 optic = optic, readiness = readiness, compensation = compensation,
                 onOptic = {
                     optic = it
@@ -305,10 +347,17 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                 onMode = { photoMode = photoMode.next() }, position = position,
                 review = {
                     val uri = uris.getOrNull(chosen)
-                    if (uri != null && shutter != ShutterState.CAPTURING && shutter != ShutterState.WAITING) {
+                    if (videoMode && lastClip != null && !recording.busy) {
+                        val clipId = remember(lastClip.uri) { java.util.UUID.nameUUIDFromBytes(lastClip.uri.toString().toByteArray()).toString() }
+                        VideoReview(lastClip, clipKind, destination.action, saveModel.saved == clipId, saveModel.busy,
+                            saveModel.error.takeIf { saveModel.lastAttempt == clipId }, onKind = { clipKind = it }, onSave = {
+                                saveModel.save(app.fieldEncounters, clipId, destination, lastClip.capturedAt,
+                                    lastClip.point, clipKind, video = lastClip)
+                            })
+                    } else if (!videoMode && uri != null && shutter != ShutterState.CAPTURING && shutter != ShutterState.WAITING) {
                         val id = remember(uri) { java.util.UUID.nameUUIDFromBytes(uri.toByteArray()).toString() }
                         CaptureReview(uris, chosen, best, hasFusion, rankLabel, kind, destination.action, saveModel.saved == id,
-                            saveModel.busy, saveModel.error, onSelect = { chosen = it }, onKind = { kind = it },
+                            saveModel.busy, saveModel.error.takeIf { saveModel.lastAttempt == id }, onSelect = { chosen = it }, onKind = { kind = it },
                             onView = {
                                 try {
                                     context.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri.toUri(),
@@ -322,11 +371,12 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                     }
                 },
                 choices = choices, selected = choice, raw = raw, ready = ready, tracking = tracking, shutter = shutter,
-                failure = failure, note = subjectNotice ?: note, needsFolder = needsFolder,
-                onClose = onClose, onFormat = { wantRaw = !raw }, onLens = { selected = it.key },
+                failure = failure, note = if (videoMode) recording.notice ?: subjectNotice else subjectNotice ?: note, needsFolder = needsFolder,
+                onClose = closeCamera, onFormat = { wantRaw = !raw }, onLens = { selected = it.key },
                 onFolder = { pickFolder.launch(null) }, onRetry = { attempt++ },
                 onShutter = {
-                    if (shutter == ShutterState.WAITING) preview?.stopWaiting()
+                    if (videoMode) videoPress()
+                    else if (shutter == ShutterState.WAITING) preview?.stopWaiting()
                     else arm(false)
                 }, onForce = { preview?.force() },
             )

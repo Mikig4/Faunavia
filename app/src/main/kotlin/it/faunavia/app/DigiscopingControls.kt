@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 
 private val cameraScrim = Color.Black.copy(alpha = 0.78f)
 private val cameraAccent = Color(0xFFE0EEAF)
+private val recordRed = Color(0xFFFF504E)
 
 @Composable
 internal fun CameraClose(onClose: () -> Unit, modifier: Modifier = Modifier) {
@@ -47,6 +48,7 @@ internal fun CameraClose(onClose: () -> Unit, modifier: Modifier = Modifier) {
 
 @Composable
 internal fun CameraControls(
+    video: VideoCaptureModel?, audio: Boolean, onSwitch: () -> Unit, onAudio: () -> Unit,
     choices: List<LensChoice>, selected: LensChoice, raw: Boolean, ready: Boolean, tracking: Boolean, shutter: ShutterState,
     failure: String?, note: String?, needsFolder: Boolean,
     optic: ScopeOptic, readiness: ScopeReadiness, compensation: Int, onOptic: (ScopeOptic) -> Unit, onCompensation: (Int) -> Unit,
@@ -59,10 +61,15 @@ internal fun CameraControls(
     onClose: () -> Unit, onFormat: () -> Unit, onLens: (LensChoice) -> Unit, onFolder: () -> Unit, onRetry: () -> Unit,
     onShutter: () -> Unit, onForce: () -> Unit,
 ) {
-    val adjustable = shutter == ShutterState.READY || shutter == ShutterState.TIMED_OUT
+    val recording = video?.phase == VideoPhase.RECORDING
+    val busy = video?.busy == true
+    val adjustable = !busy && (shutter == ShutterState.READY || shutter == ShutterState.TIMED_OUT)
     val waiting = shutter == ShutterState.WAITING
     val timedOut = shutter == ShutterState.TIMED_OUT
     val stateLabel = when {
+        recording -> if (audio) "Registrazione con audio" else "Registrazione senza audio"
+        video?.phase == VideoPhase.STARTING -> "Avvio video…"
+        video?.phase == VideoPhase.SAVING -> "Salvataggio video…"
         waiting && eyeWait != null -> "Seconda foto · ${eyeWait.label}"
         timedOut && readiness == ScopeReadiness.FOCUS -> "Fuoco incerto. Regola l’ottica o ritocca il soggetto."
         timedOut && readiness == ScopeReadiness.EXPOSURE -> "Luce ancora in regolazione"
@@ -77,7 +84,7 @@ internal fun CameraControls(
     }
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().padding(8.dp)) {
         val landscape = maxWidth > maxHeight
-        CameraClose(onClose, Modifier.align(Alignment.TopStart))
+        if (!busy) CameraClose(onClose, Modifier.align(Alignment.TopStart))
         if (animals && identification.species && ready) {
             SpeciesIndicator(speciesView, identification, position, shutter == ShutterState.READY,
                 Modifier.align(Alignment.TopCenter).padding(top = 52.dp, start = 4.dp, end = 4.dp))
@@ -92,20 +99,30 @@ internal fun CameraControls(
                 ScopeFocus.LOCKED -> "AF bloccato"
                 ScopeFocus.MISSED -> "Riprova AF"
             }
-            CameraChip(label, adjustable && ready && focus != ScopeFocus.UNAVAILABLE, onFocus)
-            if (!raw) CameraChip(mode.label, adjustable, onMode)
-            CameraChip(position.label, !position.granted, position.request)
+            if (video?.phase == VideoPhase.RECORDING) VideoTimer(video.startedAt)
+            CameraChip(label, (adjustable || recording) && ready && focus != ScopeFocus.UNAVAILABLE, onFocus)
+            if (!raw && video == null) CameraChip(mode.label, adjustable, onMode)
+            if (!busy) CameraChip(position.label, !position.granted, position.request)
         }
-        val format = if (raw) "RAW" else "JPEG"
+        val format = when {
+            video != null -> if (audio) "Mic sì" else "Mic no"
+            raw -> "RAW"
+            else -> "JPEG"
+        }
+        val highlighted = raw || video != null && audio
         Box(Modifier.align(Alignment.TopEnd).heightIn(min = 48.dp).widthIn(min = 52.dp).clip(CircleShape)
-            .clickable(enabled = adjustable && selected.supportsRaw, role = Role.Button, onClick = onFormat)
+            .clickable(enabled = adjustable && (video != null || selected.supportsRaw), role = Role.Button,
+                onClick = if (video != null) onAudio else onFormat)
             .semantics { contentDescription = when {
+                busy -> if (audio) "Audio attivo" else "Audio disattivato"
+                video != null && audio -> "Audio attivo, disattiva microfono"
+                video != null -> "Video senza audio, attiva microfono"
                 raw -> "RAW attivo, passa a JPEG"
                 selected.supportsRaw -> "JPEG, attiva RAW"
                 else -> "JPEG, RAW non disponibile per questa scelta"
-            } }.testTag("digiscoping-format"), contentAlignment = Alignment.Center) {
-            Text(format, Modifier.background(if (raw) cameraAccent else cameraScrim, CircleShape)
-                .padding(horizontal = 12.dp, vertical = 5.dp), color = if (raw) Color.Black else Color.White,
+            } }.testTag(if (video == null) "digiscoping-format" else "video-audio"), contentAlignment = Alignment.Center) {
+            Text(format, Modifier.background(if (highlighted) cameraAccent else cameraScrim, CircleShape)
+                .padding(horizontal = 9.dp, vertical = 5.dp), color = if (highlighted) Color.Black else Color.White,
                 style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
         }
         val shutterSize = 72.dp
@@ -115,7 +132,8 @@ internal fun CameraControls(
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             val message = when {
                 failure != null -> failure
-                needsFolder -> "Scegli dove salvare le foto."
+                needsFolder -> if (video == null) "Scegli dove salvare le foto." else "Scegli dove salvare i video."
+                busy && !recording -> stateLabel
                 waiting || timedOut || shutter == ShutterState.CAPTURING -> stateLabel
                 note != null -> note
                 focus == ScopeFocus.MISSED -> "Regola la ghiera e tocca un dettaglio con più contrasto."
@@ -139,14 +157,28 @@ internal fun CameraControls(
                 }
             }
             review()
-            LensStrip(choices, selected, adjustable, onLens)
+            if (!busy) LensStrip(choices, selected, adjustable, onLens)
         }
-        OpticMenu(optic, selected.lens, compensation, adjustable && ready, eyePriority, onEyePriority, animals, onAnimals, movements, onMovements,
+        if (!busy) OpticMenu(optic, selected.lens, compensation, adjustable && ready, eyePriority, onEyePriority, animals, onAnimals, movements, onMovements,
+            video != null,
             identification, onOptic, onCompensation,
             Modifier.align(if (landscape) Alignment.CenterStart else Alignment.BottomStart)
                 .widthIn(max = if (landscape) 104.dp else ((maxWidth - shutterSize) / 2 - 4.dp).coerceAtLeast(0.dp)))
-        val enabled = ready && !needsFolder && failure == null && shutter != ShutterState.CAPTURING
+        if (!busy) {
+            Box(Modifier.align(Alignment.BottomEnd).widthIn(max = ((maxWidth - shutterSize) / 2 - 4.dp).coerceAtLeast(0.dp))
+                .heightIn(min = 52.dp).clip(CircleShape).clickable(enabled = adjustable, role = Role.Button, onClick = onSwitch)
+                .testTag("capture-switch"), contentAlignment = Alignment.Center) {
+                Row(Modifier.background(cameraScrim, CircleShape).padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Spacer(Modifier.size(10.dp).background(if (video == null) recordRed else Color.White, CircleShape))
+                    Text(if (video == null) "Video" else "Foto", color = Color.White, style = MaterialTheme.typography.labelLarge)
+                }
+            }
+        }
+        val enabled = ready && !needsFolder && failure == null && shutter != ShutterState.CAPTURING && (!busy || recording)
         val actionName = when {
+            recording -> "Ferma video"
+            video != null -> "Registra video"
             waiting && eyeWait != null -> "Annulla solo la seconda foto"
             waiting -> "Annulla attesa"
             timedOut -> "Riprova lo scatto assistito"
@@ -162,8 +194,10 @@ internal fun CameraControls(
                 val color = if (enabled) Color.White else Color.Gray
                 val stroke = 2.dp.toPx()
                 drawCircle(if (tracking || waiting) cameraAccent else color, size.minDimension / 2 - stroke / 2, style = Stroke(stroke))
-                if (!waiting) drawCircle(color, size.minDimension / 2 - 5.dp.toPx())
+                if (!waiting && !recording) drawCircle(if (enabled && video != null) recordRed else color,
+                    size.minDimension / 2 - 5.dp.toPx())
             }
+            if (recording) Spacer(Modifier.size(26.dp).background(recordRed, RoundedCornerShape(5.dp)))
             if (waiting) Spacer(Modifier.size(23.dp).background(cameraAccent, RoundedCornerShape(5.dp)))
         }
     }
@@ -172,7 +206,7 @@ internal fun CameraControls(
 @Composable
 private fun OpticMenu(optic: ScopeOptic, lens: DigiscopingLens, steps: Int, enabled: Boolean,
     eyePriority: Boolean, onEyePriority: () -> Unit, animals: Boolean, onAnimals: () -> Unit,
-    movements: Boolean, onMovements: () -> Unit, identification: IdentificationSettings,
+    movements: Boolean, onMovements: () -> Unit, video: Boolean, identification: IdentificationSettings,
     onOptic: (ScopeOptic) -> Unit, onCompensation: (Int) -> Unit, modifier: Modifier) {
     var open by remember { mutableStateOf(false) }
     val range = lens.compensation
@@ -202,7 +236,8 @@ private fun OpticMenu(optic: ScopeOptic, lens: DigiscopingLens, steps: Int, enab
                 text = {
                     Column {
                         Text("Priorità occhio")
-                        Text("Volume subito · in ×1 o RAW\nseconda se nitida e stabile", style = MaterialTheme.typography.bodySmall)
+                        Text(if (video) "Indica l’occhio nel mirino" else "Volume subito · in ×1 o RAW\nseconda se nitida e stabile",
+                            style = MaterialTheme.typography.bodySmall)
                     }
                 },
                 trailingIcon = { androidx.compose.material3.Switch(checked = eyePriority, onCheckedChange = null) },
@@ -231,7 +266,7 @@ private fun OpticMenu(optic: ScopeOptic, lens: DigiscopingLens, steps: Int, enab
                 onClick = onAnimals,
                 modifier = Modifier.semantics { selected = animals }.testTag("digiscoping-animals"),
             )
-            if (animals) IdentificationOptions(identification, close = { open = false })
+            if (animals) IdentificationOptions(identification, close = { open = false }, allowListening = !video)
             if (adjustable) {
                 Text("Luminosità · $light", Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.labelLarge)
                 Row(Modifier.padding(horizontal = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
@@ -276,7 +311,8 @@ private fun CameraChip(label: String, enabled: Boolean, onClick: () -> Unit) {
 @Composable
 internal fun CaptureReview(uris: List<String>, chosen: Int, best: Int, hasFusion: Boolean, rankLabel: String,
     kind: it.faunavia.local.EncounterKind, action: String, saved: Boolean, busy: Boolean, error: String?,
-    onSelect: (Int) -> Unit, onKind: (it.faunavia.local.EncounterKind) -> Unit, onView: () -> Unit, onSave: () -> Unit) {
+    onSelect: (Int) -> Unit, onKind: (it.faunavia.local.EncounterKind) -> Unit, onView: () -> Unit, onSave: () -> Unit,
+    canAttach: Boolean = true) {
     Column(Modifier.background(cameraScrim, RoundedCornerShape(14.dp)).padding(horizontal = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
         if (rankLabel.isNotEmpty()) Text(if (best >= 0) "$rankLabel · ${best + 1}" else rankLabel,
@@ -292,7 +328,7 @@ internal fun CaptureReview(uris: List<String>, chosen: Int, best: Int, hasFusion
             }
             CameraChip("Apri", !busy, onView)
             var showKinds by remember { mutableStateOf(false) }
-            Box {
+            if (canAttach) Box {
                 CameraChip(kind.label, !busy && !saved) { showKinds = true }
                 androidx.compose.material3.DropdownMenu(showKinds, onDismissRequest = { showKinds = false }) {
                     it.faunavia.local.EncounterKind.entries.forEach { item ->
@@ -301,8 +337,43 @@ internal fun CaptureReview(uris: List<String>, chosen: Int, best: Int, hasFusion
                     }
                 }
             }
-            CameraChip(if (saved) "Salvato ✓" else if (busy) "Salvataggio…" else action, !busy && !saved, onSave)
+            if (canAttach) CameraChip(if (saved) "Salvato ✓" else if (busy) "Salvataggio…" else action, !busy && !saved, onSave)
         }
         error?.let { Text(it, color = Color.White, style = MaterialTheme.typography.labelSmall) }
+    }
+}
+
+@Composable
+private fun VideoTimer(startedAt: Long) {
+    val elapsed by produceState(0L, startedAt) {
+        while (true) {
+            value = android.os.SystemClock.elapsedRealtime() - startedAt
+            kotlinx.coroutines.delay(1000 - value.coerceAtLeast(0) % 1000)
+        }
+    }
+    Row(Modifier.padding(start = 12.dp, end = 4.dp).testTag("video-timer"), verticalAlignment = Alignment.CenterVertically) {
+        Spacer(Modifier.size(9.dp).background(recordRed, CircleShape))
+        Text(recordingTime(elapsed), Modifier.padding(start = 6.dp), color = Color.White,
+            style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
+internal fun VideoReview(clip: RecordedClip, kind: it.faunavia.local.EncounterKind, action: String, saved: Boolean,
+    busy: Boolean, error: String?, onKind: (it.faunavia.local.EncounterKind) -> Unit, onSave: () -> Unit) {
+    var playing by remember(clip.uri) { mutableStateOf(false) }
+    val canAttach = clip.bytes <= it.faunavia.domain.MAX_MEMORY_VIDEO_BYTES
+    val label = if (canAttach) "Video · ${recordingTime(clip.durationMs)}" else "Oltre 100 MB · ritaglia da Foto e video"
+    Box(Modifier.testTag("video-review")) {
+        CaptureReview(listOf(clip.uri.toString()), 0, -1, false, label, kind, action, saved, busy, error,
+            onSelect = {}, onKind = onKind, onView = { playing = true }, onSave = onSave, canAttach = canAttach)
+    }
+    if (playing) androidx.compose.ui.window.Dialog(onDismissRequest = { playing = false }) {
+        androidx.compose.material3.Card {
+            Column(Modifier.padding(12.dp)) {
+                VideoPreview(clip.uri, it.faunavia.domain.VideoTrim(0, clip.durationMs))
+                TextButton(onClick = { playing = false }) { Text("Chiudi video") }
+            }
+        }
     }
 }

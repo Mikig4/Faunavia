@@ -36,19 +36,24 @@ internal class FieldEncounterStore(private val app: FaunaviaApplication) {
     private val photos = app.privatePhotos
 
     suspend fun save(id: String, destination: FieldDestination, at: Instant, position: GeoPoint?, kind: EncounterKind,
-        uri: Uri? = null, wav: ByteArray? = null) {
+        uri: Uri? = null, wav: ByteArray? = null, video: RecordedClip? = null) {
+        require(video == null || uri == null && wav == null)
         val generation = photos.restoreGeneration
         withContext(Dispatchers.IO + NonCancellable) {
             photos.mutex.withLock {
                 check(generation == photos.restoreGeneration)
                 if (db.encounter(id) != null) return@withLock
                 val owner = destination.memoryId ?: id
+                if (video != null && db.videos.get(owner) != null) {
+                    throw VideoFailure("Il ricordo ha già un video. Per cambiarlo usa Sostituisci video in Foto e video.")
+                }
                 val identified = destination.memoryId != null && db.diary.get(owner) != null
                 val draft = if (destination.memoryId == null) UnidentifiedInput(owner, at, ZoneId.systemDefault(),
                     position, tripId = destination.tripId, outingId = destination.outingId) else null
                 val path = wav?.let { "audio/${UUID.randomUUID()}.wav" }
                 val file = path?.let { audioFile(app.noBackupFilesDir, it) }
                 val photo = uri?.let { photos.import(it, owner) }
+                val privateClip = video?.let { app.privateVideos.importRecording(owner, it) }
                 try {
                     val hash = if (file != null) {
                         file.parentFile!!.mkdirs()
@@ -58,9 +63,10 @@ internal class FieldEncounterStore(private val app: FaunaviaApplication) {
                     } else null
                     val entry = FieldEncounter(id, owner.takeUnless { identified }, owner.takeIf { identified }, kind.name,
                         at.toString(), position?.latitude, position?.longitude, path, hash)
-                    db.saveEncounter(entry, draft, photo)
+                    db.saveEncounter(entry, draft, photo, privateClip)
                 } catch (failure: Throwable) {
                     photo?.let(photos::delete)
+                    privateClip?.let(app.privateVideos::delete)
                     file?.delete()
                     throw failure
                 }

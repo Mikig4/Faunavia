@@ -14,8 +14,10 @@ import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
 import android.os.SystemClock
+import android.util.Size
 import android.view.Surface
 import androidx.exifinterface.media.ExifInterface
+import it.faunavia.domain.GeoPoint
 import java.io.IOException
 import java.util.concurrent.Executors
 
@@ -28,6 +30,8 @@ internal class DigiscopingCamera(
     previewAspect: Float,
     private val optic: ScopeOptic,
     compensation: Int,
+    private val video: VideoCaptureModel?,
+    bufferSize: Size,
     private val unsupported: () -> Unit,
     private val event: (CameraEvent) -> Unit,
 ) {
@@ -35,6 +39,9 @@ internal class DigiscopingCamera(
     private val resolver = context.contentResolver
     private val main = Handler(Looper.getMainLooper())
     private val still = requireNotNull(if (raw) lens.raw else lens.jpeg)
+    private val recorder = video?.let {
+        DigiscopingRecorder(context.applicationContext, bufferSize, it, ::finishVideo)
+    }
     private val exposure = MotionExposure(lens)
     fun plannedExposureMs(motion: Float) = exposure.plannedExposureMs(motion)
 
@@ -46,13 +53,13 @@ internal class DigiscopingCamera(
     private val saves = StillCaptureQueue<CameraEvent>(writer, { main.post(it) }, CameraEvent.SaveError) {
         if (!closed) event(it)
     }
-    val canCapture: Boolean get() = configured && !closed && saves.canCapture
+    val canCapture: Boolean get() = recorder == null && configured && !closed && saves.canCapture
     private var device: CameraDevice? = null
     private var session: CameraCaptureSession? = null
     private var reader: ImageReader? = null
     private var previewSurface: Surface? = null
     private var focus = ScopeFocus.UNAVAILABLE
-    private val controls = ScopeRequests(lens, zoom, previewAspect).also { it.compensation = compensation }
+    private val controls = ScopeRequests(lens, zoom, previewAspect, video != null).also { it.compensation = compensation }
     private var focusAttempt = 0
     private var revision = 0
     private var manualLock = false
@@ -136,8 +143,7 @@ internal class DigiscopingCamera(
         }
     }
 
-    @Suppress("DEPRECATION")
-    private fun configure(camera: CameraDevice, surface: Surface) {
+    private fun photoOutput(): Surface {
         val images = ImageReader.newInstance(still.width, still.height,
             if (raw) ImageFormat.RAW_SENSOR else ImageFormat.JPEG, StillCaptureQueue.CAPACITY)
         reader = images
@@ -153,6 +159,12 @@ internal class DigiscopingCamera(
                 }
             } catch (_: Exception) { fail("Lettura della foto non riuscita. Riprova.") }
         }, worker)
+        return images.surface
+    }
+
+    @Suppress("DEPRECATION")
+    private fun configure(camera: CameraDevice, surface: Surface) {
+        val outputs = listOf(surface, recorder?.configure() ?: photoOutput())
         val callbacks = object : CameraCaptureSession.StateCallback() {
             override fun onConfigured(configured: CameraCaptureSession) {
                 if (closed || failed) { configured.close(); return }
@@ -168,7 +180,6 @@ internal class DigiscopingCamera(
                 configurationFailed()
             }
         }
-        val outputs = listOf(surface, images.surface)
         if (Build.VERSION.SDK_INT >= 28) {
             val configurations = outputs.map { output ->
                 OutputConfiguration(output).apply { lens.physicalId?.let(::setPhysicalCameraId) }
@@ -192,8 +203,10 @@ internal class DigiscopingCamera(
     }
 
     private fun previewRequest(trigger: Int): CaptureRequest =
-        controls.focusBuilder(requireNotNull(device), CameraDevice.TEMPLATE_PREVIEW).apply {
+        controls.focusBuilder(requireNotNull(device),
+            if (recorder != null) CameraDevice.TEMPLATE_RECORD else CameraDevice.TEMPLATE_PREVIEW).apply {
             addTarget(requireNotNull(previewSurface))
+            recorder?.target?.let { addTarget(it) }
             controls.applyTo(this)
             setTag(revision)
             if (controls.mode != null) set(CaptureRequest.CONTROL_AF_TRIGGER, trigger)
@@ -203,6 +216,26 @@ internal class DigiscopingCamera(
     private fun repeatPreview() {
         val request = previewRequest(CaptureRequest.CONTROL_AF_TRIGGER_IDLE)
         requireNotNull(session).setRepeatingRequest(request, previewCallback, worker)
+    }
+
+    fun startVideo(folder: Uri?, audio: Boolean, rotation: Int, point: GeoPoint?): Boolean {
+        val model = video ?: return false
+        val stream = recorder ?: return false
+        if (!configured || closed) return false
+        return worker.post {
+            if (closed || failed || session == null) {
+                main.post { model.failed("Mirino non disponibile. Riprova.") }
+            } else {
+                stream.start(folder, audio, rotation, point) { repeatPreview() }
+            }
+        }
+    }
+
+    fun stopVideo() { worker.post { finishVideo() } }
+
+    private fun finishVideo() {
+        try { recorder?.finish { repeatPreview() } }
+        catch (_: Exception) { fail("Mirino interrotto. Riprova.") }
     }
 
     @Suppress("DEPRECATION")
@@ -297,8 +330,16 @@ internal class DigiscopingCamera(
     }
 
     private fun setFocus(value: ScopeFocus) {
+        val recovered = focus == ScopeFocus.MISSED && value == ScopeFocus.AUTO
         focus = value
-        report(CameraEvent.Focus(value))
+        if (recovered) {
+            // Passive AF may recover on the very next frame. Keep the failed lock visible
+            // without delaying camera readiness or overwriting a subsequent focus attempt.
+            val attempt = focusAttempt
+            worker.postDelayed({
+                if (!closed && !failed && attempt == focusAttempt && focus == value) report(CameraEvent.Focus(value))
+            }, 1500L)
+        } else report(CameraEvent.Focus(value))
     }
 
     private fun adjust(action: () -> Unit) {
@@ -579,12 +620,14 @@ internal class DigiscopingCamera(
     fun close() { closed = true; worker.post { releaseResources() } }
 
     private fun releaseResources() {
+        configured = false
         shot?.image?.close()
         shot = null
         session?.close()
         session = null
         device?.close()
         device = null
+        recorder?.close()
         reader?.let { images ->
             images.setOnImageAvailableListener(null, null)
             // Closing the reader invalidates any acquired image, including a DNG still being written.

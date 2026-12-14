@@ -26,6 +26,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -61,7 +63,7 @@ internal class MemoryVideoModel : ViewModel() {
     var source by mutableStateOf<StagedVideo?>(null); private set
     var trim by mutableStateOf(VideoTrim(0, 1)); private set
     var busy by mutableStateOf(false); private set
-    var progress by mutableStateOf(0); private set
+    var progress by mutableIntStateOf(0); private set
     var error by mutableStateOf<String?>(null); private set
     private var job: Job? = null
 
@@ -128,12 +130,12 @@ internal class MemoryVideoModel : ViewModel() {
 }
 
 @Composable
-internal fun MemoryVideoSection(memoryId: String, manager: MemoryVideos) {
+internal fun MemoryVideoSection(memoryId: String, manager: MemoryVideos, refresh: Int = 0) {
     val model = viewModel<MemoryVideoModel>(key = "video-$memoryId")
     var removing by remember { mutableStateOf(false) }
     var playing by remember { mutableStateOf(false) }
     val picker = rememberLauncherForActivityResult(PickVisualMedia()) { uri -> uri?.let { model.select(it, manager) } }
-    LaunchedEffect(memoryId) { model.load(memoryId, manager) }
+    LaunchedEffect(memoryId, refresh) { model.load(memoryId, manager) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("memory-video")) {
         HorizontalDivider()
         Text("Video del ricordo", style = MaterialTheme.typography.titleMedium)
@@ -213,16 +215,21 @@ private fun VideoPlaybackDialog(video: MemoryVideo, store: PrivateVideoStore, on
 /** Explicit playback only; pause at the selected end and whenever the app leaves the foreground. */
 @Composable
 internal fun VideoPreview(file: File, trim: VideoTrim, enabled: Boolean = true) {
+    VideoPreview(Uri.fromFile(file), trim, enabled)
+}
+
+@Composable
+internal fun VideoPreview(uri: Uri, trim: VideoTrim, enabled: Boolean = true) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val view = remember(file) { VideoView(context) }
-    var aspect by remember(file) { mutableStateOf(16f / 9f) }
-    var prepared by remember(file) { mutableStateOf(false) }
-    var error by remember(file) { mutableStateOf(false) }
-    var playing by remember(file) { mutableStateOf(false) }
-    var player by remember(file) { mutableStateOf<android.media.MediaPlayer?>(null) }
+    val view = remember(uri) { VideoView(context) }
+    var aspect by remember(uri) { mutableFloatStateOf(16f / 9f) }
+    var prepared by remember(uri) { mutableStateOf(false) }
+    var error by remember(uri) { mutableStateOf(false) }
+    var playing by remember(uri) { mutableStateOf(false) }
+    var player by remember(uri) { mutableStateOf<android.media.MediaPlayer?>(null) }
     DisposableEffect(view, lifecycle) {
-        view.setVideoURI(Uri.fromFile(file))
+        view.setVideoURI(uri)
         view.setOnPreparedListener {
             if (it.videoHeight > 0 && it.videoWidth > 0) aspect = it.videoWidth.toFloat() / it.videoHeight
             player = it; prepared = true; it.seekTo(trim.startMs, android.media.MediaPlayer.SEEK_CLOSEST) }

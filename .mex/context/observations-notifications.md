@@ -23,6 +23,25 @@ last_updated: 2026-12-14
 
 # Observations and notifications
 
+## Digiscoping video in build 45
+
+The viewfinder starts in photo mode. Switching to video replaces the still reader with a persistent recorder surface on the same Camera2 device and physical output selection. Match preview and video sizes up to 1920 × 1080 with a smaller retry. RECORD requests include the recorder target only during a take, including focus and metering changes. Prefer supported video stabilization, with optical stabilization as fallback. Viewfinder corrections, fusion and annotations stay on screen. Hardware volume and the red button share the same state. Leaving the foreground finishes a take.
+
+The optional microphone starts off. Switching modes stops identification listening. Camera2 supplies video directly to the AVC encoder. A separate writer validates the temporary MP4 and publishes to Movies/Faunavia on API 29+ or the selected document tree on older devices. The app adds no location tag to the movie. Observer position at the start is optional evidence only when saving to a memory.
+
+The public original and an explicitly requested private copy have separate lifetimes. Accept an unchanged recording up to 100 MiB, rechecking the SHA-256 from before publication. Publish field evidence, an optional draft and the video row in one transaction. Existing attachments remain intact. Use the gallery for deliberate replacement, imported videos and shorter excerpts. Room 13 and backup format 4 are unchanged.
+
+### Build 45 verification on 14 December 2026
+
+1. **Pass. Provider boundary.** Capture, preview and attachment use local Android services. The static check found no direct UI calls to providers.
+2. **Pass. Provenance.** The private copy matches the original hash. The encounter retains its capture time and optional observer position. External data ingestion is unchanged.
+3. **Pass. Recovery.** No network is required. Video failures leave photo mode accessible. An occupied video slot and a changed file were rejected without replacing the private copy or creating another encounter.
+4. **Pass. Observation semantics.** Public recording creates no observation. Explicit saving from the overview creates an unidentified draft. Classification remains advisory.
+5. **Pass. Licensing.** No external assets were added. Instrumentation recorded the emulator camera, including optional AAC audio.
+6. **Pass. Geometry and ranking.** Deterministic tests check stream dimensions, slow-stream ranking, smaller retries and timer boundaries. Existing geometry and ranking tests passed.
+
+The final unfiltered `verifyAll` passed 13 F0, 298 JVM and 218 API 36 Android tests with no skips, plus lint, static checks and visual signatures. The original AF test passed after keeping the failed-lock indication readable for 1.5 seconds on passive recovery. A new focus attempt supersedes the pending label. The realme, physical telephoto, video stabilization and API 26–28 folder path still need field verification.
+
 ## Worldwide viewfinder suggestions in build 44
 
 Use one species classifier at a time. `worldwide` defaults to true in the digiscoping preferences. The alternate mode retains the 705-name European bird model. WorldSpecies covers 5,388 distinct animal binomials from iNaturalist 2021, including 246 mammals and 1,486 birds. Its 4,612 non-animal outputs still compete. Prefer a scientific name when there is no matched Italian label. World coverage varies by country and by group.

@@ -8,13 +8,14 @@ import android.hardware.camera2.params.MeteringRectangle
 import android.os.Build
 
 /** Shared by the preview, one-shot AF triggers and stills. All values belong to the camera thread. */
-internal class ScopeRequests(private val lens: DigiscopingLens, private val zoom: Float, private val previewAspect: Float) {
+internal class ScopeRequests(private val lens: DigiscopingLens, private val zoom: Float, private val previewAspect: Float,
+    video: Boolean = false) {
     private val info = lens.controls
     private val keys = info.availableCaptureRequestKeys.orEmpty()
     private val modes = info.get(CONTROL_AF_AVAILABLE_MODES) ?: intArrayOf()
     private val sensorModes = lens.info.get(CONTROL_AF_AVAILABLE_MODES) ?: modes
     private val continuous = listOf(CONTROL_AF_MODE_CONTINUOUS_PICTURE, CONTROL_AF_MODE_CONTINUOUS_VIDEO)
-        .firstOrNull { it in modes && it in sensorModes }
+        .let { if (video) it.reversed() else it }.firstOrNull { it in modes && it in sensorModes }
     private val single = CONTROL_AF_MODE_AUTO.takeIf { it in modes && it in sensorModes }
     val defaultMode = continuous ?: single
     val singleOnly = continuous == null && single != null
@@ -23,6 +24,10 @@ internal class ScopeRequests(private val lens: DigiscopingLens, private val zoom
     private val lightRegion = (info.get(CONTROL_MAX_REGIONS_AE) ?: 0) > 0 && CaptureRequest.CONTROL_AE_REGIONS in keys
     private val ois = info.get(LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION)?.contains(LENS_OPTICAL_STABILIZATION_MODE_ON) == true &&
         lens.info.get(LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION)?.contains(LENS_OPTICAL_STABILIZATION_MODE_ON) == true
+    private val stabilizeVideo = video && CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE in keys &&
+        listOf(info, lens.info).all {
+            it.get(CONTROL_AVAILABLE_VIDEO_STABILIZATION_MODES)?.contains(CONTROL_VIDEO_STABILIZATION_MODE_ON) == true
+        }
     var mode = defaultMode
     var point = frameCenter
     var pinnedFocus: FramePoint? = null
@@ -95,10 +100,12 @@ internal class ScopeRequests(private val lens: DigiscopingLens, private val zoom
         set(CaptureRequest.CONTROL_AWB_MODE, CONTROL_AWB_MODE_AUTO)
         if (CaptureRequest.FLASH_MODE in keys) set(CaptureRequest.FLASH_MODE, FLASH_MODE_OFF)
         if (CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE in keys) {
-            set(CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE, CONTROL_VIDEO_STABILIZATION_MODE_OFF)
+            set(CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE,
+                if (stabilizeVideo) CONTROL_VIDEO_STABILIZATION_MODE_ON else CONTROL_VIDEO_STABILIZATION_MODE_OFF)
         }
         if (ois && CaptureRequest.LENS_OPTICAL_STABILIZATION_MODE in keys) {
-            set(CaptureRequest.LENS_OPTICAL_STABILIZATION_MODE, LENS_OPTICAL_STABILIZATION_MODE_ON)
+            set(CaptureRequest.LENS_OPTICAL_STABILIZATION_MODE,
+                if (stabilizeVideo) LENS_OPTICAL_STABILIZATION_MODE_OFF else LENS_OPTICAL_STABILIZATION_MODE_ON)
         }
         if (lens.compensation?.contains(compensation) == true && CaptureRequest.CONTROL_AE_EXPOSURE_COMPENSATION in keys) {
             set(CaptureRequest.CONTROL_AE_EXPOSURE_COMPENSATION, compensation)

@@ -1,6 +1,18 @@
-# Video privati e taglio nell’app
+# Registrare, rivedere e allegare un video
 
-Funzionalità introdotta nella 0.17.2-video (24), disponibile anche nella build corrente 0.17.3-no3d (25).
+## Registrare dal mirino
+
+1. Apri **Digiscoping** da Viaggi o dalla galleria di un ricordo. Tocca **Video** accanto allo scatto. Puoi usarlo anche senza binocolo.
+2. Scegli l’obiettivo e orienta il telefono. Se vuoi registrare i suoni, tocca **Mic no** e consenti il microfono. **Mic sì** indica che hai scelto di includere l’audio. La ricerca dei versi nel mirino si interrompe quando cambi modalità.
+3. Premi il cerchio rosso o uno dei due tasti **Volume**. Il tempo in alto e il quadrato rosso indicano che la registrazione è iniziata. Puoi ancora toccare un dettaglio per mettere a fuoco. Durante la ripresa l’obiettivo rimane quello scelto.
+4. Premi il quadrato o un tasto **Volume** per fermarti. Anche il passaggio in secondo piano chiude la ripresa. Attendi la conferma di salvataggio. Una ripresa interrotta prima dei primi fotogrammi potrebbe essere troppo breve per produrre un video.
+5. Tocca **Apri** per rivedere l’ultimo video o **Foto** per tornare allo scatto. L’originale MP4 si trova nella galleria del telefono, in `Movies/Faunavia` su Android 10 e successivi oppure nella cartella scelta su Android 8 e 9.
+
+Per conservare una copia privata, usa **Salva nel diario**, **Salva nel viaggio** o **Salva nel ricordo**. Il comando dipende da dove hai aperto la fotocamera. Se il ricordo ha già un video, puoi sostituirlo esplicitamente dalla galleria del ricordo. Per un video oltre 100 MB, salva prima il ricordo e scegli uno spezzone con i passaggi seguenti.
+
+Faunavia richiede fino a 1080p a 30 fotogrammi al secondo, con ripiego su dimensioni inferiori secondo l’obiettivo. Il telefono gestisce la stabilizzazione video disponibile. Le correzioni aggiuntive del mirino, i riquadri e i nomi delle specie restano sullo schermo. L’orientamento del file segue quello scelto all’avvio. Lo spazio libero e il limite di circa 2 GiB possono far terminare la ripresa in anticipo.
+
+## Allegare un video dalla galleria o ritagliarlo
 
 1. Salva l’avvistamento oppure il ricordo **Da identificare**.
 2. Apri **Foto e video**, quindi **Aggiungi video**. Il selettore Android accetta un solo video.
@@ -34,6 +46,9 @@ Il gate completo è `verifyAll --no-daemon`, con esito e limiti registrati in [[
 
 ## Riferimenti tecnici
 
+- [Sessioni e richieste Camera2](https://developer.android.com/media/camera/camera2/capture-sessions-requests).
+- [Registrazione con MediaRecorder](https://developer.android.com/reference/android/media/MediaRecorder).
+- [Stabilizzazione in Camera2](https://developer.android.com/reference/android/hardware/camera2/CaptureRequest#CONTROL_VIDEO_STABILIZATION_MODE).
 - [Media3 Transformer](https://developer.android.com/media/media3/transformer).
 - [Taglio e trasformazioni](https://developer.android.com/media/media3/transformer/transformations).
 - [API Media3 1.10.1](https://github.com/androidx/media/tree/1.10.1).
