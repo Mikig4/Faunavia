@@ -55,8 +55,16 @@ In **Viaggi → Digiscoping** apri il menu **Binocolo** o **Cannocchiale**. Lasc
 1. Con il Midas 8×42 fissato al treppiede, allinea l’adattatore alla lente scelta. Se devi trovare l’animale parti da **1×** per vedere più rami. Con il telefono da solo puoi iniziare allo stesso modo.
 2. Inquadra il cespuglio senza toccare il mirino. Ferma la testa del treppiede per circa **6–10 secondi** come prima prova. L’app alterna zone di dettaglio e campo intero. I tempi dipendono dal telefono e dai soggetti che trova. Il cerchio ambra sfuma per un massimo di **2,5 secondi** dopo l’ultimo movimento. Prova a guardare tra le foglie proprio lì.
 3. Per seguire un volo sposta subito la testa. La ricerca di dettaglio si sospende durante il movimento e riparte quando ti fermi. La scelta manuale di un punto dà precedenza all’inseguimento. Libera la selezione per tornare alla ricerca automatica.
-4. Tocca **Possibile…** per leggere il nome scientifico, gli indizi e le eventuali alternative. Le specie suggerite riguardano gli uccelli europei. Per altri animali puoi vedere una sagoma o un movimento. Un animale immobile completamente coperto può sfuggire.
-5. Se vuoi, tocca più volte **Ambiente** per indicare per esempio **Bosco** o **Acque interne**. La scelta vale per la sessione. Con la posizione disponibile l’app considera anche zona, periodo e specie nel tuo diario entro 10 km. Il riconoscimento visivo resta disponibile senza GPS.
+4. Tocca **Possibile…** per leggere il gruppo, il nome scientifico, gli indizi e le eventuali alternative. Quando manca un nome italiano, nel mirino compare il nome scientifico. Un animale immobile completamente coperto può sfuggire.
+5. Per gli uccelli, tocca più volte **Ambiente** per indicare per esempio **Bosco** o **Acque interne**. La scelta vale per la sessione. Con la posizione disponibile l’app considera zona e periodo per gli uccelli e consulta il tuo diario entro 10 km per tutti i gruppi. Il riconoscimento visivo resta disponibile senza GPS.
+
+### Scegliere il modello in viaggio
+
+In **Ricerca e specie** la voce **Modello · Fauna mondiale** è la scelta iniziale. È già installata sul telefono e funziona anche in modalità aereo. Comprende 5.388 specie, tra cui 246 mammiferi, 1.486 uccelli, 313 rettili, 170 anfibi e 2.526 insetti. La copertura varia molto da paese a paese. Per esempio, nella lista ci sono il macaco rhesus e il cervo sika, mentre mancano il panda gigante e la tigre.
+
+Centra il soggetto e tieni l’inquadratura ferma per alcuni secondi. Se vedi una farfalla o una lucertola e manca il riquadro ambra, avvicina il soggetto al centro e dagli più spazio nell’immagine. Lascia libero il mirino dalla selezione manuale. L’app può proporre la specie dopo due letture concordi anche senza riquadro. Se l’animale è minuscolo o coperto, il modello può sbagliare o astenersi.
+
+Tocca la voce **Modello** per passare a **Uccelli europei** e di nuovo per tornare alla fauna mondiale. Faunavia ricorda la scelta. Il modello specializzato conserva i 705 nomi della versione precedente, inclusi alcuni uccelli assenti da quello mondiale. La funzione **Priorità occhio** continua a cercare occhi di uccelli.
 
 Per confrontare ciò che vedi con i versi, attiva **Ascolta nel mirino** e consenti il microfono. L’indicatore **MIC** segnala l’ascolto. Il microfono parte spento a ogni nuova apertura. L’audio viene analizzato sul dispositivo senza salvare un file. Se passi da **Ascolta** alla fotocamera l’app può riutilizzare fino a tre ipotesi recenti per un massimo di 20 secondi dall’ascolto. **Possibile richiamo** indica soltanto quello che si è sentito. Anche un canto concordante potrebbe provenire da un altro individuo.
 

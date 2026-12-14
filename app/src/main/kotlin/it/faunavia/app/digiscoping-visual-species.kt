@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.exp
 
-internal data class VisualGuess(val scientific: String, val name: String, val score: Float)
+internal data class VisualGuess(val scientific: String, val name: String, val score: Float, val taxon: String = "Aves")
 internal data class VisualReading(val at: Long, val hint: AnimalHint, val guesses: List<VisualGuess>)
 
 internal interface VisualClassifier : AutoCloseable {
@@ -27,7 +27,9 @@ private val means = floatArrayOf(.5248f, .5372f, .5086f)
 private val deviations = floatArrayOf(.2135f, .2103f, .2622f)
 
 /** Upright RGB, NCHW. Sample only the unenhanced region, never the displayed, blended image. */
-internal fun speciesInput(crop: AnimalCrop, output: FloatArray) {
+internal fun speciesInput(
+    crop: AnimalCrop, output: FloatArray, mean: FloatArray = means, deviation: FloatArray = deviations,
+) {
     val w = crop.width
     val h = crop.height
     val pixels = crop.argb
@@ -54,7 +56,7 @@ internal fun speciesInput(crop: AnimalCrop, output: FloatArray) {
                 val top = (a ushr shift and 255) * (1 - fx) + (b ushr shift and 255) * fx
                 val bottom = (c ushr shift and 255) * (1 - fx) + (d ushr shift and 255) * fx
                 val value = (top * (1 - fy) + bottom * fy) / 255
-                output[(channel * SIDE + row) * SIDE + col] = (value - means[channel]) / deviations[channel]
+                output[(channel * SIDE + row) * SIDE + col] = (value - mean[channel]) / deviation[channel]
             }
         }
     }
@@ -140,6 +142,7 @@ internal class SpeciesWorker(
     private val unavailable: () -> Unit,
     private val clock: () -> Long = SystemClock::uptimeMillis,
     private val background: () -> Unit = { Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND) },
+    val worldwide: Boolean = false,
 ) : AutoCloseable {
     private val worker = Executors.newSingleThreadExecutor { Thread(it, "Faunavia-specie") }
     private val epoch = AtomicLong()
@@ -153,7 +156,8 @@ internal class SpeciesWorker(
     fun offer(crop: AnimalCrop, publish: (VisualReading) -> Unit) {
         val ticket = epoch.get()
         val now = clock()
-        if (closed.get() || now < next || !crop.hint.bird || crop.at < 0 || now - crop.at !in 0..MAX_AGE_MS ||
+        if (closed.get() || now < next || (!worldwide && !crop.hint.bird) || crop.at < 0 ||
+            now - crop.at !in 0..MAX_AGE_MS ||
             minOf(crop.width, crop.height) < 24 || maxOf(crop.width, crop.height) < 32 ||
             crop.argb.size.toLong() != crop.width.toLong() * crop.height ||
             crop.degrees !in 0..270 || crop.degrees % 90 != 0 || !busy.compareAndSet(false, true)) return

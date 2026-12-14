@@ -23,6 +23,23 @@ last_updated: 2026-12-14
 
 # Observations and notifications
 
+## Worldwide viewfinder suggestions in build 44
+
+Use one species classifier at a time. `worldwide` defaults to true in the digiscoping preferences. The alternate mode retains the 705-name European bird model. WorldSpecies covers 5,388 distinct animal binomials from iNaturalist 2021, including 246 mammals and 1,486 birds. Its 4,612 non-animal outputs still compete. Prefer a scientific name when there is no matched Italian label. World coverage varies by country and by group.
+
+AnimalScout can now hand off a colour crop from the centre of a wide check or a priority zone if no detector box is available. Inspect only a steady view. Repeat the check on a scheduled scan turn and require strong matching evidence across separate frames. Keep the identification reference private, continuously check scene continuity and local pixel agreement, and invalidate on pan, selection, model change or shutter. No region alone becomes an amber animal box. The European model keeps its original bird-only gate. Habitat and geographic season evidence apply to birds only. Diary evidence is keyed by binomial, as are optional recent calls. The audio and eye models are unchanged.
+
+### Build 44 verification on 14 December 2026
+
+1. **Pass. Provider boundary.** Preview classification runs locally through an isolated worker. The UI never calls a network provider.
+2. **Pass. Provenance.** The app manifest and the instrumentation-only manifest preserve origins, dates, licenses and SHA-256 values. The model revision, transforms and limited coverage are documented.
+3. **Pass. Recovery.** No network is needed. A failed classifier reports its state, leaves the viewfinder usable and permits switching models.
+4. **Pass. Observation semantics.** The UI marks candidates as possible. No diary entry, shutter or autofocus request is created by a classification.
+5. **Pass. Licensing.** Checked both Birder models, IOC metadata, the packaged attribution files and all three public-domain or CC0 fixtures. All 14 listed app assets matched the packaged copies and the three test images were absent.
+6. **Pass. Geometry and ranking.** Tests cover centre crops, movement priority, unrelated audio, out-of-frame changes, wrong groups, rejection of non-animal classes and repeat gating. The volume key test waits for both the idle description and an enabled control before exercising key repeat.
+
+Unfiltered `verifyAll` passed 13 F0, 295 JVM and 216 Android tests on API 36 with software rendering, plus lint and the visual gate. The ARM64 debug APK matches build 43's signing certificate. Real-device timing and field performance remain unmeasured.
+
 ## Viewfinder bird suggestions in build 43
 
 The free preview shares its readback with one pre-fusion colour window at a time after a 180 ms hold. ScanPath interleaves six overlapping regions with wide checks. Prioritize a recent movement, eye or unconfirmed box. Drop work on motion and scene changes. After 350 ms a positive detection requires local pixel agreement to be used, with an 850 ms outer limit. Keep a single fading, scene-compensated movement cue for up to 2.5 seconds. A manual selection takes precedence.

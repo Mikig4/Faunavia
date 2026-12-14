@@ -29,9 +29,17 @@ internal fun IdentificationOptions(settings: IdentificationSettings, close: () -
     if (!open) return
     SearchSwitch("Scansione HD", "Esamina i dettagli quando ti fermi", "search-detail",
         settings.detailed, settings::toggleDetail)
-    SearchSwitch("Suggerisci specie", "Uccelli europei · sul telefono", "search-birds",
+    val scope = if (settings.worldwide) "Fauna mondiale" else "Uccelli europei"
+    SearchSwitch("Suggerisci specie", "$scope · offline", "search-birds",
         settings.species, settings::toggleSpecies)
     if (settings.species) {
+        DropdownMenuItem(text = {
+            Column {
+                Text("Modello · $scope")
+                Text(if (settings.worldwide) "Tocca per i soli uccelli europei" else "Tocca per la fauna mondiale",
+                    style = MaterialTheme.typography.bodySmall)
+            }
+        }, onClick = settings::toggleCoverage, modifier = Modifier.testTag("search-coverage"))
         SearchSwitch("Ascolta nel mirino", "Microfono per questa sessione · nessun file", "search-listen",
             settings.microphone) {
             if (settings.microphone) settings.stopListening() else {
@@ -42,12 +50,17 @@ internal fun IdentificationOptions(settings: IdentificationSettings, close: () -
         DropdownMenuItem(text = {
             Column {
                 Text("Ambiente · ${settings.habitat.label}")
-                Text("Tocca per cambiare", style = MaterialTheme.typography.bodySmall)
+                Text("Per gli uccelli · tocca per cambiare", style = MaterialTheme.typography.bodySmall)
             }
         }, onClick = {
             settings.habitat = FieldHabitat.entries[(settings.habitat.ordinal + 1) % FieldHabitat.entries.size]
         }, modifier = Modifier.testTag("search-habitat"))
-        Text("Habitat · BIRDBASE, Şekercioğlu et al. (2025), CC BY 4.0\n" + stringResource(R.string.birdnet_credit),
+        if (settings.worldwide) {
+            Text("Tieni fermo il soggetto al centro per qualche secondo. Alcune specie possono mancare.",
+                Modifier.padding(horizontal = 16.dp, vertical = 4.dp).widthIn(max = 255.dp),
+                style = MaterialTheme.typography.bodySmall)
+        }
+        Text("Modelli visivi · Birder, iNaturalist 2021 e IOC 15.2\nHabitat · BIRDBASE, Şekercioğlu et al. (2025), CC BY 4.0\n" + stringResource(R.string.birdnet_credit),
             Modifier.padding(horizontal = 16.dp, vertical = 4.dp).widthIn(max = 255.dp),
             style = MaterialTheme.typography.labelSmall)
     }
@@ -65,7 +78,7 @@ private fun SearchSwitch(label: String, description: String, tag: String, checke
 }
 
 @Composable
-internal fun BirdIndicator(bird: BirdView?, settings: IdentificationSettings, position: ObserverPosition,
+internal fun SpeciesIndicator(view: SpeciesView?, settings: IdentificationSettings, position: ObserverPosition,
     ready: Boolean, modifier: Modifier = Modifier) {
     val context = rememberFieldContext(position, settings.habitat)
     val raw = settings.calls
@@ -77,8 +90,8 @@ internal fun BirdIndicator(bird: BirdView?, settings: IdentificationSettings, po
         }
     }
     val calls = remember(raw, now) { raw.filter { it.useful(now) } }
-    val suggestions = remember(bird, ready, calls, context, now) {
-        bird?.takeIf { ready }?.let { identifyBird(it, calls, context, now) }.orEmpty()
+    val suggestions = remember(view, ready, calls, context, now) {
+        view?.takeIf { ready }?.let { identifySpecies(it, calls, context, now) }.orEmpty()
     }
     val heard = if (ready) calls.firstOrNull()?.guess?.name else null
     val error = settings.warning
@@ -107,7 +120,10 @@ internal fun BirdIndicator(bird: BirdView?, settings: IdentificationSettings, po
         }
         if (expanded) {
             if (best != null) {
-                Text(best.guess.scientific, color = Color.White, style = MaterialTheme.typography.bodySmall)
+                val guess = best.guess
+                val caption = if (guess.scientific == guess.name) guess.groupName()
+                    else "${guess.groupName()} · ${guess.scientific}"
+                Text(caption, color = Color.White, style = MaterialTheme.typography.bodySmall)
                 Text(best.evidence(), color = Color(0xFFE0EEAF), style = MaterialTheme.typography.labelMedium)
                 if (suggestions.size > 1) Text("Alternative · " + suggestions.drop(1).joinToString { it.guess.name },
                     color = Color.White, style = MaterialTheme.typography.bodySmall)
@@ -119,4 +135,17 @@ internal fun BirdIndicator(bird: BirdView?, settings: IdentificationSettings, po
                 color = Color.LightGray, style = MaterialTheme.typography.labelSmall)
         }
     }
+}
+
+private fun VisualGuess.groupName(): String = when (taxon) {
+    "Mammalia" -> "Mammifero"
+    "Aves" -> "Uccello"
+    "Amphibia" -> "Anfibio"
+    "Reptilia" -> "Rettile"
+    "Insecta" -> "Insetto"
+    "Arachnida" -> "Aracnide"
+    "Actinopterygii", "Elasmobranchii" -> "Pesce"
+    "Malacostraca", "Hexanauplia" -> "Crostaceo"
+    "Bivalvia", "Gastropoda", "Cephalopoda", "Polyplacophora" -> "Mollusco"
+    else -> taxon
 }

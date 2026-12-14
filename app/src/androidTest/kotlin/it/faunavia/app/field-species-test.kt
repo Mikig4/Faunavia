@@ -50,7 +50,7 @@ class FieldSpeciesDeviceTest {
         compose.activityRule.scenario.onActivity { activity -> activity.showTestContent {
             settings = rememberIdentification(emptyList())
             FieldListening(settings, active.value)
-            FaunaviaTheme { BirdIndicator(null, settings, remember { ObserverPosition() }, active.value) }
+            FaunaviaTheme { SpeciesIndicator(null, settings, remember { ObserverPosition() }, active.value) }
         } }
         compose.onNodeWithTag("possible-bird").assertDoesNotExist()
         compose.runOnIdle { settings.requestAudio() }
@@ -66,12 +66,24 @@ class FieldSpeciesDeviceTest {
         compose.onNodeWithTag("possible-bird").assertDoesNotExist()
     }
 
+    @Test fun mammalNameShowsAnimalGroupAndNeverClaimsTheSimultaneousBirdCall() {
+        val settings = IdentificationSettings(context, listOf(RecentCall(guess, true, SystemClock.elapsedRealtime())))
+        val visual = VisualGuess("Procyon lotor", "Procione", .82f, "Mammalia")
+        val view = SpeciesView(VisualReading(SystemClock.uptimeMillis(), bird.copy(bird = false), listOf(visual)))
+        compose.activityRule.scenario.onActivity { activity -> activity.showTestContent {
+            FaunaviaTheme { SpeciesIndicator(view, settings, remember { ObserverPosition() }, true) }
+        } }
+        compose.onNodeWithTag("possible-bird").assertTextContains("Possibile Procione", substring = true).performClick()
+        compose.onNodeWithText("Mammifero · Procyon lotor", substring = true).assertExists()
+        compose.onNodeWithText("anche dal canto", substring = true).assertDoesNotExist()
+    }
+
     @Test fun lowConfidenceImageWithMatchingCallShowsOnlyATentativeSuggestion() {
         val settings = IdentificationSettings(context, listOf(RecentCall(guess, true, SystemClock.elapsedRealtime())))
         val visual = VisualGuess(guess.scientific, guess.name, .27f)
-        val view = BirdView(VisualReading(SystemClock.uptimeMillis(), bird, listOf(visual)))
+        val view = SpeciesView(VisualReading(SystemClock.uptimeMillis(), bird, listOf(visual)))
         compose.activityRule.scenario.onActivity { activity -> activity.showTestContent {
-            FaunaviaTheme { BirdIndicator(view, settings, remember { ObserverPosition() }, true) }
+            FaunaviaTheme { SpeciesIndicator(view, settings, remember { ObserverPosition() }, true) }
         } }
         compose.onNodeWithTag("possible-bird").assertTextContains("Possibile Martin pescatore", substring = true).performClick()
         compose.onNodeWithText("richiamo recente", substring = true).assertExists()

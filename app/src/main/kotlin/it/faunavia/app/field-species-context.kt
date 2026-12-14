@@ -21,6 +21,8 @@ internal class IdentificationSettings(context: Context, initialCalls: List<Recen
         private set
     var species by mutableStateOf(preferences.getBoolean("species", true))
         private set
+    var worldwide by mutableStateOf(preferences.getBoolean("worldwide", true))
+        private set
     var habitat by mutableStateOf(FieldHabitat.ANY)
     var microphone by mutableStateOf(false)
     var listening by mutableStateOf(false)
@@ -36,6 +38,10 @@ internal class IdentificationSettings(context: Context, initialCalls: List<Recen
         species = !species
         preferences.edit { putBoolean("species", species) }
         if (!species) stopListening()
+    }
+    fun toggleCoverage() {
+        worldwide = !worldwide
+        preferences.edit { putBoolean("worldwide", worldwide) }
     }
     fun stopListening() {
         microphone = false

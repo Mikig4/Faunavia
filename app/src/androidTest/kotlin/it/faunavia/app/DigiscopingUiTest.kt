@@ -273,6 +273,10 @@ class DigiscopingUiTest {
         eyes.assertIsNotSelected()
         val identification = compose.onNodeWithTag("identification-options")
         identification.performScrollTo().performClick()
+        val coverage = compose.onNodeWithTag("search-coverage")
+        coverage.performScrollTo().assertTextContains("Fauna mondiale", substring = true).performClick()
+        coverage.assertTextContains("Uccelli europei", substring = true).performClick()
+        coverage.assertTextContains("Fauna mondiale", substring = true)
         compose.onNodeWithTag("search-listen").performScrollTo().assertIsNotSelected()
         compose.onNodeWithTag("search-habitat").performScrollTo().performClick()
             .assertTextContains("Ambiente · Bosco", substring = true)
@@ -325,8 +329,11 @@ class DigiscopingUiTest {
         try {
             instrumentation.sendKeySync(down)
             compose.waitUntil(15_000) { (originals() - before).size == 1 }
+            // MediaStore may publish the first image while the writer callback is still in flight.
+            // CAPTURING already has the idle description, but the control is still disabled.
             compose.waitUntil(12_000) {
-                compose.onAllNodesWithContentDescription("Scatta quando è ferma").fetchSemanticsNodes().isNotEmpty()
+                compose.onAllNodes(hasContentDescription("Scatta quando è ferma") and isEnabled())
+                    .fetchSemanticsNodes().isNotEmpty()
             }
             // Even when the camera is ready again, holding the key cannot fire a second time.
             instrumentation.sendKeySync(KeyEvent.changeTimeRepeat(down, android.os.SystemClock.uptimeMillis(), 2))

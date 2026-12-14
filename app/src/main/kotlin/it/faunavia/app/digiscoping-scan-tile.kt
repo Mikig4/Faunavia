@@ -45,7 +45,10 @@ internal data class ScanGeometry(
 }
 
 /** At most one outstanding request. Identity also rejects a texture delivered after a pan or lens change. */
-internal class ScanRequest(val window: ScanWindow, val at: Long, val due: Long, val motion: Boolean = false)
+internal class ScanRequest(
+    val window: ScanWindow, val at: Long, val due: Long, val motion: Boolean = false,
+    val confirmation: Boolean = false,
+)
 
 internal class ScanTile(val request: ScanRequest, val geometry: ScanGeometry, private val rgba: IntArray) {
     // Defer conversion to the background model worker. GL only copies rows from its existing readback.
@@ -57,13 +60,13 @@ internal class ScanTile(val request: ScanRequest, val geometry: ScanGeometry, pr
 
 /** A recent movement may jump the queue once, without starving the rest of the scene. */
 internal class ScanPath {
-    private var step = 0
+    private var step = 2 // Start with the whole field, then move through the overlapping regions.
     private var priority: FramePoint? = null
     var served = false
         private set
 
     fun reset() {
-        step = 0
+        step = 2
         priority = null
         served = false
     }

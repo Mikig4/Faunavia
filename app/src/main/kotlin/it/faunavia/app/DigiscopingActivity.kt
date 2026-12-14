@@ -179,7 +179,7 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
         } else if (foreground) key(choice.key, wantRaw, optic, attempt, generation) {
             val raw = wantRaw && choice.supportsRaw
             val mode = if (raw) PhotoMode.SINGLE else photoMode
-            var bird by remember { mutableStateOf<BirdView?>(null) }
+            var speciesView by remember { mutableStateOf<SpeciesView?>(null) }
             var merging by remember { mutableStateOf(false) }
             var compensation by rememberSaveable { mutableIntStateOf(0) }
             var readiness by remember { mutableStateOf(ScopeReadiness.READY) }
@@ -243,13 +243,13 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                         CameraEvent.SaveError -> { saved = false; note = "Salvataggio non riuscito. Controlla lo spazio e riprova." }
                         is CameraEvent.Failed -> { failure = event.message; ready = false }
                     }
-                }, { state, eye -> shutter = state; eyeWait = eye }, { subjectNotice = it }, { bird = it }).also { preview = it; onPreview(it) }
+                }, { state, eye -> shutter = state; eyeWait = eye }, { subjectNotice = it }, { speciesView = it }).also { preview = it; onPreview(it) }
             }, modifier = Modifier.fillMaxSize().testTag("digiscoping-preview"),
                 update = {
                     it.setEyePriority(eyePriority)
                     it.setMovementHints(movements)
                     it.setAnimalHints(animals)
-                    it.setIdentification(identification.detailed, animals && identification.species)
+                    it.setIdentification(identification.detailed, animals && identification.species, identification.worldwide)
                 }, onRelease = { it.dispose() })
 
             // A listed physical sensor may reject the preview/still combination. Remember only a working choice.
@@ -291,7 +291,7 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                     movements = !movements
                     preferences.edit { putBoolean("movements", movements) }
                 },
-                identification = identification, bird = bird,
+                identification = identification, speciesView = speciesView,
                 animals = animals, onAnimals = {
                     animals = !animals
                     if (!animals) identification.stopListening()

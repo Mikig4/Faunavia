@@ -1,6 +1,30 @@
 {
   "assets": [
     {
+      "path": "assets/world-species.onnx",
+      "purpose": "Global offline image classifier for animals. All 10000 outputs compete, including 4612 non-animal classes.",
+      "author": "Ofer Hasson and the Birder project",
+      "origin": "Birder ResNet v2 50 iNaturalist 2021, 256 px, https://huggingface.co/birder-project/resnet_v2_50_inat21",
+      "source": "https://huggingface.co/birder-project/resnet_v2_50_inat21/resolve/49717febc2a695d5e9d5d6c4287e8d73b8b323da/resnet_v2_50_inat21-256px.pt",
+      "version": "v0.7.0, revision 49717febc2a695d5e9d5d6c4287e8d73b8b323da, accessed 2026-12-14",
+      "license": "Apache-2.0, see visual-species-license.txt and the upstream model card",
+      "modifications": "2026-12-14. Converted to fixed-shape ONNX opset 17. Per-output-channel INT8 weight storage and a dynamic integer final layer. See scripts/export-world-species.py. No training photographs redistributed.",
+      "checkpointSha256": "2a34cdaa704f56cb231fb3726e35f90439fc6ab757f6578263e07f2c91b72e6a",
+      "sha256": "9a7abeb5ca94e726f5c863428aefdf0fe7ced55305ba76572fe35daacb5951b9"
+    },
+    {
+      "path": "assets/world-species.tsv",
+      "purpose": "Original classifier order, animal classes and binomials. Italian names where available, scientific names otherwise.",
+      "author": "Birder project, International Ornithologists Union, and Faunavia",
+      "origin": "Class index from the pinned Birder checkpoint above. Italian bird names from IOC World Bird List 15.2, https://doi.org/10.14344/IOC.ML.15.2",
+      "source": "https://hosted-datasets.gbif.org/datasets/ioc.zip",
+      "version": "iNaturalist 2021 classes, IOC 15.2, retrieved 2026-12-14",
+      "license": "Birder Apache-2.0. IOC names CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "2026-12-14. Non-animal labels masked. Exact binomial matching for Italian bird names. Other short names in scripts/world-names-it.tsv.",
+      "archiveSha256": "fd8b737c63498650f1325ae9a41860040b69e00da97c445d1d655d0608418169",
+      "sha256": "39110d0392611cb58eed2e61b70c10b833f71b11db5c213355756dd05931337c"
+    },
+    {
       "path": "assets/field-range.onnx",
       "purpose": "Local BirdNET location and week prior to rank visual bird candidates. No observations are inferred from this prior.",
       "author": "K. Lisa Yang Center for Conservation Bioacoustics, Cornell Lab of Ornithology, and Chemnitz University of Technology. ONNX conversion by justinchuby.",

@@ -2,6 +2,75 @@
 
 Obiettivo: scattare attraverso un binocolo a mano o un cannocchiale su supporto senza impostare ISO e tempo a ogni avvistamento. Le indicazioni dei produttori riguardano la tecnica. I numeri usati da Faunavia sono scelte di progetto, non valori ottimali misurati sul telefono.
 
+## Build 44 · Fauna mondiale
+
+L’obiettivo è ottenere un nome quando si inquadra un animale anche fuori dall’Europa, senza subordinare il mirino o il tasto volume al tempo di inferenza. Il modello predefinito è [Birder ResNet-v2-50, variante da 256 pixel](https://huggingface.co/birder-project/resnet_v2_50_inat21/tree/49717febc2a695d5e9d5d6c4287e8d73b8b323da). È stato addestrato sulle classi di [iNaturalist 2021](https://github.com/visipedia/inat_comp/tree/master/2021). Il menu consente di scegliere il modello precedente per gli uccelli europei. Le due reti di classificazione sono alternative. La ricerca dell’occhio resta specializzata sugli uccelli.
+
+### Copertura effettiva
+
+Contando le etichette originali della rete si ottengono 5.388 binomi di animali distinti in 27 classi zoologiche. Gli altri 4.612 esiti rimangono nel calcolo e possono far rifiutare l’immagine. Se vince una classe estranea agli animali, se la somma delle probabilità assegnate agli animali è troppo bassa o se il risultato è troppo incerto, non si propone alcun nome.
+
+| Gruppo | Binomi nel modello mondiale |
+| --- | ---: |
+| Insetti | 2.526 |
+| Uccelli | 1.486 |
+| Rettili | 313 |
+| Mammiferi | 246 |
+| Pesci a pinne raggiate ed elasmobranchi | 199 |
+| Anfibi | 170 |
+| Aracnidi | 153 |
+| Altri animali | 295 |
+
+Le due modalità insieme coprono 5.699 nomi scientifici distinti in base alla corrispondenza letterale. Il conteggio può includere differenze di tassonomia. Il modello mondiale copre più continenti con forti differenze tra gruppi e territori. Un animale fuori elenco potrebbe somigliare a uno di quelli previsti e generare un falso positivo.
+
+### Metodo e limiti
+
+Il rilevatore di sagome offre un ritaglio dopo due rilevazioni compatibili. Per gli animali che sfuggono alle sue categorie, l’app esamina anche il quadrato centrale durante i controlli a campo largo e la zona prioritaria segnalata dal movimento. Questi ritagli usano gli stessi colori originali della lettura della fotocamera. Il mirino non disegna un riquadro di rilevamento su un semplice ritaglio.
+
+Un ritaglio senza sagoma richiede due immagini concordi, un margine di almeno 0,18 sulla seconda classe e punteggi di almeno 0,45 e 0,50. La stessa prudenza vale per un insetto scambiato per un uccello dal rilevatore di sagome. Per recuperare una seconda immagine della zona il mirino può dedicarle un turno già previsto, saltando in quel turno il passaggio sul rilevatore generico. La memoria privata di confronto ha durata massima di 4,5 s e richiede continuità del campo e somiglianza locale. Un cambio di inquadratura invalida le letture precedenti. Le soglie sono scelte di progetto e richiedono ulteriori verifiche sul campo.
+
+I dati stagionali e di ambiente derivati dai modelli ornitologici sono riservati agli uccelli. Per tutti i gruppi, una voce del diario vicina o un richiamo associato allo stesso binomio possono sostenere un suggerimento. Il modello audio conserva la propria copertura. Una voce o una traccia storica da sole non generano una identificazione visiva.
+
+### Riproducibilità
+
+Lo [script di conversione](../scripts/export-world-species.py) verifica il checkpoint e l’archivio IOC e ricostruisce il grafo con pesi caricati in modalità `weights_only`. Il file ONNX di 44.442.795 byte conserva i pesi su 8 bit per canale, le attivazioni delle convoluzioni in virgola mobile e un ultimo livello a quantizzazione dinamica. La correlazione dei valori prima della softmax fra il grafo completo e quello compatto su tre ingressi sintetici è risultata fra 0,9960 e 0,9979. Questo controllo riguarda la conversione. Le prove su fauna sono separate.
+
+Per rigenerare gli asset fornire allo script una cartella contenente il file `resnet_v2_50_inat21-256px.pt` e `ioc.zip` indicati nel [manifest](../app/src/main/assets/asset-manifest.json). Richiede PyTorch, NumPy, ONNX e ONNX Runtime. I nomi italiani provengono da [IOC 15.2](https://doi.org/10.14344/IOC.ML.15.2) e dalla [lista locale](../scripts/world-names-it.tsv). Dove mancano si legge direttamente il nome scientifico.
+
+Le fotografie aggiuntive sono solo nell’APK di test. Le loro licenze e impronte sono nel [manifest di prova](../app/src/androidTest/assets/world/manifest.json).
+
+- [Procione di Ken Thomas](https://commons.wikimedia.org/wiki/File:Raccoon-27527-2.jpg), pubblico dominio.
+- [Farfalla monarca di naturelibrarian](https://commons.wikimedia.org/wiki/File:Danaus_plexippus_%28Monarch_butterfly%29_-_31955967977.jpg), CC0.
+- [Macaco rhesus a Zhangjiajie, Cina](https://commons.wikimedia.org/wiki/File:Rhesus_Macaque,_Zhangjiajie,_China.jpg), CC0.
+
+### Prova sul mirino della build 44
+
+Il [benchmark ripetibile](eye-benchmark.kt) usa un emulatore Pixel 2 API 36 x86-64 con SwiftShader e un flusso di prova a 640 × 480, limitato a 30 fps. Include rendering, tracciamento, occhio, rilevamento animali, campionamento delle zone e riconoscimento su un singolo esecutore per le specie. L’acquisizione e la panoramica sono simulate. Il microfono, la posizione, la schermata Compose e le lenti fisiche restano fuori da questa misura. Il tempo al 95º percentile riguarda il lavoro sincrono di un fotogramma. Il nome appare in seguito.
+
+| Blocco | Fotogrammi | Analisi visiva | fps | 95º percentile ms | Oltre 33,33 ms |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Riscaldamento | 120 | Attiva | 24,12 | 41,32 | 10 |
+| Martin pescatore 1 | 240 | Base | 29,07 | 18,37 | 1 |
+| Martin pescatore 2 | 240 | Attiva | 29,06 | 18,08 | 1 |
+| Martin pescatore 3 | 240 | Attiva | 29,00 | 16,59 | 0 |
+| Martin pescatore 4 | 240 | Base | 28,70 | 14,71 | 2 |
+| Procione | 330 | Base | 29,03 | 13,73 | 0 |
+| Procione | 330 | Attiva | 29,04 | 23,02 | 0 |
+| Monarca | 330 | Attiva | 29,13 | 20,11 | 1 |
+| Monarca | 330 | Base | 28,92 | 18,08 | 2 |
+| Panoramica | 90 | Base | 29,06 | 6,36 | 0 |
+| Panoramica | 90 | Attiva | 29,07 | 6,73 | 0 |
+
+Dopo il riscaldamento i due gruppi di 1.140 fotogrammi statici hanno prodotto rispettivamente 28,94 fps di base e 29,06 fps con l’analisi visiva. La differenza è piccola e non dimostra un’accelerazione. Il costo sincrono è visibile soprattutto sul procione. Durante la panoramica nessuno dei 180 fotogrammi ha richiesto un ritaglio HD né riutilizzato la fusione temporale.
+
+In una prima prova più lenta il procione e la monarca risultavano in testa nella classificazione ma perdevano la prima lettura prima della conferma. La versione successiva ha mostrato il suggerimento corretto per tutti e tre i soggetti. Sono state accettate 15 letture in totale, di cui 11 con un suggerimento e 4 in attesa di conferma. Sono immagini ripetute di tre soggetti e il carico del computer è cambiato fra le prove. La misura non stima l’accuratezza in natura o la tenuta termica del realme.
+
+### Risultato finale e installazione
+
+I due test Android del modello mondiale hanno verificato l’ordine delle etichette e l’identificazione di procione, monarca e macaco rhesus anche con l’immagine ruotata, senza GPS né audio. Nelle due esecuzioni su emulatore il caricamento iniziale ha impiegato circa 2,0–2,9 s. Le inferenze singole registrate sui tre soggetti hanno richiesto 132–316 ms. In uso reale può servire più tempo per ottenere due letture attendibili. Il volume continua a scattare indipendentemente da questa attesa.
+
+La verifica completa ha superato 13 test di base, 295 JVM e 216 Android, oltre ai controlli grafici e di lint. Il test di pressione prolungata ora attende che il pulsante sia visibile e abilitato dopo il salvataggio. La versione ARM64 di prova `0.25.0-world` ha lo stesso certificato della build 43 e pesa 141.986.114 byte. L’impronta SHA-256 è `26697DDA31B5E00EF7809AEDD30CA503C2E39AA0E4728F9F5F068CB05C1908DB`.
+
 ## Build 43 · Trovare e riconoscere senza interferire con lo scatto
 
 **Domanda di campo.** Dal Midas 8×42 su treppiede si vede un ramo che ha appena oscillato. Dove conviene guardare quando l’animale torna immobile? Quanta evidenza serve prima di proporre il nome di un uccello? La risposta deve arrivare mentre il mirino continua a mostrare il campo libero.

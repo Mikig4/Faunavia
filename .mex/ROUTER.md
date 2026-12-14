@@ -47,6 +47,8 @@ Then read this file fully before doing anything else in this session.
 
 ## Current Project State
 
+- Build 44 (0.25.0-world) defaults to a worldwide offline visual model with 5,388 animal binomials. Ricerca e specie offers the previous European bird specialist as an alternative. Confirmed boxes and stationary centre or priority crops share the existing scan budget. A classification area never requests autofocus or a shutter release. See [measurements](../research/digiscoping-fuoco-e-luce.md) and [operating guide](../GUIDA-FASE-10.md).
+
 - Build 43 (0.24.0-habitat) examines overlapping preview regions at rest and remembers localized movement for up to 2.5 seconds. Offline bird suggestions combine an animal crop with optional call, place, season, diary and habitat evidence. The viewfinder microphone starts off. Volume exposure behavior remains as in build 42. See [field test and references](../research/digiscoping-fuoco-e-luce.md) and [operating guide](../GUIDA-FASE-10.md).
 
 - [Build 42](../artifacts/Faunavia-wildlife-0.23.0-arm64-debug.apk) (0.23.0-wildlife) captures on volume key down. Eye priority may add one verified exposure in the next two seconds for single JPEG and RAW. Ascolta compares call contrast in three directions. Cerca animali marks repeated local detections of visible birds and selected mammals. See the [field guide](../GUIDA-FASE-10.md) and [measurements](../research/digiscoping-fuoco-e-luce.md). The realme still needs a field check for camera timing, input directionality and sustained performance. Unfiltered `verifyAll` passed 13 F0, 256 JVM and 205 Android tests with no Android skips. The ARM64 APK matches the build 41 signing certificate. Packaged model files and license text were verified against the manifest.

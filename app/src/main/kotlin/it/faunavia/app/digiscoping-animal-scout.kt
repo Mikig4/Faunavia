@@ -40,6 +40,16 @@ internal class AnimalScout(
     private val samples = IntArray(12 * 9)
     private var candidate: Scan? = null
     private var confirmed: Scan? = null
+    private var inspection: Scan? = null
+    private var revisit = false
+
+    /** Keep a reference for two slow classifications only while its pixels agree. Never draw it. */
+    fun inspectionHint(): AnimalHint? = inspection?.current()
+
+    fun confirmInspection(at: Long) {
+        val lastArea = inspection ?: return
+        if (lastArea.at == at && lastArea.hint?.source != RegionSource.DETECTOR) revisit = true
+    }
     private var requestedColor = false
     private var enhance = false
     private val path = ScanPath()
@@ -55,6 +65,13 @@ internal class AnimalScout(
         if (last < 0 || last - settledFrom < 180 || !wantsColor(at)) return null
         pending?.takeIf { last - it.at in 0..120 }?.let { return it }
         val animal = candidate?.takeIf { last - it.at in 0..CONFIRM_MS }?.current()
+        val again = inspection?.takeIf { revisit && last - it.at in 1100..CONFIRM_MS }?.current()
+        if (animal == null && again != null) {
+            revisit = false
+            val motion = again.source == RegionSource.MOVEMENT
+            val window = if (motion) ScanWindow(again.point, again.width, again.height) else ScanWindow.FULL
+            return ScanRequest(window, last, next, motion, confirmation = true).also { pending = it }
+        }
         val window = if (animal != null) {
             // Include the complete subject, increasing detail for the species model on confirmation.
             val size = maxOf(animal.width * width, animal.height * height) / maxOf(width, height)
@@ -63,7 +80,7 @@ internal class AnimalScout(
         return ScanRequest(window, last, next, motion = animal == null && path.served).also { pending = it }
     }
 
-    /** At most one new, independently confirmed colour crop per inference. */
+    /** At most one owned colour crop per inference, either a confirmed box or a region to verify. */
     fun takeCrop(): AnimalCrop? = crop.also { crop = null }
 
     fun reset() {
@@ -80,12 +97,14 @@ internal class AnimalScout(
         enhance = false
         candidate = null
         confirmed = null
+        inspection = null
+        revisit = false
     }
 
     /** Scene displacement is in tracking pixels. Positions in a Scan include the offset at submission. */
     fun update(
         luma: IntArray, width: Int, height: Int, scene: ImageShift?, at: Long, degrees: Int,
-        argb: IntArray? = null, tile: ScanTile? = null,
+        argb: IntArray? = null, tile: ScanTile? = null, inspect: Boolean = false,
     ): AnimalHint? {
         crop = null
         if (closed.get() || next == Long.MAX_VALUE) return null
@@ -125,6 +144,11 @@ internal class AnimalScout(
             y += scene.y / height
         }
 
+        val area = inspection
+        if (area != null && (!inspect || at - area.at > 4500 || !area.stillHere(luma))) {
+            inspection = null
+            revisit = false
+        }
         val scan = result.getAndSet(null)
         if (scan != null && scan.epoch == epoch && at - scan.at in 0..MAX_AGE_MS &&
             (at - scan.at <= 350 || scan.hint == null || scan.stillHere(luma))) {
@@ -137,6 +161,20 @@ internal class AnimalScout(
                 crop = scan.crop
             } else if (found != null) confirmed = null
             candidate = scan.takeIf { found != null }
+            val recent = confirmed
+            if (found != null) {
+                inspection = if (inspect && confirmed === scan) scan.copy(crop = null) else null
+                revisit = false
+            } else if (inspect && scan.hint == null && scan.crop != null &&
+                (recent == null || at - recent.at > 1150)) {
+                val region = scan.copy(hint = scan.crop.hint, crop = null)
+                if (region.stillHere(luma)) {
+                    inspection = region
+                    revisit = false
+                    crop = scan.crop
+                }
+            }
+            if (scan.hint == null && inspection?.hint?.source == RegionSource.DETECTOR) inspection = null
             // Alternate only after misses. The next confirmation must use the same preprocessing.
             enhance = if (found == null) !enhance else scan.boosted
         }
@@ -150,7 +188,8 @@ internal class AnimalScout(
                 requestedColor = false
                 pending = null
                 val scan = Scan(epoch, at, x, y, null, ByteArray(width * height) { luma[it].toByte() })
-                offer(color ?: luma, width, height, degrees, color != null, scan, high)
+                offer(color ?: luma, width, height, degrees, color != null, scan, high,
+                    inspect && at - settledFrom >= 180)
             }
         }
         val shown = confirmed ?: return null
@@ -214,6 +253,7 @@ internal class AnimalScout(
 
     private fun offer(
         pixels: IntArray, width: Int, height: Int, degrees: Int, hasColor: Boolean, scan: Scan, tile: ScanTile?,
+        inspect: Boolean,
     ) {
         if (!busy.compareAndSet(false, true)) return
         try {
@@ -234,12 +274,21 @@ internal class AnimalScout(
                     val h = tile?.geometry?.height ?: height
                     val color = tile != null || hasColor
                     val original = tile?.argb() ?: requireNotNull(snapshot)
-                    val image = if (boost) original.copyOf().also { contrast.apply(it, w, h, color) } else original
-                    val local = engine.detect(image, w, h, degrees, color)
+                    // Re-read the same area on the next scheduled turn. The species model can
+                    // verify a butterfly without another COCO pass that has no butterfly class.
+                    val confirming = inspect && tile?.request?.confirmation == true
+                    val local = if (confirming) null else {
+                        val image = if (boost) original.copyOf().also { contrast.apply(it, w, h, color) } else original
+                        engine.detect(image, w, h, degrees, color)
+                    }
                     if (!scan.fresh()) return@execute
                     val hint = local?.let { tile?.geometry?.restore(it) ?: it }
-                    val region = if (color && local != null && hint != null)
-                        animalCrop(original, w, h, degrees, scan.at, local, hint) else null
+                    val region = when {
+                        !color -> null
+                        local != null && hint != null -> animalCrop(original, w, h, degrees, scan.at, local, hint)
+                        inspect -> inspectionCrop(original, w, h, degrees, scan.at, tile)
+                        else -> null
+                    }
                     if (scan.fresh()) result.set(scan.copy(hint = hint, crop = region, boosted = boost))
                 } catch (_: Exception) {
                     disable()

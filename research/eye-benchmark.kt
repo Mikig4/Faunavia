@@ -15,6 +15,7 @@ import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -31,6 +32,10 @@ class EyeBenchmark {
         val source = BitmapFactory.decodeResource(ctx.resources, R.drawable.river_cover)
         val kingfisher = Bitmap.createBitmap(source, 1160, 0, 920, 724)
         source.recycle()
+        fun example(file: String) = InstrumentationRegistry.getInstrumentation().context.assets
+            .open("world/$file.jpg").use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = 2 })!! }
+        val raccoon = example("raccoon")
+        val monarch = example("monarch")
         val dest = Rect(0, 0, w, h)
         val passes = AtomicInteger()
         val hits = AtomicInteger()
@@ -55,7 +60,7 @@ class EyeBenchmark {
         }, unavailable = { failed.incrementAndGet() })
         val classifications = AtomicInteger()
         val correct = AtomicInteger()
-        val species = SpeciesWorker(create = { OnDeviceSpecies(ctx.assets) }, unavailable = { failed.incrementAndGet() })
+        val species = SpeciesWorker(worldwide = true, create = { WorldSpecies(ctx.assets) }, unavailable = { failed.incrementAndGet() })
         val worker = BirdEyeWorker(create = {
             val impl = OnDeviceBirdEyes(ctx.assets)
             object : EyeDetector {
@@ -69,7 +74,13 @@ class EyeBenchmark {
         renderer.start()
         val camera = requireNotNull(input.poll(10, TimeUnit.SECONDS))
         try {
-            fun run(n: Int, enabled: Boolean, label: String, pan: Boolean = false) {
+            fun run(n: Int, enabled: Boolean, label: String, pan: Boolean = false,
+                    photo: Bitmap = kingfisher, expected: String = "Alcedo atthis") {
+                val pending = AtomicReference<VisualReading?>()
+                var region: AnimalHint? = null
+                val identity = SpeciesTrack()
+                var offered = 0
+                var inspections = 0
                 val tracker = DigiscopingAutoTarget()
                 renderer.eyeHint = null
                 val gate = EyeGate()
@@ -101,7 +112,7 @@ class EyeBenchmark {
                     if (pan) {
                         val left = (i * 12) % 276
                         canvas.drawBitmap(kingfisher, Rect(left, 0, left + w, h), dest, null)
-                    } else canvas.drawBitmap(kingfisher, null, dest, null)
+                    } else canvas.drawBitmap(photo, null, dest, null)
                     camera.unlockCanvasAndPost(canvas)
                     while (true) {
                         val image = output.acquireLatestImage()
@@ -127,15 +138,34 @@ class EyeBenchmark {
                         } else {
                             val cue = movement.remember(pixels, m.width, m.height, m.scene, m.arrival, 0)
                             if (m.tile != null) tiles++
-                            val hint = scout.update(pixels, m.width, m.height, m.scene, m.arrival, 0, m.argb, m.tile)
+                            val hint = scout.update(pixels, m.width, m.height, m.scene, m.arrival, 0, m.argb, m.tile, inspect = true)
                             renderer.requestTile = scout.nextTile(m.arrival + 45, eye?.point ?: cue?.point)
                             renderer.requestColor = scout.wantsColor(m.arrival + 45)
                             if (hint != null) boxes.incrementAndGet()
-                            scout.takeCrop()?.let { region ->
-                                species.offer(region) { reading ->
+                            val current = hint ?: scout.inspectionHint()
+                            if (region?.let { current == null || !sameSubject(it, current) } == true) {
+                                species.reset()
+                                identity.reset()
+                                pending.set(null)
+                            }
+                            region = current
+                            pending.getAndSet(null)?.let { reading ->
+                                if (identity.accept(reading, current, m.arrival)) {
                                     classifications.incrementAndGet()
-                                    val best = identifyBird(BirdView(reading), emptyList(), FieldContext(), 0L).firstOrNull()
-                                    if (best?.guess?.scientific == "Alcedo atthis") correct.incrementAndGet()
+                                    if ((reading.guesses.firstOrNull()?.score ?: 0f) >= .45f &&
+                                        identity.view?.previous?.guesses?.firstOrNull()?.scientific != reading.guesses.firstOrNull()?.scientific) {
+                                        scout.confirmInspection(reading.at)
+                                    }
+                                    val best = identifySpecies(requireNotNull(identity.view), emptyList(), FieldContext(), 0L).firstOrNull()
+                                    if (best?.guess?.scientific == expected) correct.incrementAndGet()
+                                    Log.i("FaunaviaWorld", "$label ${reading.hint.source} received=${reading.guesses.firstOrNull()} suggestion=${best?.guess?.scientific}")
+                                }
+                            }
+                            scout.takeCrop()?.let { crop ->
+                                if (current != null && sameSubject(crop.hint, current)) {
+                                    offered++
+                                    if (current.source != RegionSource.DETECTOR) inspections++
+                                    species.offer(crop) { pending.set(it) }
                                 }
                             }
                         }
@@ -170,7 +200,7 @@ class EyeBenchmark {
                 latencies.sort()
                 val stats = "fps=" + 1e9 * n / duration + " median=" + latencies[n/2] / 1e6 +
                     " p95=" + latencies[n*95/100] / 1e6 + " misses=" + latencies.count { it > 33_333_333 }
-                Log.i("FaunaviaEyeBench", "$label on=$enabled n=$n $stats passes=${passes.get()-p0} hits=${hits.get()-h0} eye=$seen clear=$clear sampled=$sampled q=${total / sampled} shutter=${shutter.state} animals=${animalPasses.get()-a0}/${animalHits.get()-b0} boxes=${boxes.get()-c0} animalMs=${animalMs.get()-ms0} hd=$tiles species=${classifications.get()-sp0} correct=${correct.get()-ok0}")
+                Log.i("FaunaviaEyeBench", "$label on=$enabled n=$n $stats passes=${passes.get()-p0} hits=${hits.get()-h0} eye=$seen clear=$clear sampled=$sampled q=${total / sampled} shutter=${shutter.state} animals=${animalPasses.get()-a0}/${animalHits.get()-b0} boxes=${boxes.get()-c0} animalMs=${animalMs.get()-ms0} hd=$tiles crops=$offered unboxed=$inspections species=${classifications.get()-sp0} correct=${correct.get()-ok0}")
             }
             run(120, true, "warmup")
             SystemClock.sleep(300)
@@ -178,6 +208,10 @@ class EyeBenchmark {
                 run(240, enabled, "trial$i")
                 SystemClock.sleep(300)
             }
+            run(330, false, "raccoon0", photo = raccoon)
+            run(330, true, "raccoon1", photo = raccoon, expected = "Procyon lotor")
+            run(330, true, "monarch1", photo = monarch, expected = "Danaus plexippus")
+            run(330, false, "monarch0", photo = monarch)
             run(90, false, "pan0", true)
             run(90, true, "pan1", true)
             check(failed.get() == 0 && hits.get() > 0 && animalPasses.get() > 0 && animalHits.get() > 0)
@@ -190,6 +224,8 @@ class EyeBenchmark {
             camera.release()
             output.close()
             kingfisher.recycle()
+            raccoon.recycle()
+            monarch.recycle()
         }
     }
 }

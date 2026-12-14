@@ -114,6 +114,19 @@ class DigiscopingVisualSpeciesTest {
         assertTrue(model.closed.await(2, TimeUnit.SECONDS))
     }
 
+    @Test fun globalWorkerAcceptsMammalCropsAndThrottlesWithoutBacklog() {
+        val calls = AtomicInteger()
+        val done = CountDownLatch(1)
+        val model = Fake { calls.incrementAndGet(); clock.addAndGet(300) }
+        SpeciesWorker({ model }, { fail("unexpected failure") }, clock::get, {}, worldwide = true).use { worker ->
+            worker.offer(crop(bird = false)) { done.countDown() }
+            assertTrue(done.await(2, TimeUnit.SECONDS))
+            repeat(40) { worker.offer(crop(bird = false)) { fail("not due") } }
+        }
+        assertTrue(model.closed.await(2, TimeUnit.SECONDS))
+        assertEquals(1, calls.get())
+    }
+
     @Test fun unavailableModelIsReportedOnceAndNoFurtherAttemptsAreQueued() {
         val notices = AtomicInteger()
         val failed = CountDownLatch(1)

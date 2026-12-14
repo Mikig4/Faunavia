@@ -1,0 +1,30 @@
+{
+  "scope": "Offline instrumentation and benchmarks only. Original files, no edits. Not packaged in the app.",
+  "retrieved": "2026-12-14",
+  "assets": [
+    {
+      "file": "rhesus.jpg",
+      "subject": "Macaca mulatta, Zhangjiajie, China",
+      "author": "iNaturalist observation photo 656569546, no rights reserved",
+      "source": "https://commons.wikimedia.org/wiki/File:Rhesus_Macaque,_Zhangjiajie,_China.jpg",
+      "license": "CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "6e35525506410aee182b919bab9a29660e5914301af997b63689f55bb0f061d7"
+    },
+    {
+      "file": "raccoon.jpg",
+      "subject": "Procyon lotor",
+      "author": "Ken Thomas",
+      "source": "https://commons.wikimedia.org/wiki/File:Raccoon-27527-2.jpg",
+      "license": "Public domain, released by the author",
+      "sha256": "7dd237fa0bb0159d7a761be2c6de8f74513af0835d7c4169b9cddebaadbfffc4"
+    },
+    {
+      "file": "monarch.jpg",
+      "subject": "Danaus plexippus",
+      "author": "naturelibrarian",
+      "source": "https://commons.wikimedia.org/wiki/File:Danaus_plexippus_(Monarch_butterfly)_-_31955967977.jpg",
+      "license": "CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "ce2633b1dec5ccb4cf3202605868ad9d2e8390efabb9102694ee180d4300e680"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# ONNX headers can look like text to Git.
+*.onnx binary
+
+# Preserve the checksums in app/src/main/assets/asset-manifest.json on Windows.
+app/src/main/assets/*.tsv text eol=lf
+app/src/main/assets/*.txt text eol=lf
+app/src/main/res/drawable/species_fallback.xml text eol=lf

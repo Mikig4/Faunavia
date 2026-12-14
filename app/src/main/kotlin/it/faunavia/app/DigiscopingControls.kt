@@ -51,7 +51,7 @@ internal fun CameraControls(
     failure: String?, note: String?, needsFolder: Boolean,
     optic: ScopeOptic, readiness: ScopeReadiness, compensation: Int, onOptic: (ScopeOptic) -> Unit, onCompensation: (Int) -> Unit,
     eyeWait: EyeWait?, movements: Boolean, onMovements: () -> Unit,
-    identification: IdentificationSettings, bird: BirdView?,
+    identification: IdentificationSettings, speciesView: SpeciesView?,
     eyePriority: Boolean, onEyePriority: () -> Unit, animals: Boolean, onAnimals: () -> Unit,
     focus: ScopeFocus, onFocus: () -> Unit, mode: PhotoMode, merging: Boolean,
     onMode: () -> Unit, position: ObserverPosition,
@@ -79,7 +79,7 @@ internal fun CameraControls(
         val landscape = maxWidth > maxHeight
         CameraClose(onClose, Modifier.align(Alignment.TopStart))
         if (animals && identification.species && ready) {
-            BirdIndicator(bird, identification, position, shutter == ShutterState.READY,
+            SpeciesIndicator(speciesView, identification, position, shutter == ShutterState.READY,
                 Modifier.align(Alignment.TopCenter).padding(top = 52.dp, start = 4.dp, end = 4.dp))
         }
         Row(Modifier.align(Alignment.TopCenter).padding(horizontal = 54.dp)

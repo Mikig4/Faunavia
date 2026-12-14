@@ -11,7 +11,12 @@ import java.nio.FloatBuffer
 import kotlin.math.exp
 
 /** A tentative region on the original analysis grid. Never use as an eye or a species ID. */
-internal data class AnimalHint(val point: FramePoint, val width: Float, val height: Float, val bird: Boolean)
+internal enum class RegionSource { DETECTOR, CENTRE, MOVEMENT }
+
+internal data class AnimalHint(
+    val point: FramePoint, val width: Float, val height: Float, val bird: Boolean,
+    val source: RegionSource = RegionSource.DETECTOR,
+)
 
 internal interface AnimalDetector : AutoCloseable {
     fun detect(pixels: IntArray, w: Int, h: Int, degrees: Int, color: Boolean): AnimalHint?

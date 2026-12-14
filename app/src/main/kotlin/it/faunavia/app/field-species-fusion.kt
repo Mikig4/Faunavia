@@ -20,7 +20,7 @@ internal data class FieldContext(
     val supportsHabitat: (String) -> Boolean = { false },
 )
 
-internal data class BirdSuggestion(
+internal data class SpeciesSuggestion(
     val guess: VisualGuess, val rank: Float, val heard: Boolean, val seasonal: Boolean,
     val nearby: Boolean, val habitat: Boolean, val repeated: Boolean, val atypical: Boolean,
 ) {
@@ -34,11 +34,11 @@ internal data class BirdSuggestion(
     }.joinToString(" · ")
 }
 
-internal data class BirdView(val reading: VisualReading, val previous: VisualReading? = null)
+internal data class SpeciesView(val reading: VisualReading, val previous: VisualReading? = null)
 
 /** Compare only crops of a continuous track. Reject results that outlive a pan or change of subject. */
-internal fun sameBird(a: AnimalHint, b: AnimalHint): Boolean {
-    if (!a.bird || !b.bird) return false
+internal fun sameSubject(a: AnimalHint, b: AnimalHint): Boolean {
+    if (a.bird != b.bird || a.source != b.source) return false
     val width = min(a.width, b.width)
     val height = min(a.height, b.height)
     return width >= maxOf(a.width, b.width) * .45f && height >= maxOf(a.height, b.height) * .45f &&
@@ -46,15 +46,15 @@ internal fun sameBird(a: AnimalHint, b: AnimalHint): Boolean {
         abs(a.point.y - b.point.y) <= maxOf(.025f, height * .50f)
 }
 
-internal class BirdTrack {
-    var view: BirdView? = null
+internal class SpeciesTrack {
+    var view: SpeciesView? = null
         private set
     fun reset() { view = null }
     fun accept(reading: VisualReading, current: AnimalHint?, now: Long): Boolean {
-        if (current == null || !sameBird(reading.hint, current) || now - reading.at !in 0..2500) return false
+        if (current == null || !sameSubject(reading.hint, current) || now - reading.at !in 0..2500) return false
         val last = view?.reading
         if (last != null && last.at >= reading.at) return false
-        view = BirdView(reading, last?.takeIf { reading.at - it.at <= 4500 && sameBird(it.hint, reading.hint) })
+        view = SpeciesView(reading, last?.takeIf { reading.at - it.at <= 4500 && sameSubject(it.hint, reading.hint) })
         return true
     }
 }
@@ -63,33 +63,50 @@ internal class BirdTrack {
  * A call may come from another bird. It can corroborate an image or break a close tie,
  * never create a visual candidate. Rank is a sorting heuristic, not a probability.
  */
-internal fun identifyBird(
-    view: BirdView, calls: List<RecentCall>, context: FieldContext, now: Long,
-): List<BirdSuggestion> {
-    if (!view.reading.hint.bird) return emptyList()
+internal fun identifySpecies(
+    view: SpeciesView, calls: List<RecentCall>, context: FieldContext, now: Long,
+): List<SpeciesSuggestion> {
+    val region = view.reading.hint
+    val inspection = region.source != RegionSource.DETECTOR
     val visuals = view.reading.guesses.filter { it.score in .035f..1f && ' ' in speciesKey(it.scientific) }
         .sortedByDescending { it.score }.distinctBy { speciesKey(it.scientific) }
     val first = visuals.firstOrNull() ?: return emptyList()
+    val avian = first.taxon == "Aves"
+    // A region alone is weak evidence. Demand two clear readings of the same subject.
+    // NanoDet can also mistake a butterfly for a bird or a reptile for a mammal.
+    if (!inspection && !region.bird && avian) return emptyList()
+    val uncertainShape = inspection || if (region.bird) !avian else first.taxon != "Mammalia"
     val gap = first.score - (visuals.getOrNull(1)?.score ?: 0f)
     val recent = calls.filter { it.useful(now) }
-    val older = view.previous?.takeIf { sameBird(it.hint, view.reading.hint) && view.reading.at - it.at in 1..4500 }
+    val older = view.previous?.takeIf { sameSubject(it.hint, view.reading.hint) && view.reading.at - it.at in 1..4500 }
+    if (uncertainShape) {
+        val prior = older?.guesses?.firstOrNull() ?: return emptyList()
+        if (prior.taxon != first.taxon || speciesKey(prior.scientific) != speciesKey(first.scientific) ||
+            prior.score !in .45f..1f || first.score < .50f || gap < .18f) return emptyList()
+    }
     val candidates = visuals.mapNotNull { visual ->
+        if (visual.taxon != first.taxon || (uncertainShape && visual != first)) return@mapNotNull null
         val key = speciesKey(visual.scientific)
         val audio = recent.filter { speciesKey(it.guess.scientific) == key }.maxByOrNull { it.at }
         val repeated = older?.guesses?.firstOrNull()?.let { speciesKey(it.scientific) == key && it.score in .18f..1f } == true
-        val prior = context.range[key]?.takeIf { it in 0f..1f }
+        val prior = context.range[key]?.takeIf { avian && it in 0f..1f }
         val nearby = key in context.history
-        val habitat = context.supportsHabitat(visual.scientific)
+        val habitat = avian && context.supportsHabitat(visual.scientific)
         val seasonal = prior != null && prior >= .10f
         val atypical = prior != null && prior < .01f
         // Disagreement or a scattered image distribution needs independent support.
         val strongCall = audio != null && audio.repeated && audio.guess.score >= .55f
         val minimum = if (strongCall) .12f else .20f
         val agreement = audio != null && visual.score >= minimum && visual.score >= .38f * first.score
-        val credible = (visual.score >= .34f && gap >= .10f) ||
-            (repeated && visual.score >= .20f) || agreement || visual.score >= .58f
+        val credible = if (avian) {
+            (visual.score >= .34f && gap >= .10f) || (repeated && visual.score >= .20f) ||
+                agreement || visual.score >= .58f
+        } else {
+            (visual == first && visual.score >= .55f && gap >= .15f) ||
+                (repeated && visual.score >= .32f) || (agreement && visual.score >= .28f)
+        }
         if (!credible && visual.score < .17f) return@mapNotNull null
-        if (atypical && !agreement && !nearby && visual.score < .55f) return@mapNotNull null
+        if (atypical && !agreement && !nearby && !repeated && visual.score < .55f) return@mapNotNull null
         val audioBonus = if (agreement) {
             val recency = 1f - (now - audio.at).toFloat() / RecentCall.LIFETIME
             (.10f + if (audio.repeated) .08f else .03f) * audio.guess.score * (.5f + .5f * recency)
@@ -101,7 +118,7 @@ internal fun identifyBird(
         }
         val rank = visual.score + audioBonus + rangeBonus + (if (repeated) .07f else 0f) +
             (if (habitat) .025f else 0f) + (if (nearby) .035f else 0f)
-        BirdSuggestion(visual, rank, agreement, seasonal, nearby, habitat, repeated, atypical) to credible
+        SpeciesSuggestion(visual, rank, agreement, seasonal, nearby, habitat, repeated, atypical) to credible
     }.sortedByDescending { it.first.rank }
     if (candidates.firstOrNull()?.second != true) return emptyList()
     return candidates.take(3).map { it.first }

@@ -32,6 +32,65 @@ class DigiscopingAnimalScoutTest {
         assertTrue("worker remained busy", wantsColor(Long.MAX_VALUE - 1))
     }
 
+    @Test fun aSecondInspectionReusesOneScheduledTurnWithoutRequiringACocoClass() {
+        var detections = 0
+        scout(Fake { _, _ -> detections++; null }).use { subject ->
+            fun sample(at: Long, request: ScanRequest? = null) {
+                val zone = request?.window?.geometry(640, 480)
+                val tile = if (request != null && zone != null)
+                    ScanTile(request, zone, IntArray(zone.width * zone.height) { 0xffaa6677.toInt() }) else null
+                now.set(at)
+                assertNull(subject.update(luma, 144, 108, still, at, 0, argb, tile, inspect = true))
+                subject.awaitIdle()
+            }
+            sample(0)
+            for (at in 50L..550L step 100) sample(at)
+            val first = requireNotNull(subject.nextTile(650, null))
+            assertEquals(ScanWindow.FULL, first.window)
+            sample(650, first)
+            sample(750)
+            val crop = requireNotNull(subject.takeCrop())
+            subject.confirmInspection(crop.at)
+            for (at in 850L..1150L step 100) sample(at)
+            val grid = requireNotNull(subject.nextTile(1250, null))
+            assertFalse(grid.confirmation)
+            sample(1250, grid)
+            for (at in 1350L..1750L step 100) sample(at)
+            val repeat = requireNotNull(subject.nextTile(1850, null))
+            assertTrue(repeat.confirmation)
+            assertFalse(repeat.motion)
+            sample(1850, repeat)
+            sample(1950)
+            val second = requireNotNull(subject.takeCrop())
+            assertEquals(3, detections)
+            assertTrue(sameSubject(crop.hint, second.hint))
+            assertEquals(1200L, second.at - crop.at)
+        }
+    }
+
+    @Test fun anUnboxedInspectionIsPrivateAndCancelledByAPanOrNewSubject() {
+        for (inspect in listOf(false, true)) {
+            scout(Fake { _, _ -> null }).use { subject ->
+                fun sample(at: Long, delta: ImageShift = still) {
+                    now.set(at)
+                    assertNull(subject.update(luma, 144, 108, delta, at, 0, argb, inspect = inspect))
+                    subject.awaitIdle()
+                }
+                luma.fill(90)
+                sample(0)
+                for (time in 50L..750L step 100) sample(time)
+                assertEquals(inspect, subject.takeCrop() != null)
+                assertEquals(inspect, subject.inspectionHint() != null)
+                assertNull(subject.takeCrop())
+                for (row in 30..85) luma.fill(210, row * 144 + 38, row * 144 + 106)
+                sample(800)
+                assertNull(subject.inspectionHint())
+                sample(850, ImageShift(12f, 0f))
+                assertNull(subject.inspectionHint())
+            }
+        }
+    }
+
     @Test fun requiresConsistentBoxesThenCompensatesMovementAndClearsOnPan() {
         val detector = Fake { _, _ -> bird }
         scout(detector).use {
