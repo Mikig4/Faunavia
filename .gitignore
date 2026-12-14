@@ -7,9 +7,33 @@ local.properties
 captures/
 .kotlin/
 
+# Generated Android packages and signing sidecars
+*.apk
+*.aab
+*.apks
+*.idsig
+
 # Local toolchains and verification scratch
 .toolchains/
 verification-work/
+/.playwright-mcp/
+*.log
+
+# Raw reports and temporary exports. Keep summaries, audits and screenshots.
+/artifacts/*-android-report/
+/artifacts/*-results.xml
+/artifacts/*-gradle-threads.txt
+/artifacts/*-stale-device-counter.txt
+/artifacts/*-diff-check.txt
+/artifacts/*-repeat-before.glb
+
+# Local Python environments, bytecode and partial research downloads
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+/research/**/*.part
 
 # OS/editor noise
 .DS_Store

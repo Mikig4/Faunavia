@@ -1,7 +1,7 @@
 ---
 name: patterns-index
 description: Task-specific implementation and verification runbooks.
-last_updated: 2026-11-18
+last_updated: 2026-12-14
 ---
 
 # Pattern Index
@@ -36,6 +36,7 @@ Lookup table for all pattern files in this directory. Check here before starting
 | [add-species-profile.md](add-species-profile.md) | Adding sourced species facts, photographs or a 2D fallback |
 | [backup-and-restore.md](backup-and-restore.md) | Evolving ZIP archives, SAF export/import, staged validation or atomic database/photo restoration |
 | [change-local-storage.md](change-local-storage.md) | Changing Room schemas, local repositories, migrations or diary integrity constraints |
+| [check-android-artifacts.md](check-android-artifacts.md) | Preparing Android changes for Git or diagnosing a rejected APK in local commits |
 | [debug-gradle-android-gates.md](debug-gradle-android-gates.md) | Diagnosing Gradle, JVM worker, managed-device, UTP or Compose UI gate failures |
 | [discover-naturalist-outings.md](discover-naturalist-outings.md) | Explicit route-scoped online outing search, documented ranking, durable snapshots and backup |
 | [explore-place-and-map.md](explore-place-and-map.md) | Changing F8A geographic search, period exploration, MapLibre rendering or fallback |

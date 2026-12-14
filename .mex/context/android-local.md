@@ -18,7 +18,7 @@ edges:
     condition: when implementing diary photos or local reminders
   - target: context/architecture.md
     condition: when Android platform behavior changes a component boundary
-last_updated: 2026-12-10
+last_updated: 2026-12-14
 ---
 
 # Android local architecture
@@ -137,6 +137,8 @@ MapLibre Native Android is the F8A renderer, isolated from F5/F6/F7 behind an An
 Memory video extension 2026-10-26: Room 11 adds `observation_videos`/`draft_videos`, each keyed by its owner; migration 10→11 preserves existing rows. `MemoryVideoRepository` resolves the current owner in a transaction, including draft conversion. Private complete MP4 files live in `noBackupFilesDir/videos/<uuid>/clip.mp4`; incomplete originals live separately in `video-staging`. Transformer is confined to its main looper; cancellation stops codecs before deleting only unpublished output. Final bytes are hashed/synced before metadata. Format-3 backup inventories video files, validates headers/durations/dimensions and uses fresh restored paths before atomic database publication. Earlier archive readers remain available. Limits and device-test evidence are in `GUIDA-VIDEO.md`.
 
 Generate and sideload a debug/release APK locally for the zero-cost path. Play Store publication is a separate decision and may introduce account or publishing costs.
+
+The [ARM64 build instructions](../../README.md#generare-lapk-su-windows) use the external build root. APKs, raw logs and generated Android reports in historical records refer to local files. Track the application inputs, test fixtures, verification summaries and audits. See [Git checks for Android builds](../patterns/check-android-artifacts.md).
 
 ## F1 build and verification baseline
 

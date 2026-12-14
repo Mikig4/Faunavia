@@ -2,7 +2,22 @@
 
 **Diario per specie:** una scheda per animale incontrato, con tutti gli avvistamenti ordinati per data. Apri la scheda e scegli **Aggiungi avvistamento** per registrare un nuovo luogo, quantità e ricordo con la specie già selezionata. Foto, video e nomi personali restano associati al singolo incontro. Dettagli in [[39 - Diario per specie]].
 
-Build corrente: `artifacts/Faunavia-specie-debug.apk`, **0.17.5-species-diary (27)**, Room 12/backup 3 e firma precedente. `verifyAll` del 2026-11-10: 13 test F0, 152 JVM, 177 Android, quattro firme visive, zero errori/test saltati/omessi. Prove su emulatore API 36; nessuna verifica su telefono fisico.
+## Generare l’APK su Windows
+
+Gli APK restano sul computer. I percorsi di APK, log e report Gradle nei resoconti storici indicano i file locali usati per le verifiche. Git conserva i modelli offline, le licenze, i dati di prova e i riepiloghi.
+
+Al primo avvio esegui `pwsh -NoProfile -File scripts/bootstrap-android.ps1`. Per compilare la versione di debug per un telefono ARM64, apri PowerShell nella cartella del progetto ed esegui
+
+```powershell
+. .\scripts\android-env.ps1
+.\gradlew.bat :app:assembleDebug -PfaunaviaArm64=true
+```
+
+Trovi il pacchetto in `$env:FAUNAVIA_BUILD_ROOT\app\outputs\apk\debug\app-debug.apk`. Per includere anche le architetture degli emulatori ometti `-PfaunaviaArm64=true`.
+
+## Verifiche storiche
+
+La build **0.17.5-species-diary (27)** usava Room 12 e backup 3. Il 2026-11-10 `verifyAll` ha superato 13 test F0, 152 JVM, 177 Android e quattro firme visive, senza test saltati o omessi. Le prove sono state eseguite su emulatore API 36.
 
 **Modelli 3D rimossi:** visualizzatore, importazione, asset, dipendenze e test dedicati eliminati su richiesta. Restano schede specie, foto e video con taglio in app. Compatibilità dei backup precedenti conservata. Dettagli in [[36 - Rimozione modelli 3D]].
 
