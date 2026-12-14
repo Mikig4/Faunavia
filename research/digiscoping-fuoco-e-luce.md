@@ -2,6 +2,56 @@
 
 Obiettivo: scattare attraverso un binocolo a mano o un cannocchiale su supporto senza impostare ISO e tempo a ogni avvistamento. Le indicazioni dei produttori riguardano la tecnica. I numeri usati da Faunavia sono scelte di progetto, non valori ottimali misurati sul telefono.
 
+## Build 43 · Trovare e riconoscere senza interferire con lo scatto
+
+**Domanda di campo.** Dal Midas 8×42 su treppiede si vede un ramo che ha appena oscillato. Dove conviene guardare quando l’animale torna immobile? Quanta evidenza serve prima di proporre il nome di un uccello? La risposta deve arrivare mentre il mirino continua a mostrare il campo libero.
+
+### Dettagli quando il campo è fermo
+
+[SAHI di Akyon et al.](https://arxiv.org/abs/2202.06934) studia l’inferenza su ritagli per oggetti piccoli, soprattutto in riprese aeree. Qui la dimensione apparente di un animale può precipitare quando l’intera scena viene ridotta a una miniatura. Faunavia conserva la miniatura per misurare il moto e campiona un solo ritaglio a colori per turno dalla texture della fotocamera, prima della fusione temporale. Usa la stessa lettura dalla GPU. Il lato maggiore del ritaglio ha al massimo 320 pixel. Aumenta il dettaglio disponibile al rilevatore e resta invariata la risoluzione di JPEG e RAW.
+
+Dopo almeno 180 ms di quiete, sei finestre sovrapposte si alternano a tre controlli sull’insieme. L’asse lungo riceve tre posizioni, quello corto due. Un indizio recente o un occhio possono anticipare una finestra. Una sagoma promettente richiede una nuova lettura coerente prima di arrivare al classificatore. In movimento si invalidano le richieste precedenti. Questa versione distribuisce il lavoro nel tempo e non richiede una scansione completa per fotogramma. Il costo è la possibilità di perdere un’apparizione breve. I risultati numerici su immagini aeree non stimano il guadagno sugli uccelli.
+
+### Ricordare l’ultimo movimento
+
+Le [sagome temporali di Davis e Bobick](https://www.cs.utexas.edu/~grauman/courses/spring2011/psets/pset5/davisTemporalTemplates.pdf) rappresentano anche quanto è recente il moto. [SuBSENSE](https://pubmed.ncbi.nlm.nih.gov/25494507/) mostra l’utilità di trattare in modo diverso le aree di sfondo instabili. Faunavia riprende questi due principi con un calcolo ridotto. Conserva l’ultimo punto confermato, lo trasla con lo sfondo e ne fa sfumare il segnale in 2,5 s. Diminuisce il peso del moto ripetitivo, respinge cambiamenti diffusi e cancella la memoria quando perde il riferimento o cambia inquadratura. Una foglia isolata resta un possibile falso positivo. Il cerchio non autorizza lo scatto.
+
+### Riconoscimento con più indizi
+
+Il lavoro sulla [fusione audiovisiva basata sulla confidenza](https://www.mdpi.com/2076-3417/16/10/5113) e [HD-MF](https://proceedings.mlr.press/v278/li25k.html) motivano la gestione distinta dell’affidabilità dei due segnali. Qui un canto può provenire da fuori campo. Uso il margine fra le due prime classi visive, le letture coerenti sullo stesso soggetto e il riscontro per nome scientifico. Un richiamo isolato richiede un’immagine più convincente di un canto forte e ripetuto. I punteggi per l’ordinamento sono euristici. Mancano dati accoppiati del tuo telefono per calibrarli come probabilità.
+
+- [Birder RegNet-Y eu-common](https://huggingface.co/birder-project/regnet_y_1_6g_eu-common) riceve il ritaglio a colori originale con un po’ di contesto. Le 707 uscite comprendono una classe ignota e due etichette del piccione riunite sotto lo stesso nome scientifico. Restano 705 specie distinte. La conversione è in [export-visual-species.py](../scripts/export-visual-species.py).
+- [BirdNET](https://huggingface.co/justinchuby/BirdNET-onnx/tree/650fcdf750f271205fd12758fcc66953cb223a6f) analizza facoltativamente finestre di tre secondi. Il mirino considera al massimo tre richiami per venti secondi dalla rilevazione. Anche a microfono spento può ricevere i nomi dal passaggio esplicito da **Ascolta**. L’audio senza riscontro visivo è indicato separatamente.
+- Come nei [prior geografici di Mac Aodha, Cole e Perona](https://arxiv.org/abs/1906.05272), la compatibilità locale fornisce un indizio separato. Il [modello geografico BirdNET](https://birdnet-team.github.io/birdnet/dev/reference/api/geo.html) usa 48 intervalli annuali. Un segnale visivo forte può mostrare anche una specie insolita. La query locale prende al massimo 2.000 osservazioni georeferenziate degli ultimi cinque anni entro una fascia di latitudine. Si controlla poi la distanza di 10 km e si contano le specie distinte. La mancanza di GPS o di storico lascia questi indizi neutrali.
+- [BIRDBASE](habitat-faunavia.md) fornisce affinità generali per sette tipi di ambiente. La scelta manuale evita di confondere un punto GPS nel bosco con la riva osservata sulla sponda opposta. Un ambiente compatibile dà un piccolo contributo positivo. Nessun avvistamento viene creato per deduzione.
+
+Il classificatore e il rilevatore lavorano ciascuno su un esecutore a priorità bassa con una sola richiesta in corso. In caso di ritardo scartano il lavoro superato. Lo scatto con il volume e la valutazione dell’occhio restano indipendenti. I modelli operano offline. Licenze, conversioni e impronte sono nel [manifest](../app/src/main/assets/asset-manifest.json).
+
+### Verifica della build 43
+
+Per una prova ripetibile, eseguire [EyeBenchmark](eye-benchmark.kt) in una copia di test separata usando un emulatore API 36 inattivo. Confrontare prima il dettaglio a campo fermo, poi la risposta durante una panoramica. Controllare i risultati delle inferenze insieme ai tempi. L’assenza di fotogrammi persi sarebbe poco informativa se l’analisi non fosse partita.
+
+**Misura del 14 dicembre 2026.** Emulatore Pixel 2 API 36 x86-64, SwiftShader, 640 × 480, obiettivo 30 fps. Una foto della copertina con martin pescatore viene fornita al renderer. Dopo 120 fotogrammi di riscaldamento, i blocchi alternano il solo tracciamento di base e l’analisi visiva con occhio, sagome, memoria del movimento, ritagli e classificatore. Il 95º percentile misura il tempo dall’invio al completamento della lettura e del passaggio sincrono di tracciamento. I classificatori lavorano in parallelo e terminano più tardi.
+
+| Scena e analisi | Fotogrammi | fps | Mediana ms | 95º percentile ms | Oltre 33,33 ms | Ritagli HD | Risposte visive corrette |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fermo, base | 240 | 28,93 | 17,28 | 28,54 | 7 | 0 | – |
+| Fermo, attiva | 240 | 28,45 | 16,44 | 32,73 | 9 | 3 | 3 su 3 |
+| Fermo, attiva | 240 | 29,06 | 15,58 | 25,72 | 0 | 5 | 4 su 4 |
+| Fermo, base | 240 | 29,12 | 20,24 | 28,27 | 0 | 0 | – |
+| Panoramica, base | 90 | 28,76 | 5,85 | 9,62 | 0 | 0 | – |
+| Panoramica, attiva | 90 | 29,16 | 6,24 | 9,11 | 0 | 0 | – |
+
+Nelle prove statiche la cadenza complessiva è stata di **28,75 fps con analisi e 29,03 fps di base**. Le sette risposte corrette si riferiscono alla stessa foto. Questo verifica la catena dal mirino al nome, senza stimare l’accuratezza su altre specie. Le panoramiche spostano l’immagine con l’indicazione di rotazione attiva. In tutti i 180 fotogrammi sono rimasti a zero sia il peso della fusione sia i ritagli. La prova lascia fuori il rilevamento fisico della rotazione, le lenti, l’interfaccia completa, il microfono, la posizione e le condizioni termiche del realme.
+
+Con il processore impegnato, una prima prova aveva mostrato zero classificazioni con il vecchio limite di 350 ms sulle sagome. Ora, oltre quel limite, una rilevazione positiva viene accettata solo entro 850 ms, con inquadratura continua e stabile e un controllo di 64 campioni della zona dopo la compensazione dello sfondo. Il controllo si ripete per due letture distanti più di 2,4 secondi. Il limite di 3,8 secondi fra le due tiene conto della cadenza adattiva. I due carichi del computer sono diversi, quindi la misura successiva non isola l’effetto della modifica.
+
+Sul treppiede conviene confrontare, a parità di ramo, luce e lente, il tempo al primo segnale, eventuali foglie segnalate a vuoto, i nomi corretti o mancanti e la fluidità durante la partenza del volo. Ripetere con microfono attivo e dopo alcuni minuti per includere il riscaldamento del telefono.
+
+**Verifiche finali.** Nella scena composita di prova, con un ritaglio da 108 × 85 su uno sfondo da 640 × 480, il rilevatore non ha trovato l’uccello nella miniatura da 144 × 108. Lo ha localizzato nella finestra HD indicata dal movimento. Un test separato ha riconosciuto il martin pescatore in entrambi gli orientamenti. Dopo il benchmark è stata limitata la permanenza del riquadro in caso di una scansione successiva negativa. Il test di rendering accetta uno scarto di un livello per canale nell’interpolazione del singolo pixel. La verifica completa della versione finale ha superato 13 test di base, 286 test JVM e 213 test Android, oltre ai controlli grafici e di lint.
+
+La build ARM64 di prova `0.24.0-habitat` ha lo stesso certificato della build 42 e pesa 117.447.769 byte. L’impronta SHA-256 è `8A4ED42C65CDF09A081A89A161410B77658C6677275B481C23BA3B8F90A3FF18`.
+
 ## Prima di scattare
 
 1. **Usa la fotocamera allineata.** Sul realme prova prima il teleobiettivo fisico 3,5×; usa la principale a 1× per un campo più largo o se il tele non è accessibile. Centra il cerchio con gli spostamenti laterali; regola anche la distanza lungo l’asse finché vedi il campo più ampio e uniforme. Cambiando lente fisica il centraggio va rifatto. Evita di nascondere la vignettatura con lo zoom digitale: ingrandisce il ritaglio, non il dettaglio ottico. [Celestron, regolazioni NexYZ](https://www.celestron.com/products/nexyz-3-axis-universal-smartphone-adapter) · [Kowa, «Zoooom!»](https://www.kowaoptic.com/Digiscoping/How-to-Support/)

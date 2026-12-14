@@ -48,6 +48,20 @@ Per lo scatto a schermo, dopo due secondi (quattro seguendo un dettaglio), puoi 
 
 Sul realme trovi gli originali in **Immagini/Faunavia**. Su Android 8 e 9 scegli la cartella prima di scattare.
 
+## Cercare tra i rami con il treppiede
+
+In **Viaggi → Digiscoping** apri il menu **Binocolo** o **Cannocchiale**. Lascia attivi **Segnala movimenti** e **Cerca animali**. Sotto **Ricerca e specie** trovi **Scansione HD** e **Suggerisci specie**, entrambe attive alla prima apertura. Faunavia ricorda queste due scelte.
+
+1. Con il Midas 8×42 fissato al treppiede, allinea l’adattatore alla lente scelta. Se devi trovare l’animale parti da **1×** per vedere più rami. Con il telefono da solo puoi iniziare allo stesso modo.
+2. Inquadra il cespuglio senza toccare il mirino. Ferma la testa del treppiede per circa **6–10 secondi** come prima prova. L’app alterna zone di dettaglio e campo intero. I tempi dipendono dal telefono e dai soggetti che trova. Il cerchio ambra sfuma per un massimo di **2,5 secondi** dopo l’ultimo movimento. Prova a guardare tra le foglie proprio lì.
+3. Per seguire un volo sposta subito la testa. La ricerca di dettaglio si sospende durante il movimento e riparte quando ti fermi. La scelta manuale di un punto dà precedenza all’inseguimento. Libera la selezione per tornare alla ricerca automatica.
+4. Tocca **Possibile…** per leggere il nome scientifico, gli indizi e le eventuali alternative. Le specie suggerite riguardano gli uccelli europei. Per altri animali puoi vedere una sagoma o un movimento. Un animale immobile completamente coperto può sfuggire.
+5. Se vuoi, tocca più volte **Ambiente** per indicare per esempio **Bosco** o **Acque interne**. La scelta vale per la sessione. Con la posizione disponibile l’app considera anche zona, periodo e specie nel tuo diario entro 10 km. Il riconoscimento visivo resta disponibile senza GPS.
+
+Per confrontare ciò che vedi con i versi, attiva **Ascolta nel mirino** e consenti il microfono. L’indicatore **MIC** segnala l’ascolto. Il microfono parte spento a ogni nuova apertura. L’audio viene analizzato sul dispositivo senza salvare un file. Se passi da **Ascolta** alla fotocamera l’app può riutilizzare fino a tre ipotesi recenti per un massimo di 20 secondi dall’ascolto. **Possibile richiamo** indica soltanto quello che si è sentito. Anche un canto concordante potrebbe provenire da un altro individuo.
+
+Il nome suggerito non crea un avvistamento e non attiva la fotocamera. Per scattare usa il volume come prima. Se vuoi confrontare la reattività, ripeti lo stesso passaggio sullo stesso ramo disattivando **Scansione HD** e **Suggerisci specie**.
+
 ## Fuoco, raffica e salvataggio nel viaggio
 
 Apri un viaggio e premi **Digiscoping**. Inquadra il posatoio, premi **Blocca AF** e aspetta **AF bloccato**. Da quel momento puoi rifinire il fuoco con la manopola del cannocchiale. Tocca di nuovo il comando per liberare il fuoco. **Riprova AF** indica che il telefono non ha confermato il blocco. **AF n/d** indica un obiettivo senza blocco disponibile.

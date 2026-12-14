@@ -58,6 +58,7 @@ class DigiscopingActivity : ComponentActivity() {
                 Surface(Modifier.fillMaxSize()) {
                     if (allowed) DigiscopingScreen(foreground, generation,
                         FieldDestination(intent.getStringExtra("trip"), intent.getStringExtra("outing"), intent.getStringExtra("memory")),
+                        initialCalls = remember { intent.recentCalls(android.os.SystemClock.elapsedRealtime()) },
                         onPreview = { live = it },
                         onVolumeAction = { volumeShutter = it; heldVolumeKey = null }, onClose = ::finish)
                     else Column(Modifier.safeDrawingPadding().padding(20.dp),
@@ -111,12 +112,13 @@ class DigiscopingActivity : ComponentActivity() {
 }
 
 @Composable
-internal fun DigiscopingButton(enabled: Boolean = true, asRow: Boolean = false,
+internal fun DigiscopingButton(enabled: Boolean = true, asRow: Boolean = false, calls: List<RecentCall> = emptyList(),
     destination: FieldDestination = FieldDestination(null, null, null), onReturn: () -> Unit = {}, onOpened: () -> Unit = {}) {
     val context = LocalContext.current
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { onReturn() }
     val open = {
         val intent = Intent(context, DigiscopingActivity::class.java).apply {
+            putRecentCalls(calls, android.os.SystemClock.elapsedRealtime())
             destination.tripId?.let { putExtra("trip", it) }
             destination.outingId?.let { putExtra("outing", it) }
             destination.memoryId?.let { putExtra("memory", it) }
@@ -130,12 +132,13 @@ internal fun DigiscopingButton(enabled: Boolean = true, asRow: Boolean = false,
 
 @Composable
 private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination: FieldDestination, onPreview: (DigiscopingPreview) -> Unit,
-    onVolumeAction: ((() -> Unit)?) -> Unit, onClose: () -> Unit) {
+    initialCalls: List<RecentCall>, onVolumeAction: ((() -> Unit)?) -> Unit, onClose: () -> Unit) {
     val context = LocalContext.current
     val app = context.applicationContext as FaunaviaApplication
     val position = rememberObserverPosition()
     val saveModel = viewModel<EncounterSaveModel>()
     val preferences = remember { context.getSharedPreferences("digiscoping", Context.MODE_PRIVATE) }
+    val identification = rememberIdentification(initialCalls)
     var animals by rememberSaveable { mutableStateOf(preferences.getBoolean("animals", true)) }
     var movements by rememberSaveable { mutableStateOf(preferences.getBoolean("movements", true)) }
     var eyePriority by rememberSaveable { mutableStateOf(preferences.getBoolean("eyePriority", true)) }
@@ -176,6 +179,7 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
         } else if (foreground) key(choice.key, wantRaw, optic, attempt, generation) {
             val raw = wantRaw && choice.supportsRaw
             val mode = if (raw) PhotoMode.SINGLE else photoMode
+            var bird by remember { mutableStateOf<BirdView?>(null) }
             var merging by remember { mutableStateOf(false) }
             var compensation by rememberSaveable { mutableIntStateOf(0) }
             var readiness by remember { mutableStateOf(ScopeReadiness.READY) }
@@ -190,6 +194,7 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
             var subjectNotice by remember { mutableStateOf<String?>(null) }
             var saved by remember { mutableStateOf(false) }
 
+            FieldListening(identification, running = ready && animals && identification.species && failure == null)
             AndroidView(factory = { ctx ->
                 DigiscopingPreview(ctx, choice, raw, optic, compensation, { event ->
                     when (event) {
@@ -238,9 +243,14 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                         CameraEvent.SaveError -> { saved = false; note = "Salvataggio non riuscito. Controlla lo spazio e riprova." }
                         is CameraEvent.Failed -> { failure = event.message; ready = false }
                     }
-                }, { state, eye -> shutter = state; eyeWait = eye }, { subjectNotice = it }).also { preview = it; onPreview(it) }
+                }, { state, eye -> shutter = state; eyeWait = eye }, { subjectNotice = it }, { bird = it }).also { preview = it; onPreview(it) }
             }, modifier = Modifier.fillMaxSize().testTag("digiscoping-preview"),
-                update = { it.setEyePriority(eyePriority); it.setMovementHints(movements); it.setAnimalHints(animals) }, onRelease = { it.dispose() })
+                update = {
+                    it.setEyePriority(eyePriority)
+                    it.setMovementHints(movements)
+                    it.setAnimalHints(animals)
+                    it.setIdentification(identification.detailed, animals && identification.species)
+                }, onRelease = { it.dispose() })
 
             // A listed physical sensor may reject the preview/still combination. Remember only a working choice.
             LaunchedEffect(ready, selected) {
@@ -281,8 +291,10 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                     movements = !movements
                     preferences.edit { putBoolean("movements", movements) }
                 },
+                identification = identification, bird = bird,
                 animals = animals, onAnimals = {
                     animals = !animals
+                    if (!animals) identification.stopListening()
                     preferences.edit { putBoolean("animals", animals) }
                 },
                 eyePriority = eyePriority, onEyePriority = {

@@ -131,9 +131,10 @@ internal class EncounterSaveModel : ViewModel() {
             Text(if (listener != null) "In ascolto · ultimi 8 secondi" else if (denied) "Per ascoltare serve il microfono." else "Apertura del microfono…")
             listener?.takeIf { active && permitted }?.let {
                 val input by it.input.collectAsState()
-                FieldCallMonitor(it.buffer, input)
+                var calls by remember(it) { mutableStateOf(emptyList<RecentCall>()) }
+                FieldCallMonitor(it.buffer, input) { recent -> calls = recent }
                 Text("Analisi sul telefono. Salvi solo se premi Salva.", style = MaterialTheme.typography.bodySmall)
-                DigiscopingButton(enabled = !model.busy, destination = destination, onOpened = onClose)
+                DigiscopingButton(enabled = !model.busy, destination = destination, calls = calls, onOpened = onClose)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 KindPicker(kind) { kind = it }

@@ -1,6 +1,31 @@
 {
   "assets": [
     {
+      "path": "assets/field-range.onnx",
+      "purpose": "Local BirdNET location and week prior to rank visual bird candidates. No observations are inferred from this prior.",
+      "author": "K. Lisa Yang Center for Conservation Bioacoustics, Cornell Lab of Ornithology, and Chemnitz University of Technology. ONNX conversion by justinchuby.",
+      "origin": "BirdNET_GLOBAL_6K_V2.4_MData_Model_FP16.tflite, https://huggingface.co/justinchuby/BirdNET-onnx",
+      "source": "https://huggingface.co/justinchuby/BirdNET-onnx/resolve/650fcdf750f271205fd12758fcc66953cb223a6f/birdnet_data_model.onnx",
+      "version": "2.4, 650fcdf750f271205fd12758fcc66953cb223a6f, retrieved 2026-12-14",
+      "license": "CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/, see field-call-license.txt",
+      "attribution": "Powered by BirdNET (https://birdnet.cornell.edu/)",
+      "modifications": "ONNX model renamed without modification. All 6522 scientific names in BirdNET_GLOBAL_6K_V2.4_Labels.txt were checked against field-call-it.txt in order.",
+      "sha256": "92790ef53c2990c6fbd0657c1e3424df988657e4058a66640301ae3d27f27a3f"
+    },
+    {
+      "path": "assets/field-habitats.tsv",
+      "purpose": "Offline broad habitat affinities for visual bird hypotheses. A missing match is neutral.",
+      "author": "Çağan H Şekercioğlu, Kyle D. Kittelberger, Flávia Mota, Amy N. Buxton, Nikolas Orton, Adara DeNiro, Evan R. Buechley, Joshua J. Horns, Judson D. Blount, Jason Socci and Montague H. C. Neate-Clegg",
+      "origin": "BIRDBASE, Figshare, https://doi.org/10.6084/m9.figshare.27051040.v1",
+      "source": "https://ndownloader.figshare.com/files/55634729",
+      "version": "BIRDBASE v2025.1, published 2025-10-01, retrieved 2026-12-14",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Şekercioğlu et al. (2025), BIRDBASE, Scientific Data 12, 1558. https://doi.org/10.1038/s41597-025-05615-3",
+      "modifications": "Faunavia mapped the first three habitat preferences into seven groups. Scientific name alternatives come from each row. See research/habitat-faunavia.md and research/field-habitats.py.",
+      "sourceSha256": "cccb01fe229c7b39156639e001098b29880fa1c91d294c17cb74a4a76381276b",
+      "sha256": "eeb46947e8ee721de7168a5506589caf5dbce75049614253a5c003cd65fb2288"
+    },
+    {
       "path": "assets/field-call.onnx",
       "purpose": "Offline suggestions from three seconds of mono field audio",
       "author": "K. Lisa Yang Center for Conservation Bioacoustics, Cornell Lab of Ornithology, and Chemnitz University of Technology. ONNX conversion by tphakala.",
@@ -67,6 +92,39 @@
       "version": "48b10fa505aeb51fbd127fc60a5c660040e823b7",
       "license": "Apache-2.0",
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "assets/visual-species.onnx",
+      "purpose": "Offline hypotheses for visible birds from a confirmed, unenhanced colour crop",
+      "author": "Ofer Hasson and the Birder project",
+      "origin": "Birder RegNet-Y 1.6G eu-common, https://huggingface.co/birder-project/regnet_y_1_6g_eu-common, trained for 707 classes including Unknown.",
+      "source": "https://huggingface.co/birder-project/regnet_y_1_6g_eu-common/resolve/6c8e4b2a138e2e9a5ebfcac04a38a720ae77fec0/regnet_y_1_6g_eu-common.pt",
+      "version": "v0.0.6a24, revision 6c8e4b2a138e2e9a5ebfcac04a38a720ae77fec0, accessed 2026-12-14",
+      "license": "Apache-2.0, see visual-species-license.txt and the upstream model card",
+      "modifications": "2026-12-14. Remapped weights onto matching torchvision RegNet-Y, exported fixed RGB 256x256 ONNX opset 17. Per-output-channel INT8 weight storage with FP32 activations. See scripts/export-visual-species.py. No training photographs redistributed.",
+      "checkpointSha256": "a984384cbdd41d47ec179b24b49b3a9f097cc71d120caea27c2cce15b0499287",
+      "sha256": "d90e311921268717ff837012e20ad515add8f13f5d749da649ac2d41d80d66a2"
+    },
+    {
+      "path": "assets/visual-species.txt",
+      "purpose": "Scientific names and available Italian names in the Birder output order",
+      "author": "International Ornithologists Union and the Birder project",
+      "source": "https://hosted-datasets.gbif.org/datasets/ioc.zip",
+      "version": "IOC World Bird List 15.2, https://doi.org/10.14344/IOC.ML.15.2, accessed 2026-12-14",
+      "attribution": "International Ornithologists Union (2026). IOC World Bird List. Checklist dataset https://doi.org/10.48580/d4g8 via GBIF.org, https://www.gbif.org/dataset/c696e5ee-9088-4d11-bdae-ab88daffab78. Order from the Birder checkpoint above.",
+      "license": "IOC names CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Birder output order Apache-2.0.",
+      "modifications": "2026-12-14. Extracted species-level names, matched to the classifier by normalised English name and an explicit synonym table. Preserves older taxon concepts where needed for BirdNET. Rock and feral pigeons share one scientific name. Unknown has no taxon. See scripts/export-visual-species.py.",
+      "archiveSha256": "fd8b737c63498650f1325ae9a41860040b69e00da97c445d1d655d0608418169",
+      "sha256": "78616fa31f42789ca050aef5608a831f16263fea08120d4aa1cdba41a0131fc7"
+    },
+    {
+      "path": "assets/visual-species-license.txt",
+      "purpose": "License and copyright for the Birder classifier",
+      "author": "Ofer Hasson and Apache Software Foundation",
+      "source": "https://raw.githubusercontent.com/birder-project/birder/0cb256804f898aeb3a88c1aad467977662d491bf/LICENSE",
+      "version": "0cb256804f898aeb3a88c1aad467977662d491bf, accessed 2026-12-14",
+      "license": "Apache-2.0",
+      "sha256": "b50e46218db74c28f01fae1f89dc16069f0974ad906cf565d5478f35dfb99b95"
     },
     {
       "path": "assets/onnxruntime-license.txt",

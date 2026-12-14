@@ -83,4 +83,32 @@ class DigiscopingAnimalDetectorTest {
             Log.i("FaunaviaAnimalTest", "initMs=$init medianMs=${times.sorted()[2]} full=$main mixed=$dim")
         }
     }
+
+    @Test fun highResolutionMovementWindowFindsABirdMissedByTheTrackingThumbnail() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val source = BitmapFactory.decodeResource(context.resources, R.drawable.river_cover)
+        val river = Bitmap.createBitmap(source, 0, 0, 920, 724)
+        val bird = Bitmap.createBitmap(source, 1160, 0, 920, 724)
+        val background = river.scale(640, 480)
+        val subject = bird.scale(108, 85)
+        val image = background.copy(Bitmap.Config.ARGB_8888, true)
+        Canvas(image).drawBitmap(subject, 266f, 102f, null)
+        val small = image.scale(144, 108)
+        val request = ScanPath().next(144, 108, FramePoint(.5f, .3f)).geometry(640, 480)
+        val scene = IntArray(144 * 108)
+        small.getPixels(scene, 0, 144, 0, 0, 144, 108)
+        val pixels = IntArray(request.width * request.height)
+        image.getPixels(pixels, 0, request.width, request.left, request.top, request.width, request.height)
+        listOf(source, river, bird, background, subject, image, small).forEach { it.recycle() }
+
+        OnDeviceAnimals(context.assets).use { detector ->
+            assertNull(detector.detect(scene, 144, 108, 0, true))
+            val local = requireNotNull(detector.detect(pixels, request.width, request.height, 0, true))
+            val found = request.restore(local)
+            assertTrue(found.bird)
+            assertEquals(.5f, found.point.x, .04f)
+            assertEquals(.3f, found.point.y, .04f)
+            assertTrue(found.width in 0.04f..0.15f)
+        }
+    }
 }

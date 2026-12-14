@@ -29,9 +29,10 @@ internal class FusionRenderer(
     @Volatile var subjectSize: Size? = null
     @Volatile var eyeHint: FramePoint? = null
     @Volatile var requestColor = false
+    @Volatile var requestTile: ScanRequest? = null
     data class Measurement(val stamp: Long, val arrival: Long, val dt: Long, val width: Int, val height: Int,
         val scene: ImageShift?, val subjectLuma: IntArray?, val historyWeight: Float, val eyepiece: FramePoint?,
-        val eyePatch: EyePatch? = null, val argb: IntArray? = null)
+        val eyePatch: EyePatch? = null, val argb: IntArray? = null, val tile: ScanTile? = null)
     @Volatile var latest: Measurement? = null
         private set
 
@@ -143,6 +144,7 @@ internal class FusionRenderer(
         var scene: ImageShift? = null
         var subjectLuma: IntArray? = null
         var argb: IntArray? = null
+        var tile: ScanTile? = null
         var patch: EyePatch? = null
         var eyepiece: FramePoint? = null
         if (turning && subject == null) {
@@ -150,8 +152,10 @@ internal class FusionRenderer(
         } else {
             if (w != analysisWidth || h != analysisHeight) {
                 analysisWidth = w; analysisHeight = h
-                val capacity = (w + EyePatch.SIDE) * maxOf(h, EyePatch.SIDE)
-                allocateTarget(2, w + EyePatch.SIDE, maxOf(h, EyePatch.SIDE))
+                val packedWidth = maxOf(w + EyePatch.SIDE, ScanGeometry.SIDE)
+                val packedHeight = maxOf(h, EyePatch.SIDE) + ScanGeometry.SIDE
+                val capacity = packedWidth * packedHeight
+                allocateTarget(2, packedWidth, packedHeight)
                 rgba = ByteBuffer.allocateDirect(capacity * 4).order(ByteOrder.LITTLE_ENDIAN)
                 packedView = rgba.asIntBuffer()
                 packed = IntArray(capacity)
@@ -179,8 +183,24 @@ internal class FusionRenderer(
                 glDisable(GL_SCISSOR_TEST)
                 patch = EyePatch(width, height, left, top)
             }
-            val stride = if (patch == null) w else w + side
-            val rows = if (patch == null) h else maxOf(h, side)
+            val header = if (patch == null) h else maxOf(h, side)
+            val requested = requestTile
+            val request = requested?.takeIf {
+                subject == null && !turning && arrival >= it.due && arrival - it.at in 0..150
+            }
+            val region = request?.window?.geometry(width, height)
+            if (region != null) {
+                // Add one tile above the tracking thumbnail, on the same live image as the eye.
+                requestTile = null
+                glEnable(GL_SCISSOR_TEST)
+                glScissor(0, header, region.width, region.height)
+                glViewport(-region.left, header + region.top + region.height - region.fullHeight,
+                    region.fullWidth, region.fullHeight)
+                glDrawArrays(GL_TRIANGLE_STRIP, 0, 4)
+                glDisable(GL_SCISSOR_TEST)
+            }
+            val stride = maxOf(if (patch == null) w else w + side, region?.width ?: 0)
+            val rows = header + (region?.height ?: 0)
             rgba.position(0)
             glReadPixels(0, 0, stride, rows, GL_RGBA, GL_UNSIGNED_BYTE, rgba)
             val old = previous
@@ -200,8 +220,15 @@ internal class FusionRenderer(
             }
             unpack(0, pixels, w, h)
             if (patch != null) unpack(w, patch.luma, side, side)
-            // Reuse the readback. The detector asks for colour only when it has capacity.
-            if (requestColor && !turning && subject == null) {
+            if (region != null) {
+                requestColor = false
+                val data = IntArray(region.width * region.height)
+                for (y in 0 until region.height) {
+                    val source = (rows - 1 - y) * stride
+                    packed.copyInto(data, y * region.width, source, source + region.width)
+                }
+                tile = ScanTile(request, region, data)
+            } else if (requestColor && !turning && subject == null && requested == null) {
                 requestColor = false
                 val rgb = IntArray(w * h)
                 for (y in 0 until h) {
@@ -246,7 +273,8 @@ internal class FusionRenderer(
             use(live)
         }
         glDrawArrays(GL_TRIANGLE_STRIP, 0, 4)
-        latest = Measurement(stamp, arrival, dt, w, h, scene.takeUnless { turning }, subjectLuma, applied, eyepiece, patch.takeUnless { turning }, argb)
+        latest = Measurement(stamp, arrival, dt, w, h, scene.takeUnless { turning }, subjectLuma,
+            applied, eyepiece, patch.takeUnless { turning }, argb, tile.takeUnless { turning })
         EGLExt.eglPresentationTimeANDROID(display, window, stamp)
         check(EGL14.eglSwapBuffers(display, window))
     }

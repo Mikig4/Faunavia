@@ -132,6 +132,29 @@ class DigiscopingAnimalScoutTest {
         }
     }
 
+    @Test fun slowResultsNeedContinuousFramesAndTheOriginalPatch() {
+        for (same in listOf(true, false)) {
+            luma.fill(90)
+            scout(Fake { _, _ -> now.addAndGet(400); bird }).use { subject ->
+                subject.frame(0)
+                for (time in 50L..2850L step 100) {
+                    assertNull(subject.frame(time))
+                    subject.awaitIdle()
+                }
+                if (!same) for (row in 44..65) luma.fill(210, row * 144 + 45, row * 144 + 72)
+                val result = subject.frame(2950)
+                if (same) {
+                    assertEquals(bird, result)
+                    assertNotNull(subject.takeCrop())
+                } else {
+                    assertNull(result)
+                    assertNull(subject.takeCrop())
+                }
+                assertNull(subject.frame(3050, ImageShift(14f, 0f)))
+            }
+        }
+    }
+
     @Test fun missesEnableLocalContrastAndConfirmationUsesTheSameProcessing() {
         argb.fill(0xff606060.toInt())
         argb[0] = 0xff767676.toInt()
@@ -179,5 +202,73 @@ class DigiscopingAnimalScoutTest {
         assertFalse(requireNotNull(detect()).bird)
         head.boxes.put(cell * 32, Float.NaN)
         assertNull(detect())
+    }
+
+    @Test fun highResolutionConfirmationRemapsCoordinatesAndReturnsUnboostedCropOnlyOnce() {
+        var local: AnimalHint? = null
+        val samples = mutableListOf<Int>()
+        val fake = Fake { pixels, _ ->
+            samples.add(pixels.size)
+            local
+        }
+        scout(fake).use {
+            it.frame(0)
+            assertNull(it.nextTile(45, frameCenter))
+            it.frame(50)
+            it.awaitIdle()
+            for (at in 150L..550 step 100) assertNull(it.frame(at))
+            assertNull(it.nextTile(649, frameCenter))
+            val first = requireNotNull(it.nextTile(650, bird.point))
+            assertSame(first, it.nextTile(650, bird.point))
+            val raw = 0xff726354.toInt()
+            fun tile(request: ScanRequest): ScanTile {
+                val zone = request.window.geometry(1920, 1440)
+                local = AnimalHint(FramePoint((bird.point.x * zone.fullWidth - zone.left) / zone.width,
+                    (bird.point.y * zone.fullHeight - zone.top) / zone.height),
+                    bird.width * zone.fullWidth / zone.width, bird.height * zone.fullHeight / zone.height, true)
+                return ScanTile(request, zone, IntArray(zone.width * zone.height) { raw })
+            }
+            now.set(650)
+            assertNull(it.update(luma, 144, 108, still, 650, 0, tile = tile(first)))
+            it.awaitIdle()
+            for (at in 750L..1150 step 100) assertNull(it.frame(at))
+            assertNull(it.takeCrop())
+            val second = requireNotNull(it.nextTile(1250, null))
+            now.set(1250)
+            assertNull(it.update(luma, 144, 108, still, 1250, 0, tile = tile(second)))
+            it.awaitIdle()
+            val found = requireNotNull(it.frame(1300))
+            assertEquals(bird.point.x, found.point.x, .001f)
+            assertEquals(bird.point.y, found.point.y, .001f)
+            assertEquals(bird.width, found.width, .001f)
+            val crop = requireNotNull(it.takeCrop())
+            assertTrue(crop.width >= 128 && crop.height >= 128)
+            assertEquals(1250L, crop.at)
+            assertEquals(found.point.x, crop.hint.point.x, .001f)
+            assertTrue(crop.argb.all { pixel -> pixel == 0xff546372.toInt() })
+            assertNull(it.takeCrop())
+            assertEquals(listOf(144 * 108, 320 * 320, 320 * 320), samples)
+            assertNull(it.frame(1350, ImageShift(8f, 0f)))
+            assertNull(it.nextTile(1400, null))
+        }
+    }
+
+    @Test fun pendingTileFromOldSceneIsNeverUsedAfterResetOrWhilePanning() {
+        val widths = mutableListOf<Int>()
+        scout(Fake { data, _ -> widths.add(data.size); null }).use {
+            it.frame(0)
+            it.frame(50)
+            it.awaitIdle()
+            for (at in 150L..550 step 100) it.frame(at)
+            val request = requireNotNull(it.nextTile(650, frameCenter))
+            val geo = request.window.geometry(1280, 960)
+            val old = ScanTile(request, geo, IntArray(geo.width * geo.height))
+            it.frame(600, ImageShift(6f, 0f))
+            assertNull(it.nextTile(650, frameCenter))
+            now.set(650)
+            assertNull(it.update(luma, 144, 108, still, 650, 0, argb, old))
+            it.awaitIdle()
+            assertEquals(listOf(luma.size, luma.size), widths)
+        }
     }
 }

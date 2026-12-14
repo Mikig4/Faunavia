@@ -1,0 +1,707 @@
+Cyanistes teneriffae	Cinciarella algerina
+Curruca deserti	Sterpazzola del deserto
+Sitta ledanti	Picchio muratore della Kabilia
+Prunella collaris	Sordone
+Pyrrhocorax graculus	Gracchio alpino
+Apus melba	Rondone maggiore
+Botaurus lentiginosus	Tarabuso americano
+Anas rubripes	Anatra nera americana
+Pluvialis dominica	Piviere americano
+Turdus migratorius	Tordo migratore americano
+Mareca americana	Fischione americano
+Acrocephalus paludicola	Pagliarolo
+Argya squamiceps	Garrulo arabo
+Merops cyanophrys	Gruccione verde d'Arabia
+Curruca leucomelaena	Bigia del Mar Rosso
+Acanthis hornemanni	Acanthis hornemanni
+Sterna paradisaea	Sterna codalunga
+Phylloscopus borealis	Luì boreale
+Larus armenicus	Gabbiano reale d'Armenia
+Muscicapa dauurica	Pigliamosche della Dauria
+Rhodopechys sanguineus	Fringuello alicremisi asiatico
+Curruca nana	Sterpazzola nana
+Serinus canaria	Canarino selvatico
+Fratercula arctica	Pulcinella di mare
+Ficedula speculigera	Balia dell'Atlante
+Oenanthe seebohmi	Culbianco di Seebohm
+Ichthyaetus audouinii	Gabbiano corso
+Cyanistes cyanus	Cinciarella azzurra
+Cyanopica cyanus	Gazza azzurra
+Sibirionetta formosa	Alzavola asiatica
+Zapornia pusilla	Schiribilla grigiata
+Calidris bairdii	Gambecchio di Baird
+Puffinus mauretanicus	Berta balearica
+Curruca balearica	Magnanina balearica
+Hydrobates castro	Uccello delle tempeste di Castro
+Anser indicus	Oca indiana
+Limosa lapponica	Pittima minore
+Ammomanes cinctura	Allodola del deserto minore
+Alectoris barbara	Pernice sarda
+Tyto alba	Barbagianni
+Hirundo rustica	Rondine
+Branta leucopsis	Oca facciabianca
+Puffinus baroli	Berta della Macaronesia
+Curruca nisoria	Bigia padovana
+Bucephala islandica	Quattrocchi d'Islanda
+Acrocephalus griseldis	Cannareccione di Bassora
+Panurus biarmicus	Basettino
+Gypaetus barbatus	Gipeto
+Megaceryle alcyon	Martin pescatore americano
+Anthus berthelotii	Pispola di Berthelot
+Melanocorypha bimaculata	Calandra asiatica
+Francolinus francolinus	Francolino
+Lyrurus tetrix	Fagiano di monte
+Cepphus grylle	Uria nera
+Milvus migrans	Nibbio bruno
+Melanocorypha yeltoniensis	Calandra nera
+Phoenicurus ochruros	Codirosso spazzacamino
+Melanitta americana	Orchetto marino americano
+Ciconia nigra	Cicogna nera
+Chlidonias niger	Mignattino comune
+Oenanthe leucura	Monachella nera
+Dryocopus martius	Picchio nero
+Pterocles orientalis	Ganga
+Coccyzus erythropthalmus	Cuculo occhirossi
+Thalassarche melanophris	Albatros sopracciglineri
+Nycticorax nycticorax	Nitticora
+Eremopterix nigriceps	Allodola capinera
+Tchagra senegalus	Ciagra corona nera
+Emberiza melanocephala	Zigolo capinero
+Chroicocephalus ridibundus	Gabbiano comune
+Rissa tridactyla	Gabbiano tridattilo
+Podiceps nigricollis	Svasso piccolo
+Limosa limosa	Pittima reale
+Prunella atrogularis	Passera scopaiola golanera
+Gavia arctica	Strolaga mezzana
+Turdus atrogularis	Tordo golanera
+Elanus caeruleus	Nibbio bianco
+Glareola nordmanni	Pernice di mare orientale
+Himantopus himantopus	Cavaliere d'Italia
+Oenanthe melanura	Sassicola codanera
+Monticola solitarius	Passero solitario
+Merops persicus	Gruccione egiziano
+Spatula discors	Marzaiola americana
+Luscinia svecica	Pettazzurro
+Anthus godlewskii	Calandro di Blyth
+Acrocephalus dumetorum	Cannaiola di Blyth
+Bombycilla garrulus	Beccofrusone
+Columba bollii	Colomba di Bolle
+Chroicocephalus philadelphia	Gabbiano di Bonaparte
+Aquila fasciata	Aquila di Bonelli
+Hieraaetus pennatus	Aquila minore
+Iduna caligata	Canapino asiatico
+Aegolius funereus	Civetta capogrosso
+Fringilla montifringilla	Peppola
+Branta bernicla	Oca colombaccio
+Onychoprion anaethetus	Sterna dalle redini
+Calidris falcinellus	Gambecchio frullino
+Sula leucogaster	Sula fosca
+Ketupa zeylonensis	Gufo pescatore bruno
+Lanius cristatus	Averla bruna
+Corvus ruficollis	Corvo collobruno
+Riparia paludicola	Topino africano
+Anthus rubescens	Spioncello del Pacifico
+Calidris subruficollis	Piro piro fulvo
+Bucephala albeola	Quattrocchi minore
+Bulweria bulwerii	Berta di Bulwer
+Branta hutchinsii	Oca canadese di Hutchins
+Melanocorypha calandra	Calandra
+Branta canadensis	Oca canadese
+Phylloscopus canariensis	Luì piccolo delle Canarie
+Saxicola dacotiae	Saltimpalo delle Canarie
+Aythya valisineria	Moriglione beccolungo
+Corvus corone	Cornacchia nera
+Larus cachinnans	Gabbiano reale pontico
+Anarhynchus asiaticus	Corriere asiatico
+Tetraogallus caspius	Tetraogallo del Caspio
+Hydroprogne caspia	Sterna maggiore
+Bubulcus ibis	Airone guardabuoi
+Lyrurus mlokosiewiczi	Fagiano di monte del Caucaso
+Tetraogallus caucasicus	Tetraogallo del Caucaso
+Cettia cetti	Usignolo di fiume
+Emberiza rutila	Zigolo rutilo
+Alectoris chukar	Coturnice orientale
+Emberiza cineracea	Zigolo cenerino
+Aegypius monachus	Avvoltoio monaco
+Emberiza cirlus	Zigolo nero
+Carduelis citrinella	Venturone alpino
+Motacilla citreola	Cutrettola testagialla orientale
+Acrocephalus stentoreus	Cannareccione stentoreo
+Periparus ater	Cincia mora
+Ficedula albicollis	Balia dal collare
+Glareola pratincola	Pernice di mare
+Turdus merula	Merlo
+Pycnonotus barbatus	Bulbul golanera
+Turnix sylvaticus	Quaglia tridattila
+Buteo buteo	Poiana
+Fringilla coelebs	Fringuello
+Phylloscopus collybita	Luì piccolo
+Grus grus	Gru
+Cuculus canorus	Cuculo
+Somateria mollissima	Edredone
+Regulus ignicapilla	Fiorrancino
+Bucephala clangula	Quattrocchi
+Locustella naevia	Forapaglie macchiettato
+Tringa nebularia	Pantana
+Larus canus	Gavina
+Delichon urbicum	Balestruccio
+Falco tinnunculus	Gheppio
+Alcedo atthis	Martin pescatore
+Linaria cannabina	Fanello
+Gavia immer	Strolaga maggiore
+Mergus merganser	Smergo maggiore
+Gallinula chloropus	Gallinella d'acqua
+Uria aalge	Uria
+Chordeiles minor	Succiacapre sparviere
+Luscinia megarhynchos	Usignolo
+Phasianus colchicus	Fagiano comune
+Aythya ferina	Moriglione
+Coturnix coturnix	Quaglia
+Corvus corax	Corvo imperiale
+Acanthis flammea	Organetto
+Tringa totanus	Pettegola
+Phoenicurus phoenicurus	Codirosso
+Emberiza schoeniclus	Migliarino di palude
+Acrocephalus scirpaceus	Cannaiola
+Charadrius hiaticula	Corriere grosso
+Monticola saxatilis	Codirossone
+Carpodacus erythrinus	Ciuffolotto scarlatto
+Actitis hypoleucos	Piro piro piccolo
+Melanitta nigra	Orchetto marino
+Tadorna tadorna	Volpoca
+Gallinago gallinago	Beccaccino
+Sturnus vulgaris	Storno
+Apus apus	Rondone comune
+Sterna hirundo	Sterna comune
+Curruca communis	Sterpazzola
+Columba palumbus	Colombaccio
+Emberiza calandra	Strillozzo
+Crex crex	Re di quaglie
+Carduelis corsicana	Venturone corso
+Sitta whiteheadi	Picchio muratore corso
+Calonectris borealis	Berta maggiore atlantica
+Cursorius cursor	Corrione biondo
+Pernis ptilorhynchus	Falco pecchiaiolo orientale
+Galerida cristata	Cappellaccia
+Lophophanes cristatus	Cincia dal ciuffo
+Emberiza caesia	Ortolano grigio
+Pterocles coronatus	Grandule coronata
+Calidris ferruginea	Piovanello comune
+Otus cyprius	Otus cyprius
+Curruca melanothorax	Occhiocotto di Cipro
+Oenanthe cypriaca	Monachella di Cipro
+Pelecanus crispus	Pellicano riccio
+Melierax metabates	Astore cantante scuro
+Curruca undata	Magnanina comune
+Passer moabiticus	Passero del Mar Morto
+Anthropoides virgo	Damigella della Numidia
+Rhodospiza obsoleta	Trombettiere di Lichtenstein
+Ammomanes deserti	Allodola del deserto
+Passer simplex	Passero del deserto
+Oenanthe deserti	Monachella del deserto
+Pternistis bicalcaratus	Francolino bisperonato
+Calidris alpina	Piovanello pancianera
+Prunella modularis	Passera scopaiola
+Eremalauda dunni	Allodola di Dunn
+Chersophilus duponti	Allodola di Dupont
+Turdus eunomus	Cesena fosca
+Phylloscopus fuscatus	Luì scuro
+Phylloscopus orientalis	Luì bianco orientale
+Curruca crassirostris	Bigia grossa orientale
+Oenanthe melanoleuca	Monachella orientale
+Aquila heliaca	Aquila imperiale
+Iduna pallida	Canapino pallido orientale
+Sitta tephronota	Picchio muratore di roccia orientale
+Curruca cantillans	Sterpazzolina
+Motacilla tschutschensis	Cutrettola del Pacifico
+Alopochen aegyptiaca	Oca egiziana
+Caprimulgus aegyptius	Succiacapre isabellino
+Neophron percnopterus	Capovaccaio
+Falco eleonorae	Falco della Regina
+Sylvia atricapilla	Capinera
+Cyanistes caeruleus	Cinciarella
+Pyrrhula pyrrhula	Ciuffolotto
+Streptopelia decaocto	Tortora dal collare
+Fulica atra	Folaga
+Ptyonoprogne rupestris	Rondine montana
+Numenius arquata	Chiurlo maggiore
+Charadrius morinellus	Piviere tortolino
+Bubo bubo	Gufo reale
+Oriolus oriolus	Rigogolo
+Falco subbuteo	Lodolaio
+Upupa epops	Upupa
+Garrulus glandarius	Ghiandaia
+Pica pica	Gazza
+Sitta europaea	Picchio muratore
+Haematopus ostralegus	Beccaccia di mare
+Remiz pendulinus	Pendolino
+Glaucidium passerinum	Civetta nana
+Otus scops	Assiolo
+Spinus spinus	Lucherino
+Alauda arvensis	Allodola
+Accipiter nisus	Sparviere
+Platalea leucorodia	Spatola
+Burhinus oedicnemus	Occhione
+Anas crecca	Alzavola
+Picoides tridactylus	Picchio tridattilo
+Passer montanus	Passera mattugia
+Certhia familiaris	Rampichino alpestre
+Numenius phaeopus	Chiurlo piccolo
+Mareca penelope	Fischione
+Scolopax rusticola	Beccaccia
+Troglodytes troglodytes	Scricciolo
+Jynx torquilla	Torcicollo
+Merops apiaster	Gruccione
+Pluvialis apricaria	Piviere dorato
+Carduelis carduelis	Cardellino
+Picus viridis	Picchio verde
+Chloris chloris	Verdone
+Larus argentatus	Gabbiano reale nordico
+Pernis apivorus	Falco pecchiaiolo
+Caprimulgus europaeus	Succiacapre
+Ficedula hypoleuca	Balia nera
+Erithacus rubecula	Pettirosso
+Coracias garrulus	Ghiandaia marina
+Serinus serinus	Verzellino
+Gulosus aristotelis	Marangone dal ciuffo
+Saxicola rubicola	Saltimpalo
+Hydrobates pelagicus	Uccello delle tempeste
+Streptopelia turtur	Tortora selvatica
+Turdus obscurus	Tordo oscuro
+Corvus rhipidurus	Corvo coda a ventaglio
+Pterodroma feae	Petrello di Fea
+Columba livia	Piccione selvatico
+Aythya nyroca	Moretta tabaccata
+Turdus pilaris	Cesena
+Oenanthe finschii	Monachella di Finsch
+Sterna forsteri	Sterna di Forster
+Leucophaeus pipixcan	Gabbiano di Franklin
+Argya fulva	Garrulo fulvo
+Mareca strepera	Canapiglia
+Sylvia borin	Beccafico
+Spatula querquedula	Marzaiola
+Larus hyperboreus	Gabbiano glauco
+Plegadis falcinellus	Mignattaio
+Regulus regulus	Regolo
+Aquila chrysaetos	Aquila reale
+Chrysolophus pictus	Fagiano dorato
+Prinia gracilis	Prinia gracile
+Catharus minimus	Tordo di Baird
+Botaurus stellaris	Tarabuso
+Larus marinus	Mugnaiaccio
+Otis tarda	Otarda
+Phalacrocorax carbo	Cormorano
+Podiceps cristatus	Svasso maggiore
+Ardea alba	Airone bianco maggiore
+Strix nebulosa	Allocco della Lapponia
+Lanius excubitor	Averla maggiore
+Acrocephalus arundinaceus	Cannareccione
+Carpodacus rubicilla	Ciuffolotto scarlatto del Caucaso
+Ardenna gravis	Berta dell'Atlantico
+Stercorarius skua	Stercorario maggiore
+Gallinago media	Croccolone
+Clamator glandarius	Cuculo dal ciuffo
+Dendrocopos major	Picchio rosso maggiore
+Parus major	Cinciallegra
+Pelecanus onocrotalus	Pellicano comune
+Phoenicopterus roseus	Fenicottero
+Alaemon alaudipes	Allodola beccocurvo
+Rostratula benghalensis	Beccaccia dorata
+Charadrius leschenaultii	Corriere di Leschenault
+Aythya marila	Moretta grigia
+Calandrella brachydactyla	Calandrella
+Clanga clanga	Aquila anatraia maggiore
+Anser albifrons	Oca lombardella
+Tringa melanoleuca	Totano zampegialle maggiore
+Tringa ochropus	Piro piro culbianco
+Phylloscopus nitidus	Luì nitido
+Phylloscopus trochiloides	Luì verdastro
+Ardea cinerea	Airone cenerino
+Hypocolius ampelinus	Ipocolio
+Perdix perdix	Starna
+Pluvialis squatarola	Pivieressa
+Motacilla cinerea	Ballerina gialla
+Picus canus	Picchio cenerino
+Emberiza buchanani	Zigolo collogrigio
+Anser anser	Oca selvatica
+Gyps fulvus	Grifone
+Gelochelidon nilotica	Sterna zampenere
+Falco rusticolus	Girfalco
+Histrionicus histrionicus	Moretta arlecchino
+Coccothraustes coccothraustes	Frosone
+Tetrastes bonasia	Francolino di monte
+Numida meleagris	Faraona
+Circus cyaneus	Albanella reale
+Catharus guttatus	Tordo di Pallas
+Corvus cornix	Cornacchia grigia
+Lophodytes cucullatus	Smergo dal cappuccio
+Oenanthe monacha	Monachella dal cappuccio
+Podiceps auritus	Svasso cornuto
+Eremophila alpestris	Allodola golagialla
+Chlamydotis undulata	Ubara africana
+Emberiza sahari	Zigolo delle case
+Corvus splendens	Cornacchia delle case
+Passer domesticus	Passera Europea
+Phylloscopus humei	Luì di Hume
+Phylloscopus ibericus	Luì piccolo iberico
+Lanius meridionalis	Averla meridionale
+Larus glaucoides	Gabbiano d'Islanda
+Hippolais icterina	Canapino maggiore
+Argya altirostris	Garrulo dell'Iraq
+Lanius isabellinus	Averla isabellina
+Oenanthe isabellina	Culbianco isabellino
+Passer italiae	Passera d'Italia
+Pagophila eburnea	Gabbiano eburneo
+Lymnocryptes minimus	Frullino
+Charadrius alexandrinus	Fratino
+Charadrius vociferus	Corriere vocifero
+Somateria spectabilis	Re degli edredoni
+Anarhynchus pecuarius	Corriere di Kittlitz
+Sitta krueperi	Picchio muratore di Krueper
+Oenanthe xanthoprymna	Monachella codirossa
+Chrysolophus amherstiae	Fagiano di Lady Amherst
+Locustella lanceolata	Locustella lanceolata
+Falco biarmicus	Lanario
+Calcarius lapponicus	Zigolo della Lapponia
+Torgos tracheliotos	Avvoltoio orecchiuto
+Streptopelia senegalensis	Tortora delle palme
+Leucophaeus atricilla	Gabbiano sghignazzante
+Columba junoniae	Colomba dei lauri
+Hydrobates leucorhous	Uccello delle tempeste codaforcuta
+Calidris minutilla	Gambecchio americano
+Larus fuscus	Zafferano
+Thalasseus bengalensis	Sterna di Rüppell
+Lanius minor	Averla cenerina
+Falco naumanni	Grillaio
+Aythya affinis	Moretta grigia minore
+Clanga pomarina	Aquila anatraia minore
+Dryobates minor	Picchio rosso minore
+Anser erythropus	Oca lombardella minore
+Curruca curruca	Bigiarella
+Tringa flavipes	Totano zampegialle minore
+Picus vaillantii	Picchio di Levaillant
+Tachyspiza brevipes	Sparviere levantino
+Pterocles lichtensteinii	Grandule di Lichtenstein
+Alle alle	Gazza marina minore
+Ixobrychus minutus	Tarabusino
+Emberiza pusilla	Zigolo minore
+Tetrax tetrax	Gallina prataiola
+Zapornia parva	Schiribilla
+Numenius minutus	Chiurlo nano
+Egretta garzetta	Garzetta
+Tachybaptus ruficollis	Tuffetto
+Hydrocoloeus minutus	Gabbianello
+Athene noctua	Civetta
+Charadrius dubius	Corriere piccolo
+Calidris minuta	Gambecchio comune
+Apus affinis	Rondone indiano
+Sternula albifrons	Fraticello
+Limnodromus scolopaceus	Limnodromo pettorossiccio
+Anthus similis	Calandro beccolungo
+Asio otus	Gufo comune
+Buteo rufinus	Poiana codabianca
+Clangula hyemalis	Moretta codona
+Stercorarius longicaudus	Labbo codalunga
+Aegithalos caudatus	Codibugnolo
+Calidris subminuta	Gambecchio minore
+Chlamydotis macqueenii	Ubara asiatica
+Regulus madeirensis	Fiorrancino di Madera
+Anas platyrhynchos	Germano reale
+Puffinus puffinus	Berta minore atlantica
+Marmaronetta angustirostris	Anatra marmorizzata
+Curruca sarda	Magnanina sarda
+Asio capensis	Gufo di palude africano
+Tringa stagnatilis	Albastrello
+Poecile palustris	Cincia bigia
+Acrocephalus palustris	Cannaiola verdognola
+Lanius nubicus	Averla mascherata
+Anthus pratensis	Pispola
+Ichthyaetus melanocephalus	Gabbiano corallino
+Alaudala rufescens	Calandrina
+Hippolais polyglotta	Canapino comune
+Curruca mystacea	Occhiocotto di Menetries
+Falco columbarius	Smeriglio
+Dendrocoptes medius	Picchio rosso mezzano
+Turdus viscivorus	Tordela
+Bucanetes mongolicus	Trombettiere mongolo
+Circus pygargus	Albanella minore
+Phylloscopus sindianus	Luì piccolo orientale
+Oenanthe lugens	Monachella lamentosa
+Phoenicurus moussieri	Codirosso algerino
+Acrocephalus melanopogon	Forapaglie castagnolo
+Cygnus olor	Cigno reale
+Oena capensis	Tortora maschera di ferro
+Turdus naumanni	Cesena di Naumann
+Hedydipna metallica	Nettarinia metallica
+Geronticus eremita	Ibis eremita
+Fulmarus glacialis	Fulmaro
+Morus bassanus	Sula
+Accipiter gentilis	Astore
+Circus hudsonius	Albanella americana
+Surnia ulula	Ulula
+Vanellus vanellus	Pavoncella
+Anas acuta	Codone
+Spatula clypeata	Mestolone
+Oenanthe oenanthe	Culbianco
+Caprimulgus nubicus	Succiacapre della Nubia
+Anthus hodgsoni	Prispolone indiano
+Hippolais olivetorum	Canapino levantino
+Cuculus optatus	Cuculo orientale
+Alauda gulgula	Allodola orientale
+Streptopelia orientalis	Tortora orientale
+Emberiza hortulana	Ortolano
+Pandion haliaetus	Falco pescatore
+Pluvialis fulva	Piviere orientale
+Acrocephalus agricola	Cannaiola di Jerdon
+Carpospiza brachydactyla	Passera lagia chiara
+Cinnyris osea	Nettarinia della Palestina
+Helopsaltes certhiola	Locustella di Pallas
+Ichthyaetus ichthyaetus	Gabbiano di Pallas
+Phylloscopus proregulus	Luì di Pallas
+Emberiza pallasi	Migliarino di Pallas
+Circus macrourus	Albanella pallida
+Otus brucei	Assiolo di Bruce
+Apus pallidus	Rondone pallido
+Stercorarius parasiticus	Labbo
+Loxia pytyopsittacus	Crociere delle pinete
+Anthus gustavi	Pispola della Pechora
+Calidris melanotos	Piovanello pettorale
+Falco peregrinus	Falco pellegrino
+Bubo ascalaphus	Gufo reale del deserto
+Recurvirostra avosetta	Avocetta
+Ceryle rudis	Martin pescatore bianco e nero
+Oenanthe pleschanka	Monachella dorsonero
+Podilymbus podiceps	Podilimbo
+Pterocles alchata	Grandule
+Gallinago stenura	Beccaccino stenuro
+Emberiza leucocephalos	Zigolo golarossa
+Pinicola enucleator	Ciuffolotto delle pinete
+Anser brachyrhynchus	Oca zamperosee
+Apus unicolor	Rondone unicolore
+Stercorarius pomarinus	Stercorario mezzano
+Ardea purpurea	Airone rosso
+Calidris maritima	Piovanello violetto
+Microcarbo pygmaeus	Marangone minore
+Prunella ocularis	Passera scopaiola di Radde
+Phylloscopus schwarzi	Luì di Radde
+Alca torda	Gazza marina
+Loxia curvirostra	Crociere
+Milvus milvus	Nibbio reale
+Calidris canutus	Piovanello maggiore
+Phalaropus fulicarius	Falaropo beccolargo
+Lanius collurio	Averla piccola
+Pyrrhocorax pyrrhocorax	Gracchio corallino
+Ficedula parva	Pigliamosche pettirosso
+Branta ruficollis	Oca collorosso
+Mergus serrator	Smergo minore
+Netta rufina	Fistione turco
+Tarsiger cyanurus	Codazzurro
+Falco vespertinus	Falco cuculo
+Serinus pusillus	Verzellino fronterossa
+Emberiza bruniceps	Zigolo testaranciata
+Fulica cristata	Folaga crestata
+Alectoris rufa	Pernice rossa
+Podiceps grisegena	Svasso collorosso
+Caprimulgus ruficollis	Succiacapre collorosso
+Phalaropus lobatus	Falaropo beccosottile
+Calidris ruficollis	Gambecchio collorosso
+Cecropis daurica	Rondine rossiccia
+Oenanthe moesta	Monachella testagrigia
+Lanius phoenicuroides	Averla codirossa
+Oenanthe chrysopygia	Monachella codirossa orientale
+Gavia stellata	Strolaga minore
+Anthus cervinus	Pispola golarossa
+Turdus ruficollis	Tordo golarossa
+Vanellus indicus	Pavoncella indiana
+Aythya americana	Moriglione americano
+Turdus iliacus	Tordo sassello
+Anthus richardi	Calandro maggiore
+Turdus torquatus	Merlo dal collare
+Larus delawarensis	Gavina americana
+Aythya collaris	Moretta dal collare
+Locustella fluviatilis	Locustella fluviatile
+Emberiza cia	Zigolo muciatto
+Ptyonoprogne fuligula	Rondine montana rupicola
+Alectoris graeca	Coturnice
+Columba livia	Piccione selvatico
+Anthus petrosus	Spioncello marino
+Lagopus muta	Pernice bianca
+Petronia petronia	Passera lagia
+Corvus frugilegus	Corvo comune
+Sterna dougallii	Sterna di Dougall
+Rhodostethia rosea	Gabbiano di Ross
+Pastor roseus	Storno roseo
+Buteo lagopus	Poiana calzata
+Thalasseus maximus	Sterna reale
+Oxyura jamaicensis	Gobbo della Giamaica
+Tadorna ferruginea	Casarca
+Arenaria interpres	Voltapietre
+Calidris pugnax	Combattente
+Cercotrichas galactotes	Usignolo d'Africa
+Gyps rueppelli	Grifone di Rüppell
+Curruca ruppeli	Bigia di Ruppell
+Emberiza rustica	Zigolo boschereccio
+Xema sabini	Gabbiano di Sabine
+Falco cherrug	Sacro
+Riparia riparia	Topino
+Ammoperdix heyi	Pernice delle sabbie
+Calidris alba	Piovanello tridattilo
+Thalasseus sandvicensis	Beccapesci
+Curruca melanocephala	Occhiocotto
+Locustella luscinioides	Salciaiola
+Acrocephalus schoenobaenus	Forapaglie comune
+Ammoperdix griseogularis	Pernice golagrigia
+Ficedula semitorquata	Balia caucasica
+Charadrius semipalmatus	Corriere semipalmato
+Calidris pusilla	Gambecchio semipalmato
+Centropus senegalensis	Cuculo fagiano del Senegal
+Burhinus senegalensis	Occhione del Senegal
+Calidris acuminata	Piovanello siberiano
+Limnodromus griseus	Limnodromo grigio
+Asio flammeus	Gufo di palude
+Circaetus gallicus	Biancone
+Certhia brachydactyla	Rampichino comune
+Prunella montanella	Passera scopaiola asiatica
+Leucogeranus leucogeranus	Gru siberiana
+Perisoreus infaustus	Ghiandaia siberiana
+Calliope calliope	Calliope
+Charadrius mongolus	Corriere mongolo
+Saxicola maurus	Saltimpalo siberiano
+Geokichla sibirica	Tordo siberiano
+Poecile weigoldicus	Poecile weigoldicus
+Carpodacus synoicus	Ciuffolotto scarlatto del Sinai
+Chroicocephalus genei	Gabbiano roseo
+Mergellus albellus	Pesciaiola
+Plectrophenax nivalis	Zigolo delle nevi
+Anser caerulescens	Oca delle nevi
+Bubo scandiacus	Gufo delle nevi
+Vanellus gregarius	Pavoncella gregaria
+Tringa solitaria	Piro piro solitario
+Poecile lugubris	Cincia dalmatina
+Turdus philomelos	Tordo bottaccio
+Falco concolor	Falco unicolore
+Ichthyaetus hemprichii	Gabbiano dal collare
+Ardenna grisea	Berta grigia
+Onychoprion fuscatus	Sterna scura
+Porzana carolina	Voltolino della Carolina
+Aquila adalberti	Aquila imperiale iberica
+Passer hispaniolensis	Passera sarda
+Curruca conspicillata	Sterpazzola della Sardegna
+Sturnus unicolor	Storno nero
+Porzana porzana	Voltolino
+Muscicapa striata	Pigliamosche
+Nucifraga caryocatactes	Nocciolaia
+Tringa erythropus	Totano moro
+Pterocles senegallus	Grandule del Senegal
+Actitis macularius	Piro piro macchiato
+Vanellus spinosus	Pavoncella armata
+Ardeola ralloides	Sgarza ciuffetto
+Polysticta stelleri	Edredone di Steller
+Aquila nipalensis	Aquila delle steppe
+Calidris himantopus	Piro piro zampelunghe
+Columba oenas	Colombella
+Scotocerca inquieta	Codascura inquieto
+Butorides striata	Airone striato
+Emberiza striolata	Zigolo striolato
+Melanitta perspicillata	Orco marino dagli occhiali
+Catharus ustulatus	Tordo di Swainson
+Hydrobates monorhis	Uccello delle tempeste di Swinhoe
+Iduna rama	Canapino di Sykes
+Serinus syriacus	Verzellino siriano
+Dendrocopos syriacus	Picchio rosso di Siria
+Anser fabalis	Oca granaiola della taiga
+Ficedula albicilla	Pigliamosche della taiga
+Aquila rapax	Aquila rapace
+Strix aluco	Allocco
+Anthus campestris	Calandro
+Eremophila bilopha	Allodola di Temminck
+Calidris temminckii	Gambecchio nano
+Fringilla teydea	Fringuello blu delle Canarie
+Xenus cinereus	Piro piro del Terek
+Galerida theklae	Cappellaccia di Thekla
+Ramphocoris clotbey	Allodola beccoforte
+Uria lomvia	Uria di Brunnich
+Arundinax aedon	Canapino beccoforte
+Luscinia luscinia	Usignolo maggiore
+Anarhynchus atrifrons	Corriere tibetano
+Anthus trivialis	Prispolone
+Onychognathus tristramii	Storno di Tristram
+Curruca deserticola	Magnanina di Tristram
+Columba trocaz	Colomba di Madera
+Bucanetes githagineus	Trombettiere
+Aythya fuligula	Moretta
+Anser serrirostris	Oca granaiola della tundra
+Cygnus columbianus	Cigno minore
+Alaudala heinei	Alaudala heinei
+Linaria flavirostris	Fanello nordico
+Loxia leucoptera	Crociere fasciato
+Phylloscopus plumbeitarsus	Luì verdastro barrato
+?
+Hippolais languida	Canapino di Upcher
+Bartramia longicauda	Piro piro codalunga
+Strix uralensis	Allocco degli Urali
+Catharus fuscescens	Tordo usignolo bruno
+Melanitta fusca	Orco marino
+Aquila verreauxii	Aquila di Verreaux
+Tichodroma muraria	Picchio muraiolo
+Anthus spinoletta	Spioncello
+Rallus aquaticus	Porciglione
+Phylloscopus bonelli	Luì bianco
+Curruca hortensis	Bigia grossa
+Oenanthe hispanica	Monachella
+Tetrao urogallus	Gallo cedrone
+Corvus monedula	Taccola
+Circus aeruginosus	Falco di palude
+Iduna opaca	Canapino pallido occidentale
+Egretta gularis	Airone schistaceo
+Sitta neumayer	Picchio muratore di roccia
+Calidris mauri	Gambecchio dell’Alaska
+Curruca iberiae	Curruca iberiae
+Porphyrio porphyrio	Pollo sultano
+Motacilla flava	Cutrettola
+Saxicola rubetra	Stiaccino
+Chlidonias hybrida	Mignattino piombato
+Ciconia ciconia	Cicogna bianca
+Motacilla alba	Ballerina bianca
+Dendrocopos leucotos	Picchio dorsobianco
+Sterna repressa	Sterna guancebiache
+Oenanthe leucopyga	Monachella nera testabianca
+Pycnonotus leucotis	Bulbul orecchie bianche
+Ichthyaetus leucophthalmus	Gabbiano occhibianchi
+Pelagodroma marina	Uccello delle tempeste facciabianca
+Oxyura leucocephala	Gobbo rugginoso
+Calidris fuscicollis	Gambecchio di Bonaparte
+Apus caffer	Rondone cafro
+Pycnonotus xanthopygos	Bulbul dagli occhiali bianchi
+Haliaeetus albicilla	Aquila di mare
+Vanellus leucurus	Pavoncella codabianca
+Cinclus cinclus	Merlo acquaiolo
+Halcyon smyrnensis	Martin pescatore di Smirne
+Irania gutturalis	Pettirosso golabianca
+Alauda leucoptera	Calandra siberiana
+Phoenicurus erythrogastrus	Codirosso di Guldenstadt
+Melanitta deglandi	Orco marino del Pacifico
+Montifringilla nivalis	Fringuello alpino
+Chlidonias leucopterus	Mignattino alibianche
+Zoothera aurea	Tordo dorato
+Cygnus cygnus	Cigno selvatico
+Lagopus lagopus	Pernice bianca nordica
+Poecile montanus	Cincia alpestre
+Phylloscopus trochilus	Luì grosso
+Phalaropus tricolor	Falaropo di Wilson
+Oceanites oceanicus	Uccello delle tempeste di Wilson
+Tringa glareola	Piro piro boschereccio
+Phylloscopus sibilatrix	Luì verde
+Lanius senator	Averla capirossa
+Lullula arborea	Tottavilla
+Puffinus yelkouan	Berta minore
+Coccyzus americanus	Cuculo americano
+Gavia adamsii	Strolaga beccogiallo
+Emberiza aureola	Zigolo dal collare
+Emberiza chrysophrys	Zigolo dai sopraccigli gialli
+Phylloscopus inornatus	Luì forestiero
+Larus michahellis	Gabbiano reale
+Gymnoris xanthocollis	Passera lagia golagialla
+Emberiza citrinella	Zigolo giallo
+Pterodroma madeira	Petrello di Madera
+Cisticola juncidis	Beccamoschino

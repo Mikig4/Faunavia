@@ -51,6 +51,7 @@ internal fun CameraControls(
     failure: String?, note: String?, needsFolder: Boolean,
     optic: ScopeOptic, readiness: ScopeReadiness, compensation: Int, onOptic: (ScopeOptic) -> Unit, onCompensation: (Int) -> Unit,
     eyeWait: EyeWait?, movements: Boolean, onMovements: () -> Unit,
+    identification: IdentificationSettings, bird: BirdView?,
     eyePriority: Boolean, onEyePriority: () -> Unit, animals: Boolean, onAnimals: () -> Unit,
     focus: ScopeFocus, onFocus: () -> Unit, mode: PhotoMode, merging: Boolean,
     onMode: () -> Unit, position: ObserverPosition,
@@ -77,6 +78,10 @@ internal fun CameraControls(
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().padding(8.dp)) {
         val landscape = maxWidth > maxHeight
         CameraClose(onClose, Modifier.align(Alignment.TopStart))
+        if (animals && identification.species && ready) {
+            BirdIndicator(bird, identification, position, shutter == ShutterState.READY,
+                Modifier.align(Alignment.TopCenter).padding(top = 52.dp, start = 4.dp, end = 4.dp))
+        }
         Row(Modifier.align(Alignment.TopCenter).padding(horizontal = 54.dp)
             .horizontalScroll(rememberScrollState()).background(cameraScrim, CircleShape),
             verticalAlignment = Alignment.CenterVertically) {
@@ -137,7 +142,7 @@ internal fun CameraControls(
             LensStrip(choices, selected, adjustable, onLens)
         }
         OpticMenu(optic, selected.lens, compensation, adjustable && ready, eyePriority, onEyePriority, animals, onAnimals, movements, onMovements,
-            onOptic, onCompensation,
+            identification, onOptic, onCompensation,
             Modifier.align(if (landscape) Alignment.CenterStart else Alignment.BottomStart)
                 .widthIn(max = if (landscape) 104.dp else ((maxWidth - shutterSize) / 2 - 4.dp).coerceAtLeast(0.dp)))
         val enabled = ready && !needsFolder && failure == null && shutter != ShutterState.CAPTURING
@@ -167,7 +172,7 @@ internal fun CameraControls(
 @Composable
 private fun OpticMenu(optic: ScopeOptic, lens: DigiscopingLens, steps: Int, enabled: Boolean,
     eyePriority: Boolean, onEyePriority: () -> Unit, animals: Boolean, onAnimals: () -> Unit,
-    movements: Boolean, onMovements: () -> Unit,
+    movements: Boolean, onMovements: () -> Unit, identification: IdentificationSettings,
     onOptic: (ScopeOptic) -> Unit, onCompensation: (Int) -> Unit, modifier: Modifier) {
     var open by remember { mutableStateOf(false) }
     val range = lens.compensation
@@ -208,7 +213,7 @@ private fun OpticMenu(optic: ScopeOptic, lens: DigiscopingLens, steps: Int, enab
                 text = {
                     Column {
                         Text("Segnala movimenti")
-                        Text("Cerchio ambra · anche foglie", style = MaterialTheme.typography.bodySmall)
+                        Text("Cerchio ambra · memoria di 2,5 s", style = MaterialTheme.typography.bodySmall)
                     }
                 },
                 trailingIcon = { androidx.compose.material3.Switch(checked = movements, onCheckedChange = null) },
@@ -226,6 +231,7 @@ private fun OpticMenu(optic: ScopeOptic, lens: DigiscopingLens, steps: Int, enab
                 onClick = onAnimals,
                 modifier = Modifier.semantics { selected = animals }.testTag("digiscoping-animals"),
             )
+            if (animals) IdentificationOptions(identification, close = { open = false })
             if (adjustable) {
                 Text("Luminosità · $light", Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.labelLarge)
                 Row(Modifier.padding(horizontal = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {

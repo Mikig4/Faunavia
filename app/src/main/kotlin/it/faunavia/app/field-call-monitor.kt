@@ -64,10 +64,11 @@ internal class CallHistory {
 }
 
 // One model at a time even when the dialog is rapidly closed and reopened.
-private val callDispatcher = Dispatchers.Default.limitedParallelism(1)
+internal val callDispatcher = Dispatchers.Default.limitedParallelism(1)
 
 @Composable
-internal fun FieldCallMonitor(buffer: CallBuffer, input: CallInput?) {
+internal fun FieldCallMonitor(buffer: CallBuffer, input: CallInput?, onCalls: (List<RecentCall>) -> Unit) {
+    val publish by rememberUpdatedState(onCalls)
     val context = LocalContext.current.applicationContext
     val view = LocalView.current
     var vibrate by rememberSaveable { mutableStateOf(false) }
@@ -85,6 +86,7 @@ internal fun FieldCallMonitor(buffer: CallBuffer, input: CallInput?) {
                         val window = buffer.latest(FieldCallClassifier.SAMPLES, end)
                         if (window == null) { delay(180); continue }
                         end = window.end
+                        val capturedAt = window.endMs ?: SystemClock.elapsedRealtime()
                         val guesses = classifier.classify(window.pcm)
                         val result = history.update(end, guesses)
                         val scan = sweep
@@ -92,6 +94,7 @@ internal fun FieldCallMonitor(buffer: CallBuffer, input: CallInput?) {
                         ensureActive()
                         withContext(Dispatchers.Main) {
                             hints = result
+                            publish(timedCalls(result, capturedAt))
                             message = "Nessun richiamo riconosciuto"
                             if (scan != null && scan === sweep)
                                 scan.listen(end, window.endMs, contrast, SystemClock.elapsedRealtime())

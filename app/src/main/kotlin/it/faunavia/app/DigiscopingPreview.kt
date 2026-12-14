@@ -39,6 +39,7 @@ internal class DigiscopingPreview(
     private val onEvent: (CameraEvent) -> Unit,
     private val onShutter: (ShutterState, EyeWait?) -> Unit,
     private val onNotice: (String) -> Unit,
+    private val onBird: (BirdView?) -> Unit = {},
 ) : FrameLayout(context), TextureView.SurfaceTextureListener, SensorEventListener {
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
     private val lens = choice.lens
@@ -74,7 +75,12 @@ internal class DigiscopingPreview(
     private var scanning = false
     private var eyeUnavailable = false
     private var movement: MovementCue? = null
-    private var hint: FramePoint? = null
+    private var hint: MovementHint? = null
+    private var detailed = true
+    private var classifier: SpeciesWorker? = null
+    private val identity = BirdTrack()
+    private var lastAnimalAt = -1L
+    private val expireBird = Runnable { clearIdentity() }
     private var armedTarget: Long? = null
     private var metered = frameCenter
     private val motion = ShutterMotion()
@@ -241,7 +247,7 @@ internal class DigiscopingPreview(
         val showHints = manual == null && eyePoint == null && gate.state == ShutterState.READY
         val outline = animal?.takeIf { showHints }
         val cue = hint?.takeIf { showHints }
-        val target = eyePoint ?: manual ?: outline?.point ?: cue ?: detail?.point ?: return
+        val target = eyePoint ?: manual ?: outline?.point ?: cue?.point ?: detail?.point ?: return
         val (x, y) = markerPosition(target)
         val r = if (manual != null && eyePoint == null) markerRadius else markerRadius * .60f
         canvas.withTranslation(viewport.left.toFloat(), viewport.top.toFloat()) {
@@ -266,9 +272,11 @@ internal class DigiscopingPreview(
                 return@withTranslation
             }
             if (cue != null) {
-                marker.color = Color.rgb(255, 195, 76)
+                val now = SystemClock.uptimeMillis()
+                marker.color = Color.argb((255 * cue.alpha(now)).roundToInt(), 255, 195, 76)
                 marker.strokeWidth = resources.displayMetrics.density * 2f
-                for (i in 0..3) drawArc(x - r, y - r, x + r, y + r, i * 90f + 24f, 42f, false, marker)
+                val sweep = if (cue.fresh(now)) 42f else 20f
+                for (i in 0..3) drawArc(x - r, y - r, x + r, y + r, i * 90f + 45f - sweep / 2, sweep, false, marker)
                 return@withTranslation
             }
             if (manual == null || eyePoint != null) {
@@ -292,8 +300,70 @@ internal class DigiscopingPreview(
         }
     }
 
+    fun setIdentification(highResolution: Boolean, enabled: Boolean) {
+        if (disposed) return
+        if (detailed != highResolution) {
+            detailed = highResolution
+            renderer?.requestTile = null
+            scout?.let { DigiscopingCamera.worker.post { it.reset() } }
+            clearIdentity()
+        }
+        if (enabled == (classifier != null)) return
+        clearIdentity()
+        classifier?.close()
+        classifier = null
+        if (enabled) {
+            val assets = context.applicationContext.assets
+            lateinit var worker: SpeciesWorker
+            worker = SpeciesWorker(create = { OnDeviceSpecies(assets) }, unavailable = {
+                main.post {
+                    if (!disposed && classifier === worker) {
+                        clearIdentity()
+                        onNotice("Specie non disponibili. Restano le sagome.")
+                    }
+                }
+            })
+            classifier = worker
+        }
+    }
+
+    private fun clearIdentity() {
+        lastAnimalAt = -1
+        removeCallbacks(expireBird)
+        classifier?.reset()
+        if (identity.view != null) {
+            identity.reset()
+            onBird(null)
+        }
+    }
+
+    private fun identify(animalNow: AnimalHint?, crop: AnimalCrop?, at: Long) {
+        val worker = classifier ?: return
+        if (animalNow?.bird != true) {
+            if (lastAnimalAt >= 0L) clearIdentity()
+            return
+        }
+        if (identity.view?.let { !sameBird(it.reading.hint, animalNow) } == true) clearIdentity()
+        lastAnimalAt = at
+        if (crop == null || !sameBird(crop.hint, animalNow)) return
+        worker.offer(crop) { reading ->
+            main.post {
+                val now = SystemClock.uptimeMillis()
+                if (!disposed && classifier === worker && gate.state == ShutterState.READY &&
+                    now - lastAnimalAt in 0..160 && selectedPoint() == null &&
+                    identity.accept(reading, animal, now)) {
+                    onBird(identity.view)
+                    removeCallbacks(expireBird)
+                    postDelayed(expireBird, 3000)
+                }
+            }
+        }
+    }
+
     fun setAnimalHints(enabled: Boolean) {
         if (disposed || enabled == (scout != null)) return
+        clearIdentity()
+        renderer?.requestTile = null
         scout?.close()
         scout = null
         animal = null
@@ -528,7 +598,8 @@ internal class DigiscopingPreview(
         fun turning() = SystemClock.elapsedRealtimeNanos() - gyroAt in 0..150_000_000L && hypot(gyroX, gyroY) > .12f
         fun applyMotion(
             delta: ImageShift?, match: ImageShift?, field: FramePoint?, reading: DigiscopingAutoTarget.Reading?,
-            quality: Float = Float.NaN, cue: FramePoint? = null, candidate: AnimalHint? = null,
+            quality: Float = Float.NaN, cue: MovementHint? = null, candidate: AnimalHint? = null,
+            crop: AnimalCrop? = null,
         ) {
             if (active !== camera || disposed) return
             processing = false
@@ -613,7 +684,8 @@ internal class DigiscopingPreview(
             visibleEye = reading?.takeIf { valid && it.eye && it.point != null }
             pipeline?.eyeHint = visibleEye?.point
             hint = cue?.takeIf { valid && movement === cues && visibleEye == null }
-            animal = candidate?.takeIf { valid && scout === animals && visibleEye == null }
+            animal = candidate?.takeIf { valid && scout === animals && gate.state == ShutterState.READY }
+            identify(animal, crop, arrival)
             // Global motion belongs to the two consecutive GL samples, even if the worker skipped one.
             val scene = delta?.takeIf { valid && measurement != null && measurement.dt in 1..120 }
             // Compare speeds even when GL rendered more frames than the subject tracker processed.
@@ -634,7 +706,7 @@ internal class DigiscopingPreview(
                 }
             }
             if (eyeGate.wait == EyeWait.LOST) active.resetEyeFocus()
-            if (previousAnimal != animal || previousCue != hint || previousEye?.point != visibleEye?.point || wasSharp != eyeGate.sharp) invalidate()
+            if (previousAnimal != animal || hint != null || previousCue != null || previousEye?.point != visibleEye?.point || wasSharp != eyeGate.sharp) invalidate()
             if (gate.state == ShutterState.WAITING) {
                 val strict = eyeGate.wait != null
                 if (!strict && armedTarget == null && detail?.point != null) armedTarget = detail?.id
@@ -653,7 +725,9 @@ internal class DigiscopingPreview(
         if (measurement != null && selected == null && ((!automaticEnabled && eyeWorker == null) || pixels == null || turning())) {
             applyMotion(measurement.scene, null, measurement.eyepiece, null)
             if (automaticEnabled && eyeGate.pinned == null) automatic = DigiscopingAutoTarget()
-            if (animals != null && scanning) DigiscopingCamera.worker.post { animals.reset() }
+            if (scanning) DigiscopingCamera.worker.post { animals?.reset(); cues?.reset() }
+            pipeline.requestTile = null
+            pipeline.requestColor = false
             scanning = false
             return
         }
@@ -664,13 +738,15 @@ internal class DigiscopingPreview(
         val confirmId = eyeGate.pinned
         val allowRetarget = gate.state == ShutterState.READY || gate.state == ShutterState.TIMED_OUT ||
             (eyeGate.wait != null && confirmId == null)
-        val seekMovement = automaticEnabled && gate.state == ShutterState.READY && visibleEye == null
+        val seekMovement = automaticEnabled && gate.state == ShutterState.READY
+        val seekAnimals = visibleEye == null || classifier != null
+        val scanHigh = detailed
         scanning = seekMovement && !rotating
         processing = true
         DigiscopingCamera.worker.post {
             val search = seekMovement && !rotating
             val color = if (measurement == null) {
-                if (search && animals?.wantsColor(arrival) == true) pixels?.copyOf() else null
+                if (search && seekAnimals && animals?.wantsColor(arrival) == true) pixels?.copyOf() else null
             } else measurement.argb
             if (measurement == null && pixels != null) luminance(pixels)
             val match = if (selected != null && near != null && pixels != null) selected.locate(pixels, near) else null
@@ -689,14 +765,24 @@ internal class DigiscopingPreview(
             val quality = if (reading?.eye == true && point != null) measurement?.eyePatch?.score(point) else null
             val adjacent = continuous && (measurement == null || abs(dt - measurement.dt) <= 1)
             val cue = if (cues != null && search && pixels != null) {
-                cues.update(pixels, w, h, scene.takeIf { adjacent }, arrival)
+                cues.remember(pixels, w, h, scene.takeIf { adjacent }, arrival, degrees)
             } else { cues?.reset(); null }
-            val candidate = if (animals != null && search && pixels != null) {
-                val hit = animals.update(pixels, w, h, scene.takeIf { adjacent }, arrival, degrees, color)
+            var crop: AnimalCrop? = null
+            val candidate = if (animals != null && search && seekAnimals && pixels != null) {
+                val hit = animals.update(pixels, w, h, scene.takeIf { adjacent }, arrival, degrees, color,
+                    measurement?.tile?.takeIf { scanHigh })
+                crop = animals.takeCrop()
+                val priority = reading?.takeIf { it.eye }?.point ?: cue?.point
+                pipeline?.requestTile = if (scanHigh) animals.nextTile(arrival + 45, priority) else null
                 pipeline?.requestColor = animals.wantsColor(arrival + 45)
                 hit
-            } else { animals?.reset(); null }
-            main.post { applyMotion(scene, match, field, reading, quality ?: Float.NaN, cue, candidate) }
+            } else {
+                animals?.reset()
+                pipeline?.requestTile = null
+                pipeline?.requestColor = false
+                null
+            }
+            main.post { applyMotion(scene, match, field, reading, quality ?: Float.NaN, cue, candidate, crop) }
         }
     }
 
@@ -726,6 +812,9 @@ internal class DigiscopingPreview(
         val active = camera ?: return
         if (!fromVolume && (gate.state == ShutterState.CAPTURING || receipts.pending)) return
         val now = SystemClock.uptimeMillis()
+        clearIdentity()
+        renderer?.requestTile = null
+        renderer?.requestColor = false
         folder = destination
         mode = photoMode
         if (fromVolume) {
@@ -869,6 +958,8 @@ internal class DigiscopingPreview(
         eyeWorker = null
         scout?.close()
         scout = null
+        classifier?.close()
+        classifier = null
         releaseCamera()
     }
 

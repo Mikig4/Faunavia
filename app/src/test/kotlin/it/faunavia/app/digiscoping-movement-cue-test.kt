@@ -22,6 +22,77 @@ class DigiscopingMovementCueTest {
     private fun update(n: Int, frame: IntArray, shift: ImageShift? = zero) =
         cue.update(frame, width, height, shift, n * 33L)
 
+    private fun moving(x: Int, camera: Int = 0) = translated(camera).also { spot(it, x + camera) }
+    private fun remember(at: Long, x: Int, camera: Int = 0, shift: ImageShift? = zero, degrees: Int = 0) =
+        cue.remember(moving(x, camera), width, height, shift, at, degrees)
+
+    private fun headTurn(): MovementHint {
+        assertNull(remember(0, 60))
+        assertNull(remember(33, 62))
+        return requireNotNull(remember(66, 64))
+    }
+
+    @Test fun briefHeadTurnFadesAfterTheAnimalFreezesAndNeverRenewsItself() {
+        val hit = headTurn()
+        assertEquals(66L, hit.at)
+        assertTrue(hit.fresh(80))
+        assertFalse(hit.fresh(300))
+        assertEquals(1f, hit.alpha(80), 0f)
+        assertTrue(hit.alpha(1066) > hit.alpha(2066))
+        assertTrue(hit.alpha(2565) > 0)
+        assertEquals(0f, hit.alpha(2566), 0f)
+        for (t in 166L..2466L step 100) assertEquals(hit, remember(t, 64))
+        assertNull(remember(2566, 64))
+    }
+
+    @Test fun frozenLocationFollowsCameraJitterButNeverSurvivesPanOrRotation() {
+        val first = headTurn()
+        val shifted = requireNotNull(remember(99, 64, 2, ImageShift(2f, 0f)))
+        assertEquals(first.point.x + 2f / width, shifted.point.x, .00001f)
+        assertEquals(first.at, shifted.at)
+        assertNull(remember(132, 64, 4, ImageShift(2f, 0f)))
+        assertNull(remember(165, 64, 4))
+        cue.reset()
+        headTurn()
+        assertNull(remember(99, 64, degrees = 90))
+        assertNull(remember(132, 64, degrees = 90))
+    }
+
+    @Test fun oscillatingLeafCannotLeaveALingeringHintAndDifferentSitesRemainUsable() {
+        for (n in 0..18) assertNull(remember(40L * n, 60 + (n % 2) * 2))
+        assertNull(remember(760, 60))
+        for (n in 0..4) remember(800L + 40 * n, 95 + n * 2)
+        val next = requireNotNull(remember(1000, 103))
+        assertEquals(103f, next.point.x * width, 3f)
+    }
+
+    @Test fun unregisteredSamplesOnlyBridgeABriefStillViewAndNeverAuthorizeNewMotion() {
+        val hit = headTurn()
+        assertEquals(hit, remember(99, 64, shift = null))
+        assertEquals(hit, remember(132, 64))
+        assertNull(cue.remember(IntArray(texture.size) { 90 }, width, height, null, 165, 0))
+        cue.reset()
+        headTurn()
+        assertNull(remember(187, 64))
+        cue.reset()
+        headTurn()
+        assertNull(remember(99, 64, shift = ImageShift(Float.NaN, 0f)))
+    }
+
+    @Test fun exposureJumpDiffuseMotionAndExplicitResetRemoveTheOldSite() {
+        headTurn()
+        val brighter = moving(64).also { for (i in it.indices) it[i] += 18 }
+        assertNull(cue.remember(brighter, width, height, zero, 99, 0))
+        cue.reset()
+        headTurn()
+        val branches = moving(64).also { for (x in 32..112 step 20) spot(it, x, 70) }
+        assertNull(cue.remember(branches, width, height, zero, 99, 0))
+        cue.reset()
+        headTurn()
+        cue.reset()
+        assertNull(remember(99, 64))
+    }
+
     @Test fun requiresConsistentLocalMotionDespiteHandShakeAndReusedInput() {
         val buffer = IntArray(texture.size)
         var previous = 0

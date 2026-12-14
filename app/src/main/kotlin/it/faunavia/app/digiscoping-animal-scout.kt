@@ -7,6 +7,7 @@ import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.math.abs
+import kotlin.math.roundToInt
 
 /** Serial tracking callbacks own all history. Inference owns its model and publishes a single result. */
 internal class AnimalScout(
@@ -15,7 +16,10 @@ internal class AnimalScout(
     private val clock: () -> Long = SystemClock::uptimeMillis,
     private val background: () -> Unit = { Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND) },
 ) : AutoCloseable {
-    private data class Scan(val epoch: Long, val at: Long, val x: Float, val y: Float, val hint: AnimalHint?)
+    private data class Scan(
+        val epoch: Long, val at: Long, val x: Float, val y: Float, val hint: AnimalHint?,
+        val reference: ByteArray, val crop: AnimalCrop? = null, val boosted: Boolean = false,
+    )
 
     private val executor = Executors.newSingleThreadExecutor { Thread(it, "Faunavia-sagome") }
     private val closed = AtomicBoolean()
@@ -38,15 +42,38 @@ internal class AnimalScout(
     private var confirmed: Scan? = null
     private var requestedColor = false
     private var enhance = false
+    private val path = ScanPath()
+    private var settledFrom = 0L
+    private var pending: ScanRequest? = null
+    private var crop: AnimalCrop? = null
 
     /** May be queried by GL just before it unpacks the next thumbnail. */
     fun wantsColor(at: Long) = !closed.get() && !busy.get() && at >= next
+
+    /** Call on the tracking worker after update. Skipping this keeps the thumbnail-only mode. */
+    fun nextTile(at: Long, cue: FramePoint?): ScanRequest? {
+        if (last < 0 || last - settledFrom < 180 || !wantsColor(at)) return null
+        pending?.takeIf { last - it.at in 0..120 }?.let { return it }
+        val animal = candidate?.takeIf { last - it.at in 0..CONFIRM_MS }?.current()
+        val window = if (animal != null) {
+            // Include the complete subject, increasing detail for the species model on confirmation.
+            val size = maxOf(animal.width * width, animal.height * height) / maxOf(width, height)
+            ScanWindow.around(animal.point, (size * 2.1f).coerceIn(.18f, 1f), width, height)
+        } else path.next(width, height, cue)
+        return ScanRequest(window, last, next, motion = animal == null && path.served).also { pending = it }
+    }
+
+    /** At most one new, independently confirmed colour crop per inference. */
+    fun takeCrop(): AnimalCrop? = crop.also { crop = null }
 
     fun reset() {
         epoch++
         result.set(null)
         last = -1L
         prior = null
+        pending = null
+        crop = null
+        path.reset()
         x = 0f
         y = 0f
         requestedColor = false
@@ -58,8 +85,9 @@ internal class AnimalScout(
     /** Scene displacement is in tracking pixels. Positions in a Scan include the offset at submission. */
     fun update(
         luma: IntArray, width: Int, height: Int, scene: ImageShift?, at: Long, degrees: Int,
-        argb: IntArray? = null,
+        argb: IntArray? = null, tile: ScanTile? = null,
     ): AnimalHint? {
+        crop = null
         if (closed.get() || next == Long.MAX_VALUE) return null
         if (minOf(width, height) < 16 || luma.size < width.toLong() * height || at < 0 ||
             degrees % 90 != 0 || degrees !in 0..270) {
@@ -79,8 +107,16 @@ internal class AnimalScout(
             this.width = width
             this.height = height
             rotation = degrees
+            settledFrom = at
             last = at
             return null
+        }
+        // A steady view can tolerate sub-pixel jitter and an occasional skipped registration.
+        val moving = if (scene == null) changed > 5
+            else scene.x * scene.x + scene.y * scene.y > .000625f * dt * dt
+        if (moving) {
+            settledFrom = at
+            pending = null
         }
         last = at
         prior = scene
@@ -90,28 +126,60 @@ internal class AnimalScout(
         }
 
         val scan = result.getAndSet(null)
-        if (scan != null && scan.epoch == epoch && at - scan.at in 0..MAX_AGE_MS) {
+        if (scan != null && scan.epoch == epoch && at - scan.at in 0..MAX_AGE_MS &&
+            (at - scan.at <= 350 || scan.hint == null || scan.stillHere(luma))) {
             val old = candidate
             val previous = old?.current()
             val found = scan.current()
-            if (old != null && previous != null && found != null && scan.at - old.at in 1..2400 &&
-                previous.matches(found)) confirmed = scan
-            else if (found != null) confirmed = null
+            if (old != null && previous != null && found != null && scan.at - old.at in 1..CONFIRM_MS &&
+                (scan.at - old.at <= 2400 || old.stillHere(luma)) && previous.matches(found)) {
+                confirmed = scan
+                crop = scan.crop
+            } else if (found != null) confirmed = null
             candidate = scan.takeIf { found != null }
             // Alternate only after misses. The next confirmation must use the same preprocessing.
-            if (found == null) enhance = !enhance
+            enhance = if (found == null) !enhance else scan.boosted
         }
 
         if (wantsColor(at)) {
+            val high = tile?.takeIf { it.request === pending && at - it.request.at in 0..150 }
             val color = argb?.takeIf { it.size >= width * height }
             // GL may have missed the request. Allow one extra frame before falling back to luminance.
-            if (color == null && !requestedColor) requestedColor = true
+            if (high == null && color == null && !requestedColor) requestedColor = true
             else {
                 requestedColor = false
-                offer(color ?: luma, width, height, degrees, color != null, Scan(epoch, at, x, y, null))
+                pending = null
+                val scan = Scan(epoch, at, x, y, null, ByteArray(width * height) { luma[it].toByte() })
+                offer(color ?: luma, width, height, degrees, color != null, scan, high)
             }
         }
-        return confirmed?.takeIf { at - it.at in 0..1150 }?.current()
+        val shown = confirmed ?: return null
+        // A negative rescan ends the extra grace period, even on an identical background.
+        if (at - shown.at > 1150 && (candidate == null || at - shown.at > 2000 || !shown.stillHere(luma))) {
+            confirmed = null
+            return null
+        }
+        return shown.current()
+    }
+
+    /** Only extend a slow result on a continuous, stationary view with unchanged subject pixels. */
+    private fun Scan.stillHere(luma: IntArray): Boolean {
+        val box = hint ?: return false
+        if (at < settledFrom || current() == null) return false
+        val dx = ((this@AnimalScout.x - x) * width).roundToInt()
+        val dy = ((this@AnimalScout.y - y) * height).roundToInt()
+        var difference = 0
+        var changed = 0
+        for (i in 0 until 64) {
+            val col = ((box.point.x + (i % 8 - 3.5f) * box.width / 8) * width).toInt()
+            val row = ((box.point.y + (i / 8 - 3.5f) * box.height / 8) * height).toInt()
+            if (col !in 0 until width || row !in 0 until height ||
+                col + dx !in 0 until width || row + dy !in 0 until height) return false
+            val delta = abs((reference[row * width + col].toInt() and 255) - luma[(row + dy) * width + col + dx])
+            difference += delta
+            if (delta > 24) changed++
+        }
+        return changed <= 10 && difference <= 64 * 12
     }
 
     // A skipped frame can lose the shift estimate. Bridge it only when the scene still looks the same.
@@ -144,11 +212,14 @@ internal class AnimalScout(
         return w > 0 && h > 0 && w * h >= .35f * (width * height + other.width * other.height - w * h)
     }
 
-    private fun offer(pixels: IntArray, w: Int, h: Int, degrees: Int, color: Boolean, scan: Scan) {
+    private fun offer(
+        pixels: IntArray, width: Int, height: Int, degrees: Int, hasColor: Boolean, scan: Scan, tile: ScanTile?,
+    ) {
         if (!busy.compareAndSet(false, true)) return
         try {
-            val snapshot = pixels.copyOf(w * h)
-            val boost = enhance
+            val snapshot = if (tile == null) pixels.copyOf(width * height) else null
+            // A newly cued region has not failed detection yet. Preserve its natural colours first.
+            val boost = enhance && tile?.request?.motion != true
             executor.execute {
                 var started: Long? = null
                 try {
@@ -159,9 +230,17 @@ internal class AnimalScout(
                     }
                     if (!scan.fresh()) return@execute
                     started = clock()
-                    if (boost) contrast.apply(snapshot, w, h, color)
-                    val hint = engine.detect(snapshot, w, h, degrees, color)
-                    if (scan.fresh()) result.set(scan.copy(hint = hint))
+                    val w = tile?.geometry?.width ?: width
+                    val h = tile?.geometry?.height ?: height
+                    val color = tile != null || hasColor
+                    val original = tile?.argb() ?: requireNotNull(snapshot)
+                    val image = if (boost) original.copyOf().also { contrast.apply(it, w, h, color) } else original
+                    val local = engine.detect(image, w, h, degrees, color)
+                    if (!scan.fresh()) return@execute
+                    val hint = local?.let { tile?.geometry?.restore(it) ?: it }
+                    val region = if (color && local != null && hint != null)
+                        animalCrop(original, w, h, degrees, scan.at, local, hint) else null
+                    if (scan.fresh()) result.set(scan.copy(hint = hint, crop = region, boosted = boost))
                 } catch (_: Exception) {
                     disable()
                 } catch (_: LinkageError) {
@@ -198,6 +277,7 @@ internal class AnimalScout(
     }
 
     private companion object {
-        const val MAX_AGE_MS = 350L
+        const val MAX_AGE_MS = 850L
+        const val CONFIRM_MS = 3800L
     }
 }

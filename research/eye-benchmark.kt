@@ -53,6 +53,9 @@ class EyeBenchmark {
                 override fun close() = impl.close()
             }
         }, unavailable = { failed.incrementAndGet() })
+        val classifications = AtomicInteger()
+        val correct = AtomicInteger()
+        val species = SpeciesWorker(create = { OnDeviceSpecies(ctx.assets) }, unavailable = { failed.incrementAndGet() })
         val worker = BirdEyeWorker(create = {
             val impl = OnDeviceBirdEyes(ctx.assets)
             object : EyeDetector {
@@ -66,7 +69,7 @@ class EyeBenchmark {
         renderer.start()
         val camera = requireNotNull(input.poll(10, TimeUnit.SECONDS))
         try {
-            fun run(n: Int, enabled: Boolean, label: String) {
+            fun run(n: Int, enabled: Boolean, label: String, pan: Boolean = false) {
                 val tracker = DigiscopingAutoTarget()
                 renderer.eyeHint = null
                 val gate = EyeGate()
@@ -82,14 +85,23 @@ class EyeBenchmark {
                 val b0 = animalHits.get()
                 val ms0 = animalMs.get()
                 val c0 = boxes.get()
+                var tiles = 0
+                val sp0 = classifications.get()
+                val ok0 = correct.get()
+                species.reset()
+                renderer.requestTile = null
                 scout.reset()
                 renderer.requestColor = enabled
                 val t0 = SystemClock.elapsedRealtimeNanos()
                 var seen = 0
                 repeat(n) { i ->
                     val start = SystemClock.elapsedRealtimeNanos()
+                    if (pan) renderer.movingUntil = start + 500_000_000L
                     val canvas = camera.lockCanvas(null)
-                    canvas.drawBitmap(kingfisher, null, dest, null)
+                    if (pan) {
+                        val left = (i * 12) % 276
+                        canvas.drawBitmap(kingfisher, Rect(left, 0, left + w, h), dest, null)
+                    } else canvas.drawBitmap(kingfisher, null, dest, null)
                     camera.unlockCanvasAndPost(canvas)
                     while (true) {
                         val image = output.acquireLatestImage()
@@ -102,18 +114,31 @@ class EyeBenchmark {
                     }
                     val m = requireNotNull(renderer.latest)
                     val target = tracker.update(m.subjectLuma, m.width, m.height, frameCenter, m.scene,
-                        m.arrival, m.dt, m.dt in 1..120, false, if (enabled) worker else null)
+                        m.arrival, m.dt, m.dt in 1..120, pan, if (enabled) worker else null)
                     if (target?.eye == true) seen++
-                    if (enabled) {
-                        // Worst case for contention. The app suspends scanning after acquiring an eye.
-                        val hint = scout.update(requireNotNull(m.subjectLuma), m.width, m.height, m.scene,
-                            m.arrival, 0, m.argb)
-                        renderer.requestColor = scout.wantsColor(m.arrival + 45)
-                        if (hint != null) boxes.incrementAndGet()
+                    if (pan) check(m.tile == null && m.historyWeight == 0f)
+                    if (enabled && !pan) {
                         val eye = target?.takeIf { it.eye }
                         renderer.eyeHint = eye?.point
-                        if (eye == null) movement.update(requireNotNull(m.subjectLuma), m.width, m.height, m.scene, m.arrival)
-                        else movement.reset()
+                        val pixels = m.subjectLuma
+                        if (pixels == null) {
+                            movement.reset()
+                            scout.reset()
+                        } else {
+                            val cue = movement.remember(pixels, m.width, m.height, m.scene, m.arrival, 0)
+                            if (m.tile != null) tiles++
+                            val hint = scout.update(pixels, m.width, m.height, m.scene, m.arrival, 0, m.argb, m.tile)
+                            renderer.requestTile = scout.nextTile(m.arrival + 45, eye?.point ?: cue?.point)
+                            renderer.requestColor = scout.wantsColor(m.arrival + 45)
+                            if (hint != null) boxes.incrementAndGet()
+                            scout.takeCrop()?.let { region ->
+                                species.offer(region) { reading ->
+                                    classifications.incrementAndGet()
+                                    val best = identifyBird(BirdView(reading), emptyList(), FieldContext(), 0L).firstOrNull()
+                                    if (best?.guess?.scientific == "Alcedo atthis") correct.incrementAndGet()
+                                }
+                            }
+                        }
                         val q = eye?.point?.let { m.eyePatch?.score(it) } ?: Float.NaN
                         if (q.isFinite()) {
                             if (sampled == 0) {
@@ -145,16 +170,19 @@ class EyeBenchmark {
                 latencies.sort()
                 val stats = "fps=" + 1e9 * n / duration + " median=" + latencies[n/2] / 1e6 +
                     " p95=" + latencies[n*95/100] / 1e6 + " misses=" + latencies.count { it > 33_333_333 }
-                Log.i("FaunaviaEyeBench", "$label on=$enabled n=$n $stats passes=${passes.get()-p0} hits=${hits.get()-h0} eye=$seen clear=$clear sampled=$sampled q=${total / sampled} shutter=${shutter.state} animals=${animalPasses.get()-a0}/${animalHits.get()-b0} boxes=${boxes.get()-c0} animalMs=${animalMs.get()-ms0}")
+                Log.i("FaunaviaEyeBench", "$label on=$enabled n=$n $stats passes=${passes.get()-p0} hits=${hits.get()-h0} eye=$seen clear=$clear sampled=$sampled q=${total / sampled} shutter=${shutter.state} animals=${animalPasses.get()-a0}/${animalHits.get()-b0} boxes=${boxes.get()-c0} animalMs=${animalMs.get()-ms0} hd=$tiles species=${classifications.get()-sp0} correct=${correct.get()-ok0}")
             }
             run(120, true, "warmup")
             SystemClock.sleep(300)
             for ((i, enabled) in listOf(false, true, true, false).withIndex()) {
-                run(150, enabled, "trial$i")
+                run(240, enabled, "trial$i")
                 SystemClock.sleep(300)
             }
+            run(90, false, "pan0", true)
+            run(90, true, "pan1", true)
             check(failed.get() == 0 && hits.get() > 0 && animalPasses.get() > 0 && animalHits.get() > 0)
         } finally {
+            species.close()
             scout.close()
             worker.close()
             renderer.close { done.countDown() }

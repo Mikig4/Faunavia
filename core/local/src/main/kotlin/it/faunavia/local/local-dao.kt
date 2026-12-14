@@ -99,6 +99,16 @@ interface LocalDao {
     @Update fun updateObservation(row: ObservationRow): Int
     @Query("SELECT * FROM observations WHERE id = :id") fun observation(id: String): ObservationRow?
     @Query("SELECT * FROM observations ORDER BY observedEpochSecond, id") fun observations(): List<ObservationRow>
+
+    // A small projection keeps notes, photos and other private fields off the recognition path.
+    @Query("""
+        SELECT t.scientificName, o.latitude, o.longitude
+        FROM observations o JOIN taxa t ON t.id = o.taxonId
+        WHERE o.observedEpochSecond BETWEEN :since AND :now
+        AND o.latitude BETWEEN :south AND :north AND o.longitude IS NOT NULL
+        ORDER BY o.observedEpochSecond DESC, o.id LIMIT 2000
+    """)
+    fun fieldHistory(since: Long, now: Long, south: Double, north: Double): List<FieldRecord>
     @Query("SELECT * FROM observations WHERE observedEpochSecond >= :start AND observedEpochSecond < :end ORDER BY observedEpochSecond, id")
     fun observationsBetween(start: Long, end: Long): List<ObservationRow>
     @Query("DELETE FROM observations WHERE id = :id") fun deleteObservation(id: String)

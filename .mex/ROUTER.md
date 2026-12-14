@@ -36,7 +36,7 @@ edges:
     condition: when changing saved trips, outings, result snapshots, diary links or unidentified drafts
   - target: patterns/discover-naturalist-outings.md
     condition: when changing F17 outing discovery, public catalogue or saved proposal details
-last_updated: 2026-12-13
+last_updated: 2026-12-14
 ---
 
 # Session Bootstrap
@@ -46,6 +46,8 @@ If you haven't already read `AGENTS.md`, read it now — it contains the project
 Then read this file fully before doing anything else in this session.
 
 ## Current Project State
+
+- Build 43 (0.24.0-habitat) examines overlapping preview regions at rest and remembers localized movement for up to 2.5 seconds. Offline bird suggestions combine an animal crop with optional call, place, season, diary and habitat evidence. The viewfinder microphone starts off. Volume exposure behavior remains as in build 42. See [field test and references](../research/digiscoping-fuoco-e-luce.md) and [operating guide](../GUIDA-FASE-10.md).
 
 - [Build 42](../artifacts/Faunavia-wildlife-0.23.0-arm64-debug.apk) (0.23.0-wildlife) captures on volume key down. Eye priority may add one verified exposure in the next two seconds for single JPEG and RAW. Ascolta compares call contrast in three directions. Cerca animali marks repeated local detections of visible birds and selected mammals. See the [field guide](../GUIDA-FASE-10.md) and [measurements](../research/digiscoping-fuoco-e-luce.md). The realme still needs a field check for camera timing, input directionality and sustained performance. Unfiltered `verifyAll` passed 13 F0, 256 JVM and 205 Android tests with no Android skips. The ARM64 APK matches the build 41 signing certificate. Packaged model files and license text were verified against the manifest.
 - [Build 41](../artifacts/Faunavia-field-0.22.0-arm64-debug.apk) (0.22.0-field) gates volume on a sharp eye and a steady frame when priority is enabled. It adds compatible lens refinement, an amber motion cue and offline BirdNET call suggestions in Ascolta. See [field guide](../GUIDA-FASE-10.md), [camera benchmark](../research/digiscoping-fuoco-e-luce.md) and [audio evidence and licensing](../research/bird-audio/field-call-model.json). The reminder schedule test now waits for startup recovery. Unfiltered `verifyAll` passed 13 F0, 228 JVM and 201 Android tests. The ARM64 APK signature matches build 40. Confirm realme lens capabilities and performance in the field.

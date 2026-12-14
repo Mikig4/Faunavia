@@ -101,4 +101,75 @@ class FusionRendererTest {
             texture.recycle()
         }
     }
+
+    @Test fun requestedTileReadsNativeColoursAndLeavesEyeTextureAndLivePanIntact() {
+        val width = 640
+        val height = 480
+        val inputs = ArrayBlockingQueue<Surface>(1)
+        val done = CountDownLatch(1)
+        val reader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 3)
+        val renderer = FusionRenderer(reader.surface, Size(width, height), false, { inputs.offer(it) }, {})
+        renderer.eyeHint = FramePoint(.7f, .8f)
+        renderer.start()
+        var producer: Surface? = null
+        try {
+            val input = requireNotNull(inputs.poll(8, TimeUnit.SECONDS))
+            producer = input
+            val window = ScanWindow(FramePoint(.78f, .70f), .44f, .60f)
+            val zone = window.geometry(width, height)
+            val expected = Color.rgb(204, 22, 111)
+            val detail = Paint().apply { color = expected }
+            fun frame(scan: Boolean): FusionRenderer.Measurement {
+                val canvas = input.lockCanvas(null)
+                try {
+                    canvas.drawColor(Color.rgb(14, 81, 150))
+                    // An asymmetric one-pixel feature would disappear on the 144 px tracking grid.
+                    canvas.drawRect(431f, 372f, 432f, 373f, detail)
+                    if (scan) renderer.requestTile = ScanRequest(window, SystemClock.uptimeMillis(), 0)
+                } finally { input.unlockCanvasAndPost(canvas) }
+                val deadline = SystemClock.uptimeMillis() + 3000
+                while (SystemClock.uptimeMillis() < deadline) {
+                    reader.acquireLatestImage()?.use { return requireNotNull(renderer.latest) }
+                    SystemClock.sleep(2)
+                }
+                error("No live frame")
+            }
+
+            frame(false)
+            var measurement = frame(true)
+            if (measurement.tile == null) measurement = frame(true)
+            val tile = requireNotNull(measurement.tile)
+            assertEquals(zone, tile.geometry)
+            assertTrue(tile.geometry.width > measurement.width)
+            val pixels = tile.argb()
+            val index = (372 - zone.top) * zone.width + 431 - zone.left
+            // GL_LINEAR on the external texture can round a channel by one code value at a pixel centre.
+            // Compare channels independently so swapping colours or shifting one pixel still fails.
+            fun assertColour(original: Int, actual: Int) {
+                assertEquals(255, Color.alpha(actual))
+                for (shift in 0..16 step 8) {
+                    val channel = original ushr shift and 255
+                    val measured = actual ushr shift and 255
+                    assertEquals("channel at bit $shift", channel.toDouble(), measured.toDouble(), 1.0)
+                }
+            }
+            assertColour(expected, pixels[index])
+            assertColour(Color.rgb(14, 81, 150), pixels[index + 1])
+            val eye = requireNotNull(measurement.eyePatch)
+            val luminance = (77 * 204 + 150 * 22 + 29 * 111) shr 8
+            val observed = eye.luma[(372 - eye.top) * EyePatch.SIDE + 431 - eye.left]
+            assertEquals(luminance.toDouble(), observed.toDouble(), 1.0)
+            assertNull(frame(false).tile)
+            renderer.movingUntil = Long.MAX_VALUE
+            val pan = frame(true)
+            assertNull(pan.tile)
+            assertNull(pan.eyePatch)
+            assertEquals(0f, pan.historyWeight, 0f)
+        } finally {
+            producer?.release()
+            renderer.close { done.countDown() }
+            done.await(5, TimeUnit.SECONDS)
+            reader.close()
+        }
+    }
 }

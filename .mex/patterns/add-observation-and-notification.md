@@ -14,12 +14,14 @@ edges:
     condition: when implementing Room, Photo Picker, WorkManager, alarms, or Android permissions
   - target: context/data-and-provenance.md
     condition: when distinguishing manual records from provider evidence
-last_updated: 2026-12-13
+last_updated: 2026-12-14
 ---
 
 # Add an observation or daily notification
 
 ## Steps
+
+For viewfinder recognition, run `DigiscopingScanTileTest`, `DigiscopingAnimalScoutTest`, `DigiscopingVisualSpeciesTest`, `FieldSpeciesFusionTest` and the matching device tests. Exercise weak crops, vocalizations from a different species, aged results, rotation, wetland versus woodland, missing location and closing an active microphone. Confirm that replaying a small bird against the river yields a detection in the region of interest. In the [benchmark](../../research/eye-benchmark.kt) check confirmed regions and correct species as well as frame timing. A fast preview alone can mask discarded inferences. Use the same bench with an idle host after contention tests and compare both stationary scenes and pans.
 
 For a volume press, verify an original before key release with eye priority on, even in a scene with no eye. Repeats and key up must not fire. Check that the first file survives optional expiry, cancellation and write failure of the second. Preserve JPEG bursts and fusion as single explicit sequences. Run `DigiscopingSecondShotTest`, `DigiscopingCaptureQueueTest`, `DigiscopingCaptureReceiptsTest` and `DigiscopingUiTest`. Verify sensor ownership independently of writer availability and prevent timeouts or stale callbacks from capturing a later scene.
 

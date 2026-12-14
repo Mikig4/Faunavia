@@ -13,6 +13,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 
+data class FieldRecord(val scientificName: String, val latitude: Double, val longitude: Double)
+
 /** Own one instance per application; all disk operations run off the caller's thread. */
 class LocalRepositories(
     private val database: FaunaviaDatabase,
@@ -279,6 +281,11 @@ class LocalRepositories(
         override suspend fun suggestion(taxonId: String, area: String): SuggestionProfile? = read { dao.suggestion(taxonId, area)?.toDomain() }
         override suspend fun saveEvidence(evidence: SourceEvidence) { write { dao.saveEvidence(evidence.toRow()) } }
         override suspend fun evidence(taxonId: String): List<SourceEvidence> = read { dao.evidence(taxonId).map { it.toDomain() } }
+    }
+
+    /** Candidate records only. The caller still checks distance, including wraparound at 180°. */
+    suspend fun fieldHistory(latitude: Double, now: Long): List<FieldRecord> = read {
+        dao.fieldHistory(now - 5L * 365 * 86400, now, latitude - .10, latitude + .10)
     }
 
     val occurrenceCache: OccurrenceCacheStore = object : OccurrenceCacheStore {

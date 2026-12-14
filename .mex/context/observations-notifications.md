@@ -18,10 +18,29 @@ edges:
     condition: when implementing Room, Photo Picker, alarms, or notification permission
   - target: context/offline-first.md
     condition: when storing photos and diary data without network access
-last_updated: 2026-12-13
+last_updated: 2026-12-14
 ---
 
 # Observations and notifications
+
+## Viewfinder bird suggestions in build 43
+
+The free preview shares its readback with one pre-fusion colour window at a time after a 180 ms hold. ScanPath interleaves six overlapping regions with wide checks. Prioritize a recent movement, eye or unconfirmed box. Drop work on motion and scene changes. After 350 ms a positive detection requires local pixel agreement to be used, with an 850 ms outer limit. Keep a single fading, scene-compensated movement cue for up to 2.5 seconds. A manual selection takes precedence.
+
+After two compatible detections, SpeciesWorker can analyze one original crop on a background thread. Birder covers 705 distinct scientific names. Audio, habitat, a BirdNET location and week estimate and recent local diary species within 10 km are optional. These adjust visual candidates only. A matching name is not proof of the same individual. The range and habitat tables have independent neutral fallbacks. Suggestions have no authority over the diary, focus or volume shutter. Model attribution and checksums live in [the asset manifest](../../app/src/main/assets/asset-manifest.json).
+
+Scansione HD and Suggerisci specie default on within Cerca animali. The optional Ascolta nel mirino microphone is scoped to the foreground preview and starts off each new session. The handoff from Ascolta can carry up to three recent names, scores, repetition and monotonic timestamps. The 20-second lifetime runs from detection. No PCM or new file is passed. See the [guide](../../GUIDA-FASE-10.md) and [experiments](../../research/digiscoping-fuoco-e-luce.md).
+
+### Verification of build 43 on 14 December 2026
+
+1. **Pass. Provider boundary.** Preview recognition uses packaged models. The local observation projection goes through LocalRepositories.
+2. **Pass. Provenance.** The manifest records sources, revisions, retrieval dates, licenses, transformations and checksums. Image and call suggestions expose their evidence.
+3. **Pass. Recovery.** No network is needed for recognition. Visual, sound and detector failures have independent fallback paths. Optional missing range or habitat evidence contributes nothing.
+4. **Pass. Observation semantics.** A call alone remains a call. A possible name never creates a diary record or initiates a capture.
+5. **Pass. Asset licenses.** Verified all 12 packaged manifest assets against the checkout and their available SHA-256 values. Preserve the BirdNET noncommercial license and attribution.
+6. **Pass. Geometry and ranking.** Deterministic tests cover window edges, motion, stale work, rotations, ambiguity and weak or conflicting calls. The renderer test checks isolated pixels with one level of rounding per channel.
+
+Unfiltered `verifyAll` passed 13 F0, 286 JVM and 213 Android tests on API 36 with software rendering, including the visual gate. The ARM64 debug package matches the build 42 signing certificate. Real-device timing, thermal behavior and wildlife accuracy are still unmeasured.
 
 ## Wildlife search and volume shutter in build 42
 
