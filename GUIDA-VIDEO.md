@@ -37,6 +37,8 @@ Con **Ambiente del ricordo** puoi confrontare le ipotesi con il luogo delle ripr
 
 **Possibile richiamo in sottofondo** indica una seconda specie suggerita dal segnale originale e ricontrollata su bande di frequenza diverse. Due voci nei medesimi tre secondi possono anche essersi alternate. La compressione del video può rendere un verso meno riconoscibile. Non vengono creati nuovi file audio.
 
+Il [controllo aggiuntivo dei richiami acuti](research/riconoscimento-offline-48.md) è automatico. Se la traccia ha una frequenza di campionamento inferiore a 12 kHz resta disponibile il controllo precedente.
+
 ## Privacy e limiti
 
 - Nessun upload, account o permesso generale sulla galleria. Un provider del selettore può richiedere rete per recuperare un originale remoto; Faunavia lavora poi sulla copia temporanea locale.

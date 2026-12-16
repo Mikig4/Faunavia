@@ -15,7 +15,7 @@ import kotlin.math.exp
 import kotlin.math.sin
 
 internal data class CallGuess(val scientific: String, val name: String, val score: Float, val background: Boolean = false) {
-    val distinct get() = score in .55f..1f || (background && score in .20f..1f)
+    val distinct get() = score in .55f..1f || (background && score in .15f..1f)
 }
 
 /** BirdNET v2.4. One session per listening worker. See field-call-license.txt and birdnet_credit. */

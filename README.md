@@ -1,5 +1,7 @@
 # Atlante faunistico personale
 
+La build 48 ricontrolla i richiami sovrapposti anche nelle frequenze più alte. Funziona offline in **Ascolta**, nel mirino e nei video. Vedi [confronto sulle registrazioni naturali e limiti](research/riconoscimento-offline-48.md).
+
 La build 47 aggiunge [indizi ambientali per altri gruppi di animali](GUIDA-FASE-10.md#come-leggere-gli-indizi-ambientali) e un secondo controllo dei richiami in sottofondo, anche nei video. Entrambe le funzioni operano sul dispositivo. Vedi [prove offline, fonti e limiti](research/riconoscimento-offline-47.md).
 
 La build 46 aggiunge il [riconoscimento offline nel mirino e sulle foto](GUIDA-FASE-10.md#cercare-tra-i-rami-con-il-treppiede) e l’[analisi di immagini e richiami nei video](GUIDA-VIDEO.md#riconoscere-gli-animali-nel-video). Dal Diario puoi salvare il fotogramma scelto senza modificare il video o la specie del ricordo.

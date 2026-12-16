@@ -24,6 +24,28 @@
       "originalSha256": "12ea42ec7929b9c75abe5f32a732c10d7b1a68806801e08e7f9b74f868dbfd22",
       "modifications": "Local XC1059081, uccelli-10k/catalogo-generale.csv. Recordist label, bird not seen. Stereo mean, scipy 1.17.1 resample_poly 48000 to 44100 Hz, first 3 s, rounded mono PCM16 little endian. Development mixture, not a held-out evaluation.",
       "sha256": "5c207a86fb647337f4f1fb984ff7154b4b764d56deac9333913e073953c6f49b"
+    },
+    {
+      "file": "xc540844-44100.pcm",
+      "subject": "Turdus pilaris and Turdus iliacus",
+      "author": "Bertrand Dallet",
+      "source": "https://xeno-canto.org/540844",
+      "license": "Original and adapted excerpt CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "catalogue": "Central European Birds, Martin et al., https://zenodo.org/records/21821133, XC001/000804.flac. Local catalogue verified 2026-12-16. Recording date unknown.",
+      "originalSha256": "5054a577904d947683b018420f086b8af7ac015c1973f8c90c2c1c55d69a545c",
+      "modifications": "Mono mean, scipy resample_poly to 44100 Hz, [2.32, 5.32) seconds, rounded PCM16 LE. Annotated overlap from 3.82 s. Development case.",
+      "sha256": "a7ea5316d65562976be0f0c9b228b91e1ae24ca6b2b1c39a6502c1c2e2819008"
+    },
+    {
+      "file": "xc738784-44100.pcm",
+      "subject": "Corvus corax and Phylloscopus collybita",
+      "author": "David Bradley",
+      "source": "https://xeno-canto.org/738784",
+      "license": "Original and adapted excerpt CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "catalogue": "Central European Birds, Martin et al., https://zenodo.org/records/21821133, XC001/001765.flac. Local catalogue verified 2026-12-16. Recording date unknown.",
+      "originalSha256": "7ddd989fddbfc289a50ff21f2cd80a1cab7e69de221ffb08e3d00183fa9b7bba",
+      "modifications": "Mono mean, scipy resample_poly to 44100 Hz, [1.23, 4.23) seconds, rounded PCM16 LE. Annotated overlap from 2.73 s. Development case.",
+      "sha256": "101c83e90efe54caec45192a1670ebfafb5dc3629e4557346c2a624a57fd590a"
     }
   ]
 }

@@ -186,15 +186,46 @@ class OfflineRecognitionDeviceTest {
         original.recycle()
     }
 
-    @Test fun distinctBandsRecoverTheQuieterRealCallOnceInPcmAndAacOffline() = offline {
-        fun read(name: String): ShortArray {
-            val bytes = instrumentation.context.assets.open("recognition/$name-44100.pcm").use { it.readBytes() }
-            return ShortArray(FieldCallClassifier.SAMPLES).also {
-                ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(it)
+    private fun readCall(name: String): ShortArray {
+        val bytes = instrumentation.context.assets.open("recognition/$name-44100.pcm").use { it.readBytes() }
+        return ShortArray(FieldCallClassifier.SAMPLES).also {
+            ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(it)
+        }
+    }
+
+    @Test fun naturalOverlapsRecoverBothAnnotatedSpeciesWithoutDoubleCountingOffline() = offline {
+        val recordings = listOf(
+            Triple("xc540844", "Turdus pilaris", "Turdus iliacus"),
+            Triple("xc738784", "Corvus corax", "Phylloscopus collybita"),
+        )
+        runBlocking {
+            FieldCallClassifier(context.assets).use { model ->
+                for ((name, first, second) in recordings) {
+                    val pcm = readCall(name)
+                    val passes = mutableListOf<List<CallGuess>>()
+                    val review = CallOverlap { samples, rate -> model.classify(samples, rate).also { passes.add(it) } }
+                    val guesses = review.analyze(pcm, 3000)
+                    val raw = passes.first()
+                    assertEquals(passes.toString(), listOf(first), raw.filter { it.distinct }.map { it.scientific })
+                    assertEquals(passes.toString(), second, guesses.singleOrNull { it.background }?.scientific)
+                    assertEquals(raw, guesses.map { it.copy(background = false) })
+                    assertEquals(5, passes.size)
+                    val history = CallHistory()
+                    val hints = history.update(pcm.size.toLong(), guesses)
+                    assertEquals(listOf(first, second), hints.map { it.species.scientific })
+                    assertFalse(history.alert || hints.any { it.repeated })
+                    val recent = timedCalls(hints, 3000)
+                    val handoff = Intent().apply { putRecentCalls(recent, 3100) }
+                    assertEquals(recent, handoff.recentCalls(3200))
+                    assertTrue(handoff.recentCalls(23000).isEmpty())
+                }
             }
         }
-        val low = read("wood-pigeon")
-        val high = read("crested-lark")
+    }
+
+    @Test fun distinctBandsRecoverTheQuieterRealCallOnceInPcmAndAacOffline() = offline {
+        val low = readCall("wood-pigeon")
+        val high = readCall("crested-lark")
         val mix = ShortArray(low.size) { i -> (low[i] + high[i] * 4.2f).toInt().toShort() }
         val pigeon = "Columba palumbus"
         val lark = "Galerida cristata"

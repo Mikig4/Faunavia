@@ -85,6 +85,8 @@ Per confrontare ciò che vedi con i versi, attiva **Ascolta nel mirino** e conse
 
 In **Ascolta**, nel mirino e nei video, **sottofondo** segnala una seconda voce possibile negli stessi tre secondi. L’app ricontrolla le frequenze e i tratti brevi del segnale. Può confrontarli con richiami più chiari della stessa sessione usando piccole impronte temporanee per un massimo di un minuto. Nessuna impronta viene salvata. Due animali con versi simili o un canto molto debole possono sfuggire.
 
+Dalla build 48 il controllo cerca anche note acute che restano coperte dal canto principale. Per esempio, in una [registrazione naturale di prova](research/riconoscimento-offline-48.md) l’app suggerisce il luì piccolo sotto il corvo imperiale. Il controllo si attiva automaticamente e può richiedere più tempo. Una sola finestra di tre secondi conta sempre come un singolo ascolto.
+
 Il nome suggerito non crea un avvistamento e non attiva la fotocamera. Per scattare usa il volume come prima. Se vuoi confrontare la reattività, ripeti lo stesso passaggio sullo stesso ramo disattivando **Scansione HD** e **Suggerisci specie**.
 
 Dopo aver salvato lo scatto nel ricordo, tocca **Analizza** accanto ad **Apri**. Puoi anche riaprire **Foto e video** nel Diario e scegliere **Identifica nella foto** sotto lo scatto. La schermata mostra la zona esaminata per ogni ipotesi. La foto è una sola lettura, anche se il soggetto appare in più ritagli. Per i filmati vedi la [guida al video](GUIDA-VIDEO.md#riconoscere-gli-animali-nel-video).

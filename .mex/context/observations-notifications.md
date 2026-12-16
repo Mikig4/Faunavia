@@ -23,6 +23,19 @@ last_updated: 2026-12-16
 
 # Observations and notifications
 
+## Natural call overlap in build 48
+
+CallOverlap can recheck the same two names at 4.2 kHz if the 1.4 kHz decision is inconclusive. The primary still needs 0.55 and the runner-up must be present in the raw output, at least 0.15 and separated from the third returned candidate by 0.08. A supported pair must lead opposite bands, with corroboration from the lower cutoff and no competing third species at 0.32 or more in the filtered readings. Below 12 kHz sampling, only the previous check runs. Up to five inferences count as one vote. Confidence, direction calculations, expiry, explicit recording and the five-field handoff remain unchanged. See [measurements and thresholds](../../research/riconoscimento-offline-48.md).
+
+### Build 48 review on 16 December 2026
+
+1. **Pass by inspection. Provider boundary.** Ascolta, live identification and video analysis use the same local classifier. There is no new network path or permission.
+2. **Pass. Provenance.** The evaluation verifies the source hashes, uses the annotated times and retains the original labels and scores. No observation or provider record is changed.
+3. **Pass. Recovery.** Six instrumented cases ran with no active network. Failure of an extra pass returns the original hypotheses. Cancellation propagates.
+4. **Pass. Observation semantics.** A second call remains a background hypothesis. Tests check one vote, no repeat alert, unchanged raw scores and expiry after 20 seconds.
+5. **Pass. Licensing.** The [manifest](../../app/src/androidTest/assets/recognition/manifest.json) records author, source, edits, CC BY-NC-SA 4.0 and hashes for XC540844 and XC738784. Both application packages exclude all four PCM fixtures. The model assets match build 47.
+6. **Pass. Ranking and edge cases.** Three new JVM tests cover bandwidth, conflicts, margins, agreement, the inference limit and cancellation. The new offline Android test exercises both original field recordings with the packaged model. Geometry is unchanged.
+
 ## Environmental context and calls in build 47
 
 The viewfinder, private photos and videos can compare visual hypotheses with a manually selected habitat. The [local table](../../app/src/main/assets/field-wildlife.tsv) covers 18 exact worldwide labels across mammals, amphibians, reptiles and insects. Missing data are neutral. Regional season and altitude hints are limited to the documented pilot areas. Altitude requires a recent accurate fix in the viewfinder. A close match between two of roe, fallow and red deer can yield **Possibile cervide** with both alternatives. A video requires matching evidence on distinct frames.

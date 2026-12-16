@@ -20,63 +20,110 @@ internal class CallOverlap(private val classify: (ShortArray, Int) -> List<CallG
         if (primary.score !in .55f..1f || pcm.size != 3 * rate || rate !in 8000..48000) return raw
         references.values.removeAll { endMs - it.at !in 0L..60_000L || it.rate != rate }
         val second = raw.getOrNull(1)
-        if (second == null || second.score < .20f) {
-            if (primary.score >= .75f) {
-                val key = primary.scientific
-                references.remove(key)
-                if (references.size >= 6) references.remove(references.keys.first())
-                references[key] = Reference(endMs, rate,
-                    fingerprint(focusBand(pcm, rate, false)), fingerprint(focusBand(pcm, rate, true)))
-            }
-            return raw
-        }
-        // Never union predictions from filtered signals. Require BOTH original names to
-        // lead distinct bands. The two filters still represent a single instant in history.
-        if (!second.score.isFinite() || second.score >= .55f || second.scientific == primary.scientific) return raw
-        // A near tie for second place is not resolved reliably by a band filter.
-        if (second.score - (raw.getOrNull(2)?.score ?: 0f) < .08f) return raw
+        val keepReference = (second == null || second.score < .20f) && primary.score >= .75f
+        // Only review the original runner-up. Never union names from the filtered signals.
+        val eligible = second != null && second.score in .15f..1f && second.score < .55f &&
+            second.scientific != primary.scientific && second.score - (raw.getOrNull(2)?.score ?: 0f) >= .08f
+        if (!keepReference && !eligible) return raw
         val low = focusBand(pcm, rate, false)
         val high = focusBand(pcm, rate, true)
-        val leaders = try {
-            currentCoroutineContext().ensureActive()
-            val lower = classify(low, rate)
-            val name = lower.firstOrNull()?.scientific ?: return raw
-            if (name != primary.scientific && name != second.scientific) return raw
-            currentCoroutineContext().ensureActive()
-            listOf(lower, classify(high, rate))
+        if (keepReference) {
+            val key = primary.scientific
+            references.remove(key)
+            if (references.size >= 6) references.remove(references.keys.first())
+            references[key] = Reference(endMs, rate, fingerprint(low), fingerprint(high))
+        }
+        if (!eligible || (rate < 12_000 && second.score < .20f)) return raw
+        val confirmed = try {
+            val lower = infer(low, rate)
+            // A strong third name rules out the fallback. It also cannot win a pair.
+            if (lower.firstOrNull()?.let { it.score >= .32f && it.scientific != primary.scientific &&
+                    it.scientific != second.scientific } == true) return raw
+            val bands = Bands(lower, infer(high, rate))
+            val earlier = if (second.score >= .20f) bands.pair(primary, second) else null
+            (earlier != null && confirmedAt1400(earlier, second, endMs, low, high)) ||
+                confirmedAt4200(pcm, rate, primary, second, bands, earlier)
         } catch (cancel: CancellationException) {
             throw cancel
         } catch (_: Exception) {
-            return raw
+            false
         }
-        val index = leaders.indexOfFirst { it.firstOrNull()?.scientific == second.scientific }
-        if (index < 0) return raw
-        val dominant = leaders[1 - index].firstOrNull() ?: return raw
-        val alternate = leaders[index].first()
-        if (dominant.scientific != primary.scientific || dominant.score !in .65f..1f ||
-            alternate.score !in .60f..1f) return raw
-        // Lossy video can weaken the filtered note. Accept a moderate leader only if the
-        // unfiltered voice is clear too and the two bands decisively prefer different names.
-        val clearPair = second.score >= .40f && dominant.score >= .85f &&
-            alternate.score - (leaders[index].getOrNull(1)?.score ?: .15f) >= .30f
-        if (alternate.score < .80f && !clearPair) {
-            val ref = references[second.scientific] ?: return raw
-            if (endMs - ref.at < 3000) return raw
-            val previous = if (index == 0) ref.low else ref.high
-            val now = fingerprint(if (index == 0) low else high)
-            if (previous.indices.sumOf { abs(previous[it] - now[it]) } / previous.size > .075) return raw
-        }
-        // Preserve the original confidence, including for directional measurements.
+        // All passes still represent just one vote. Directional contrast uses the raw scores.
+        if (!confirmed) return raw
         return raw.mapIndexed { i, guess -> if (i == 1) guess.copy(background = true) else guess }
+    }
+
+    private suspend fun infer(samples: ShortArray, rate: Int): List<CallGuess> {
+        currentCoroutineContext().ensureActive()
+        return classify(samples, rate)
+    }
+
+    private data class BandPair(val high: Boolean, val main: Float, val alternate: Float, val margin: Float) {
+        fun agreesWith(other: BandPair): Boolean =
+            high == other.high && minOf(main, other.main) >= .80f &&
+                minOf(alternate, other.alternate) >= .20f && maxOf(alternate, other.alternate) >= .32f &&
+                minOf(margin, other.margin) >= .08f
+    }
+
+    private class Bands(val low: List<CallGuess>, val high: List<CallGuess>) {
+        fun pair(primary: CallGuess, second: CallGuess): BandPair? {
+            val highVoice = high.firstOrNull()?.scientific == second.scientific
+            val main = (if (highVoice) low else high).firstOrNull() ?: return null
+            val others = if (highVoice) high else low
+            val alternate = others.firstOrNull() ?: return null
+            if (main.scientific != primary.scientific || alternate.scientific != second.scientific ||
+                main.score !in 0f..1f || alternate.score !in 0f..1f) return null
+            return BandPair(highVoice, main.score, alternate.score,
+                alternate.score - (others.getOrNull(1)?.score ?: .15f))
+        }
+
+        fun conflict(primary: CallGuess, second: CallGuess) = (low + high).any {
+            it.score >= .32f && it.scientific != primary.scientific && it.scientific != second.scientific
+        }
+    }
+
+    private fun confirmedAt1400(
+        pair: BandPair, second: CallGuess, endMs: Long, low: ShortArray, high: ShortArray,
+    ): Boolean {
+        if (pair.main < .65f || pair.alternate < .60f) return false
+        if (pair.alternate >= .80f) return true
+        // Compression can weaken a note even when the two leaders are clear.
+        if (second.score >= .40f && pair.main >= .85f && pair.margin >= .30f) return true
+        val ref = references[second.scientific] ?: return false
+        if (endMs - ref.at < 3000) return false
+        val previous = if (pair.high) ref.high else ref.low
+        val now = fingerprint(if (pair.high) high else low)
+        return previous.indices.sumOf { abs(previous[it] - now[it]) } / previous.size <= .075
+    }
+
+    private suspend fun confirmedAt4200(
+        pcm: ShortArray, rate: Int, primary: CallGuess, second: CallGuess, original: Bands, earlier: BandPair?,
+    ): Boolean {
+        // Keep enough bandwidth above 4.2 kHz. Require support in the same direction at
+        // 1.4 kHz even when both voices originally belonged to the same broad band.
+        if (rate < 12_000 || original.conflict(primary, second)) return false
+        fun supports(band: List<CallGuess>) = band.any { it.scientific == second.scientific && it.score >= .20f }
+        if (!supports(original.low) && !supports(original.high)) return false
+        fun isolate(high: Boolean): ShortArray {
+            val samples = filterBand(pcm, rate, high, 4200)
+            return ShortArray(samples.size) { samples[it].roundToInt().coerceIn(-32768, 32767).toShort() }
+        }
+        val high = infer(isolate(true), rate)
+        val leader = high.firstOrNull()?.scientific ?: return false
+        if (leader != primary.scientific && leader != second.scientific) return false
+        val split = Bands(infer(isolate(false), rate), high)
+        if (split.conflict(primary, second)) return false
+        val pair = split.pair(primary, second) ?: return false
+        if (pair.main >= .85f && pair.alternate >= .55f && pair.margin >= .20f &&
+            supports(if (pair.high) original.high else original.low)) return true
+        return earlier != null && pair.agreesWith(earlier)
     }
 }
 
-/** Two cascaded Butterworth sections per band. Smooth gain between 100 ms energy
- * measurements to attenuate steady background without cutting or repeating a short note.
- */
-internal fun focusBand(pcm: ShortArray, rate: Int, high: Boolean): ShortArray {
-    require(rate in 8000..48000 && pcm.size == 3 * rate)
-    val k = tan(PI * 1400 / rate)
+/** Two cascaded Butterworth sections per band. */
+private fun filterBand(pcm: ShortArray, rate: Int, high: Boolean, cutoff: Int): FloatArray {
+    require(rate in 8000..48000 && pcm.size == 3 * rate && 2 * cutoff < rate)
+    val k = tan(PI * cutoff / rate)
     val norm = 1.0 / (1 + sqrt(2.0) * k + k * k)
     val b = if (high) norm else k * k * norm
     val b1 = if (high) -2 * b else 2 * b
@@ -94,6 +141,12 @@ internal fun focusBand(pcm: ShortArray, rate: Int, high: Boolean): ShortArray {
             samples[i] = y.toFloat()
         }
     }
+    return samples
+}
+
+/** Smooth gain between 100 ms energy measurements without cutting or repeating a short note. */
+internal fun focusBand(pcm: ShortArray, rate: Int, high: Boolean): ShortArray {
+    val samples = filterBand(pcm, rate, high, 1400)
     val energy = DoubleArray(30)
     for (i in samples.indices) energy[i * 10 / rate] += (samples[i] * samples[i]).toDouble()
     val mean = energy.average().coerceAtLeast(1.0)
