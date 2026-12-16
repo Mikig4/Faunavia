@@ -46,7 +46,7 @@ internal class CallHistory {
         hits.entries.removeAll { end - it.value.last >= 7L * CallBuffer.RATE }
         alerted.retainAll(hits.keys)
         for (guess in guesses) {
-            if (guess.score !in .32f..1f) continue
+            if (!guess.distinct && guess.score !in .32f..1f) continue
             val hit = hits.getOrPut(guess.scientific) { Hit(end, end, guess, false) }
             if (end - hit.first >= FieldCallClassifier.SAMPLES) hit.repeated = true
             hit.guess = guess
@@ -57,7 +57,7 @@ internal class CallHistory {
                 alertedAt = end
             }
         }
-        return hits.values.asSequence().filter { it.repeated || it.guess.score >= .55f }
+        return hits.values.asSequence().filter { it.repeated || it.guess.distinct }
             .sortedWith(compareByDescending<Hit> { it.last }.thenByDescending { it.repeated }.thenByDescending { it.guess.score })
             .take(3).map { CallHint(it.guess, it.repeated, ((end - it.last) / CallBuffer.RATE).toInt()) }.toList()
     }
@@ -81,13 +81,14 @@ internal fun FieldCallMonitor(buffer: CallBuffer, input: CallInput?, onCalls: (L
             withContext(callDispatcher) {
                 val history = CallHistory()
                 FieldCallClassifier(context.assets).use { classifier ->
+                    val overlap = CallOverlap(classifier::classify)
                     var end = 0L
                     while (isActive) {
                         val window = buffer.latest(FieldCallClassifier.SAMPLES, end)
                         if (window == null) { delay(180); continue }
                         end = window.end
                         val capturedAt = window.endMs ?: SystemClock.elapsedRealtime()
-                        val guesses = classifier.classify(window.pcm)
+                        val guesses = overlap.analyze(window.pcm, capturedAt)
                         val result = history.update(end, guesses)
                         val scan = sweep
                         val contrast = scan?.let { callContrast(it.target.scientific, guesses, window.pcm) }
@@ -155,7 +156,11 @@ internal fun CallSearch(hints: List<CallHint>, message: String, sweep: CallSweep
         style = MaterialTheme.typography.bodySmall)
     hints.forEach { hint ->
         val age = if (hint.ageSeconds == 0) "ora" else "${hint.ageSeconds} s fa"
-        val label = if (hint.repeated) "ripetuto · $age" else age
+        val label = when {
+            hint.species.background -> "possibile sottofondo · $age"
+            hint.repeated -> "ripetuto · $age"
+            else -> age
+        }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("${hint.species.name} · $label", style = MaterialTheme.typography.titleSmall,

@@ -26,28 +26,32 @@ internal fun VisualGuess.fieldName(): VisualGuess {
 }
 
 internal data class RecentCall(val guess: CallGuess, val repeated: Boolean, val at: Long) {
-    fun useful(now: Long) = now - at in 0 until LIFETIME && guess.score in .32f..1f &&
-        (repeated || guess.score >= .55f)
+    fun useful(now: Long) = now - at in 0 until LIFETIME &&
+        (guess.distinct || (repeated && guess.score in .32f..1f))
     companion object { const val LIFETIME = 20_000L }
 }
 
 internal data class FieldContext(
     val range: Map<String, Float> = emptyMap(),
     val history: Set<String> = emptySet(),
+    val wildlife: WildlifeContext = WildlifeContext(),
     val supportsHabitat: (String) -> Boolean = { false },
 )
 
 internal data class SpeciesSuggestion(
     val guess: VisualGuess, val rank: Float, val heard: Boolean, val seasonal: Boolean,
     val nearby: Boolean, val habitat: Boolean, val repeated: Boolean, val atypical: Boolean,
+    val environment: WildlifeHints? = null, val familyOnly: Boolean = false,
 ) {
     fun evidence(): String = buildList {
         add(if (repeated) "Più immagini" else "Immagine")
         guess.review.label?.let { add(it) }
         if (heard) add("richiamo recente")
-        if (seasonal) add("zona e periodo")
-        if (nearby) add("diario entro 10 km")
-        if (habitat) add("ambiente")
+        if (environment != null) addAll(environment.labels()) else {
+            if (seasonal) add("zona e periodo")
+            if (nearby) add("diario entro 10 km")
+            if (habitat) add("ambiente")
+        }
         if (atypical) add("insolita per zona e periodo")
     }.joinToString(" · ")
 }
@@ -95,6 +99,7 @@ internal fun identifySpecies(
     if (!inspection && !region.bird && avian) return emptyList()
     val uncertainShape = inspection || if (region.bird) !avian else first.taxon != "Mammalia"
     val gap = first.score - (visuals.getOrNull(1)?.score ?: 0f)
+    val familyOnly = cervidPair(region, first, visuals.getOrNull(1))
     val recent = calls.filter { it.useful(now) }
     val older = view.previous?.takeIf { sameSubject(it.hint, view.reading.hint) && view.reading.at - it.at in 1..4500 }
     if (uncertainShape) {
@@ -102,7 +107,8 @@ internal fun identifySpecies(
         if (prior.taxon != first.taxon || speciesKey(prior.scientific) != speciesKey(first.scientific) ||
             prior.score !in .45f..1f || first.score < .50f || gap < .18f) return emptyList()
     }
-    val candidates = visuals.mapNotNull { visual ->
+    val pool = if (familyOnly) visuals.take(2) else visuals
+    val candidates = pool.mapNotNull { visual ->
         if (visual.taxon != first.taxon || (uncertainShape && visual != first)) return@mapNotNull null
         val key = speciesKey(visual.scientific)
         val audio = recent.filter { speciesKey(it.guess.scientific) == key }.maxByOrNull { it.at }
@@ -110,8 +116,10 @@ internal fun identifySpecies(
         if (visual.review == BirdReview.SPECIALIST && !repeated && !agreementFromCall(audio)) return@mapNotNull null
         val prior = context.range[key]?.takeIf { avian && it in 0f..1f }
         val nearby = key in context.history
-        val habitat = avian && context.supportsHabitat(visual.scientific)
-        val seasonal = prior != null && prior >= .10f
+        val environment = if (avian) null else context.wildlifeHints(visual)
+        val habitat = environment?.habitat ?: context.supportsHabitat(visual.scientific)
+        val seasonal = if (environment == null) prior != null && prior >= .10f
+            else environment.season || environment.localPeriod
         val atypical = prior != null && prior < .01f
         // Disagreement or a scattered image distribution needs independent support.
         val strongCall = agreementFromCall(audio)
@@ -121,7 +129,9 @@ internal fun identifySpecies(
             (visual.score >= .34f && gap >= .10f) || (repeated && visual.score >= .20f) ||
                 agreement || visual.score >= .58f
         } else {
-            (visual == first && visual.score >= .55f && gap >= .15f) ||
+            familyOnly || (visual == first && visual.score >= .55f && gap >= .15f) ||
+                (visual == first && !uncertainShape && visual.score >= .48f && gap >= .15f &&
+                    habitat && environment?.localPeriod == true) ||
                 (repeated && visual.score >= .32f) || (agreement && visual.score >= .28f)
         }
         if (!credible && visual.score < .17f) return@mapNotNull null
@@ -135,9 +145,11 @@ internal fun identifySpecies(
             atypical -> -.10f
             else -> 0f
         }
-        val rank = visual.score + audioBonus + rangeBonus + (if (repeated) .07f else 0f) +
-            (if (habitat) .025f else 0f) + (if (nearby) .035f else 0f)
-        SpeciesSuggestion(visual, rank, agreement, seasonal, nearby, habitat, repeated, atypical) to credible
+        val contextBonus = environment?.bonus ?: (rangeBonus +
+            (if (habitat) .025f else 0f) + (if (nearby) .035f else 0f))
+        val rank = visual.score + audioBonus + contextBonus + (if (repeated) .07f else 0f)
+        SpeciesSuggestion(visual, rank, agreement, seasonal, nearby, habitat, repeated, atypical,
+            environment, familyOnly) to credible
     }.sortedByDescending { it.first.rank }
     if (candidates.firstOrNull()?.second != true) return emptyList()
     return candidates.take(3).map { it.first }

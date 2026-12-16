@@ -23,6 +23,25 @@ last_updated: 2026-12-16
 
 # Observations and notifications
 
+## Environmental context and calls in build 47
+
+The viewfinder, private photos and videos can compare visual hypotheses with a manually selected habitat. The [local table](../../app/src/main/assets/field-wildlife.tsv) covers 18 exact worldwide labels across mammals, amphibians, reptiles and insects. Missing data are neutral. Regional season and altitude hints are limited to the documented pilot areas. Altitude requires a recent accurate fix in the viewfinder. A close match between two of roe, fallow and red deer can yield **Possibile cervide** with both alternatives. A video requires matching evidence on distinct frames.
+
+The local history query reads only accepted Animalia records and projects scientific name, location, time and time zone. The 10 km check works beyond the 18 profiles. Seasonal support for a non-bird needs two distinct earlier local dates within one calendar month of the target month, including across New Year. Saved media use the memory's original position and date. Exclude the current record and later records. Changing **Ambiente del ricordo** reuses the same model readings. Room 13 and backup 4 are unchanged.
+
+Ascolta, the viewfinder and videos share CallOverlap. A second species already present in the three-second BirdNET output can be flagged as possible background if two frequency bands independently favor the original pair. Additional analyses retain the original scores and count as one window. Correlation vectors are transient, bounded to six references per session or video and valid for 3 to 60 seconds. A handoff carries five scalar fields per call, with either score or backgroundScore. It expires after 20 seconds. There is no PCM in the Intent.
+
+### Build 47 review on 16 December 2026
+
+1. **Pass by inspection. Provider boundary.** Recognition uses the bundled models and tables, local repositories and Android codecs. No new provider or network call was added to the UI.
+2. **Pass by inspection. Provenance.** The query reads local observation times and zones. It leaves source data, timestamps, quality, licenses and media untouched. Each environmental entry cites its source.
+3. **Pass. Recovery.** Five API 36 tests checked for no active network before and after analysis. Missing location and short or absent sound work offline. A failed secondary inference retains the original candidates.
+4. **Pass. Observation semantics.** Suggestions stay transient. A family match retains both alternatives. Audio outside a matching visual interval remains distinct. Saving a frame leaves the draft unidentified.
+5. **Pass. Licensing.** The application manifest describes the original mapping and checksum. The [test manifest](../../app/src/androidTest/assets/recognition/manifest.json) records author, source, date, transformations, CC0 and hashes for XC1059081 and XC919293. Both recordings are confined to the test APK. The application APKs contain matching models, tables and labels.
+6. **Pass. Geometry and ranking.** Nine new JVM cases cover distance, dates, family ambiguity, confirmation, frequency separation and interference. Two new Android cases check the real monarch, local history and mixed pigeon and lark calls before and after AAC encoding. The gallery test also checks the habitat control.
+
+See the [measurements and limitations](../../research/riconoscimento-offline-47.md). The controlled mixtures improved by eight complete pairs out of 1,056. The second target count was unchanged on natural recordings. Keep the two evaluations separate.
+
 ## Offline recognition in build 46
 
 Fauna mondiale runs the worldwide classifier first. For uncertain bird crops supported by an avian detector box and a worldwide bird winner, OfflineSpecies can also run the European classifier sequentially. Both models retain their original label order and normalization. Keep the veto on a non-animal winner or majority. Two clear conflicting answers cause abstention. Match exact binomials and reviewed genus changes only. See the [nomenclature and controls](../../GUIDA-FASE-10.md#scegliere-il-modello-in-viaggio). The separate European-only choice remains available.

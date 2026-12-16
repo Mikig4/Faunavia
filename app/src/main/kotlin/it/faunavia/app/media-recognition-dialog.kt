@@ -50,6 +50,21 @@ internal fun RecognitionDialog(model: MediaRecognitionModel, manager: MemoryPhot
                 if (report != null) {
                     LazyColumn(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         item {
+                            var menu by remember { mutableStateOf(false) }
+                            Box {
+                                TextButton(onClick = { menu = true }, enabled = model.saving == null,
+                                    modifier = Modifier.testTag("media-habitat")) {
+                                    Text("Ambiente del ricordo · ${report.habitat.label} ▾")
+                                }
+                                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                                    FieldHabitat.entries.forEach { option ->
+                                        DropdownMenuItem(text = { Text(option.label) }, onClick = {
+                                            menu = false
+                                            model.selectHabitat(option)
+                                        })
+                                    }
+                                }
+                            }
                             if (report.sightings.isEmpty()) {
                                 Text(if (video == null) "Nessuna specie proposta. Prova con un’immagine più nitida o ravvicinata."
                                     else "Nessuna specie proposta. Prova a ritagliare il video attorno all’avvistamento.")
@@ -70,6 +85,7 @@ internal fun RecognitionDialog(model: MediaRecognitionModel, manager: MemoryPhot
                                 Text("${index + 1} · $kind", color = MaterialTheme.colorScheme.primary,
                                     style = MaterialTheme.typography.labelLarge)
                                 Text(sighting.name, style = MaterialTheme.typography.titleMedium)
+                                if (sighting.background) Text("Possibile richiamo in sottofondo", style = MaterialTheme.typography.bodySmall)
                                 if (sighting.name != sighting.scientific)
                                     Text(sighting.scientific, style = MaterialTheme.typography.bodySmall)
                                 if (video != null) Text("${videoTime(sighting.startMs)} – ${videoTime(sighting.endMs)}",
@@ -77,6 +93,7 @@ internal fun RecognitionDialog(model: MediaRecognitionModel, manager: MemoryPhot
                                 val at = sighting.bestMs
                                 if (at != null) {
                                     val evidence = buildList {
+                                        addAll(sighting.contextLabels)
                                         if (video != null) add("${sighting.frames} fotogrammi")
                                         if (sighting.area?.source == RegionSource.CENTRE) add("area centrale")
                                         if (sighting.review == BirdReview.SPECIALIST) add("solo modello europeo")

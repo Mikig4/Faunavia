@@ -207,7 +207,8 @@ internal fun DiaryScreen(
     val context = LocalContext.current
     val photos = remember(context, diary, unidentifiedRepository, photoManager) {
         photoManager ?: (context.applicationContext as FaunaviaApplication).let {
-            MemoryPhotos(it.privatePhotos, diary, unidentifiedRepository, it.memoryVideos, it.fieldEncounters)
+            MemoryPhotos(it.privatePhotos, diary, unidentifiedRepository, it.memoryVideos, it.fieldEncounters,
+                it.repositories::fieldHistory)
         }
     }
     var photoMemoryId by rememberSaveable { mutableStateOf<String?>(null) }

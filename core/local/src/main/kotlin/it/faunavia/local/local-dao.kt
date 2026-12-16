@@ -102,9 +102,10 @@ interface LocalDao {
 
     // A small projection keeps notes, photos and other private fields off the recognition path.
     @Query("""
-        SELECT t.scientificName, o.latitude, o.longitude
+        SELECT t.scientificName, o.latitude, o.longitude, o.observedEpochSecond, o.zoneId
         FROM observations o JOIN taxa t ON t.id = o.taxonId
         WHERE o.observedEpochSecond BETWEEN :since AND :now
+        AND t.kingdom = 'Animalia' AND t.status = 'ACCEPTED'
         AND o.latitude BETWEEN :south AND :north AND o.longitude IS NOT NULL
         ORDER BY o.observedEpochSecond DESC, o.id LIMIT 2000
     """)

@@ -31,6 +31,7 @@ internal suspend fun clipCalls(
             decoder.configure(format, null, null, 0)
             decoder.start()
             FieldCallClassifier(assets).use { model ->
+                val overlap = CallOverlap(model::classify)
                 for ((index, start) in schedule.starts.withIndex()) {
                     currentCoroutineContext().ensureActive()
                     progress(index, schedule.starts.size)
@@ -41,8 +42,8 @@ internal suspend fun clipCalls(
                     }
                     val signal = decodeWindow(source, decoder, start * 1000) ?: continue
                     analyzed++
-                    val guesses = model.classify(signal, signal.size / 3)
-                    for (guess in guesses.filter { it.score >= .32f }.take(3)) detections += start to guess
+                    val guesses = overlap.analyze(signal, start + 3000, signal.size / 3)
+                    for (guess in guesses.filter { it.distinct || it.score >= .32f }.take(3)) detections += start to guess
                 }
             }
         } finally { decoder.release() }
@@ -55,12 +56,15 @@ internal suspend fun clipCalls(
                 var best = group[i++].second
                 while (i < group.size && group[i].first <= last + 3000) {
                     last = group[i].first
-                    if (group[i].second.score > best.score) best = group[i].second
+                    val next = group[i].second
+                    if ((next.distinct && !best.distinct) ||
+                        (next.distinct == best.distinct && next.score > best.score)) best = next
                     i++
                 }
                 // Overlapping windows at the clip tail do not independently confirm a call.
-                if (best.score >= .55f || last - first >= 3000)
-                    events += MediaSighting(best.name, best.scientific, first, last + 3000, 0, heard = true)
+                if (best.distinct || last - first >= 3000)
+                    events += MediaSighting(best.name, best.scientific, first, last + 3000, 0, heard = true,
+                        background = best.background)
             }
         }
         val notice = when {

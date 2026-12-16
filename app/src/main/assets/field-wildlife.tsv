@@ -1,0 +1,20 @@
+# Faunavia 2026-12-16. Positive habitat hints. Area restricts month and elevation only. See asset-manifest.json.
+# Scientific name	Class	Habitats	Area	Months	Metres	Source
+Capreolus capreolus	Mammalia	WOODS,OPEN	-	-	-	https://www.pngp.it/natura-e-ricerca/fauna/boschi/il-capriolo
+Cervus elaphus	Mammalia	WOODS,OPEN	-	-	-	https://www.pngp.it/natura-e-ricerca/fauna/boschi/il-cervo
+Dama dama	Mammalia	WOODS,OPEN,URBAN	-	-	-	https://ambiente.regione.emilia-romagna.it/it/parchi-natura2000/sistema-regionale/fauna/mammiferi/schede/daino
+Marmota marmota	Mammalia	OPEN,ROCK	ALPS	-	2000-3000	https://www.pngp.it/natura-e-ricerca/fauna/praterie-e-ambienti-rocciosi/la-marmotta
+Capra ibex	Mammalia	OPEN,ROCK	-	-	-	https://www.pngp.it/natura-e-ricerca/fauna/praterie-e-ambienti-rocciosi/lo-stambecco
+Salamandra salamandra	Amphibia	WOODS,WATER	LOMBARD	4,5,10	250-1000	https://www.biodiversita.lombardia.it/index.php/camp-anfibi-02-salsal/
+Bufo bufo	Amphibia	WOODS,OPEN,URBAN,WATER	LOMBARD	-	0-1300	https://www.biodiversita.lombardia.it/images/ELISABETTA/Campagne_fauna/pdf/10_Rospo-comune.pdf
+Lacerta bilineata	Reptilia	SHRUB	LOMBARD	3,4,5,6,7,8,9,10	-	https://www.biodiversita.lombardia.it/index.php/campagna-rettili-lacerta-bilineata/
+Natrix helvetica	Reptilia	WATER,OPEN,WOODS,SHRUB,URBAN	-	-	-	https://www.biodiversita.lombardia.it/index.php/campagna-rettili-natrix-helvetica/
+Natrix tessellata	Reptilia	WATER	LOMBARD	3,4,5,6,7,8,9	-	https://www.biodiversita.lombardia.it/index.php/campagna-rettili-natrix-tessellata/
+Lucanus cervus	Insecta	WOODS	LOMBARD	6,7	-	https://www.biodiversita.lombardia.it/images/ELISABETTA/pdf/protocolli_monitoraggio_rete/RETE_Lucanus_cervus.pdf
+Papilio machaon	Insecta	OPEN	-	-	-	https://www.parcocurone.it/retenatura/pratimagri.html
+Maniola jurtina	Insecta	OPEN	-	-	-	https://www.parcocurone.it/ambiente/fauna/farfalle/farfalle_parco/schede/man_jur.htm
+Iphiclides podalirius	Insecta	OPEN,SHRUB	-	-	-	https://www.parcocurone.it/ambiente/fauna/farfalle/farfalle_parco/schede/iph_pod.htm
+Erebia aethiops	Insecta	OPEN,WOODS	-	-	-	https://www.parcocurone.it/ambiente/fauna/farfalle/farfalle_parco/schede/ere_aet.htm
+Polyommatus icarus	Insecta	OPEN,SHRUB,URBAN	-	-	-	https://www.parcocurone.it/ambiente/fauna/farfalle/farfalle_parco/schede/pol_ica.htm
+Argynnis paphia	Insecta	OPEN,WOODS	-	-	-	https://www.parcocurone.it/ambiente/fauna/farfalle/farfalle_parco/schede/arg_pap.htm
+Danaus plexippus	Insecta	OPEN,URBAN	-	-	-	https://www.fws.gov/rivers/sites/default/files/documents/Monarch%20Butterfly%20Field%20Version-Final.pdf

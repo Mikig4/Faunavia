@@ -191,7 +191,10 @@ internal fun FaunaviaApp(
                 modifier = Modifier.weight(1f),
             ) {
                 composable("daily-summary") {
-                    val photos = remember(diary, unidentified) { MemoryPhotos(application.privatePhotos, diary, unidentified, application.memoryVideos, application.fieldEncounters) }
+                    val photos = remember(diary, unidentified) {
+                        MemoryPhotos(application.privatePhotos, diary, unidentified, application.memoryVideos,
+                            application.fieldEncounters, application.repositories::fieldHistory)
+                    }
                     DailySummaryScreen(SummaryLink(java.time.LocalDate.parse(summaryDate), java.time.ZoneId.of(summaryZone)),
                         diary, catalogue, photos, onBack = { navigate(AppDestination.DIARY) })
                 }

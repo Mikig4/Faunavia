@@ -140,7 +140,8 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
     val saveModel = viewModel<EncounterSaveModel>()
     val recognition = viewModel<MediaRecognitionModel>()
     val media = remember(app) {
-        MemoryPhotos(app.privatePhotos, app.repositories.diary, app.repositories.unidentified, app.memoryVideos, app.fieldEncounters)
+        MemoryPhotos(app.privatePhotos, app.repositories.diary, app.repositories.unidentified, app.memoryVideos,
+            app.fieldEncounters, app.repositories::fieldHistory)
     }
     val onAnalyze = saveModel.attachment?.let { input ->
         { recognition.start(app.assets, media, input) }

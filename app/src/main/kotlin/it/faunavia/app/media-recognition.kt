@@ -18,7 +18,12 @@ internal sealed interface RecognitionSource {
     data class Movie(val video: MemoryVideo) : RecognitionSource
 }
 
-internal data class MediaReport(val sightings: List<MediaSighting>, val notice: String, val file: File)
+internal data class MediaReport(
+    private val byHabitat: Map<FieldHabitat, List<MediaSighting>>,
+    val notice: String, val file: File, val habitat: FieldHabitat = FieldHabitat.ANY,
+) {
+    val sightings get() = byHabitat.getValue(habitat)
+}
 
 private val mediaAnalysisLock = Mutex()
 
@@ -79,8 +84,17 @@ internal suspend fun recognizeMedia(
             }
         }
         if (partial) notes += "Secondo controllo sugli uccelli non disponibile."
-        val visual = tracks.results(photo = video == null)
-        val items = if (schedule == null) visual else {
+        val id = video?.memoryId ?: (input as RecognitionSource.Photo).photo.observationId
+        val stored = try {
+            manager.recordedContext(id)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            FieldContext()
+        }
+        val profiles = runCatching { WildlifeProfiles(assets) }.getOrNull()
+        val birds = runCatching { FieldHabitats(assets) }.getOrNull()
+        val calls = if (schedule == null) emptyList() else {
             currentCoroutineContext().ensureActive()
             progress("Controllo la traccia audio…")
             val audio = try {
@@ -95,7 +109,15 @@ internal suspend fun recognizeMedia(
                 ClipCalls(emptyList(), "Memoria insufficiente per i richiami.")
             }
             notes += audio.notice
-            joinMediaSignals(visual, audio.calls)
+            audio.calls
+        }
+        // Only retain compact results. Changing habitat never reopens a file or reruns a model.
+        val items = FieldHabitat.entries.associateWith { habitat ->
+            currentCoroutineContext().ensureActive()
+            val site = stored.copy(wildlife = stored.wildlife.copy(table = profiles, habitat = habitat),
+                supportsHabitat = { birds?.supports(habitat, it) == true })
+            val visual = tracks.results(photo = video == null, context = site)
+            if (calls.isEmpty()) visual else joinMediaSignals(visual, calls)
         }
         currentCoroutineContext().ensureActive()
         if (generation != manager.store.restoreGeneration) throw PhotoFailure("Dati ripristinati. Riapri il ricordo.")

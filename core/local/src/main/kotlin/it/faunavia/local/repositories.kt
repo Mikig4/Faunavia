@@ -13,7 +13,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 
-data class FieldRecord(val scientificName: String, val latitude: Double, val longitude: Double)
+data class FieldRecord(
+    val scientificName: String, val latitude: Double, val longitude: Double,
+    val observedEpochSecond: Long = 0, val zoneId: String = "UTC",
+)
 
 /** Own one instance per application; all disk operations run off the caller's thread. */
 class LocalRepositories(

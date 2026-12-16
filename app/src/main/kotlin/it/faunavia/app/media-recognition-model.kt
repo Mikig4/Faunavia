@@ -28,10 +28,15 @@ internal class MediaRecognitionModel : ViewModel() {
     var progress by mutableStateOf(MutableStateFlow(""))
         private set
 
+    fun selectHabitat(habitat: FieldHabitat) {
+        if (saving == null) report = report?.copy(habitat = habitat)
+    }
+
     fun start(assets: AssetManager, manager: MemoryPhotos, input: RecognitionSource) {
         if (saving != null) return
         job?.cancel()
         if (source != input || generation != manager.store.restoreGeneration) saved = emptySet()
+        val environment = if (source == input) report?.habitat else null
         source = input
         generation = manager.store.restoreGeneration
         report = null
@@ -40,7 +45,8 @@ internal class MediaRecognitionModel : ViewModel() {
         progress = status
         job = viewModelScope.launch {
             try {
-                report = recognizeMedia(assets, manager, input, generation) { status.value = it }
+                val result = recognizeMedia(assets, manager, input, generation) { status.value = it }
+                report = if (environment == null) result else result.copy(habitat = environment)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (failure: Exception) {

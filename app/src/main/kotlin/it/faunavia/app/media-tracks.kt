@@ -9,13 +9,19 @@ internal data class MediaSighting(
     val name: String, val scientific: String, val startMs: Long, val endMs: Long,
     val frames: Int, val bestMs: Long? = null, val area: AnimalHint? = null,
     val review: BirdReview = BirdReview.SINGLE, val heard: Boolean = false,
-)
+    val background: Boolean = false,
+    val contextLabels: List<String> = emptyList(),
+) {
+    val key = speciesKey(scientific)
+}
 
 internal data class MediaReading(
     val at: Long, val region: AnimalHint, val guess: VisualGuess, val margin: Float, val quality: Float,
-    val signature: IntArray,
+    val signature: IntArray, val alternative: VisualGuess? = null,
 ) {
-    val key = speciesKey(guess.scientific)
+    val family = cervidPair(region, guess, alternative)
+    val key = if (family) listOf(guess, requireNotNull(alternative)).map { speciesKey(it.scientific) }.sorted().joinToString("|")
+        else speciesKey(guess.scientific)
     val fallback = region.source != RegionSource.DETECTOR ||
         (if (region.bird) guess.taxon != "Aves" else guess.taxon != "Mammalia")
     // A single photo can only provide one reading, even if several tiles cover the animal.
@@ -84,29 +90,50 @@ internal class MediaTracks {
         }
     }
 
-    fun results(photo: Boolean): List<MediaSighting> = tracks.mapNotNull { track ->
+    fun results(photo: Boolean, context: FieldContext = FieldContext()): List<MediaSighting> = tracks.mapNotNull { track ->
         val votes = track.groupBy { it.key }.values.maxByOrNull { it.size } ?: return@mapNotNull null
         if (votes.size * 2 <= track.size) return@mapNotNull null
         val minDetail = votes.maxOf { it.quality } * .32f
         val comparable = votes.filter { reading ->
-            reading.quality >= minDetail &&
-                reading.guess.score >= (if (reading.fallback) .45f else .26f) && reading.margin >= .10f
+            reading.quality >= minDetail && (reading.family ||
+                (reading.guess.score >= (if (reading.fallback) .45f else .26f) && reading.margin >= .10f))
         }
         val best = comparable.maxByOrNull { it.quality * it.guess.score } ?: return@mapNotNull null
+        if (!photo && (comparable.size < 2 || comparable.size * 2 <= track.size)) return@mapNotNull null
+        if (best.family) {
+            val alternatives = listOf(best.guess, requireNotNull(best.alternative))
+                .sortedByDescending { it.score + context.wildlifeHints(it).bonus }
+            val labels = alternatives.mapNotNull { guess ->
+                context.wildlifeHints(guess).labels().takeIf { it.isNotEmpty() }?.let {
+                    guess.name + " · " + it.joinToString(" · ")
+                }
+            }
+            // A family has no species identity. Do not join a particular call to this group.
+            return@mapNotNull MediaSighting("Possibile cervide", "Cervidae", comparable.first().at,
+                comparable.last().at, comparable.size, best.at, best.region,
+                contextLabels = listOf(alternatives.joinToString(" o ") { it.name }) + labels)
+        }
+        val hints = if (best.guess.taxon == "Aves") WildlifeHints(
+            habitat = context.supportsHabitat(best.guess.scientific), nearby = best.key in context.history,
+        ) else context.wildlifeHints(best.guess)
         if (photo) {
-            if (!best.clear) return@mapNotNull null
+            val supported = !best.fallback && best.guess.taxon == "Mammalia" &&
+                best.guess.score >= .50f && best.margin >= .18f && hints.localPeriod && hints.habitat
+            if (!best.clear && !supported) return@mapNotNull null
         } else {
-            if (comparable.size < 2 || comparable.size * 2 <= track.size) return@mapNotNull null
             if (comparable.none { it.margin >= .18f && it.guess.score >= (if (it.fallback) .50f else .34f) }) return@mapNotNull null
         }
         MediaSighting(best.guess.name, best.guess.scientific, comparable.first().at, comparable.last().at,
-            comparable.size, best.at, best.region, best.guess.review)
+            comparable.size, best.at, best.region, best.guess.review, contextLabels = hints.labels())
     }
 }
 
 internal fun joinMediaSignals(visual: List<MediaSighting>, calls: List<MediaSighting>): List<MediaSighting> {
     fun agrees(a: MediaSighting, b: MediaSighting) =
-        speciesKey(a.scientific) == speciesKey(b.scientific) && a.startMs < b.endMs && a.endMs >= b.startMs
-    val combined = visual.map { seen -> seen.copy(heard = calls.any { agrees(seen, it) }) }
+        a.key == b.key && a.startMs < b.endMs && a.endMs >= b.startMs
+    val combined = visual.map { seen ->
+        val matches = calls.filter { agrees(seen, it) }
+        seen.copy(heard = matches.isNotEmpty(), background = matches.isNotEmpty() && matches.all { it.background })
+    }
     return (combined + calls.filter { call -> visual.none { agrees(it, call) } }).sortedBy { it.startMs }
 }

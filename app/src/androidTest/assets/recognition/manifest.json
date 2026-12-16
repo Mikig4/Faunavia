@@ -12,6 +12,18 @@
       "originalSha256": "4997c52cbb74f0bd6eca8b72e9361574f36d84ed959343ba6be66edcac9d2352",
       "modifications": "3.000 to 9.000 seconds, stereo mean, mono PCM16 little endian at 44100 Hz. Local source XC919293 in uccelli-10k/catalogo-generale.csv. Selected for an audible call, not a held-out evaluation.",
       "sha256": "10412133e42f86dfcb5d46b4ffef065abc0d56d96a0755ae47aaf41936902fb0"
+    },
+    {
+      "file": "crested-lark-44100.pcm",
+      "subject": "Galerida cristata",
+      "author": "Vasileia Seferiadou",
+      "date": "2025-07-13",
+      "country": "Greece",
+      "source": "https://xeno-canto.org/1059081",
+      "license": "CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalSha256": "12ea42ec7929b9c75abe5f32a732c10d7b1a68806801e08e7f9b74f868dbfd22",
+      "modifications": "Local XC1059081, uccelli-10k/catalogo-generale.csv. Recordist label, bird not seen. Stereo mean, scipy 1.17.1 resample_poly 48000 to 44100 Hz, first 3 s, rounded mono PCM16 little endian. Development mixture, not a held-out evaluation.",
+      "sha256": "5c207a86fb647337f4f1fb984ff7154b4b764d56deac9333913e073953c6f49b"
     }
   ]
 }

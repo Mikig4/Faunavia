@@ -19,7 +19,9 @@ internal fun Intent.putRecentCalls(calls: List<RecentCall>, now: Long) {
         val key = "fieldCall$index"
         putExtra(key, call.guess.scientific)
         putExtra("$key.name", call.guess.name)
-        putExtra("$key.score", call.guess.score)
+        // Keep five scalar fields per call. Older readers ignore an unfamiliar score source.
+        val scoreKey = if (call.guess.background) "$key.backgroundScore" else "$key.score"
+        putExtra(scoreKey, call.guess.score)
         putExtra("$key.repeated", call.repeated)
         putExtra("$key.at", call.at)
     }
@@ -29,7 +31,9 @@ internal fun Intent.recentCalls(now: Long): List<RecentCall> = (0..2).mapNotNull
     val key = "fieldCall$index"
     val scientific = getStringExtra(key)?.takeIf { it.length in 3..120 && ' ' in it } ?: return@mapNotNull null
     val name = getStringExtra("$key.name")?.takeIf { it.length in 1..120 } ?: return@mapNotNull null
-    val guess = CallGuess(scientific, name, getFloatExtra("$key.score", 0f))
+    val background = hasExtra("$key.backgroundScore")
+    val scoreKey = if (background) "$key.backgroundScore" else "$key.score"
+    val guess = CallGuess(scientific, name, getFloatExtra(scoreKey, 0f), background)
     RecentCall(guess, getBooleanExtra("$key.repeated", false), getLongExtra("$key.at", -1L))
         .takeIf { it.at >= 0L && it.useful(now) }
 }
@@ -41,6 +45,7 @@ internal suspend fun listenInViewfinder(
     val failed = AtomicBoolean()
     FieldListener { failed.set(true) }.use { microphone ->
         FieldCallClassifier(context.assets).use { model ->
+            val overlap = CallOverlap(model::classify)
             val history = CallHistory()
             var end = 0L
             while (currentCoroutineContext().isActive) {
@@ -53,7 +58,7 @@ internal suspend fun listenInViewfinder(
                 end = window.end
                 val at = window.endMs ?: SystemClock.elapsedRealtime()
                 currentCoroutineContext().ensureActive()
-                val guesses = model.classify(window.pcm)
+                val guesses = overlap.analyze(window.pcm, at)
                 val calls = timedCalls(history.update(end, guesses), at)
                 withContext(kotlinx.coroutines.Dispatchers.Main) { onCalls(calls) }
                 delay(2400)

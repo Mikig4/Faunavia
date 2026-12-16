@@ -6,13 +6,18 @@ import ai.onnxruntime.OrtSession
 import android.content.res.AssetManager
 import it.faunavia.domain.GeoPoint
 import it.faunavia.local.FieldRecord
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 import kotlin.math.*
 
 /** BirdNET uses four bins per month, not ISO calendar weeks. */
 internal fun fieldWeek(date: LocalDate): Int = (date.monthValue - 1) * 4 + minOf(4, (date.dayOfMonth - 1) / 7 + 1)
 
-internal fun localHistory(point: GeoPoint, records: List<FieldRecord>): Set<String> {
+internal fun localHistory(point: GeoPoint, records: List<FieldRecord>): Set<String> =
+    nearbyRecords(point, records).map { speciesKey(it.scientificName) }.toSet()
+
+private fun nearbyRecords(point: GeoPoint, records: List<FieldRecord>): Sequence<FieldRecord> {
     val lat = Math.toRadians(point.latitude)
     val limit = sin(10.0 / (2 * 6371.0)).pow(2)
     return records.asSequence().filter {
@@ -20,7 +25,22 @@ internal fun localHistory(point: GeoPoint, records: List<FieldRecord>): Set<Stri
         val a = sin((lat - other) / 2).pow(2) + cos(lat) * cos(other) *
             sin(Math.toRadians(point.longitude - it.longitude) / 2).pow(2)
         a <= limit
-    }.map { speciesKey(it.scientificName) }.toSet()
+    }
+}
+
+/** Multiple entries from one outing are not independent evidence for a season. */
+internal fun fieldHistoryContext(point: GeoPoint, date: LocalDate, records: List<FieldRecord>): FieldContext {
+    val local = nearbyRecords(point, records).groupBy { speciesKey(it.scientificName) }
+    val seasonal = local.filterValues { entries ->
+        entries.asSequence().mapNotNull { record ->
+            runCatching { Instant.ofEpochSecond(record.observedEpochSecond).atZone(ZoneId.of(record.zoneId)).toLocalDate() }
+                .getOrNull()
+        }.filter { day ->
+            val distance = abs(day.monthValue - date.monthValue)
+            day < date && minOf(distance, 12 - distance) <= 1
+        }.distinct().take(2).count() == 2
+    }.keys
+    return FieldContext(history = local.keys.toSet(), wildlife = WildlifeContext(point, date.monthValue, seasonal))
 }
 
 /** One CPU inference per location snapshot, never per frame. Dispose the session after reading. */

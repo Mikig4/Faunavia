@@ -33,6 +33,10 @@ Ogni ricordo contiene al massimo un video, oltre alle foto. Identificare una boz
 
 L’app esamina fino a quattro fotogrammi per intervallo di tre secondi e fino a 40 intervalli distribuiti lungo il filmato. Nei video lunghi restano tratti senza analisi, anche nell’audio. Un passaggio molto rapido può sfuggire. Se sai quando è comparso il soggetto, prova con uno spezzone più breve. Il tempo mostrato parte dall’inizio della copia salvata.
 
+Con **Ambiente del ricordo** puoi confrontare le ipotesi con il luogo delle riprese senza ripetere l’analisi. La posizione e la data sono quelle del ricordo. Il confronto con il diario esclude il ricordo stesso e gli avvistamenti successivi. Vedi [come interpretare gli indizi](GUIDA-FASE-10.md#come-leggere-gli-indizi-ambientali).
+
+**Possibile richiamo in sottofondo** indica una seconda specie suggerita dal segnale originale e ricontrollata su bande di frequenza diverse. Due voci nei medesimi tre secondi possono anche essersi alternate. La compressione del video può rendere un verso meno riconoscibile. Non vengono creati nuovi file audio.
+
 ## Privacy e limiti
 
 - Nessun upload, account o permesso generale sulla galleria. Un provider del selettore può richiedere rete per recuperare un originale remoto; Faunavia lavora poi sulla copia temporanea locale.

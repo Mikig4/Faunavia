@@ -163,7 +163,8 @@ internal class FrameRecognition(
             if (first.score < .20f) return
             if (crop.hint.source == RegionSource.DETECTOR && !crop.hint.bird && first.taxon == "Aves") return
             val margin = first.score - (guesses.getOrNull(1)?.score ?: 0f)
-            readings.add(MediaReading(at, crop.hint, first, margin, quality, signature))
+            val alternative = guesses.getOrNull(1)?.takeIf { cervidPair(crop.hint, first, it) }
+            readings.add(MediaReading(at, crop.hint, first, margin, quality, signature, alternative))
         }
         for (box in regions.take(limit)) {
             animalCrop(pixels, w, h, 0, at, box, box)?.let { inspect(it) }

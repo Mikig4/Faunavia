@@ -104,7 +104,12 @@ internal fun rememberFieldContext(position: ObserverPosition, habitat: FieldHabi
     val app = LocalContext.current.applicationContext as FaunaviaApplication
     val fix = position.last?.takeIf { position.granted && it.hasAccuracy() && it.accuracy in 0f..5000f }
     val location = if (fix != null) position.near(System.currentTimeMillis()) else null
-    val week = fieldWeek(LocalDate.now())
+    val today = LocalDate.now()
+    val week = fieldWeek(today)
+    val altitude = fix?.takeIf {
+        location != null && it.accuracy <= 200f && it.hasAltitude() && it.hasVerticalAccuracy() &&
+            it.verticalAccuracyMeters in 0f..40f && it.altitude.isFinite()
+    }?.altitude
     // Keep an anchor, so a stationary GPS drifting across a grid line cannot reload the model.
     var anchor by remember(week, location == null) { mutableStateOf(location) }
     LaunchedEffect(location) {
@@ -112,27 +117,33 @@ internal fun rememberFieldContext(position: ObserverPosition, habitat: FieldHabi
         if (location != null && (old == null || abs(old.latitude - location.latitude) >= .01 ||
                 abs(old.longitude - location.longitude) >= .01)) anchor = location
     }
-    val geo = remember(anchor, week) { mutableStateOf(FieldContext()) }
-    LaunchedEffect(anchor, week) {
+    val geo = remember(anchor, today) { mutableStateOf(FieldContext()) }
+    LaunchedEffect(anchor, today) {
         val point = anchor ?: return@LaunchedEffect
         geo.value = withContext(Dispatchers.IO) {
             val range = try { fieldRange(app.assets, point, week) } catch (_: Exception) { emptyMap() }
                 catch (_: LinkageError) { emptyMap() }
-            val local = try {
-                localHistory(point, app.repositories.fieldHistory(point.latitude, System.currentTimeMillis() / 1000))
+            val records = try {
+                app.repositories.fieldHistory(point.latitude, System.currentTimeMillis() / 1000)
             } catch (cancel: CancellationException) { throw cancel }
-                catch (_: Exception) { emptySet() }
-            FieldContext(range, local)
+                catch (_: Exception) { emptyList() }
+            fieldHistoryContext(point, today, records).copy(range = range)
         }
     }
     var table by remember { mutableStateOf<FieldHabitats?>(null) }
+    val wildlife by produceState<WildlifeProfiles?>(null, app) {
+        value = withContext(Dispatchers.IO) { runCatching { WildlifeProfiles(app.assets) }.getOrNull() }
+    }
     LaunchedEffect(habitat) {
         if (habitat != FieldHabitat.ANY && table == null) {
             table = withContext(Dispatchers.IO) { runCatching { FieldHabitats(app.assets) }.getOrNull() }
         }
     }
-    return remember(geo.value, habitat, table) {
+    return remember(geo.value, habitat, table, wildlife, altitude) {
         val known = table
-        geo.value.copy(supportsHabitat = { known?.supports(habitat, it) == true })
+        geo.value.copy(
+            wildlife = geo.value.wildlife.copy(table = wildlife, habitat = habitat, metres = altitude),
+            supportsHabitat = { known?.supports(habitat, it) == true },
+        )
     }
 }

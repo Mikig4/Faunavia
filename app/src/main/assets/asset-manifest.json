@@ -1,6 +1,17 @@
 {
   "assets": [
     {
+      "path": "assets/field-wildlife.tsv",
+      "purpose": "Positive habitat hints for 18 exact non-avian animal classes. Regional activity and approximate height checks only inside the documented pilot windows. Never establishes presence or absence.",
+      "author": "Faunavia. References from Parco Nazionale Gran Paradiso, Regione Emilia-Romagna, Osservatorio Regionale della Biodiversita della Lombardia, Parco di Montevecchia e della Valle del Curone and U.S. Fish and Wildlife Service.",
+      "origin": "Original editorial mapping of individual ecological facts to Faunavia categories. Each row cites its reference. No source text, map or image is bundled.",
+      "source": "https://www.biodiversita.lombardia.it/index.php/camp-anfibi-02-salsal/",
+      "version": "1, references consulted 2026-12-16. See research/riconoscimento-offline-47.md for coverage and uncertainty.",
+      "license": "Faunavia original factual selection and coding under the project terms. Source publications remain with their respective owners.",
+      "modifications": "Manually checked against world-species.tsv. Coarse positive affinities. Missing cells, non-matches and unknown locations are neutral.",
+      "sha256": "b4b49c8aac1ad13ed8a5588581ac9e98d8fa033b8ff281c0ce80f58beef090da"
+    },
+    {
       "path": "assets/world-species.onnx",
       "purpose": "Global offline image classifier for animals. All 10000 outputs compete, including 4612 non-animal classes.",
       "author": "Ofer Hasson and the Birder project",

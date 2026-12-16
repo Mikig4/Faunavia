@@ -59,7 +59,15 @@ In **Viaggi → Digiscoping** apri il menu **Binocolo** o **Cannocchiale**. Lasc
 3. La scansione HD alterna il campo intero, sei zone sovrapposte e dettagli più piccoli. Torna sul movimento recente a due ingrandimenti e dà meno peso alle oscillazioni ripetute delle foglie. Quando insegui un volo la scansione di dettaglio si sospende e riparte appena l’inquadratura si stabilizza.
    Se l’animale è tra i rami, tocca un punto nitido sul soggetto. Il mirino cerca la specie attorno al punto selezionato anche mentre lo segue. Tocca nuovamente il marcatore per tornare alla ricerca su tutta la scena.
 4. Tocca **Possibile…** per leggere il gruppo, il nome scientifico, gli indizi e le eventuali alternative. Quando manca un nome italiano, nel mirino compare il nome scientifico. Un animale immobile completamente coperto può sfuggire.
-5. Per gli uccelli, tocca più volte **Ambiente** per indicare per esempio **Bosco** o **Acque interne**. La scelta vale per la sessione. Con la posizione disponibile l’app considera zona e periodo per gli uccelli e consulta il tuo diario entro 10 km per tutti i gruppi. Il riconoscimento visivo resta disponibile senza GPS.
+5. Tocca **Ambiente** fino a scegliere il luogo in cui ti trovi, ad esempio **Bosco** o **Acque interne**. La scelta vale per la sessione. Puoi usare la fotocamera e indicare l’ambiente anche senza GPS.
+
+### Come leggere gli indizi ambientali
+
+Con **Fauna mondiale**, l’ambiente aiuta a confrontare gli uccelli e [18 specie di mammiferi, rettili, anfibi e insetti](research/riconoscimento-offline-47.md). Per alcune specie l’app può mostrare **periodo documentato** nelle zone coperte dai dati e **quota compatibile** se il GPS è abbastanza preciso. Gli indizi compaiono solo quando corrispondono. L’assenza di un indizio non esclude una specie.
+
+Quando è disponibile la posizione, **diario entro 10 km** indica avvistamenti identificati nelle vicinanze. Per gli animali diversi dagli uccelli, **in questo periodo** richiede almeno due date precedenti diverse, nello stesso mese o in uno dei due mesi adiacenti, entro gli ultimi cinque anni. Vale anche per le specie senza una scheda ambientale. I dati del diario sono personali e restano sul dispositivo.
+
+Se le due ipotesi migliori sono molto vicine e appartengono a capriolo, daino o cervo nobile, puoi vedere **Possibile cervide**. Tocca il suggerimento per confrontare i due nomi e gli indizi. Il riconoscimento resta da verificare.
 
 ### Scegliere il modello in viaggio
 
@@ -75,9 +83,13 @@ Tocca la voce **Modello** per passare a **Uccelli europei** e di nuovo per torna
 
 Per confrontare ciò che vedi con i versi, attiva **Ascolta nel mirino** e consenti il microfono. L’indicatore **MIC** segnala l’ascolto. Il microfono parte spento a ogni nuova apertura. L’audio viene analizzato sul dispositivo senza salvare un file. Se passi da **Ascolta** alla fotocamera l’app può riutilizzare fino a tre ipotesi recenti per un massimo di 20 secondi dall’ascolto. **Possibile richiamo** indica soltanto quello che si è sentito. Anche un canto concordante potrebbe provenire da un altro individuo.
 
+In **Ascolta**, nel mirino e nei video, **sottofondo** segnala una seconda voce possibile negli stessi tre secondi. L’app ricontrolla le frequenze e i tratti brevi del segnale. Può confrontarli con richiami più chiari della stessa sessione usando piccole impronte temporanee per un massimo di un minuto. Nessuna impronta viene salvata. Due animali con versi simili o un canto molto debole possono sfuggire.
+
 Il nome suggerito non crea un avvistamento e non attiva la fotocamera. Per scattare usa il volume come prima. Se vuoi confrontare la reattività, ripeti lo stesso passaggio sullo stesso ramo disattivando **Scansione HD** e **Suggerisci specie**.
 
 Dopo aver salvato lo scatto nel ricordo, tocca **Analizza** accanto ad **Apri**. Puoi anche riaprire **Foto e video** nel Diario e scegliere **Identifica nella foto** sotto lo scatto. La schermata mostra la zona esaminata per ogni ipotesi. La foto è una sola lettura, anche se il soggetto appare in più ritagli. Per i filmati vedi la [guida al video](GUIDA-VIDEO.md#riconoscere-gli-animali-nel-video).
+
+Nei risultati di foto e video, apri **Ambiente del ricordo**. La scelta aggiorna subito gli indizi e vale solo per quell’analisi. Per la posizione e la data conta il ricordo a cui hai allegato il file. Se il ricordo è di un altro luogo o giorno, considera con cautela le indicazioni locali. Il GPS attuale resta escluso.
 
 ## Fuoco, raffica e salvataggio nel viaggio
 

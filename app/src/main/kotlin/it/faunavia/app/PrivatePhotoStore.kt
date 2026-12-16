@@ -15,6 +15,7 @@ import it.faunavia.domain.DiaryRepository
 import it.faunavia.domain.MemoryVideo
 import it.faunavia.domain.ObservationPhoto
 import it.faunavia.domain.UnidentifiedRepository
+import it.faunavia.local.FieldRecord
 import java.io.DataInputStream
 import java.io.EOFException
 import java.io.File
@@ -270,7 +271,19 @@ internal class MemoryPhotos(
     private val drafts: UnidentifiedRepository?,
     val videos: MemoryVideos? = null,
     val field: FieldEncounterStore? = null,
+    private val history: (suspend (Double, Long) -> List<FieldRecord>)? = null,
 ) {
+    /** Use the date and position of the memory, never today's GPS or the name assigned to this item. */
+    suspend fun recordedContext(id: String): FieldContext {
+        val saved = diary.get(id)
+        val draft = if (saved == null) drafts?.get(id)?.input else null
+        val point = saved?.location ?: draft?.location ?: return FieldContext()
+        val at = saved?.observedAt ?: requireNotNull(draft).observedAt
+        val zone = saved?.zoneId ?: requireNotNull(draft).zoneId
+        val records = history?.invoke(point.latitude, at.epochSecond - 1).orEmpty()
+        return fieldHistoryContext(point, at.atZone(zone).toLocalDate(), records)
+    }
+
     suspend fun list(id: String): List<ObservationPhoto> =
         if (diary.get(id) != null) diary.photos(id) else drafts?.photos(id).orEmpty()
 

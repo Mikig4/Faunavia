@@ -1,5 +1,6 @@
 package it.faunavia.app
 
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -13,7 +14,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
+import it.faunavia.domain.GeoPoint
 import it.faunavia.domain.MemoryVideo
+import it.faunavia.domain.ObservationDraft
 import it.faunavia.domain.UnidentifiedInput
 import it.faunavia.local.FaunaviaDatabase
 import it.faunavia.local.LocalRepositories
@@ -125,6 +128,107 @@ class OfflineRecognitionDeviceTest {
         listOf(scene, river, bird).forEach { it.recycle() }
     }
 
+    @Test fun realMonarchAndRecordedLocalDatesUseOnlyOfflineHabitatAndEarlierDiaryEntries() = offline {
+        val profiles = WildlifeProfiles(context.assets)
+        val labels = worldLabels(context.assets).filterNotNull().associateBy { it.scientific }
+        val rows = context.assets.open("field-wildlife.tsv").bufferedReader().useLines { lines ->
+            lines.filterNot { it.startsWith('#') }.map { it.split('\t') }.toList()
+        }
+        assertEquals(18, rows.size)
+        for (row in rows) {
+            val label = requireNotNull(labels[row[0]])
+            assertEquals(row[1], label.taxon)
+            val habitat = FieldHabitat.valueOf(row[2].substringBefore(','))
+            val site = FieldContext(wildlife = WildlifeContext(table = profiles, habitat = habitat))
+            assertTrue(label.scientific, site.wildlifeHints(label).habitat)
+        }
+        val local = LocalRepositories(FaunaviaDatabase.open(context, database).also { db = it }, FakeClock(f8bNow.toEpochMilli()))
+        val manager = MemoryPhotos(PrivatePhotoStore(context, root), local.diary, local.unidentified, history = local::fieldHistory)
+        val monarch = f8bTaxon.copy(id = "fixture:monarch", scientificName = "Danaus plexippus", commonName = "Monarca")
+        val zone = ZoneId.of("America/New_York")
+        val point = GeoPoint(40.75, -74.0)
+        val recorded = runBlocking {
+            local.catalogue.saveTaxon(monarch)
+            for (days in listOf(730, 365, 0)) {
+                local.diary.create(ObservationDraft("old-$days", monarch.id, f8bNow.minusSeconds(days * 86400L), zone, point))
+            }
+            assertTrue(manager.recordedContext("old-730").history.isEmpty())
+            assertTrue(manager.recordedContext("old-365").wildlife.seasonalHistory.isEmpty())
+            local.unidentified.save(UnidentifiedInput("no-fix", f8bNow, zone))
+            assertNull(manager.recordedContext("no-fix").wildlife.point)
+            manager.recordedContext("old-0")
+        }
+        assertEquals(point, recorded.wildlife.point)
+        assertEquals(9, recorded.wildlife.month)
+        val site = recorded.copy(wildlife = recorded.wildlife.copy(table = profiles, habitat = FieldHabitat.OPEN))
+        val original = instrumentation.context.assets.open("world/monarch.jpg").use {
+            requireNotNull(BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = 4 }))
+        }
+        val bitmap = original.scale(320, original.height * 320 / original.width)
+        val pixels = IntArray(bitmap.width * bitmap.height)
+        bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+        WorldSpecies(context.assets).use { model ->
+            fun read(at: Long): VisualReading {
+                val crop = requireNotNull(inspectionCrop(pixels, bitmap.width, bitmap.height, 0, at, null))
+                return VisualReading(at, crop.hint, model.classify(crop))
+            }
+            val first = read(1000)
+            assertTrue(identifySpecies(SpeciesView(first), emptyList(), site, 1000).isEmpty())
+            val view = SpeciesView(read(3000), first)
+            val neutral = identifySpecies(view, emptyList(), FieldContext(), 3000).single()
+            val supported = identifySpecies(view, emptyList(), site, 3000).single()
+            assertEquals(monarch.scientificName, supported.guess.scientific)
+            assertTrue(supported.nearby && supported.seasonal && supported.habitat)
+            assertEquals(neutral.guess, supported.guess)
+            assertTrue(supported.rank > neutral.rank)
+        }
+        bitmap.recycle()
+        original.recycle()
+    }
+
+    @Test fun distinctBandsRecoverTheQuieterRealCallOnceInPcmAndAacOffline() = offline {
+        fun read(name: String): ShortArray {
+            val bytes = instrumentation.context.assets.open("recognition/$name-44100.pcm").use { it.readBytes() }
+            return ShortArray(FieldCallClassifier.SAMPLES).also {
+                ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(it)
+            }
+        }
+        val low = read("wood-pigeon")
+        val high = read("crested-lark")
+        val mix = ShortArray(low.size) { i -> (low[i] + high[i] * 4.2f).toInt().toShort() }
+        val pigeon = "Columba palumbus"
+        val lark = "Galerida cristata"
+        runBlocking {
+            FieldCallClassifier(context.assets).use { model ->
+                val baseline = model.classify(mix)
+                assertEquals(baseline.toString(), listOf(lark), baseline.filter { it.distinct }.map { it.scientific })
+                val guesses = CallOverlap(model::classify).analyze(mix, 3000)
+                val history = CallHistory()
+                val hints = history.update(mix.size.toLong(), guesses)
+                assertEquals(guesses.toString(), setOf(pigeon, lark), hints.map { it.species.scientific }.toSet())
+                assertEquals(pigeon, guesses.single { it.background }.scientific)
+                assertTrue(hints.none { it.repeated } && !history.alert)
+                val recent = timedCalls(hints, 3000)
+                val handoff = Intent().apply { putRecentCalls(recent, 3100) }
+                assertEquals(10, requireNotNull(handoff.extras).size())
+                assertEquals(recent, handoff.recentCalls(3200))
+                assertTrue(handoff.recentCalls(23000).isEmpty())
+                for ((sample, expected) in listOf(low to pigeon, high to lark)) {
+                    val single = CallOverlap(model::classify).analyze(sample, 3000)
+                    assertEquals(single.toString(), listOf(expected), single.filter { it.distinct }.map { it.scientific })
+                }
+                assertTrue(CallOverlap(model::classify).analyze(ShortArray(mix.size), 3000).isEmpty())
+            }
+            check(root.mkdirs() || root.isDirectory)
+            val clip = File(root, "overlap.mp4")
+            videoFixture(clip, sound = mix)
+            val calls = clipCalls(context.assets, clip, ClipSchedule(6000)) { _, _ -> }.calls
+            assertEquals(calls.toString(), setOf(lark, pigeon), calls.map { it.scientific }.toSet())
+            assertTrue(calls.toString(), calls.single { it.scientific == pigeon }.background)
+            assertTrue(calls.all { it.heard && it.startMs == 0L && it.endMs == 3000L && it.frames == 0 })
+        }
+    }
+
     @Test fun missingOrTooShortAudioIsReportedWithoutInventingACall() = offline {
         val file = File(root, "silent.mp4")
         check(root.mkdirs() || root.isDirectory)
@@ -208,6 +312,12 @@ class OfflineRecognitionDeviceTest {
         assertTrue(model.report.toString(), requireNotNull(model.report).sightings.any {
             it.scientific == "Alcedo atthis" && it.frames == 1 && !it.heard
         })
+        compose.onNodeWithTag("media-habitat").performClick()
+        compose.onNodeWithText("Acque interne").performClick()
+        compose.waitForIdle()
+        val water = requireNotNull(model.report)
+        assertEquals(FieldHabitat.WATER, water.habitat)
+        assertTrue(water.sightings.any { it.scientific == "Alcedo atthis" && "ambiente" in it.contextLabels })
         assertEquals(listOf(photo), runBlocking { manager.list(id) })
         runBlocking {
             val staleGeneration = store.restoreGeneration

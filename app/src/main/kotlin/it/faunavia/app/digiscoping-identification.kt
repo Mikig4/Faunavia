@@ -51,7 +51,7 @@ internal fun IdentificationOptions(settings: IdentificationSettings, close: () -
         DropdownMenuItem(text = {
             Column {
                 Text("Ambiente · ${settings.habitat.label}")
-                Text("Per gli uccelli · tocca per cambiare", style = MaterialTheme.typography.bodySmall)
+                Text("Per le specie con dati disponibili · tocca per cambiare", style = MaterialTheme.typography.bodySmall)
             }
         }, onClick = {
             settings.habitat = FieldHabitat.entries[(settings.habitat.ordinal + 1) % FieldHabitat.entries.size]
@@ -99,6 +99,7 @@ internal fun SpeciesIndicator(view: SpeciesView?, settings: IdentificationSettin
     val listening = settings.listening
     val best = suggestions.firstOrNull()
     val title = when {
+        best?.familyOnly == true -> "Possibile cervide · specie incerta"
         best != null -> "Possibile ${best.guess.name}" + if (best.heard) " · anche dal canto" else ""
         error != null -> error
         heard != null -> "Possibile richiamo · $heard"
@@ -122,14 +123,20 @@ internal fun SpeciesIndicator(view: SpeciesView?, settings: IdentificationSettin
         if (expanded) {
             if (best != null) {
                 val guess = best.guess
-                val caption = if (guess.scientific == guess.name) guess.groupName()
+                val caption = if (best.familyOnly) suggestions.joinToString(" o ") { it.guess.name }
+                    else if (guess.scientific == guess.name) guess.groupName()
                     else "${guess.groupName()} · ${guess.scientific}"
                 Text(caption, color = Color.White, style = MaterialTheme.typography.bodySmall)
-                Text(best.evidence(), color = Color(0xFFE0EEAF), style = MaterialTheme.typography.labelMedium)
-                if (suggestions.size > 1) Text("Alternative · " + suggestions.drop(1).joinToString { it.guess.name },
+                if (best.familyOnly) suggestions.forEach { option ->
+                    Text("${option.guess.name} · ${option.evidence()}", color = Color(0xFFE0EEAF),
+                        style = MaterialTheme.typography.labelMedium)
+                } else Text(best.evidence(), color = Color(0xFFE0EEAF), style = MaterialTheme.typography.labelMedium)
+                if (!best.familyOnly && suggestions.size > 1) Text("Alternative · " + suggestions.drop(1).joinToString { it.guess.name },
                     color = Color.White, style = MaterialTheme.typography.bodySmall)
             }
-            if (heard != null) Text("Richiami recenti · " + calls.joinToString { it.guess.name },
+            if (heard != null) Text("Richiami recenti · " + calls.joinToString {
+                it.guess.name + if (it.guess.background) " (sottofondo)" else ""
+            },
                 color = Color.White, style = MaterialTheme.typography.bodySmall)
             if (error != null) Text(error, color = Color.White, style = MaterialTheme.typography.bodySmall)
             Text(if (heard == null) "Ipotesi da verificare" else "Il canto può provenire da un altro individuo.",
