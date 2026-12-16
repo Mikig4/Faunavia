@@ -26,7 +26,7 @@ internal fun worldLabels(assets: AssetManager): List<VisualGuess?> =
 
 /** All 10k classes, including plants and fungi, keep their probability mass.
  * Partial ranking avoids allocating or sorting thousands of objects per inference. */
-internal fun worldScores(logits: FloatArray, labels: List<VisualGuess?>): List<VisualGuess> {
+internal fun worldScores(logits: FloatArray, labels: List<VisualGuess?>, reviewBird: Boolean = false): List<VisualGuess> {
     if (logits.isEmpty() || logits.size != labels.size) return emptyList()
     val top = IntArray(8) { -1 }
     var winner = 0
@@ -51,7 +51,7 @@ internal fun worldScores(logits: FloatArray, labels: List<VisualGuess?>): List<V
         val mass = exp((logits[i] - peak).toDouble())
         total += mass
         if (labels[i] != null) animals += mass
-        if (total > 10.0) return emptyList()
+        if (total > 10.0 && !(reviewBird && labels[winner]?.taxon == "Aves")) return emptyList()
     }
     if (animals <= total * .5) return emptyList()
     return buildList {
@@ -63,8 +63,8 @@ internal fun worldScores(logits: FloatArray, labels: List<VisualGuess?>): List<V
     }
 }
 
-/** A single CPU session owned by SpeciesWorker, alternative to the European bird model. */
-internal class WorldSpecies(assets: AssetManager) : VisualClassifier {
+/** Retain diffuse bird scores only for review, never as independent identifications. */
+internal class WorldSpecies(assets: AssetManager, private val reviewBirds: Boolean = false) : VisualClassifier {
     private val environment = OrtEnvironment.getEnvironment()
     private val labels = worldLabels(assets)
     private val planes = FloatArray(3 * SIDE * SIDE)
@@ -100,7 +100,7 @@ internal class WorldSpecies(assets: AssetManager) : VisualClassifier {
                 val values = (output[0] as OnnxTensor).floatBuffer
                 check(values.remaining() == logits.size)
                 values.get(logits)
-                return worldScores(logits, labels)
+                return worldScores(logits, labels, reviewBirds && crop.hint.bird)
             }
         }
     }

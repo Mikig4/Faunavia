@@ -186,7 +186,7 @@ internal class FusionRenderer(
             val header = if (patch == null) h else maxOf(h, side)
             val requested = requestTile
             val request = requested?.takeIf {
-                subject == null && !turning && arrival >= it.due && arrival - it.at in 0..150
+                (subject == null || it.target != null) && !turning && arrival >= it.due && arrival - it.at in 0..150
             }
             val region = request?.window?.geometry(width, height)
             if (region != null) {
@@ -228,7 +228,7 @@ internal class FusionRenderer(
                     packed.copyInto(data, y * region.width, source, source + region.width)
                 }
                 tile = ScanTile(request, region, data)
-            } else if (requestColor && !turning && subject == null && requested == null) {
+            } else if (requestColor && !turning && requested == null) {
                 requestColor = false
                 val rgb = IntArray(w * h)
                 for (y in 0 until h) {

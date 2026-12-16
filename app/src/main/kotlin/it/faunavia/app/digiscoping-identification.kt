@@ -36,7 +36,8 @@ internal fun IdentificationOptions(settings: IdentificationSettings, close: () -
         DropdownMenuItem(text = {
             Column {
                 Text("Modello · $scope")
-                Text(if (settings.worldwide) "Tocca per i soli uccelli europei" else "Tocca per la fauna mondiale",
+                Text(if (settings.worldwide) "Secondo controllo per gli uccelli incerti. Tocca per i soli uccelli europei."
+                    else "Tocca per la fauna mondiale con controllo europeo",
                     style = MaterialTheme.typography.bodySmall)
             }
         }, onClick = settings::toggleCoverage, modifier = Modifier.testTag("search-coverage"))
@@ -56,7 +57,7 @@ internal fun IdentificationOptions(settings: IdentificationSettings, close: () -
             settings.habitat = FieldHabitat.entries[(settings.habitat.ordinal + 1) % FieldHabitat.entries.size]
         }, modifier = Modifier.testTag("search-habitat"))
         if (settings.worldwide) {
-            Text("Tieni fermo il soggetto al centro per qualche secondo. Alcune specie possono mancare.",
+            Text("Tocca un animale per cercarlo da vicino. Tocca di nuovo il riquadro per esplorare tutta la scena.",
                 Modifier.padding(horizontal = 16.dp, vertical = 4.dp).widthIn(max = 255.dp),
                 style = MaterialTheme.typography.bodySmall)
         }

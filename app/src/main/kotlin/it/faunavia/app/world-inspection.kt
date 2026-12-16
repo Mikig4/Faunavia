@@ -8,14 +8,19 @@ package it.faunavia.app
 internal fun inspectionCrop(
     pixels: IntArray, w: Int, h: Int, degrees: Int, at: Long, tile: ScanTile?,
 ): AnimalCrop? {
-    val priority = tile?.request?.motion == true
+    val selected = tile?.request?.target != null
+    val priority = selected || tile?.request?.motion == true
     if (!priority && tile != null && tile.request.window != ScanWindow.FULL) return null
     val side = minOf(w, h)
     if (side < 32 || w.toLong() * h > pixels.size) return null
     val left = (w - side) / 2
     val top = (h - side) / 2
     val local = AnimalHint(frameCenter, side.toFloat() / w, side.toFloat() / h, false)
-    val source = if (priority) RegionSource.MOVEMENT else RegionSource.CENTRE
+    val source = when {
+        selected -> RegionSource.SELECTED
+        priority -> RegionSource.MOVEMENT
+        else -> RegionSource.CENTRE
+    }
     val hint = (tile?.geometry?.restore(local) ?: local).copy(source = source)
     val square = if (w == h) pixels else IntArray(side * side).also { cropped ->
         for (row in 0 until side) {

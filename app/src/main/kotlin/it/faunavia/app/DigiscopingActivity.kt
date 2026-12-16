@@ -138,6 +138,13 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
     val app = context.applicationContext as FaunaviaApplication
     val position = rememberObserverPosition()
     val saveModel = viewModel<EncounterSaveModel>()
+    val recognition = viewModel<MediaRecognitionModel>()
+    val media = remember(app) {
+        MemoryPhotos(app.privatePhotos, app.repositories.diary, app.repositories.unidentified, app.memoryVideos, app.fieldEncounters)
+    }
+    val onAnalyze = saveModel.attachment?.let { input ->
+        { recognition.start(app.assets, media, input) }
+    }
     val recording = viewModel<VideoCaptureModel>()
     var videoMode by rememberSaveable { mutableStateOf(false) }
     var withAudio by rememberSaveable { mutableStateOf(false) }
@@ -196,7 +203,7 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                 if (lenses != null) OutlinedButton(onClick = { attempt++ }) { Text("Riprova", color = Color.White) }
             }
             CameraClose(onClose, Modifier.safeDrawingPadding().padding(8.dp))
-        } else if (foreground) key(choice.key, wantRaw, optic, attempt, generation, videoMode) {
+        } else if (foreground && recognition.source == null) key(choice.key, wantRaw, optic, attempt, generation, videoMode) {
             val raw = !videoMode && wantRaw && choice.supportsRaw
             val mode = if (raw) PhotoMode.SINGLE else photoMode
             var speciesView by remember { mutableStateOf<SpeciesView?>(null) }
@@ -350,7 +357,8 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                     if (videoMode && lastClip != null && !recording.busy) {
                         val clipId = remember(lastClip.uri) { java.util.UUID.nameUUIDFromBytes(lastClip.uri.toString().toByteArray()).toString() }
                         VideoReview(lastClip, clipKind, destination.action, saveModel.saved == clipId, saveModel.busy,
-                            saveModel.error.takeIf { saveModel.lastAttempt == clipId }, onKind = { clipKind = it }, onSave = {
+                            saveModel.error.takeIf { saveModel.lastAttempt == clipId }, onAnalyze = onAnalyze,
+                            onKind = { clipKind = it }, onSave = {
                                 saveModel.save(app.fieldEncounters, clipId, destination, lastClip.capturedAt,
                                     lastClip.point, clipKind, video = lastClip)
                             })
@@ -358,6 +366,7 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                         val id = remember(uri) { java.util.UUID.nameUUIDFromBytes(uri.toByteArray()).toString() }
                         CaptureReview(uris, chosen, best, hasFusion, rankLabel, kind, destination.action, saveModel.saved == id,
                             saveModel.busy, saveModel.error.takeIf { saveModel.lastAttempt == id }, onSelect = { chosen = it }, onKind = { kind = it },
+                            onAnalyze = onAnalyze,
                             onView = {
                                 try {
                                     context.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri.toUri(),
@@ -381,5 +390,6 @@ private fun DigiscopingScreen(foreground: Boolean, generation: Int, destination:
                 }, onForce = { preview?.force() },
             )
         }
+        RecognitionDialog(recognition, media)
     }
 }

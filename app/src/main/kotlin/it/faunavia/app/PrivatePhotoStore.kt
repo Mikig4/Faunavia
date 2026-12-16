@@ -12,6 +12,7 @@ import androidx.core.graphics.scale
 import android.net.Uri
 import android.os.StatFs
 import it.faunavia.domain.DiaryRepository
+import it.faunavia.domain.MemoryVideo
 import it.faunavia.domain.ObservationPhoto
 import it.faunavia.domain.UnidentifiedRepository
 import java.io.DataInputStream
@@ -70,12 +71,9 @@ internal class PrivatePhotoStore(
         val freeBytes = availableBytes()
         if (freeBytes < MAX_INPUT_BYTES + OUTPUT_RESERVE_BYTES) throw PhotoFailure("Spazio insufficiente. Libera spazio e riprova; il ricordo è conservato.")
         val staging = File(directory, "$id.source.tmp")
-        val image = file("photos/$id.jpg")
-        val thumbnail = file("photos/$id-thumb.jpg")
         var decoded: Bitmap? = null
         var rotated: Bitmap? = null
         var flattened: Bitmap? = null
-        var preview: Bitmap? = null
         try {
             // Recognize the TIFF container from bytes: Files can supply a generic MIME type for DNG.
             val tiff = openInput(uri).buffered().use { input ->
@@ -118,17 +116,8 @@ internal class PrivatePhotoStore(
             flattened = if (rotated.hasAlpha()) createBitmap(rotated.width, rotated.height).also {
                 Canvas(it).apply { drawColor(Color.WHITE); drawBitmap(rotated, 0f, 0f, null) }
             } else rotated
-            encode(flattened, image, 95)
-            if (image.length() > MAX_INPUT_BYTES) throw PhotoFailure("La copia privata supera 32 MB. Scegli un’altra foto.")
-            val factor = minOf(1.0, THUMB_EDGE.toDouble() / maxOf(flattened.width, flattened.height))
-            preview = flattened.scale(maxOf(1, (flattened.width * factor).toInt()),
-                maxOf(1, (flattened.height * factor).toInt()))
-            encode(preview, thumbnail, 75)
-            return ObservationPhoto(id, memoryId, "photos/${image.name}", hash(image), image.length(), "image/jpeg",
-                flattened.width, flattened.height, 1, "photos/${thumbnail.name}")
+            return writePhoto(id, memoryId, flattened)
         } catch (failure: Throwable) {
-            val cleaned = removeFile(image) and removeFile(thumbnail)
-            if (!cleaned) failure.addSuppressed(IOException("Pulizia dei file parziali non completata."))
             when (failure) {
                 is SecurityException -> throw PhotoFailure("Accesso alla foto scaduto. Selezionala di nuovo; il ricordo è conservato.")
                 is PhotoFailure -> throw failure
@@ -137,8 +126,33 @@ internal class PrivatePhotoStore(
                 else -> throw failure
             }
         } finally {
-            listOfNotNull(preview, flattened, rotated, decoded).distinct().forEach { it.recycle() }
+            listOfNotNull(flattened, rotated, decoded).distinct().forEach { it.recycle() }
             if (!removeFile(staging)) throw PhotoFailure("Non riesco a rimuovere la copia temporanea. Riprova dopo aver liberato spazio.")
+        }
+    }
+
+    fun importFrame(memoryId: String, bitmap: Bitmap): ObservationPhoto {
+        val directory = File(root, "photos")
+        if (!directory.exists() && !directory.mkdirs()) throw PhotoFailure("Non riesco a creare lo spazio per le foto.")
+        if (availableBytes() < MAX_INPUT_BYTES + OUTPUT_RESERVE_BYTES) throw PhotoFailure("Spazio insufficiente per il fotogramma.")
+        return writePhoto(UUID.randomUUID().toString(), memoryId, bitmap)
+    }
+
+    private fun writePhoto(id: String, memoryId: String, bitmap: Bitmap): ObservationPhoto {
+        val image = file("photos/$id.jpg")
+        val thumbnail = file("photos/$id-thumb.jpg")
+        try {
+            encode(bitmap, image, 95)
+            if (image.length() > MAX_INPUT_BYTES) throw PhotoFailure("La copia privata supera 32 MB. Scegli un’altra foto.")
+            val factor = minOf(1.0, THUMB_EDGE.toDouble() / maxOf(bitmap.width, bitmap.height))
+            val preview = bitmap.scale(maxOf(1, (bitmap.width * factor).toInt()), maxOf(1, (bitmap.height * factor).toInt()))
+            try { encode(preview, thumbnail, 75) } finally { if (preview !== bitmap) preview.recycle() }
+            return ObservationPhoto(id, memoryId, "photos/${image.name}", hash(image), image.length(), "image/jpeg",
+                bitmap.width, bitmap.height, 1, "photos/${thumbnail.name}")
+        } catch (failure: Throwable) {
+            val cleaned = removeFile(image) and removeFile(thumbnail)
+            if (!cleaned) failure.addSuppressed(IOException("Pulizia dei file parziali non completata."))
+            throw failure
         }
     }
 
@@ -260,14 +274,27 @@ internal class MemoryPhotos(
     suspend fun list(id: String): List<ObservationPhoto> =
         if (diary.get(id) != null) diary.photos(id) else drafts?.photos(id).orEmpty()
 
-    suspend fun attach(id: String, uri: Uri): ObservationPhoto {
-        val generation = store.restoreGeneration
+    suspend fun attach(id: String, uri: Uri): ObservationPhoto =
+        attachPhoto(id, store.restoreGeneration) { store.import(uri, id) }
+
+    suspend fun attachFrame(video: MemoryVideo, timeMs: Long, generation: Long): ObservationPhoto =
+        attachPhoto(video.memoryId, generation) {
+            val manager = videos
+            if (manager == null || manager.get(video.memoryId) != video)
+                throw PhotoFailure("Il video è cambiato. Riapri il ricordo.")
+            val file = manager.store.file(video.relativePath)
+            VideoInspection.validate(video, file)
+            val bitmap = file.readFrame(video, timeMs, 4096)
+            try { store.importFrame(video.memoryId, bitmap) } finally { bitmap.recycle() }
+        }
+
+    private suspend fun attachPhoto(id: String, generation: Long, prepare: suspend () -> ObservationPhoto): ObservationPhoto {
         return withContext(Dispatchers.IO + NonCancellable) {
             store.mutex.withLock {
                 if (generation != store.restoreGeneration) throw PhotoFailure("I dati sono stati ripristinati. Apri il ricordo e seleziona di nuovo la foto.")
                 val identified = diary.get(id) != null
                 if (!identified && drafts?.get(id) == null) throw PhotoFailure("Salva prima il ricordo; poi aggiungi le foto.")
-                val photo = store.import(uri, id)
+                val photo = prepare()
                 try {
                     if (identified) diary.addPhoto(photo) else requireNotNull(drafts).addPhoto(photo)
                     photo

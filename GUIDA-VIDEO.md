@@ -23,6 +23,16 @@ Faunavia richiede fino a 1080p a 30 fotogrammi al secondo, con ripiego su dimens
 
 Ogni ricordo contiene al massimo un video, oltre alle foto. Identificare una bozza conserva il video; rimuovere il viaggio scollega il ricordo senza cancellarlo. La selezione e il lavoro in corso sopravvivono alla ricreazione dell’Activity. Dopo la terminazione del processo si rilegge soltanto la copia già salvata: un’importazione incompleta richiede una nuova selezione.
 
+## Riconoscere gli animali nel video
+
+1. Dopo aver salvato una copia nel Diario, nel viaggio o nel ricordo, premi **Analizza** accanto ad **Apri**. Per un video già salvato entra nel **Diario**, apri il ricordo e scegli **Foto e video** oppure **Apri richiami e foto**, poi **Analizza video e audio**.
+2. Puoi interrompere l’analisi con **Annulla**. Faunavia usa soltanto il file locale e i modelli installati. Per ascoltare i richiami serve una traccia con almeno tre secondi di audio. Il microfono resta spento durante l’analisi.
+3. Per ogni possibile avvistamento controlla il nome, l’intervallo e l’area evidenziata. L’app confronta posizione, dimensioni e aspetto tra immagini vicine. Cerca almeno due fotogrammi distinti con la stessa identificazione, scarta le zone povere di dettaglio e sceglie un’immagine nitida. Un soggetto che esce e rientra può generare più risultati. Il numero di risultati non indica quanti animali c’erano.
+4. **Stessa specie anche in audio** indica un richiamo compatibile nello stesso intervallo. Può provenire da un altro individuo. **Solo audio** indica un richiamo senza un riscontro visivo corrispondente. Per esempio, un merlo che canta fuori campo può apparire separatamente da un pettirosso ripreso in primo piano.
+5. Seleziona **Salva fotogramma nel ricordo** per aggiungere una foto privata dell’intero fotogramma, senza il riquadro. Il video resta intatto. Le proposte non cambiano la specie nel Diario.
+
+L’app esamina fino a quattro fotogrammi per intervallo di tre secondi e fino a 40 intervalli distribuiti lungo il filmato. Nei video lunghi restano tratti senza analisi, anche nell’audio. Un passaggio molto rapido può sfuggire. Se sai quando è comparso il soggetto, prova con uno spezzone più breve. Il tempo mostrato parte dall’inizio della copia salvata.
+
 ## Privacy e limiti
 
 - Nessun upload, account o permesso generale sulla galleria. Un provider del selettore può richiedere rete per recuperare un originale remoto; Faunavia lavora poi sulla copia temporanea locale.

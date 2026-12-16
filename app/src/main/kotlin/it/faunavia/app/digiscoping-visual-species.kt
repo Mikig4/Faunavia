@@ -14,7 +14,14 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.exp
 
-internal data class VisualGuess(val scientific: String, val name: String, val score: Float, val taxon: String = "Aves")
+internal enum class BirdReview(val label: String?) {
+    SINGLE(null), BOTH("due modelli concordi"), SPECIALIST("controllo europeo"),
+}
+
+internal data class VisualGuess(
+    val scientific: String, val name: String, val score: Float, val taxon: String = "Aves",
+    val review: BirdReview = BirdReview.SINGLE,
+)
 internal data class VisualReading(val at: Long, val hint: AnimalHint, val guesses: List<VisualGuess>)
 
 internal interface VisualClassifier : AutoCloseable {
@@ -122,7 +129,7 @@ internal class OnDeviceSpecies(assets: AssetManager) : VisualClassifier {
     override fun close() = session.close()
 }
 
-private fun AnimalCrop.hasTexture(): Boolean {
+internal fun AnimalCrop.hasTexture(): Boolean {
     var sum = 0L
     var square = 0L
     for (i in 0 until width * height) {

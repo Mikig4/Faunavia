@@ -40,6 +40,8 @@ internal class EncounterSaveModel : ViewModel() {
         private set
     var saved by mutableStateOf<String?>(null)
         private set
+    var attachment by mutableStateOf<RecognitionSource?>(null)
+        private set
     var lastAttempt by mutableStateOf<String?>(null)
         private set
     var error by mutableStateOf<String?>(null)
@@ -51,7 +53,10 @@ internal class EncounterSaveModel : ViewModel() {
         busy = true
         error = null
         viewModelScope.launch {
-            try { store.save(id, destination, Instant.ofEpochMilli(at), point, kind, uri, wav, video); saved = id }
+            try {
+                attachment = store.save(id, destination, Instant.ofEpochMilli(at), point, kind, uri, wav, video)
+                saved = id
+            }
             catch (e: Exception) {
                 error = (e as? PhotoFailure)?.message ?: (e as? VideoFailure)?.message
                     ?: "Salvataggio non riuscito. Controlla lo spazio e riprova."

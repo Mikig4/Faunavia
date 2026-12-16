@@ -1,5 +1,7 @@
 # Atlante faunistico personale
 
+La build 46 aggiunge il [riconoscimento offline nel mirino e sulle foto](GUIDA-FASE-10.md#cercare-tra-i-rami-con-il-treppiede) e l’[analisi di immagini e richiami nei video](GUIDA-VIDEO.md#riconoscere-gli-animali-nel-video). Dal Diario puoi salvare il fotogramma scelto senza modificare il video o la specie del ricordo.
+
 **Diario per specie:** una scheda per animale incontrato, con tutti gli avvistamenti ordinati per data. Apri la scheda e scegli **Aggiungi avvistamento** per registrare un nuovo luogo, quantità e ricordo con la specie già selezionata. Foto, video e nomi personali restano associati al singolo incontro. Dettagli in [[39 - Diario per specie]].
 
 ## Generare l’APK su Windows

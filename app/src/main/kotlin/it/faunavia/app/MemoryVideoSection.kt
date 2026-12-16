@@ -130,7 +130,9 @@ internal class MemoryVideoModel : ViewModel() {
 }
 
 @Composable
-internal fun MemoryVideoSection(memoryId: String, manager: MemoryVideos, refresh: Int = 0) {
+internal fun MemoryVideoSection(
+    memoryId: String, manager: MemoryVideos, refresh: Int = 0, onAnalyze: ((MemoryVideo) -> Unit)? = null,
+) {
     val model = viewModel<MemoryVideoModel>(key = "video-$memoryId")
     var removing by remember { mutableStateOf(false) }
     var playing by remember { mutableStateOf(false) }
@@ -143,6 +145,8 @@ internal fun MemoryVideoSection(memoryId: String, manager: MemoryVideos, refresh
         model.video?.let { video ->
             Text("${videoTime(video.durationMs)} · ${video.byteSize / (1024 * 1024)} MB", modifier = Modifier.testTag("video-details"))
             OutlinedButton(onClick = { playing = true }, enabled = !model.busy, modifier = Modifier.testTag("video-open")) { Text("Riproduci video") }
+            if (onAnalyze != null) OutlinedButton(onClick = { onAnalyze(video) }, enabled = !model.busy,
+                modifier = Modifier.testTag("analyze-video")) { Text("Analizza video e audio") }
             if (removing) {
                 Text("Rimuovere il video? Il ricordo e le foto saranno conservati.")
                 Button(onClick = { removing = false; model.remove(memoryId, manager) }, enabled = !model.busy,

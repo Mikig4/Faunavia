@@ -18,10 +18,29 @@ edges:
     condition: when implementing Room, Photo Picker, alarms, or notification permission
   - target: context/offline-first.md
     condition: when storing photos and diary data without network access
-last_updated: 2026-12-14
+last_updated: 2026-12-16
 ---
 
 # Observations and notifications
+
+## Offline recognition in build 46
+
+Fauna mondiale runs the worldwide classifier first. For uncertain bird crops supported by an avian detector box and a worldwide bird winner, OfflineSpecies can also run the European classifier sequentially. Both models retain their original label order and normalization. Keep the veto on a non-animal winner or majority. Two clear conflicting answers cause abstention. Match exact binomials and reviewed genus changes only. See the [nomenclature and controls](../../GUIDA-FASE-10.md#scegliere-il-modello-in-viaggio). The separate European-only choice remains available.
+
+The HD scan adds two finer turns per nine ordinary turns and a closer revisit on recent movement. A manual target confines classification to the selected area. A result cannot retarget autofocus or release the shutter. A pan, target change or stale match invalidates the track. Live specialist-only suggestions need another matching reading or a strong repeated call. A single still photo has a stricter threshold and is labelled as a hypothesis.
+
+The camera review and gallery both analyze a committed private attachment on request. For video, sample up to four distinct timestamps per three-second group, at most 40 groups distributed over the clip. Match detections by location, dimensions and luminance without reusing a subject twice per frame. Require multiple clear votes for video and keep the best frame time. Decode the first audio track in three-second windows after closing the vision models. Join BirdNET evidence only for a matching species and overlapping time. Calls can originate off screen. Results remain transient. Explicit frame saving checks the current video, hash and restore generation under the media lock before linking a private JPEG to the same observation or draft. Room 13 and backup 4 are unchanged.
+
+### Build 46 review on 16 December 2026
+
+1. **Pass by inspection. Provider boundary.** Recognition uses private files, Android codecs and bundled models. The UI starts local work through a ViewModel.
+2. **Pass by inspection. Provenance.** Original media and observation records are unchanged. Labels are reconciled during recognition. Saved frames use the private photo encoding and hash path. No imported provider record is rewritten.
+3. **Pass. Recovery.** Three Android tests ran with no active network. Missing and short audio were reported without inventing calls. A stale restore generation could not attach another frame.
+4. **Pass. Observation semantics.** The gallery test kept a visible kingfisher separate from a wood pigeon heard on the soundtrack. Saving and reanalyzing a frame left the draft unidentified and the video unchanged.
+5. **Pass. Licensing.** The only new media asset is an Android test excerpt of CC0 recording XC919293. The [fixture manifest](../../app/src/androidTest/assets/recognition/manifest.json) records author, source, date, transformations and checksums. The test sound is absent from both application APKs. Packaged models and labels matched across ABIs.
+6. **Pass. Geometry and ranking.** Twelve new JVM cases cover model disagreement, manual selection, movement priority, tile coverage, frame timing, blur, separate tracks, resampling and audio agreement. Three instrumented tests include actual inference, a controlled video, a draft and private photo readback.
+
+Unfiltered offline `verifyAll` passed in 36m38s with 13 F0, 310 JVM and 221 Android API 36 tests, zero failures, errors, skips or omissions and four visual checks. Both lint reports were clean. The ARM64 APK certificate matches build 45. The emulator used x86_64. No physical-device run. See the [test report and limits](../../research/riconoscimento-offline-46.md).
 
 ## Digiscoping video in build 45
 
@@ -44,7 +63,7 @@ The final unfiltered `verifyAll` passed 13 F0, 298 JVM and 218 API 36 Android te
 
 ## Worldwide viewfinder suggestions in build 44
 
-Use one species classifier at a time. `worldwide` defaults to true in the digiscoping preferences. The alternate mode retains the 705-name European bird model. WorldSpecies covers 5,388 distinct animal binomials from iNaturalist 2021, including 246 mammals and 1,486 birds. Its 4,612 non-animal outputs still compete. Prefer a scientific name when there is no matched Italian label. World coverage varies by country and by group.
+Build 44 used one species classifier at a time. `worldwide` defaults to true in the digiscoping preferences. The alternate mode retains the 705-name European bird model. WorldSpecies covers 5,388 distinct animal binomials from iNaturalist 2021, including 246 mammals and 1,486 birds. Its 4,612 non-animal outputs still compete. Prefer a scientific name when there is no matched Italian label. World coverage varies by country and by group.
 
 AnimalScout can now hand off a colour crop from the centre of a wide check or a priority zone if no detector box is available. Inspect only a steady view. Repeat the check on a scheduled scan turn and require strong matching evidence across separate frames. Keep the identification reference private, continuously check scene continuity and local pixel agreement, and invalidate on pan, selection, model change or shutter. No region alone becomes an amber animal box. The European model keeps its original bird-only gate. Habitat and geographic season evidence apply to birds only. Diary evidence is keyed by binomial, as are optional recent calls. The audio and eye models are unchanged.
 

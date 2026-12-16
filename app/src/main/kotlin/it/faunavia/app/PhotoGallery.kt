@@ -113,6 +113,7 @@ internal fun PhotoGallery(memoryId: String, manager: MemoryPhotos, onClose: () -
             .onFailure { fieldError = true }
     }
     val model = viewModel<PhotoGalleryModel>(key = "photos-$memoryId")
+    val recognition = viewModel<MediaRecognitionModel>(key = "recognition-$memoryId")
     var fullPhotoId by rememberSaveable(memoryId) { mutableStateOf<String?>(null) }
     var removingId by rememberSaveable(memoryId) { mutableStateOf<String?>(null) }
     var choosingShot by rememberSaveable(memoryId) { mutableStateOf(false) }
@@ -129,6 +130,9 @@ internal fun PhotoGallery(memoryId: String, manager: MemoryPhotos, onClose: () -
         }
     }
     LaunchedEffect(memoryId, refresh) { model.load(memoryId, manager) }
+    LaunchedEffect(recognition.saved) {
+        if (recognition.saved.isNotEmpty()) model.load(memoryId, manager)
+    }
     Dialog(onDismissRequest = { if (!model.busy) onClose() }) {
         Card(Modifier.fillMaxWidth().heightIn(max = 640.dp).testTag("photo-gallery")) {
             LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -165,7 +169,13 @@ internal fun PhotoGallery(memoryId: String, manager: MemoryPhotos, onClose: () -
                 }
                 if (fieldError) item { TextButton(onClick = { refresh++ }) { Text("Riprova a caricare gli incontri") } }
                 items(encounters, key = { "field-${it.id}" }) { entry -> EncounterDetails(entry) { refresh++ } }
-                manager.videos?.let { videos -> item { MemoryVideoSection(memoryId, videos, refresh) } }
+                manager.videos?.let { videos ->
+                    item {
+                        MemoryVideoSection(memoryId, videos, refresh) { video ->
+                            recognition.start(app.assets, manager, RecognitionSource.Movie(video))
+                        }
+                    }
+                }
                 if (!model.busy && model.photos.isEmpty()) item {
                     Text("Nessuna foto.", modifier = Modifier.testTag("photo-empty"))
                 }
@@ -177,6 +187,10 @@ internal fun PhotoGallery(memoryId: String, manager: MemoryPhotos, onClose: () -
                         TextButton(onClick = { fullPhotoId = photo.id },
                             modifier = Modifier.testTag("photo-open-${photo.id}")) {
                             Text("Apri foto")
+                        }
+                        OutlinedButton(onClick = { recognition.start(app.assets, manager, RecognitionSource.Photo(photo)) },
+                            enabled = !model.busy, modifier = Modifier.testTag("analyze-photo-${photo.id}")) {
+                            Text("Identifica nella foto")
                         }
                         if (removingId == photo.id) {
                             Text("Eliminare solo questa foto? Il ricordo sarà conservato.")
@@ -190,6 +204,7 @@ internal fun PhotoGallery(memoryId: String, manager: MemoryPhotos, onClose: () -
             }
         }
     }
+    RecognitionDialog(recognition, manager)
     model.photos.firstOrNull { it.id == fullPhotoId }?.let { photo ->
         var detail by rememberSaveable(photo.id) { mutableStateOf(false) }
         Dialog(onDismissRequest = { fullPhotoId = null }, properties = DialogProperties(usePlatformDefaultWidth = false)) {

@@ -312,7 +312,7 @@ private fun CameraChip(label: String, enabled: Boolean, onClick: () -> Unit) {
 internal fun CaptureReview(uris: List<String>, chosen: Int, best: Int, hasFusion: Boolean, rankLabel: String,
     kind: it.faunavia.local.EncounterKind, action: String, saved: Boolean, busy: Boolean, error: String?,
     onSelect: (Int) -> Unit, onKind: (it.faunavia.local.EncounterKind) -> Unit, onView: () -> Unit, onSave: () -> Unit,
-    canAttach: Boolean = true) {
+    canAttach: Boolean = true, onAnalyze: (() -> Unit)? = null) {
     Column(Modifier.background(cameraScrim, RoundedCornerShape(14.dp)).padding(horizontal = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
         if (rankLabel.isNotEmpty()) Text(if (best >= 0) "$rankLabel · ${best + 1}" else rankLabel,
@@ -327,6 +327,7 @@ internal fun CaptureReview(uris: List<String>, chosen: Int, best: Int, hasFusion
                 CameraChip(if (index == chosen) "● $label" else label, !busy) { onSelect(index) }
             }
             CameraChip("Apri", !busy, onView)
+            if (saved && onAnalyze != null) CameraChip("Analizza", !busy, onAnalyze)
             var showKinds by remember { mutableStateOf(false) }
             if (canAttach) Box {
                 CameraChip(kind.label, !busy && !saved) { showKinds = true }
@@ -360,13 +361,13 @@ private fun VideoTimer(startedAt: Long) {
 
 @Composable
 internal fun VideoReview(clip: RecordedClip, kind: it.faunavia.local.EncounterKind, action: String, saved: Boolean,
-    busy: Boolean, error: String?, onKind: (it.faunavia.local.EncounterKind) -> Unit, onSave: () -> Unit) {
+    busy: Boolean, error: String?, onAnalyze: (() -> Unit)?, onKind: (it.faunavia.local.EncounterKind) -> Unit, onSave: () -> Unit) {
     var playing by remember(clip.uri) { mutableStateOf(false) }
     val canAttach = clip.bytes <= it.faunavia.domain.MAX_MEMORY_VIDEO_BYTES
     val label = if (canAttach) "Video · ${recordingTime(clip.durationMs)}" else "Oltre 100 MB · ritaglia da Foto e video"
     Box(Modifier.testTag("video-review")) {
         CaptureReview(listOf(clip.uri.toString()), 0, -1, false, label, kind, action, saved, busy, error,
-            onSelect = {}, onKind = onKind, onView = { playing = true }, onSave = onSave, canAttach = canAttach)
+            onSelect = {}, onKind = onKind, onView = { playing = true }, onSave = onSave, canAttach = canAttach, onAnalyze = onAnalyze)
     }
     if (playing) androidx.compose.ui.window.Dialog(onDismissRequest = { playing = false }) {
         androidx.compose.material3.Card {

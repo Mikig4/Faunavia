@@ -14,12 +14,16 @@ edges:
     condition: when implementing Room, Photo Picker, WorkManager, alarms, or Android permissions
   - target: context/data-and-provenance.md
     condition: when distinguishing manual records from provider evidence
-last_updated: 2026-12-14
+last_updated: 2026-12-16
 ---
 
 # Add an observation or daily notification
 
 ## Steps
+
+Run `OfflineRecognitionTest`, `MediaRecognitionTest`, `DigiscopingAnimalScoutTest` and `OfflineRecognitionDeviceTest` for the [offline media flow](../../research/riconoscimento-offline-46.md). Confirm the three device cases by name in the XML. Discovery can create a log file even for an omitted case. A filtered Gradle success alone missed the gallery case once. Finish with unfiltered `verifyAll` and its omission check. Keep the licensed recording in Android test assets only.
+
+For recognition, use the committed private photo or video. Release camera and vision resources before running another analysis. Compare model labels by reviewed scientific name, never average scores from the two vocabularies. In a clip, revisit a small detected region on the next distinct frame and rerun the detector. Multiple crops of one timestamp give only one vote per subject. Distinguish same-species individuals and preserve audio-only events outside visual intervals. Include no audio, short tracks, 44.1 and 48 kHz audio, incomplete decoding, cancellation and rotation when checking the flow. When saving a frame, recheck restore generation, owner and video identity under the shared lock. Cover draft and identified owners, failed writes and rollback.
 
 After a lock fails, passive focus can return in one frame. Delay only the return to the automatic label, cancel it when the focus attempt changes and keep sensor readiness current. Exercise the original JPEG, AF, burst, fusion and volume sequence as well as video.
 

@@ -56,7 +56,8 @@ In **Viaggi → Digiscoping** apri il menu **Binocolo** o **Cannocchiale**. Lasc
 
 1. Con il Midas 8×42 fissato al treppiede, allinea l’adattatore alla lente scelta. Se devi trovare l’animale parti da **1×** per vedere più rami. Con il telefono da solo puoi iniziare allo stesso modo.
 2. Inquadra il cespuglio senza toccare il mirino. Ferma la testa del treppiede per circa **6–10 secondi** come prima prova. L’app alterna zone di dettaglio e campo intero. I tempi dipendono dal telefono e dai soggetti che trova. Il cerchio ambra sfuma per un massimo di **2,5 secondi** dopo l’ultimo movimento. Prova a guardare tra le foglie proprio lì.
-3. Per seguire un volo sposta subito la testa. La ricerca di dettaglio si sospende durante il movimento e riparte quando ti fermi. La scelta manuale di un punto dà precedenza all’inseguimento. Libera la selezione per tornare alla ricerca automatica.
+3. La scansione HD alterna il campo intero, sei zone sovrapposte e dettagli più piccoli. Torna sul movimento recente a due ingrandimenti e dà meno peso alle oscillazioni ripetute delle foglie. Quando insegui un volo la scansione di dettaglio si sospende e riparte appena l’inquadratura si stabilizza.
+   Se l’animale è tra i rami, tocca un punto nitido sul soggetto. Il mirino cerca la specie attorno al punto selezionato anche mentre lo segue. Tocca nuovamente il marcatore per tornare alla ricerca su tutta la scena.
 4. Tocca **Possibile…** per leggere il gruppo, il nome scientifico, gli indizi e le eventuali alternative. Quando manca un nome italiano, nel mirino compare il nome scientifico. Un animale immobile completamente coperto può sfuggire.
 5. Per gli uccelli, tocca più volte **Ambiente** per indicare per esempio **Bosco** o **Acque interne**. La scelta vale per la sessione. Con la posizione disponibile l’app considera zona e periodo per gli uccelli e consulta il tuo diario entro 10 km per tutti i gruppi. Il riconoscimento visivo resta disponibile senza GPS.
 
@@ -64,13 +65,19 @@ In **Viaggi → Digiscoping** apri il menu **Binocolo** o **Cannocchiale**. Lasc
 
 In **Ricerca e specie** la voce **Modello · Fauna mondiale** è la scelta iniziale. È già installata sul telefono e funziona anche in modalità aereo. Comprende 5.388 specie, tra cui 246 mammiferi, 1.486 uccelli, 313 rettili, 170 anfibi e 2.526 insetti. La copertura varia molto da paese a paese. Per esempio, nella lista ci sono il macaco rhesus e il cervo sika, mentre mancano il panda gigante e la tigre.
 
-Centra il soggetto e tieni l’inquadratura ferma per alcuni secondi. Se vedi una farfalla o una lucertola e manca il riquadro ambra, avvicina il soggetto al centro e dagli più spazio nell’immagine. Lascia libero il mirino dalla selezione manuale. L’app può proporre la specie dopo due letture concordi anche senza riquadro. Se l’animale è minuscolo o coperto, il modello può sbagliare o astenersi.
+Centra il soggetto o toccalo e tieni l’inquadratura ferma per alcuni secondi. Se vedi una farfalla o una lucertola e manca il riquadro ambra, dai più spazio al soggetto nell’immagine. L’app può proporre la specie dopo due letture concordi anche senza riquadro. Se l’animale è minuscolo o coperto, il modello può sbagliare o astenersi.
+
+Con **Fauna mondiale**, se il rilevatore vede un uccello e la prima identificazione è incerta, parte un secondo controllo con **Uccelli europei**. Nei dettagli puoi leggere **due modelli concordi** oppure **controllo europeo**. Se i due modelli indicano con decisione specie diverse, il mirino aspetta un’altra immagine. Una proposta del solo modello europeo ha bisogno di una seconda lettura o di un richiamo forte e ripetuto della stessa specie.
+
+Per esempio, il confronto riconduce *Sylvia communis* e *Curruca communis* alla sterpazzola. Le corrispondenze usano i nomi scientifici ed equivalenze verificate per [sterpazzola](https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1257347), [bigiarella](https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1257331) e [occhiocotto](https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=1257343). Le schede originali restano invariate.
 
 Tocca la voce **Modello** per passare a **Uccelli europei** e di nuovo per tornare alla fauna mondiale. Faunavia ricorda la scelta. Il modello specializzato conserva i 705 nomi della versione precedente, inclusi alcuni uccelli assenti da quello mondiale. La funzione **Priorità occhio** continua a cercare occhi di uccelli.
 
 Per confrontare ciò che vedi con i versi, attiva **Ascolta nel mirino** e consenti il microfono. L’indicatore **MIC** segnala l’ascolto. Il microfono parte spento a ogni nuova apertura. L’audio viene analizzato sul dispositivo senza salvare un file. Se passi da **Ascolta** alla fotocamera l’app può riutilizzare fino a tre ipotesi recenti per un massimo di 20 secondi dall’ascolto. **Possibile richiamo** indica soltanto quello che si è sentito. Anche un canto concordante potrebbe provenire da un altro individuo.
 
 Il nome suggerito non crea un avvistamento e non attiva la fotocamera. Per scattare usa il volume come prima. Se vuoi confrontare la reattività, ripeti lo stesso passaggio sullo stesso ramo disattivando **Scansione HD** e **Suggerisci specie**.
+
+Dopo aver salvato lo scatto nel ricordo, tocca **Analizza** accanto ad **Apri**. Puoi anche riaprire **Foto e video** nel Diario e scegliere **Identifica nella foto** sotto lo scatto. La schermata mostra la zona esaminata per ogni ipotesi. La foto è una sola lettura, anche se il soggetto appare in più ritagli. Per i filmati vedi la [guida al video](GUIDA-VIDEO.md#riconoscere-gli-animali-nel-video).
 
 ## Fuoco, raffica e salvataggio nel viaggio
 

@@ -36,7 +36,7 @@ edges:
     condition: when changing saved trips, outings, result snapshots, diary links or unidentified drafts
   - target: patterns/discover-naturalist-outings.md
     condition: when changing F17 outing discovery, public catalogue or saved proposal details
-last_updated: 2026-12-14
+last_updated: 2026-12-16
 ---
 
 # Session Bootstrap
@@ -47,7 +47,7 @@ Then read this file fully before doing anything else in this session.
 
 ## Current Project State
 
-- Build 45 (0.26.0-video) adds local MP4 recording in Digiscoping. Video uses the chosen lens, an explicit microphone control and either volume key for start and stop. An optional private attachment uses the existing memory video tables. See the [video guide](../GUIDA-VIDEO.md) and [camera contract](context/observations-notifications.md).
+- Build 46 (0.27.0-riconoscimento) adds conditional European bird review, finer and tap-directed viewfinder scans and offline analysis of private photos and videos. The user can save a selected frame in the same memory. ARM64 debug assembled offline with the build 45 signer. On 16 December 2026 unfiltered `verifyAll` passed 13 F0, 310 JVM and 221 Android tests, including three disconnected API 36 checks. Phone accuracy and performance remain unmeasured. See the [test report](../research/riconoscimento-offline-46.md), [recognition contract](context/observations-notifications.md#offline-recognition-in-build-46), [viewfinder](../GUIDA-FASE-10.md) and [video guide](../GUIDA-VIDEO.md).
 
 - Build 45 (0.26.0-video) adds local MP4 recording in Digiscoping. Video uses the chosen lens, an explicit microphone control and either volume key for start and stop. An optional private attachment uses the existing memory video tables. See the [video guide](../GUIDA-VIDEO.md) and [camera contract](context/observations-notifications.md).
 

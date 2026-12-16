@@ -54,8 +54,8 @@ internal class FieldCallClassifier(assets: AssetManager) : AutoCloseable {
 
     /** Independent per-class scores allow simultaneous calls. No location or season prior. */
     @Synchronized
-    fun classify(pcm: ShortArray): List<CallGuess> {
-        if (!fieldCallInput(pcm, input)) return emptyList()
+    fun classify(pcm: ShortArray, sampleRate: Int = CallBuffer.RATE): List<CallGuess> {
+        if (!fieldCallInput(pcm, input, sampleRate)) return emptyList()
         OnnxTensor.createTensor(environment, input, longArrayOf(1, MODEL_SAMPLES.toLong())).use { tensor ->
             session.run(mapOf("input" to tensor)).use { result ->
                 (result[0] as OnnxTensor).floatBuffer.get(logits)
@@ -91,13 +91,19 @@ private val phases = Array(PHASES) { phase ->
     taps
 }
 
-/** Last complete 3 s of mono signed PCM16. Consume no previous samples even at the filter edges. */
-internal fun fieldCallInput(pcm: ShortArray, destination: FloatBuffer): Boolean {
-    val start = pcm.size - FieldCallClassifier.SAMPLES
+/** Last complete 3 s of mono signed PCM16. Native 48 kHz video needs no extra resampling. */
+internal fun fieldCallInput(pcm: ShortArray, destination: FloatBuffer, sampleRate: Int = CallBuffer.RATE): Boolean {
+    require(sampleRate in 8000..48000)
+    val start = pcm.size - 3 * sampleRate
     if (start < 0 || !hasAcousticDetail(pcm, start)) return false
     destination.clear()
+    if (sampleRate == 48000) {
+        for (i in start until pcm.size) destination.put(pcm[i] / 32768f)
+        destination.flip()
+        return true
+    }
     for (i in 0 until MODEL_SAMPLES) {
-        val position = i * 147
+        val position = if (sampleRate == CallBuffer.RATE) i * 147 else (i.toLong() * sampleRate / 300L).toInt()
         val first = start + position / PHASES - RADIUS + 1
         val kernel = phases[position % PHASES]
         var value = 0f
@@ -112,7 +118,7 @@ internal fun fieldCallInput(pcm: ShortArray, destination: FloatBuffer): Boolean 
 // white hiss before normalisation turns them into plausible high-confidence calls.
 private fun hasAcousticDetail(pcm: ShortArray, start: Int): Boolean {
     val block = 900 // 147 complete blocks per inference
-    for (offset in start until pcm.size step block) {
+    for (offset in start..pcm.size - block step block) {
         var sum = 0
         for (i in offset until offset + block) sum += pcm[i]
         val mean = sum.toFloat() / block

@@ -11,7 +11,7 @@ import java.nio.FloatBuffer
 import kotlin.math.exp
 
 /** A tentative region on the original analysis grid. Never use as an eye or a species ID. */
-internal enum class RegionSource { DETECTOR, CENTRE, MOVEMENT }
+internal enum class RegionSource { DETECTOR, CENTRE, MOVEMENT, SELECTED }
 
 internal data class AnimalHint(
     val point: FramePoint, val width: Float, val height: Float, val bird: Boolean,
@@ -20,6 +20,8 @@ internal data class AnimalHint(
 
 internal interface AnimalDetector : AutoCloseable {
     fun detect(pixels: IntArray, w: Int, h: Int, degrees: Int, color: Boolean): AnimalHint?
+    fun regions(pixels: IntArray, w: Int, h: Int, degrees: Int, color: Boolean): List<AnimalHint> =
+        listOfNotNull(detect(pixels, w, h, degrees, color))
 }
 
 private const val SIDE = 416
@@ -47,7 +49,10 @@ internal class OnDeviceAnimals(assets: AssetManager) : AnimalDetector {
         assets.open("nanodet.onnx").use { environment.createSession(it.readBytes(), options) }
     }
 
-    override fun detect(pixels: IntArray, w: Int, h: Int, degrees: Int, color: Boolean): AnimalHint? {
+    override fun detect(pixels: IntArray, w: Int, h: Int, degrees: Int, color: Boolean): AnimalHint? =
+        regions(pixels, w, h, degrees, color).firstOrNull()
+
+    override fun regions(pixels: IntArray, w: Int, h: Int, degrees: Int, color: Boolean): List<AnimalHint> {
         // Reuse the eye model's rotation and symmetric letterbox. NanoDet requires normalized BGR.
         if (channel.size < w * h) channel = IntArray(w * h)
         input.rewind()
@@ -72,7 +77,7 @@ internal class OnDeviceAnimals(assets: AssetManager) : AnimalDetector {
                 outputs.values.forEach { it.close() }
             }
         }
-        return animalRegion(heads, w, h, degrees)
+        return animalRegions(heads, w, h, degrees)
     }
 
     override fun close() = session.close()
@@ -100,21 +105,30 @@ internal class AnimalHead(val stride: Int, val scoresName: String, val boxesName
     }
 }
 
-/** Only one hint is drawn. Reject a cell if a non-animal class (including a human) wins. */
-internal fun animalRegion(heads: List<AnimalHead>, w: Int, h: Int, degrees: Int): AnimalHint? {
+internal fun animalRegion(heads: List<AnimalHead>, w: Int, h: Int, degrees: Int): AnimalHint? =
+    animalRegions(heads, w, h, degrees).firstOrNull()
+
+internal fun AnimalHint.overlap(other: AnimalHint): Float {
+    val w = minOf(width, other.width, (width + other.width) / 2 - kotlin.math.abs(point.x - other.point.x))
+    val h = minOf(height, other.height, (height + other.height) / 2 - kotlin.math.abs(point.y - other.point.y))
+    if (w <= 0f || h <= 0f) return 0f
+    return w * h / (width * height + other.width * other.height - w * h)
+}
+
+/** Suppress overlapping cells before assigning separate subjects. Preview still draws only the best. */
+private fun animalRegions(heads: List<AnimalHead>, w: Int, h: Int, degrees: Int): List<AnimalHint> {
     val sideways = degrees % 180 != 0
     val scale = SIDE.toFloat() / maxOf(w, h)
     val width = (if (sideways) h else w) * scale
     val height = (if (sideways) w else h) * scale
-    var best = .42f
-    var hint: AnimalHint? = null
+    val boxes = mutableListOf<Pair<Float, AnimalHint>>()
     for (head in heads) for (cell in 0 until head.count) {
         val offset = cell * CLASSES
         // COCO contiguous IDs: bird followed by nine mammal classes (cat through giraffe).
         var animal = BIRD
         for (i in BIRD + 1..23) if (head.scores[offset + i] > head.scores[offset + animal]) animal = i
         val score = head.scores[offset + animal]
-        if (score <= best || !score.isFinite() || score > 1f) continue
+        if (score <= .42f || !score.isFinite() || score > 1f) continue
         if ((0 until CLASSES).any { it != animal && head.scores[offset + it] >= score }) continue
         val x = (cell % head.size + .5f) * head.stride - (SIDE - width) / 2
         val y = (cell / head.size + .5f) * head.stride - (SIDE - height) / 2
@@ -126,10 +140,14 @@ internal fun animalRegion(heads: List<AnimalHead>, w: Int, h: Int, degrees: Int)
         val dy = (bottom - top) / height
         if (dx !in .03f..1f || dy !in .03f..1f || dx * dy > .8f) continue
         val center = FramePoint((left + right) / (2 * width), (top + bottom) / (2 * height)).rotated(degrees)
-        hint = AnimalHint(center, if (sideways) dy else dx, if (sideways) dx else dy, animal == BIRD)
-        best = score
+        boxes += score to AnimalHint(center, if (sideways) dy else dx, if (sideways) dx else dy, animal == BIRD)
     }
-    return hint
+    val picked = mutableListOf<AnimalHint>()
+    for ((_, box) in boxes.sortedByDescending { it.first }) {
+        if (picked.none { box.overlap(it) >= .40f }) picked += box
+        if (picked.size == 6) break
+    }
+    return picked
 }
 
 /** Increase weak local colour and luma differences on the inference copy only.

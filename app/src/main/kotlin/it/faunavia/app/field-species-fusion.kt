@@ -4,9 +4,26 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.min
 
-/** Join by exact binomial, never by common name or genus alone. */
-internal fun speciesKey(name: String): String =
-    name.trim().lowercase(Locale.ROOT).split(' ').filter(String::isNotEmpty).take(2).joinToString(" ")
+/** Compare only reviewed genus changes and exact binomials. Keep provider records intact. */
+internal fun speciesKey(name: String): String {
+    val key = name.trim().lowercase(Locale.ROOT).split(' ').filter(String::isNotEmpty).take(2).joinToString(" ")
+    return fieldAliases[key]?.first?.lowercase(Locale.ROOT) ?: key
+}
+
+// ITIS 1257347, 1257331, 1257343. The other changes follow scripts/export-visual-species.py.
+private val fieldAliases = mapOf(
+    "sylvia communis" to ("Curruca communis" to "Sterpazzola"),
+    "sylvia curruca" to ("Curruca curruca" to "Bigiarella"),
+    "sylvia melanocephala" to ("Curruca melanocephala" to "Occhiocotto"),
+    "tachymarptis melba" to ("Apus melba" to "Rondone maggiore"),
+    "eudromias morinellus" to ("Charadrius morinellus" to "Piviere tortolino"),
+    "spilopelia senegalensis" to ("Streptopelia senegalensis" to "Tortora delle palme"),
+)
+
+internal fun VisualGuess.fieldName(): VisualGuess {
+    val alias = fieldAliases[scientific.lowercase(Locale.ROOT)] ?: return this
+    return copy(scientific = alias.first, name = alias.second)
+}
 
 internal data class RecentCall(val guess: CallGuess, val repeated: Boolean, val at: Long) {
     fun useful(now: Long) = now - at in 0 until LIFETIME && guess.score in .32f..1f &&
@@ -26,6 +43,7 @@ internal data class SpeciesSuggestion(
 ) {
     fun evidence(): String = buildList {
         add(if (repeated) "Più immagini" else "Immagine")
+        guess.review.label?.let { add(it) }
         if (heard) add("richiamo recente")
         if (seasonal) add("zona e periodo")
         if (nearby) add("diario entro 10 km")
@@ -89,13 +107,14 @@ internal fun identifySpecies(
         val key = speciesKey(visual.scientific)
         val audio = recent.filter { speciesKey(it.guess.scientific) == key }.maxByOrNull { it.at }
         val repeated = older?.guesses?.firstOrNull()?.let { speciesKey(it.scientific) == key && it.score in .18f..1f } == true
+        if (visual.review == BirdReview.SPECIALIST && !repeated && !agreementFromCall(audio)) return@mapNotNull null
         val prior = context.range[key]?.takeIf { avian && it in 0f..1f }
         val nearby = key in context.history
         val habitat = avian && context.supportsHabitat(visual.scientific)
         val seasonal = prior != null && prior >= .10f
         val atypical = prior != null && prior < .01f
         // Disagreement or a scattered image distribution needs independent support.
-        val strongCall = audio != null && audio.repeated && audio.guess.score >= .55f
+        val strongCall = agreementFromCall(audio)
         val minimum = if (strongCall) .12f else .20f
         val agreement = audio != null && visual.score >= minimum && visual.score >= .38f * first.score
         val credible = if (avian) {
@@ -123,3 +142,5 @@ internal fun identifySpecies(
     if (candidates.firstOrNull()?.second != true) return emptyList()
     return candidates.take(3).map { it.first }
 }
+
+private fun agreementFromCall(call: RecentCall?) = call != null && call.repeated && call.guess.score >= .55f

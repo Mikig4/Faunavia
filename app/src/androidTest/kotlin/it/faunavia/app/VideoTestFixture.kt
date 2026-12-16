@@ -1,5 +1,6 @@
 package it.faunavia.app
 
+import android.graphics.Bitmap
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
@@ -10,14 +11,30 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.sin
 
-/** Original synthetic six-second red/green/blue animation, generated locally; no external media. */
-internal fun videoFixture(destination: File) {
-    val width = 160
-    val height = 120
+/** Local six-second test clip. Optional still replaces the middle two seconds only. */
+internal fun videoFixture(destination: File, still: Bitmap? = null, withAudio: Boolean = true, sound: ShortArray? = null) {
+    val width = still?.width ?: 160
+    val height = still?.height ?: 120
+    val planes = still?.let { bitmap ->
+        Array(3) { channel ->
+            val step = if (channel == 0) 1 else 2
+            ByteArray(width * height / (step * step)) { index ->
+                val color = bitmap.getPixel(index % (width / step) * step, index / (width / step) * step)
+                val r = color shr 16 and 255
+                val g = color shr 8 and 255
+                val b = color and 255
+                when (channel) {
+                    0 -> 16 + (66 * r + 129 * g + 25 * b + 128 shr 8)
+                    1 -> 128 + (-38 * r - 74 * g + 112 * b + 128 shr 8)
+                    else -> 128 + (112 * r - 94 * g - 18 * b + 128 shr 8)
+                }.toByte()
+            }
+        }
+    }
     val encoder = MediaCodec.createEncoderByType("video/avc")
     val format = MediaFormat.createVideoFormat("video/avc", width, height).apply {
         setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible)
-        setInteger(MediaFormat.KEY_BIT_RATE, 128_000)
+        setInteger(MediaFormat.KEY_BIT_RATE, if (still == null) 128_000 else 1_500_000)
         setInteger(MediaFormat.KEY_FRAME_RATE, 10)
         setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 2)
     }
@@ -46,7 +63,11 @@ internal fun videoFixture(destination: File) {
                             image.planes.forEachIndexed { planeIndex, plane ->
                                 val w = if (planeIndex == 0) width else width / 2
                                 val h = if (planeIndex == 0) height else height / 2
-                                for (y in 0 until h) for (x in 0 until w) plane.buffer.put(y * plane.rowStride + x * plane.pixelStride, color[planeIndex].toByte())
+                                val pixels = if (frame in 20..39) planes?.get(planeIndex) else null
+                                for (y in 0 until h) for (x in 0 until w) {
+                                    val value = pixels?.get(y * w + x) ?: color[planeIndex].toByte()
+                                    plane.buffer.put(y * plane.rowStride + x * plane.pixelStride, value)
+                                }
                             }
                         }
                         encoder.queueInputBuffer(index, 0, width * height * 3 / 2, frame * 100_000L, 0)
@@ -71,10 +92,10 @@ internal fun videoFixture(destination: File) {
         if (started) muxer.stop()
         muxer.release()
     }
-    addSyntheticAudio(destination)
+    if (withAudio) addFixtureAudio(destination, sound)
 }
 
-private fun addSyntheticAudio(video: File) {
+private fun addFixtureAudio(video: File, sound: ShortArray?) {
     val audio = File(video.parentFile, "${video.name}.audio.m4a")
     val combined = File(video.parentFile, "${video.name}.combined.mp4")
     val encoder = MediaCodec.createEncoderByType("audio/mp4a-latm")
@@ -98,7 +119,11 @@ private fun addSyntheticAudio(video: File) {
                 if (index >= 0) {
                     val buffer = requireNotNull(encoder.getInputBuffer(index)).order(ByteOrder.nativeOrder())
                     val count = minOf(1024, 6 * 44100 - samples)
-                    for (sample in 0 until count) buffer.putShort((sin((samples + sample) * 2.0 * Math.PI * 440 / 44100) * 8000).toInt().toShort())
+                    for (sample in 0 until count) {
+                        val i = samples + sample
+                        buffer.putShort(if (sound == null) (sin(i * 2.0 * Math.PI * 440 / 44100) * 8000).toInt().toShort()
+                            else sound.getOrElse(i) { 0 })
+                    }
                     encoder.queueInputBuffer(index, 0, count * 2, samples * 1_000_000L / 44100,
                         if (count == 0) MediaCodec.BUFFER_FLAG_END_OF_STREAM else 0)
                     samples += count

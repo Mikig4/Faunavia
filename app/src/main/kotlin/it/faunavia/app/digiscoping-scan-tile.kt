@@ -47,7 +47,7 @@ internal data class ScanGeometry(
 /** At most one outstanding request. Identity also rejects a texture delivered after a pan or lens change. */
 internal class ScanRequest(
     val window: ScanWindow, val at: Long, val due: Long, val motion: Boolean = false,
-    val confirmation: Boolean = false,
+    val confirmation: Boolean = false, val target: FramePoint? = null,
 )
 
 internal class ScanTile(val request: ScanRequest, val geometry: ScanGeometry, private val rgba: IntArray) {
@@ -62,30 +62,54 @@ internal class ScanTile(val request: ScanRequest, val geometry: ScanGeometry, pr
 internal class ScanPath {
     private var step = 2 // Start with the whole field, then move through the overlapping regions.
     private var priority: FramePoint? = null
+    private var closer = false
+    private var scaleStep = 0
+    private var detailIndex = 0
     var served = false
         private set
 
     fun reset() {
         step = 2
         priority = null
+        closer = false
+        scaleStep = 0
+        detailIndex = 0
         served = false
     }
 
-    fun next(width: Int, height: Int, cue: FramePoint?): ScanWindow {
+    fun next(width: Int, height: Int, cue: FramePoint?, progressive: Boolean = false): ScanWindow {
         val old = priority
         if (cue != null && !served && (old == null || abs(old.x - cue.x) > .10f || abs(old.y - cue.y) > .10f)) {
             priority = cue
             served = true
+            closer = progressive
             return ScanWindow.around(cue, .22f, width, height)
         }
+        // A single, tighter revisit only while the cue is still registered. Interleave a grid turn.
+        if (progressive && cue != null && !served && closer) {
+            closer = false
+            served = true
+            return ScanWindow.around(cue, .12f, width, height)
+        }
         served = false
-        if (cue == null) priority = null
+        if (cue == null) { priority = null; closer = false }
+        // Two detail turns per nine ordinary turns keep the augmented cycle odd too.
+        // The wide sweep keeps its own cursor, independent of movement and the 5 by 4 grid.
+        if (progressive) scaleStep = (scaleStep + 1) % 11
+        if (progressive && (scaleStep == 4 || scaleStep == 9)) {
+            val index = detailIndex
+            detailIndex = (detailIndex + 7) % 20
+            val long = .11f + (index % 5) * .195f
+            val short = .14f + (index / 5) * .24f
+            return if (width >= height) ScanWindow(FramePoint(long, short), .24f, .32f)
+                else ScanWindow(FramePoint(short, long), .32f, .24f)
+        }
         // An odd cycle lets every tile alternate plain and boosted images after repeated misses.
         // Refresh the wide field after two tiles instead of spending the whole cycle looking away.
         val visit = step
         step = (step + 1) % 9
         if (visit % 3 == 2) {
-            priority = null
+            if (!progressive) priority = null
             return ScanWindow.FULL
         }
         val index = visit - visit / 3
@@ -100,6 +124,10 @@ internal class ScanPath {
             else ScanWindow(FramePoint(row, column), .60f, .44f)
     }
 }
+
+/** Match the actual point even when the viewport was clamped against an edge. */
+internal fun AnimalHint.covers(target: FramePoint): Boolean =
+    abs(target.x - point.x) <= width * .55f + .008f && abs(target.y - point.y) <= height * .55f + .008f
 
 internal fun animalCrop(
     argb: IntArray, width: Int, height: Int, degrees: Int, at: Long, local: AnimalHint, global: AnimalHint,

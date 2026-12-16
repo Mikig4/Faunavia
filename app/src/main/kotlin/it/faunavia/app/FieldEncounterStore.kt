@@ -36,13 +36,13 @@ internal class FieldEncounterStore(private val app: FaunaviaApplication) {
     private val photos = app.privatePhotos
 
     suspend fun save(id: String, destination: FieldDestination, at: Instant, position: GeoPoint?, kind: EncounterKind,
-        uri: Uri? = null, wav: ByteArray? = null, video: RecordedClip? = null) {
+        uri: Uri? = null, wav: ByteArray? = null, video: RecordedClip? = null): RecognitionSource? {
         require(video == null || uri == null && wav == null)
         val generation = photos.restoreGeneration
-        withContext(Dispatchers.IO + NonCancellable) {
+        return withContext(Dispatchers.IO + NonCancellable) {
             photos.mutex.withLock {
                 check(generation == photos.restoreGeneration)
-                if (db.encounter(id) != null) return@withLock
+                if (db.encounter(id) != null) return@withLock null
                 val owner = destination.memoryId ?: id
                 if (video != null && db.videos.get(owner) != null) {
                     throw VideoFailure("Il ricordo ha già un video. Per cambiarlo usa Sostituisci video in Foto e video.")
@@ -69,6 +69,12 @@ internal class FieldEncounterStore(private val app: FaunaviaApplication) {
                     privateClip?.let(app.privateVideos::delete)
                     file?.delete()
                     throw failure
+                }
+                // Only expose the exact private attachment after its transaction has committed.
+                when {
+                    privateClip != null -> RecognitionSource.Movie(privateClip)
+                    photo != null -> RecognitionSource.Photo(photo)
+                    else -> null
                 }
             }
         }

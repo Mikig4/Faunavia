@@ -45,6 +45,7 @@ internal class MovementCue {
     private var lastChange = -1L
     private var reversal = -1L
     private var ignoreUntil = -1L
+    private var oscillation = 0
 
     fun reset() {
         last = -1L
@@ -59,6 +60,7 @@ internal class MovementCue {
         lastChange = -1L
         reversal = -1L
         ignoreUntil = -1L
+        oscillation = 0
         previousStrong = false
         axisX = 0f
         axisY = 0f
@@ -117,8 +119,11 @@ internal class MovementCue {
         if (!local) {
             ignoreUntil = -1L
             reversal = -1L
+            oscillation = 0
         } else if (alignment < -.65f) {
-            if (reversal >= 0 && at - reversal <= 1100) ignoreUntil = at + 1100
+            // Persistent back-and-forth motion gets a longer cooldown than an isolated turn.
+            oscillation = if (reversal >= 0 && at - reversal <= 1100) minOf(4, oscillation + 1) else 0
+            if (oscillation > 0) ignoreUntil = at + 1100L + 400L * (oscillation - 1)
             reversal = at
         }
         // Two strong displacements in the same direction can be briefer than a three-frame track.

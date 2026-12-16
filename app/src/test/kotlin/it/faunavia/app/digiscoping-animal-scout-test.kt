@@ -91,6 +91,30 @@ class DigiscopingAnimalScoutTest {
         }
     }
 
+    @Test fun manualFocusChoosesTheTappedBirdOverTheTopDetectionAndClearsOnPan() {
+        val selected = bird.copy(point = FramePoint(.81f, .52f))
+        val detector = object : AnimalDetector {
+            override fun close() = Unit
+            override fun detect(pixels: IntArray, w: Int, h: Int, degrees: Int, color: Boolean) = bird
+            override fun regions(pixels: IntArray, w: Int, h: Int, degrees: Int, color: Boolean) = listOf(bird, selected)
+        }
+        scout(detector).use { scout ->
+            fun sample(at: Long, delta: ImageShift = still): AnimalHint? {
+                now.set(at)
+                val found = scout.update(luma, 144, 108, delta, at, 0, argb, inspect = true, focus = selected.point)
+                scout.awaitIdle()
+                return found
+            }
+            assertNull(sample(0))
+            for (at in 50L..650L step 100) assertNull(sample(at))
+            assertEquals(selected, sample(700))
+            assertEquals(selected, requireNotNull(scout.takeCrop()).hint)
+            assertNull(sample(800, ImageShift(12f, 0f)))
+            assertNull(scout.takeCrop())
+            assertNull(scout.inspectionHint())
+        }
+    }
+
     @Test fun requiresConsistentBoxesThenCompensatesMovementAndClearsOnPan() {
         val detector = Fake { _, _ -> bird }
         scout(detector).use {
